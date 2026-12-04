@@ -166,6 +166,24 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .meter-scale span{position:absolute;transform:translateX(-50%)} .meter-scale span:first-child{transform:none}
 .big-line{font:500 16px var(--f-mono);font-variant-numeric:tabular-nums;margin:12px 0 0}
 
+/* какая формула когда */
+.tbl{overflow-x:auto}
+.pick{width:100%;border-collapse:collapse;font-size:14px}
+.pick th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.pick td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pick td.fm{font:500 15px var(--f-mono);white-space:nowrap;color:var(--gold-ink)}
+.pick td.ex{font:13px var(--f-mono);white-space:nowrap}
+
+/* выше напряжение — меньше ток */
+.pk rect{fill:var(--gold);stroke:var(--gold-ink);stroke-width:1}
+.pk text{fill:var(--on-gold);font:600 10px var(--f-mono)}
+.conv{animation:conv var(--d,2s) linear infinite}
+@keyframes conv{to{transform:translateX(var(--sp))}}
+.heat{stroke:var(--bad);stroke-linecap:round;fill:none}
+.cmp{font:600 15px var(--f-mono);color:var(--gold-ink);margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.conv{animation:none}}
+@media (max-width:600px){.lep-svg{min-width:560px}}
+
 /* ошибки */
 .mistakes{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .mistakes li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
@@ -188,11 +206,12 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#kamera"><span class="code">Т1.1</span>Камера на заборе</a></li>
         <li><a href="#blok"><span class="code">Т1.1</span>Блок питания</a></li>
         <li><a href="#oshibki"><span class="code">Т1.1</span>Ошибки новичков</a></li>
+        <li><a href="#lep"><span class="code">Т1.2</span>Выше вольты — меньше ток</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
-      <div class="soon"><span class="code">Т1.2</span>Постоянный и переменный ток</div>
+      <div class="soon"><span class="code">Т1.2</span>DC/AC и безопасность</div>
       <div class="soon"><span class="code">Т1.3</span>Шлейф: обрыв и КЗ</div>
       <div class="soon"><span class="code">Т1.4</span>Мультиметр</div>
       <div class="soon"><span class="code">Т2.1</span>Резерв аккумулятора</div>
@@ -235,6 +254,22 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </div>
         <p class="lead"><b>Напряжение толкает, ток течёт, сопротивление мешает.</b> В треугольнике закрой пальцем то, что
           ищешь: рядом — умножаешь, друг над другом — делишь.</p>
+        <div class="panel">
+          <h4>Какая формула когда — сначала спроси себя «что ищу?»</h4>
+          <div class="tbl">
+            <table class="pick">
+              <thead><tr><th>Что ищу</th><th>Что знаю</th><th>Формула</th><th>Пример (камера ночью)</th></tr></thead>
+              <tbody>
+                <tr><td><b>Ток прибора</b>, А</td><td>ватты из паспорта и вольты</td><td class="fm">I = P ÷ U</td><td class="ex">9,6 Вт ÷ 12 В = 0,8 А</td></tr>
+                <tr><td><b>Сколько вольт съест провод</b>, В</td><td>ток и сопротивление провода</td><td class="fm">ΔU = I × R</td><td class="ex">0,8 А × 2 Ом = 1,6 В</td></tr>
+                <tr><td><b>Сопротивление провода</b>, Ом</td><td>длина до прибора и сечение</td><td class="fm">R = 0,0175 × 2L ÷ S</td><td class="ex">57 м, 1 мм² → 2 Ом</td></tr>
+                <tr><td><b>Мощность</b>, Вт</td><td>вольты и амперы</td><td class="fm">P = U × I</td><td class="ex">12 В × 0,8 А = 9,6 Вт</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Задача про линию почти всегда в два шага: <b>ватты → (÷ вольты) → амперы → (× омы провода) → потерянные
+            вольты</b>. Вольты на проводе — только через I × R. Если в ответе «вольт» получилось 9,6 — это ватты, формула не та.</p>
+        </div>
         <div class="cards">
           <div class="panel">
             <h4>Закон Ома</h4>
@@ -509,6 +544,84 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </ol>
       </section>
 
+      <!-- ===== Выше напряжение — меньше ток ===== -->
+      <section class="sec" id="lep">
+        <div>
+          <div class="eyebrow">Т1.2 · почему ЛЭП высоковольтные и зачем PoE 48 В</div>
+          <h2>Выше напряжение — меньше ток</h2>
+        </div>
+        <p class="lead"><b>Ток задаёт не станция и не блок, а тот, кто потребляет.</b> Камере нужно 9,6 Вт, посёлку — 100 кВт,
+          и это число не зависит от напряжения в линии. Ватты = вольты × амперы. Нужные ватты те же — подняли вольты,
+          амперов нужно меньше. А провод съедает по числу ампер.</p>
+        <div class="panel">
+          <div class="ctl" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));display:grid">
+            <div>
+              <span class="lbl">Кто потребляет</span>
+              <div class="seg" id="segLepWho">
+                <button type="button" data-v="cam" aria-pressed="true">Камера · 9,6 Вт</button>
+                <button type="button" data-v="vil" aria-pressed="false">Посёлок · 100 кВт</button>
+              </div>
+            </div>
+            <div>
+              <span class="lbl">Напряжение в линии</span>
+              <div class="seg" id="segLepU"></div>
+            </div>
+          </div>
+          <figure style="margin-top:14px">
+            <div class="tbl"><svg viewBox="0 32 720 120" class="sch lep-svg" role="img" aria-label="Источник слева, потребитель справа, по проводу идут пачки энергии: чем выше напряжение, тем больше несёт каждая пачка и тем меньше пачек нужно">
+              <defs><clipPath id="lepClip"><rect x="146" y="40" width="428" height="50"/></clipPath></defs>
+              <rect class="box" x="10" y="40" width="130" height="70" rx="8"/>
+              <text class="t b" id="lepSrc" x="75" y="68" text-anchor="middle"></text>
+              <text class="t m mu" id="lepSrcV" x="75" y="90" text-anchor="middle"></text>
+              <rect class="box" x="580" y="40" width="130" height="70" rx="8"/>
+              <text class="t b" id="lepDst" x="645" y="68" text-anchor="middle"></text>
+              <text class="t m mu" id="lepDstV" x="645" y="90" text-anchor="middle"></text>
+              <line class="heat" id="lepHeat" x1="140" y1="98" x2="580" y2="98" stroke-width="12"/>
+              <line class="wire" x1="140" y1="98" x2="580" y2="98" stroke-width="5"/>
+              <g clip-path="url(#lepClip)"><g id="lepPk"></g></g>
+              <text class="t" id="lepTI" x="360" y="126" text-anchor="middle"></text>
+              <text class="t mu" id="lepTL" x="360" y="143" text-anchor="middle"></text>
+            </svg></div>
+            <figcaption>Жёлтая пачка — порция тока. На ней написано, сколько энергии несёт каждая (напряжение). Пачек в
+              секунду — это ток. Красное свечение — провод греется: это и есть потеря.</figcaption>
+          </figure>
+          <div class="readout" aria-live="polite">
+            <div><b id="lepRI"></b><span>ток в линии</span></div>
+            <div><b id="lepRL"></b><span>съел провод</span></div>
+            <div><b id="lepRG"></b><span>дошло</span></div>
+          </div>
+          <p class="cmp" id="lepCmp"></p>
+          <div class="calc" id="lepCalc" style="margin-top:8px"></div>
+        </div>
+        <div class="cards">
+          <div class="panel">
+            <h4>Кирпичи</h4>
+            <p class="note" style="margin:0">Нужно перенести 96 кирпичей. По 12 за раз — 8 ходок, по 24 — 4, по 48 — 2.
+              <b>Вольты</b> — сколько несёт одна ходка, <b>амперы</b> — сколько ходок. Каждая ходка стирает пол в коридоре —
+              это потеря. Работа та же, ходок меньше — пол целее.</p>
+          </div>
+          <div class="panel">
+            <h4>Кто решает, сколько ампер</h4>
+            <p class="note" style="margin:0">Станция и блок питания <b>держат напряжение</b>, как водонапорная башня держит
+              давление. Сколько потечёт — решают те, кто открыл краны: посёлок включил чайники, камера включила подсветку.
+              Поэтому «станция дала ток» — неправильно: станция дала напряжение, а ток взяли потребители.</p>
+          </div>
+          <div class="panel">
+            <h4>Почему не как с чайником</h4>
+            <p class="note" style="margin:0">Подай на чайник вдвое больше вольт — ток вырастет (закон Ома), спираль сгорит.
+              С ЛЭП так не делают: напряжение поднимают <b>только на дороге</b>, а у посёлка трансформатор опускает обратно
+              до 230 В. Дома получают привычные 230 В и берут свои ватты. Так же камера 12 В на 24 В сгорит — меньше ампер
+              берут только приборы, рассчитанные на 24 В.</p>
+          </div>
+          <div class="panel">
+            <h4>Трансформатор — перевалочный склад</h4>
+            <p class="note" style="margin:0">Ничего не добавляет и не убирает, только перепаковывает:
+              <b>вольты × амперы на входе ≈ вольты × амперы на выходе</b>. Поднял вольты в 10 раз — амперов стало в 10 раз
+              меньше. Работает только на переменном токе — поэтому сеть переменная. Настоящие ЛЭП — 110 000–500 000 В.</p>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 </div>
@@ -723,6 +836,57 @@ document.querySelectorAll("[data-q].preset").forEach(b => b.addEventListener("cl
   qKnown = Object.keys(p); qRender();
 }));
 qRender();
+
+// Т1.2: одна и та же мощность при разном напряжении в линии
+const LEP = {
+  cam:{ src:"Блок питания", dst:"Камера",  P:9.6,    pTxt:"9,6 Вт",     R:2, Us:[12,24,48],              box:0.1 },
+  vil:{ src:"Станция",      dst:"Посёлок", P:100000, pTxt:"100 000 Вт", R:5, Us:[1000,2000,5000,10000], box:10 }
+};
+const LS = { who:"cam", U:12 };
+const vTxt = v => v >= 1000 && v % 1000 === 0 ? f(v/1000,0) + " кВ" : f(v,0) + " В";
+const nTxt = (x, big) => f(x, big ? 0 : 1);
+function renderLep(){
+  const m = LEP[LS.who], U = LS.U, big = LS.who === "vil";
+  const I = m.P / U, dU = I * m.R, got = U - dU, pct = dU / U * 100, k = U / m.Us[0];
+  $("segLepU").innerHTML = m.Us.map(u => `<button type="button" data-v="${u}" aria-pressed="${u===U}">${f(u,0)} В</button>`).join("");
+  setSeg("segLepWho", LS.who);
+  $("lepSrc").textContent = m.src;  $("lepSrcV").textContent = "держит " + f(U,0) + " В";
+  $("lepDst").textContent = m.dst;  $("lepDstV").textContent = "берёт " + m.pTxt;
+  // пачки на проводе: одна пачка = 0,1 А у камеры и 10 А у посёлка; едут конвейером на один шаг и повторяют
+  const n = Math.max(1, Math.round(I / m.box)), sp = 428 / n, w = 34;
+  let pk = "";
+  for (let i = -1; i < n; i++){
+    const x = 146 + i*sp + (sp - w)/2;
+    pk += `<g class="conv pk" style="--sp:${sp}px;--d:${(sp/70).toFixed(2)}s"><rect x="${x}" y="58" width="${w}" height="22" rx="4"/>` +
+          `<text x="${x + w/2}" y="73" text-anchor="middle">${vTxt(U)}</text></g>`;
+  }
+  $("lepPk").innerHTML = pk;
+  $("lepHeat").style.opacity = Math.min(1, pct / 20).toFixed(2);
+  $("lepTI").textContent = `ток ${nTxt(I,big)} А — ${n} ${n===1?"пачка":n<5?"пачки":"пачек"} на проводе`;
+  $("lepTL").textContent = `провод съел ${nTxt(dU,big)} В из ${f(U,0)} (${f(pct,1)}%)`;
+  $("lepRI").textContent = nTxt(I,big) + " А";
+  $("lepRL").textContent = nTxt(dU,big) + " В";
+  $("lepRG").textContent = f(got, big ? 0 : 1) + " В";
+  $("lepCmp").textContent = k > 1
+    ? `Напряжение ×${k} → ток ÷${k} → потеря на проводе ÷${k}`
+    : "Это самое низкое напряжение. Нажми напряжение выше и сравни.";
+  $("lepCalc").innerHTML =
+    `<div><span class="c">1. Что ищу: ток. Знаю ватты и вольты → I = P ÷ U</span></div>` +
+    `<div>I = ${m.pTxt} ÷ ${f(U,0)} В = <mark>${nTxt(I,big)} А</mark></div>` +
+    `<div><span class="c">2. Что ищу: сколько вольт съест провод (${m.R} Ом туда и обратно) → ΔU = I × R</span></div>` +
+    `<div>ΔU = ${nTxt(I,big)} А × ${m.R} Ом = <mark>${nTxt(dU,big)} В</mark></div>` +
+    `<div><span class="c">3. Дошло:</span></div>` +
+    `<div>${f(U,0)} − ${nTxt(dU,big)} = <mark>${f(got, big ? 0 : 1)} В</mark> <span class="c">потеряно ${f(pct,1)}%</span></div>`;
+}
+$("segLepWho").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  LS.who = b.dataset.v; LS.U = LEP[LS.who].Us[0]; renderLep();
+});
+$("segLepU").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  LS.U = Number(b.dataset.v); renderLep();
+});
+renderLep();
 
 // Подсветка текущего раздела в левой колонке
 const links = [...document.querySelectorAll("#nav a")];
