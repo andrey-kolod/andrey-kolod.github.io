@@ -222,6 +222,19 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .mm-msg p{margin:0} .mm-msg p+p{margin-top:6px}
 .mm-ro b{font-size:17px;overflow-wrap:anywhere}
 @media (max-width:600px){.mm-ro{grid-template-columns:1fr}}
+
+/* калькулятор по задачам */
+.zk-pick{font:600 14px var(--f-body);color:var(--fg);background:none;border:0;padding:0;cursor:pointer;text-align:left;
+  text-decoration:underline dotted;text-underline-offset:3px}
+.zk-pick[aria-pressed="true"]{text-decoration:none}
+.zk-tbl tr.on td{background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.zk{margin-top:14px;border-top:2px solid var(--gold);padding-top:14px;display:grid;gap:12px}
+.zk-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.zk-head b{font:600 17px var(--f-body)}
+.zk-f{font:500 17px var(--f-mono);color:var(--gold-ink)}
+.zk .qgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.zk .note,.zk .mm-msg{margin:0}
+@media (max-width:600px){.zk-tbl th:nth-child(n+3),.zk-tbl td:nth-child(n+3){display:none} .zk .calc{white-space:normal}}
 </style>
 </head>
 <body>
@@ -285,23 +298,26 @@ svg{display:block;width:100%;height:auto;max-width:100%}
       <!-- ===== Формулы ===== -->
       <section class="sec" id="formuly">
         <div>
-          <div class="eyebrow">Все формулы на одном экране</div>
+          <div class="eyebrow">Все формулы и калькулятор по задачам</div>
           <h2>Формулы</h2>
         </div>
         <p class="lead"><b>Напряжение толкает, ток течёт, сопротивление мешает.</b> В треугольнике закрой пальцем то, что
           ищешь: рядом — умножаешь, друг над другом — делишь.</p>
         <div class="panel">
-          <h4>Какая формула когда — сначала спроси себя «что ищу?»</h4>
+          <h4>Какая формула когда — сначала спроси себя «что ищу?» Нажми на задачу — посчитаем ниже по шагам</h4>
           <div class="tbl">
-            <table class="pick">
-              <thead><tr><th>Что ищу</th><th>Что знаю</th><th>Формула</th><th>Пример (камера ночью)</th></tr></thead>
-              <tbody>
-                <tr><td><b>Ток прибора</b>, А</td><td>ватты из паспорта и вольты</td><td class="fm">I = P ÷ U</td><td class="ex">9,6 Вт ÷ 12 В = 0,8 А</td></tr>
-                <tr><td><b>Сколько вольт съест провод</b>, В</td><td>ток и сопротивление провода</td><td class="fm">ΔU = I × R</td><td class="ex">0,8 А × 2 Ом = 1,6 В</td></tr>
-                <tr><td><b>Сопротивление провода</b>, Ом</td><td>длина до прибора и сечение</td><td class="fm">R = 0,0175 × 2L ÷ S</td><td class="ex">57 м, 1 мм² → 2 Ом</td></tr>
-                <tr><td><b>Мощность</b>, Вт</td><td>вольты и амперы</td><td class="fm">P = U × I</td><td class="ex">12 В × 0,8 А = 9,6 Вт</td></tr>
-              </tbody>
+            <table class="pick zk-tbl">
+              <thead><tr><th>Что ищу</th><th>Когда (на объекте)</th><th>Формула</th><th>Пример</th></tr></thead>
+              <tbody id="zkRows"></tbody>
             </table>
+          </div>
+          <div class="zk" id="zk" aria-live="polite">
+            <div class="zk-head"><b id="zkT"></b><span class="zk-f" id="zkF"></span></div>
+            <p class="note" id="zkWhen"></p>
+            <div class="qgrid" id="zkIn"></div>
+            <div class="presets" id="zkEx"></div>
+            <div class="calc" id="zkOut"></div>
+            <div class="mm-msg warn" id="zkErr"></div>
           </div>
           <p class="note">Задача про линию почти всегда в два шага: <b>ватты → (÷ вольты) → амперы → (× омы провода) → потерянные
             вольты</b>. Вольты на проводе — только через I × R. Если в ответе «вольт» получилось 9,6 — это ватты, формула не та.</p>
@@ -1184,7 +1200,7 @@ const presets = {
   lesson:{mode:"night",U:12,L:100,s:0.5}, thick:{mode:"night",U:12,L:100,s:1.5},
   near:{mode:"night",U:12,L:10,s:0.5}, v24:{mode:"night",U:24,L:100,s:0.5}, poe:{mode:"night",U:48,L:100,s:0.5}, mini:{mode:"day",U:12,L:50,s:0.75}
 };
-document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll("#kamera .preset[data-p]").forEach(b => b.addEventListener("click", () => {
   Object.assign(S, presets[b.dataset.p]); $("len").value = S.L; render();
 }));
 
@@ -1204,7 +1220,7 @@ const QF = {   // ключ — две известные величины по �
 function qRender(){
   const v = {}; qKnown.forEach(k => v[k] = qParse($("q"+k).value));
   const out = $("qOut");
-  document.querySelectorAll(".qf").forEach(el => {
+  document.querySelectorAll("#kalk .qf").forEach(el => {
     const k = el.dataset.q, known = qKnown.includes(k);
     el.classList.toggle("known", known); el.classList.remove("computed");
     el.querySelector(".qtag").textContent = known ? "задано" : "";
@@ -1236,6 +1252,116 @@ document.querySelectorAll("[data-q].preset").forEach(b => b.addEventListener("cl
   qKnown = Object.keys(p); qRender();
 }));
 qRender();
+
+// Калькулятор по задачам: что ищу → когда → какие числа взять → формула по шагам
+const zkL = (c, m) => `<div><span class="c">${c}</span></div><div>${m}</div>`;
+const zkU = u => `<div><span class="c">Проверка единицами: ${u} ✓</span></div>`;
+const zkmA = I => (I * 1000).toLocaleString("ru-RU", { maximumFractionDigits: I >= 0.001 ? 1 : 2 });
+const zkA = I => I >= 1 ? `${qn(I)} А` : I >= 0.01 ? `${qn(I)} А = ${zkmA(I)} мА`
+  : `${zkmA(I)} мА <span class="c">(${I.toLocaleString("ru-RU", { maximumSignificantDigits:2 })} А)</span>`;
+const zkOk = (ok, yes, no) => ok ? `<b style="color:var(--ok)">${yes}</b>` : `<b style="color:var(--bad)">${no}</b>`;
+const ZK = {
+  iP: { q:"Ток прибора, А", t:"Ток прибора по паспорту", f:"I = P ÷ U",
+    w:"есть ватты из паспорта и вольты; до монтажа", ex1:"9,6 Вт ÷ 12 В = 0,8 А",
+    when:"есть паспорт прибора (ватты) и его напряжение. Нужно до монтажа — выбрать блок и посчитать провод.",
+    fields:[["P","Мощность прибора","Вт",9.6],["U","Напряжение питания","В",12]],
+    ex:[["Камера ночью: 9,6 Вт, 12 В",{P:9.6,U:12}],["Та же камера на 24 В",{P:9.6,U:24}],["По PoE 48 В",{P:9.6,U:48}]],
+    calc:v => [zkL("Ток = мощность ÷ напряжение", `I = ${qn(v.P)} Вт ÷ ${qn(v.U)} В = <mark>${zkA(v.P / v.U)}</mark>`), zkU("Вт ÷ В = А")],
+    err:"так считают только «умный» прибор (камера, регистратор, ППК) — он берёт свои ватты. «Глупый» — резистор, тело, КЗ — считают I = U ÷ R." },
+  rW: { q:"Сопротивление провода, Ом", t:"Сопротивление провода по длине", f:"R = 0,0175 × 2L ÷ S",
+    w:"знаешь длину кабеля до прибора и сечение жилы", ex1:"57 м, 1 мм² → 2 Ом",
+    when:"знаешь, сколько метров кабеля до прибора и какое сечение жилы (мм²).",
+    fields:[["L","Длина до прибора","м",57],["S","Сечение жилы","мм²",1]],
+    ex:[["Камера из урока: 57 м, 1 мм²",{L:57,S:1}],["100 м, 0,5 мм²",{L:100,S:0.5}],["100 м, 1,5 мм²",{L:100,S:1.5}]],
+    calc:v => [zkL("1. Ток идёт туда по «+» и обратно по «−» — длина × 2", `2 × ${qn(v.L)} м = <mark>${qn(2 * v.L)} м</mark>`),
+      zkL("2. 0,0175 Ом — у 1 м медного провода сечением 1 мм²; × длину ÷ сечение", `R = 0,0175 × ${qn(2 * v.L)} ÷ ${qn(v.S)} = <mark>${qn(0.0175 * 2 * v.L / v.S)} Ом</mark>`)],
+    err:"забыли × 2 — посчитали только провод «+». Ток всегда идёт по кругу: туда и обратно." },
+  dU: { q:"Сколько вольт съест провод, В", t:"Потеря на проводе и что дойдёт до прибора", f:"ΔU = I × R",
+    w:"хватит ли напряжения прибору на этой длине", ex1:"0,8 А × 2 Ом = 1,6 В",
+    when:"до монтажа — хватит ли напряжения прибору на этой длине. Нужны ток прибора (по паспорту) и сопротивление проводов (по длине).",
+    fields:[["I","Ток прибора","А",0.8],["R","Сопротивление проводов (оба)","Ом",2],["U","Напряжение блока","В",12]],
+    ex:[["Камера ночью: 0,8 А, 2 Ом, 12 В",{I:0.8,R:2,U:12}],["Та же на 24 В: 0,4 А",{I:0.4,R:2,U:24}],["Тонкий провод: 7 Ом",{I:0.8,R:7,U:12}]],
+    calc:v => { const d = v.I * v.R, cam = v.U - d, lo = v.U * 0.9;
+      return [zkL("1. Сколько съедят провода: ток прибора × омы проводов", `ΔU = ${qn(v.I)} А × ${qn(v.R)} Ом = <mark>${qn(d)} В</mark>`),
+        zkL("2. Сколько дойдёт до прибора: напряжение блока − потеря", `${qn(v.U)} − ${qn(d)} = <mark>${qn(cam)} В</mark>`),
+        zkL("3. Норма — не ниже номинала минус 10 %", `${qn(v.U)} × 0,9 = ${qn(lo)} В → ${zkOk(cam >= lo, "хватает", "мало — прибор будет сбоить")}`),
+        zkU("А × Ом = В")]; },
+    err:"ток — прибора, омы — проводов. Если «вольт» получилось 9,6 — это ватты, формула не та." },
+  iDrop: { q:"Ток по замерам, А", t:"Ток без амперметра — по замерам вольт", f:"I = (Uблок − Uкам) ÷ R",
+    w:"померил вольты на блоке и на камере", ex1:"(12 − 10,4) ÷ 2 = 0,8 А",
+    when:"на объекте померил вольты на блоке и на самой камере, знаешь сопротивление проводов. Провод — «глупый», для него работает закон Ома.",
+    fields:[["Ub","На блоке","В",12],["Uc","На камере","В",10.4],["R","Сопротивление проводов (оба)","Ом",2]],
+    ex:[["Ночь: 12,0 и 10,4, 2 Ом",{Ub:12,Uc:10.4,R:2}],["День: 12,0 и 11,3, 2 Ом",{Ub:12,Uc:11.3,R:2}]],
+    calc:v => { const d = v.Ub - v.Uc;
+      if (d <= 0) return ['<span class="c">На камере не может быть больше, чем на блоке, — проверь числа.</span>'];
+      return [zkL("1. Сколько съели провода: на блоке − на камере", `ΔU = ${qn(v.Ub)} − ${qn(v.Uc)} = <mark>${qn(d)} В</mark>`),
+        zkL("2. Ток через провод: ЕГО вольты ÷ ЕГО омы", `I = ${qn(d)} В ÷ ${qn(v.R)} Ом = <mark>${zkA(d / v.R)}</mark>`),
+        zkU("В ÷ Ом = А")]; },
+    err:"числа должны быть одного участка: вольты, которые съел провод, и омы провода. 12 ÷ 10,4 — это вольты на вольты: выйдет «в 1,15 раза», а не амперы." },
+  iDumb: { q:"Ток «глупого», А", t:"Ток через «глупого» потребителя", f:"I = U ÷ R",
+    w:"резистор шлейфа, тело, КЗ — R постоянное", ex1:"24 В ÷ 4 700 Ом = 5 мА",
+    when:"у потребителя постоянное сопротивление: оконечный резистор шлейфа, тело человека, провод при КЗ.",
+    fields:[["U","Напряжение","В",24],["R","Сопротивление","Ом",4700]],
+    ex:[["Шлейф: 24 В, 4,7 кОм",{U:24,R:4700}],["Тело: 230 В, 1 000 Ом",{U:230,R:1000}],["Тело: 12 В, 20 000 Ом",{U:12,R:20000}],["КЗ аккумулятора: 12 В, 0,05 Ом",{U:12,R:0.05}]],
+    calc:v => { const I = v.U / v.R, mA = I * 1000;
+      const body = mA < 1 ? "не почувствуешь" : mA < 10 ? "покалывание" : mA < 50 ? "руку сводит, не отпустишь — опасно" : "смертельно";
+      return [zkL("Ток = напряжение ÷ сопротивление (закон Ома)", `I = ${qn(v.U)} В ÷ ${qn(v.R)} Ом = <mark>${zkA(I)}</mark>`), zkU("В ÷ Ом = А"),
+        v.R < 100 ? `<div><span class="c">Сопротивление почти ноль — это КЗ: ток огромный, провод греется, нужен предохранитель.</span></div>` : `<div><span class="c">Если это тело человека: ${body}. Шкала: до 1 мА — не чувствуешь · 1–10 — покалывание · 10–50 — не отпустишь · больше 50 — смертельно.</span></div>`]; },
+    err:"камеру так не считают — у неё R не постоянное, бери I = P ÷ U. Килоомы переводи в омы: 4,7 кОм = 4 700 Ом." },
+  iSum: { q:"Хватит ли блока, А", t:"Хватит ли блока питания на все камеры", f:"ΣI = I × n, запас × 1,25",
+    w:"несколько камер на одном блоке", ex1:"0,8 × 4 = 3,2 → с запасом 4 А",
+    when:"несколько камер на одном блоке. Они подключены параллельно — токи складываются.",
+    fields:[["I1","Ток одной камеры","А",0.8],["n","Сколько камер","шт",4],["Ib","Ток блока по паспорту","А",5]],
+    ex:[["4 камеры по 0,8 А, блок 5 А",{I1:0.8,n:4,Ib:5}],["4 камеры, блок 3 А",{I1:0.8,n:4,Ib:3}],["3 камеры по 0,5 А, блок 2 А",{I1:0.5,n:3,Ib:2}]],
+    calc:v => { const sum = v.I1 * v.n, need = sum * 1.25;
+      return [zkL("1. Параллельно — токи складываются", `${qn(v.I1)} А × ${qn(v.n)} = <mark>${qn(sum)} А</mark>`),
+        zkL("2. Запас 25 % — блок не должен работать на пределе (загрузка до 80 %)", `${qn(sum)} × 1,25 = <mark>${qn(need)} А</mark>`),
+        zkL("3. Сравни с током блока по паспорту", `${qn(v.Ib)} А ${v.Ib >= need ? "≥" : "<"} ${qn(need)} А → ${zkOk(v.Ib >= need, "хватает", "мало — нужен блок мощнее или второй")}`)]; },
+    err:"ток на наклейке блока — максимум, который он МОЖЕТ отдать, а не то, что он «впихивает». Каждая камера берёт свой ток сама." },
+  pw: { q:"Мощность, Вт", t:"Мощность", f:"P = U × I",
+    w:"знаешь вольты и амперы", ex1:"12 В × 2 А = 24 Вт",
+    when:"знаешь вольты и амперы, нужны ватты: сколько может дать блок или сколько берёт прибор.",
+    fields:[["U","Напряжение","В",12],["I","Ток","А",2]],
+    ex:[["Блок 12 В 2 А",{U:12,I:2}],["Камера: 12 В, 0,8 А",{U:12,I:0.8}]],
+    calc:v => [zkL("Мощность = напряжение × ток", `P = ${qn(v.U)} В × ${qn(v.I)} А = <mark>${qn(v.U * v.I)} Вт</mark>`), zkU("В × А = Вт")],
+    err:"ватты — не вольты. Вольты, которые съел провод, — только через I × R." },
+};
+let zkCur = "iDrop";
+const zkVals = {};                                   // числа, введённые в каждой задаче, — не теряются при переключении
+$("zkRows").innerHTML = Object.entries(ZK).map(([k, z]) =>
+  `<tr data-z="${k}"><td><button type="button" class="zk-pick" data-z="${k}">${z.q}</button></td><td>${z.w}</td><td class="fm">${z.f}</td><td class="ex">${z.ex1}</td></tr>`).join("");
+function zkSelect(k, scroll){
+  zkCur = k; const z = ZK[k];
+  document.querySelectorAll("#zkRows tr").forEach(tr => tr.classList.toggle("on", tr.dataset.z === k));
+  document.querySelectorAll(".zk-pick").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.z === k)));
+  $("zkT").textContent = z.t; $("zkF").textContent = z.f;
+  $("zkWhen").innerHTML = "<b>Когда:</b> " + z.when;
+  const vals = zkVals[k] || Object.fromEntries(z.fields.map(fl => [fl[0], fl[3]]));
+  $("zkIn").innerHTML = z.fields.map(([id, lbl, u]) =>
+    `<div class="qf"><label for="zk_${id}">${lbl}</label><div class="qbox"><input id="zk_${id}" inputmode="decimal" autocomplete="off" value="${qn(vals[id])}"><span class="qu">${u}</span></div></div>`).join("");
+  $("zkEx").innerHTML = z.ex.map(([lbl], i) => `<button type="button" class="preset" data-i="${i}">${lbl}</button>`).join("");
+  $("zkErr").innerHTML = "<b>Частая ошибка:</b> " + z.err;
+  zkCalc();
+  if (scroll) $("zk").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+function zkCalc(){
+  const z = ZK[zkCur], v = {};
+  for (const [id] of z.fields){
+    const x = qParse($("zk_" + id).value);
+    if (x === null){ $("zkOut").innerHTML = '<span class="c">Введи все числа (больше нуля).</span>'; return; }
+    v[id] = x;
+  }
+  zkVals[zkCur] = v;
+  $("zkOut").innerHTML = z.calc(v).join("");
+}
+$("zkRows").addEventListener("click", e => { const b = e.target.closest(".zk-pick"); if (b) zkSelect(b.dataset.z, true); });
+$("zkIn").addEventListener("input", zkCalc);
+$("zkEx").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  Object.entries(ZK[zkCur].ex[b.dataset.i][1]).forEach(([k, x]) => { $("zk_" + k).value = qn(x); });
+  zkCalc();
+});
+zkSelect(zkCur, false);
 
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
