@@ -202,6 +202,26 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .mistakes .n{font:700 18px var(--f-title);background:var(--gold);color:var(--on-gold);border-radius:6px;width:30px;height:30px;display:grid;place-items:center}
 .mistakes b{display:block}
 .mistakes span{color:var(--muted);font-size:14px}
+
+/* мультиметр */
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px}
+.dial{display:grid;gap:6px}
+.dial .seg{align-items:center}
+.dial .seg button{padding:6px 9px}
+.gl{font:600 13px var(--f-mono);min-width:36px;color:var(--muted)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.probe-r button[aria-pressed="true"]{background:var(--plus);border-color:var(--plus);color:#fff;font-weight:600}
+.probe-b button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:600}
+.lcd{fill:#cfdcc6} .lcd-t{fill:#1d1d1d;font:600 26px var(--f-mono)} .lcd-u{fill:#1d1d1d;font:600 12px var(--f-mono)}
+.jack{fill:var(--bg);stroke:currentColor;stroke-width:1.5} .jack.on-r{fill:var(--plus);stroke:var(--plus)}
+.jack.on-b{fill:var(--fg)} .jack.dead{stroke:var(--bad);stroke-dasharray:3 2}
+.probe{fill:none;stroke-width:3;stroke-linecap:round} .probe.r{stroke:var(--plus)} .probe.b{stroke:var(--fg)}
+.tip{stroke:var(--bg);stroke-width:2} .tip.r{fill:var(--plus)} .tip.b{fill:var(--fg)}
+.mm-msg{border-left:4px solid var(--line);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;font-size:14px}
+.mm-msg.ok{border-left-color:var(--ok)} .mm-msg.warn{border-left-color:var(--warn)} .mm-msg.bad{border-left-color:var(--bad)}
+.mm-msg p{margin:0} .mm-msg p+p{margin-top:6px}
+.mm-ro b{font-size:17px;overflow-wrap:anywhere}
+@media (max-width:600px){.mm-ro{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -221,12 +241,14 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#lep"><span class="code">Т1.2</span>Выше вольты — меньше ток</a></li>
         <li><a href="#telo"><span class="code">Т1.2</span>Ток через тело и КЗ</a></li>
         <li><a href="#shleif"><span class="code">Т1.3</span>Шлейф: норма, обрыв, КЗ</a></li>
+        <li><a href="#multimetr"><span class="code">Т1.4</span>Мультиметр: щупы</a></li>
+        <li><a href="#nelzya"><span class="code">Т1.4</span>Чего нельзя</a></li>
         <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
-      <div class="soon"><span class="code">Т1.4</span>Мультиметр</div>
+      <div class="soon"><span class="code">Т1.5</span>Электробезопасность</div>
       <div class="soon"><span class="code">Т1.7</span>Частота: 50 и 100 Гц</div>
       <div class="soon"><span class="code">Т2.1</span>Резерв аккумулятора</div>
     </div>
@@ -797,6 +819,174 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </div>
       </section>
 
+      <!-- ===== Т1.4: мультиметр ===== -->
+      <section class="sec" id="multimetr">
+        <div>
+          <div class="eyebrow">Т1.4 · куда ставить щупы</div>
+          <h2>Мультиметр на линии камеры</h2>
+        </div>
+        <p class="lead"><b>Напряжение — параллельно:</b> два щупа на две точки, цепь не трогаем. <b>Ток — последовательно:</b>
+          открутили провод и вставили прибор в разрыв. <b>Омы и прозвонка — только без питания.</b> Прибор как UNI-T UT89X:
+          предел выбираешь сам, чёрный щуп всегда в COM.</p>
+        <div class="panel">
+          <div class="ctl">
+            <div>
+              <span class="lbl">Готовые замеры — нажми и посмотри, куда встали щупы</span>
+              <div class="presets" id="mmPresets">
+                <button type="button" class="preset" data-p="psu">Напряжение на блоке</button>
+                <button type="button" class="preset" data-p="cam">Напряжение на камере</button>
+                <button type="button" class="preset" data-p="wire">Сколько съел провод «+»</button>
+                <button type="button" class="preset" data-p="amp">Ток камеры — в разрыв</button>
+                <button type="button" class="preset" data-p="brk">Найти обрыв</button>
+                <button type="button" class="preset" data-p="ring">Прозвонить линию на КЗ</button>
+                <button type="button" class="preset" data-p="err20">Ошибка: щуп в 20A, меряю вольты</button>
+                <button type="button" class="preset" data-p="errac">Ошибка: V~ вместо V⎓</button>
+              </div>
+            </div>
+          </div>
+          <figure style="margin-top:14px">
+            <div class="tbl"><svg viewBox="0 0 760 330" class="sch lep-svg" id="mmSvg" role="img" aria-label="Линия камеры: слева блок питания 12 В, справа камера, сверху провод плюс, снизу провод минус. Внизу мультиметр: от его гнёзд красный и чёрный щупы идут к выбранным точкам">
+              <rect class="box" x="20" y="30" width="140" height="150" rx="8"/>
+              <text class="t b" x="90" y="56" text-anchor="middle">БЛОК ПИТАНИЯ</text>
+              <text class="t m mu" x="90" y="76" text-anchor="middle">12 В ⎓ · 3 А</text>
+              <text class="t b" id="mmBlkT" x="90" y="112" text-anchor="middle"></text>
+              <text class="t plus b" x="174" y="62">+</text>
+              <text class="t minus b" x="174" y="132">−</text>
+              <rect class="box" x="600" y="30" width="140" height="150" rx="8"/>
+              <text class="t b" x="670" y="56" text-anchor="middle">КАМЕРА</text>
+              <text class="t m mu" id="mmCamW" x="670" y="76" text-anchor="middle"></text>
+              <text class="t b" id="mmCamT" x="670" y="108" text-anchor="middle"></text>
+              <text class="t m mu" id="mmCamV" x="670" y="126" text-anchor="middle"></text>
+              <circle class="ir" cx="650" cy="158" r="5"/><circle class="ir" cx="670" cy="158" r="5"/><circle class="ir" cx="690" cy="158" r="5"/>
+              <text class="t plus b" x="590" y="62" text-anchor="end">+</text>
+              <text class="t minus b" x="590" y="132" text-anchor="end">−</text>
+              <text class="t m mu" x="250" y="62" text-anchor="middle">провод «+» · 1 Ом</text>
+              <text class="t m mu" x="250" y="160" text-anchor="middle">провод «−» · 1 Ом</text>
+              <g id="mmG"></g>
+            </svg></div>
+            <figcaption>Красный щуп выходит из гнезда, которое ты выбрал, чёрный — всегда из COM. Точки — клеммы блока
+              и камеры. Камера ночью берёт 0,8 А, днём 0,35 А; каждый провод — 1 Ом. На телефоне схему листай вбок.</figcaption>
+          </figure>
+          <div class="readout mm-ro" aria-live="polite">
+            <div><b id="mmR"></b><span>показывает прибор</span></div>
+            <div><b id="mmBlk"></b><span>блок питания</span></div>
+            <div><b id="mmCam"></b><span>камера</span></div>
+          </div>
+          <div class="mm-msg" id="mmMsg" aria-live="polite"></div>
+          <div class="mm-grid">
+            <div class="ctl">
+              <div>
+                <span class="lbl">Крутилка: режим и предел</span>
+                <div class="dial" id="mmDial">
+                  <div class="seg"><span class="gl">V⎓</span><button type="button" data-v="dcv:0.6">600m</button><button type="button" data-v="dcv:6">6</button><button type="button" data-v="dcv:60">60</button><button type="button" data-v="dcv:600">600</button><button type="button" data-v="dcv:1000">1000</button></div>
+                  <div class="seg"><span class="gl">V~</span><button type="button" data-v="acv:6">6</button><button type="button" data-v="acv:60">60</button><button type="button" data-v="acv:600">600</button></div>
+                  <div class="seg"><span class="gl">Ω</span><button type="button" data-v="ohm:600">600</button><button type="button" data-v="ohm:6000">6k</button><button type="button" data-v="ohm:60000">60k</button></div>
+                  <div class="seg"><span class="gl">•)))</span><button type="button" data-v="beep:0">прозвонка</button></div>
+                  <div class="seg"><span class="gl">A⎓</span><button type="button" data-v="dca:0.6">600m · гнездо mA</button><button type="button" data-v="dca:20">20 · гнездо 20A</button></div>
+                </div>
+              </div>
+              <div>
+                <span class="lbl">Красный щуп — в гнездо (чёрный всегда в COM)</span>
+                <div class="seg" id="mmJack"><button type="button" data-v="V">VΩ</button><button type="button" data-v="mA">mA µA</button><button type="button" data-v="20A">20A</button></div>
+              </div>
+            </div>
+            <div class="ctl">
+              <div><span class="lbl">Красный щуп — на точку</span><div class="seg probe-r" id="mmRed"><button type="button" data-v="A">Блок +</button><button type="button" data-v="B">Блок −</button><button type="button" data-v="C">Камера +</button><button type="button" data-v="D">Камера −</button><button type="button" data-v="E">Конец провода «+»</button><button type="button" data-v="">Снять</button></div></div>
+              <div><span class="lbl">Чёрный щуп — на точку</span><div class="seg probe-b" id="mmBlack"><button type="button" data-v="A">Блок +</button><button type="button" data-v="B">Блок −</button><button type="button" data-v="C">Камера +</button><button type="button" data-v="D">Камера −</button><button type="button" data-v="E">Конец провода «+»</button><button type="button" data-v="">Снять</button></div></div>
+            </div>
+            <div class="ctl">
+              <div>
+                <span class="lbl">Что на линии (нажимай — включить и выключить)</span>
+                <div class="seg tg" id="mmTg">
+                  <button type="button" data-k="night">Ночь — ИК включена</button>
+                  <button type="button" data-k="cut">Открутить провод «+» от камеры</button>
+                  <button type="button" data-k="brk">✂ Обрыв провода «+»</button>
+                  <button type="button" data-k="kz">КЗ у камеры</button>
+                  <button type="button" data-k="off">Блок выключен</button>
+                </div>
+              </div>
+              <div><button type="button" class="preset" id="mmFuse" hidden>Заменить предохранитель mA</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="panel">
+            <h4>Напряжение — параллельно, не разрывая</h4>
+            <p class="note" style="margin:0">Щупы на две точки: «+» и «−» блока, «+» и «−» камеры или два конца одного провода.
+              У вольтметра миллионы ом — ток он почти не берёт, цепь его не замечает. Мерить <b>на самой камере</b>
+              и <b>ночью</b>: закрой объектив ладонью — включится ИК.</p>
+          </div>
+          <div class="panel">
+            <h4>Ток — последовательно, в разрыв</h4>
+            <p class="note" style="margin:0">Открути провод «+» от камеры: красный щуп — на конец провода, чёрный — на клемму
+              камеры. Через прибор пойдут все «монеты». Камера 0,8 А = 800 мА — гнездо <b>20A</b> (mA — только до 600 мА).
+              Мерить коротко и сразу вернуть красный в VΩ.</p>
+          </div>
+          <div class="panel">
+            <h4>Омы и прозвонка — без питания</h4>
+            <p class="note" style="margin:0">Выключи блок и открути линию с двух сторон. Жила целая — пищит. OL — обрыв.
+              Между «+» и «−» пищит — КЗ. Шлейф, отключённый от ППК: ≈ 4,7 кОм — норма.</p>
+          </div>
+          <div class="panel">
+            <h4>Предел — ближайший больший</h4>
+            <p class="note" style="margin:0">12 В → <b>60</b> · PoE 48 В → <b>60</b> · потеря на проводе 0,8 В → <b>6</b> ·
+              шлейф 4,7 кОм → <b>6k</b> · ток камеры 0,8 А → <b>20</b>. Не знаешь, сколько там, — начни с большого.
+              OL — перегруз, переключи выше.</p>
+          </div>
+          <div class="panel">
+            <h4>Где беда: блок → камера → по участкам</h4>
+            <p class="note" style="margin:0">На блоке 12, на камере 10,4 — провод съедает много. На блоке 12, на камере 0 —
+              обрыв: щупы на концы провода, 12 В на проводе = он оборван. На блоке 0 — отключи линию: вернулось 12 —
+              КЗ в линии, нет — менять блок.</p>
+          </div>
+          <div class="panel">
+            <h4>Ток без амперметра — по падению на проводе</h4>
+            <p class="note" style="margin:0">Провод — «глупый»: I = ΔU ÷ R. Числа — <b>одного участка</b>: вольты, которые
+              съел провод, и омы провода. Блок 12,0, камера 10,4 → провода съели 1,6 В; R = 2 Ом → 1,6 ÷ 2 = <b>0,8 А</b>.
+              Не 12 ÷ 10,4 — это вольты на вольты.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Т1.4: чего нельзя ===== -->
+      <section class="sec" id="nelzya">
+        <div>
+          <div class="eyebrow">Т1.4 · Т1.5 · безопасность</div>
+          <h2>Чего нельзя: чтобы не ударило и не сгорело</h2>
+        </div>
+        <p class="lead">12–48 В человека не бьют (Т1.2). Бьют <b>230 В, которые всегда рядом</b>: в РИП, в боксе с блоком
+          питания, в розетке у камеры, в соседнем кабеле. А 12 В при КЗ жгут: кольцо на клеммах аккумулятора — ожог,
+          щупы в гнезде 20A — искры.</p>
+        <div class="cards">
+          <div class="panel">
+            <h4>Где рядом 230 В</h4>
+            <p class="note" style="margin:0">Внутри РИП и блока питания: клеммы «~220 В», «L» и «N», сетевой шнур — под той же
+              крышкой, что и выход 12 В. В ППК с питанием от сети. Первичная обмотка трансформатора 24 В ~. Силовые
+              кабели в том же лотке или в стене, где сверлишь.</p>
+          </div>
+          <div class="panel">
+            <h4>Если ударило током</h4>
+            <p class="note" style="margin:0">Человека под током голыми руками не трогать: сначала отключи питание — вилку
+              из розетки, автомат. Нельзя отключить — откинь провод сухой палкой или доской, стоя на сухом. Звони 112.
+              После удара током — к врачу, даже если всё хорошо: сбой ритма сердца может прийти позже.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <ol class="mistakes">
+            <li><span class="n">1</span><div><b>230 В — не твоя работа.</b><span>Не меряешь, не подключаешь, щит не открываешь: это электрик с группой допуска (Т1.5). CAT III на мультиметре — защита прибора, а не разрешение.</span></div></li>
+            <li><span class="n">2</span><div><b>Открыл РИП или бокс — сначала найди глазами 230 В.</b><span>Руки и щупы — только к стороне 12 В. Работаешь внутри — вилка выдернута или автомат отключён.</span></div></li>
+            <li><span class="n">3</span><div><b>Сначала режим и гнездо, потом щупы.</b><span>Крутилку не переключай, пока щупы на цепи. Не знаешь, сколько там, — самый большой предел.</span></div></li>
+            <li><span class="n">4</span><div><b>Красный щуп в 20A или mA — только для тока.</b><span>Ток меряют только в разрыв. Померил — красный сразу в VΩ. Иначе щупы на блоке или аккумуляторе — КЗ: искры, оплавленные щупы.</span></div></li>
+            <li><span class="n">5</span><div><b>Омы и прозвонка — без питания.</b><span>Прибор сам подаёт ток; чужое напряжение — враньё на экране или сгоревший прибор.</span></div></li>
+            <li><span class="n">6</span><div><b>Щупы целые, пальцы за упорами.</b><span>Металл щупа не трогать. Трещина в изоляции — щупы в мусор. Сгорел предохранитель в приборе — ставить только такой же, не «жучок».</span></div></li>
+            <li><span class="n">7</span><div><b>Подключаешь — сначала чёрный, потом красный. Снимаешь — сначала красный.</b><span>Так в руке не болтается щуп под напряжением.</span></div></li>
+            <li><span class="n">8</span><div><b>У аккумулятора — снять кольца и браслеты.</b><span>Ключ на клеммы не класть, подключать последним, отключать первым (Т1.2).</span></div></li>
+            <li><span class="n">9</span><div><b>NCV не пищит — ещё не значит «напряжения нет».</b><span>Перед сверлением у проводки — схема и NCV; сомневаешься — зови электрика.</span></div></li>
+            <li><span class="n">10</span><div><b>На стремянке опасно даже покалывание.</b><span>Рука дёрнется — и падаешь. Сухие руки, сухой пол, устойчивая опора.</span></div></li>
+          </ol>
+        </div>
+      </section>
+
       <!-- ===== Словарь ===== -->
       <section class="sec" id="slovar">
         <div>
@@ -822,6 +1012,11 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <tr><td><b>НЗ / НР</b></td><td>контакт нормально-замкнутый (в покое замкнут) / нормально-разомкнутый</td></tr>
               <tr><td><b>РИП</b></td><td>резервированный источник питания: блок питания + аккумулятор, работает без света</td></tr>
               <tr><td><b>PoE</b></td><td>питание по сетевому кабелю, ~48 В ⎓</td></tr>
+              <tr><td><b>COM</b></td><td>общее гнездо мультиметра: чёрный щуп всегда здесь (место у моделей разное — смотри надпись)</td></tr>
+              <tr><td><b>Предел</b></td><td>«потолок» позиции крутилки: 6, 60, 600 В. Ставить ближайший больший ожидаемого</td></tr>
+              <tr><td><b>OL</b></td><td>перегруз: значение больше предела; в омах — бесконечность (обрыв)</td></tr>
+              <tr><td><b>Прозвонка</b></td><td>пищит, если между щупами почти 0 Ом: жила целая — или КЗ. Только без питания</td></tr>
+              <tr><td><b>NCV</b></td><td>бесконтактный индикатор 230 В; 12/24 В не чувствует, «не пищит» ≠ «нет напряжения»</td></tr>
             </tbody>
           </table>
         </div>
@@ -1200,6 +1395,249 @@ function renderShl(){
 $("segShMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; SH.mode = b.dataset.v; renderShl(); });
 $("segShTg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; SH[b.dataset.k] = !SH[b.dataset.k]; renderShl(); });
 renderShl();
+
+// Т1.4: мультиметр на линии камеры — как UNI-T UT89X (ручной предел, чёрный щуп всегда в COM)
+const MM = { dial:"dcv:60", jack:"V", red:"A", black:"B", night:true, cut:false, brk:false, kz:false, off:false, fuse:true };
+const MM_U = 12, MM_RW = 1, MM_PSU = 3, MM_MIN = 10.8;   // блок 12 В до 3 А, провода по 1 Ом, камере нужно ≥ 10,8 В
+const MM_I = { day:0.35, night:0.8 };                     // ток камеры: днём 4,2 Вт, ночью с ИК 9,6 Вт
+const MM_POS = { A:0, E:1, C:2, D:3, B:4 };               // точки по петле: блок + → конец провода → камера + → камера − → блок −
+const MM_XY = { A:[160,70], B:[160,140], C:[600,70], D:[600,140], E:[566,40] };
+const MM_JACK = { mA:[318,286], "20A":[318,310], V:[442,286], COM:[442,310] };
+const MM_DCV = [0.6, 6, 60, 600, 1000];
+const MM_RN = { 0.6:"600m", 6:"6", 20:"20", 60:"60", 600:"600", 1000:"1000", 6000:"6k", 60000:"60k" };
+const MM_PRE = {
+  psu:  { dial:"dcv:60", jack:"V",   red:"A", black:"B", cut:false, brk:false, kz:false, off:false },
+  cam:  { dial:"dcv:60", jack:"V",   red:"C", black:"D", cut:false, brk:false, kz:false, off:false },
+  wire: { dial:"dcv:6",  jack:"V",   red:"A", black:"C", cut:false, brk:false, kz:false, off:false },
+  amp:  { dial:"dca:20", jack:"20A", red:"E", black:"C", cut:true,  brk:false, kz:false, off:false },
+  brk:  { dial:"dcv:60", jack:"V",   red:"A", black:"C", cut:false, brk:true,  kz:false, off:false },
+  ring: { dial:"beep:0", jack:"V",   red:"A", black:"B", cut:false, brk:false, kz:true,  off:true  },
+  err20:{ dial:"dcv:60", jack:"20A", red:"A", black:"B", cut:false, brk:false, kz:false, off:false },
+  errac:{ dial:"acv:60", jack:"V",   red:"A", black:"B", cut:false, brk:false, kz:false, off:false },
+};
+// отрезки петли между соседними точками; B–A замыкает сам блок
+const mmSegs = () => [
+  { k:"w",   R:MM_RW, open:MM.brk },   // A–E провод «+»
+  { k:"g",   R:0,     open:MM.cut },   // E–C клемма камеры: провод откручен — разрыв
+  { k:"cam", R:0,     open:false },    // C–D камера (или перемычка КЗ)
+  { k:"w",   R:MM_RW, open:false },    // D–B провод «−»
+];
+function mmSolve(){
+  const segs = mmSegs(), Ic = MM_I[MM.night ? "night" : "day"];
+  const pr = MM.red, pb = MM.black, both = !!(pr && pb && pr !== pb);
+  const shortJack = MM.jack === "20A" || (MM.jack === "mA" && MM.fuse);   // через токовое гнездо щупы соединены почти накоротко
+  const loopOpen = segs.some(s => s.open);
+  const r = { I:0, Im:0, vcam:0, blk:MM.off ? "off" : "ok", cam:"dead", flow:[false,false], short:false, kzMeter:false, v:0, sign:1, blew:0 };
+  if (both && shortJack && !MM.off){
+    const lo = Math.min(MM_POS[pr], MM_POS[pb]), hi = Math.max(MM_POS[pr], MM_POS[pb]);
+    const inS = i => i < lo || i >= hi;          // отрезок остался в петле с блоком; остальные прибор обошёл накоротко
+    const arcS = segs.filter((x, i) => inS(i)), Rs = arcS.reduce((a, x) => a + x.R, 0);
+    r.short = true; r.sign = MM_POS[pr] < MM_POS[pb] ? 1 : -1; r.flow = [inS(0), inS(3)];
+    if (arcS.some(x => x.open)){ /* петля с блоком разорвана — тока нет */ }
+    else if (arcS.some(x => x.k === "cam") && !MM.kz){           // в петле осталась камера — ток решает она
+      r.I = r.Im = Ic; r.vcam = MM_U - Ic * Rs; r.cam = r.vcam >= MM_MIN ? "ok" : "low";
+    } else {                                                      // в петле только провода — КЗ, блок уходит в защиту
+      r.blk = "prot"; r.Im = Math.min(Rs > 0 ? MM_U / Rs : Infinity, MM_PSU);
+      r.kzMeter = !(MM.kz && !loopOpen); r.cam = arcS.some(x => x.k === "cam") ? "dead" : "bypass";
+    }
+    if (MM.jack === "mA" && r.Im > 0.6){                          // предохранитель гнезда mA — 600 мА
+      const was = r.Im; MM.fuse = false; const again = mmSolve(); again.blew = was; return again;
+    }
+    return r;
+  }
+  let v;                                                          // прибор как вольтметр: цепь его не замечает
+  if (MM.off) v = { A:0, B:0, C:0, D:0, E:0 };
+  else if (!loopOpen && MM.kz){ r.blk = "prot"; v = { A:0, B:0, C:0, D:0, E:0 }; }
+  else if (!loopOpen){
+    r.I = Ic; r.vcam = MM_U - 2 * Ic * MM_RW; r.cam = r.vcam >= MM_MIN ? "ok" : "low"; r.flow = [true, true];
+    v = { A:MM_U, E:MM_U - Ic * MM_RW, C:MM_U - Ic * MM_RW, D:Ic * MM_RW, B:0 };
+  } else v = { A:MM_U, B:0, C:0, D:0, E:MM.brk ? (MM.cut ? NaN : 0) : MM_U };   // разрыв: до него 12 В, после — 0
+  r.v = both ? v[pr] - v[pb] : 0;
+  return r;
+}
+function mmLcd(val, type, range){                 // 6000 отсчётов: предел 6 → 5.999, 60 → 59.99, 600 → 599.9
+  const u = { dcv:"V⎓", acv:"V~", ohm:"Ω", beep:"Ω", dca:"A⎓" }[type];
+  const a = Math.abs(val), z = a < 1e-9 ? 0 : val;
+  if (!isFinite(a) || (range === 1000 ? a > 1000 : a >= range)) return { t:"OL", u, ol:true };
+  if (type === "ohm" || type === "beep")
+    return range === 600 ? { t:a.toFixed(1), u } : { t:(a / 1000).toFixed(range === 6000 ? 3 : 2), u:"kΩ" };
+  if (range < 1) return { t:(z * 1000).toFixed(1), u:"m" + u };
+  return { t:z.toFixed(range <= 6 ? 3 : range <= 60 ? 2 : range <= 600 ? 1 : 0), u };
+}
+const MM_RU = { "V⎓":"В ⎓", "V~":"В ~", "mV⎓":"мВ ⎓", "mV~":"мВ ~", "A⎓":"А", "mA⎓":"мА", "Ω":"Ом", "kΩ":"кОм" };
+function mmRender(){
+  if (!MM.cut){ if (MM.red === "E") MM.red = ""; if (MM.black === "E") MM.black = ""; }
+  const r = mmSolve();
+  const [type, rs] = MM.dial.split(":"), range = type === "beep" ? 600 : Number(rs);
+  const pr = MM.red, pb = MM.black, both = !!(pr && pb && pr !== pb), key = [pr, pb].sort().join("");
+  const Ic = MM_I[MM.night ? "night" : "day"], rn = MM_RN[range] || "", msgs = [], add = (l, t) => msgs.push({ l, t });
+  let disp = null, beep = false;
+
+  if (r.blew) add("bad", `Предохранитель гнезда mA сгорел: через него пошло ${r.blew >= MM_PSU ? "до 3 А (КЗ)" : f(r.blew * 1000, 0) + " мА"}, а он рассчитан на 600 мА. Пока не заменишь, гнездо mA не меряет. Больше 0,6 А — только гнездо 20A.`);
+  else if (!MM.fuse) add("warn", "Предохранитель гнезда mA сгорел — нажми «Заменить предохранитель mA».");
+  if (r.kzMeter){
+    const what = key === "AB" ? "блоку" : key === "CD" ? "камере" : "куску цепи вместе с блоком";
+    add("bad", type === "dca"
+      ? `КЗ через мультиметр! У амперметра почти 0 Ом, а он встал параллельно ${what}: плюс и минус соединились через прибор. Блок ушёл в защиту. С аккумулятором РИП были бы сотни ампер — искры, сгоревший предохранитель, оплавленные щупы. Ток меряют только в разрыв.`
+      : `КЗ через мультиметр! Красный щуп остался в гнезде ${MM.jack} — у него почти 0 Ом, и щупы соединили плюс с минусом. Блок ушёл в защиту; на аккумуляторе — искры и оплавленные щупы. Для вольт и омов красный — в VΩ.`);
+  }
+  if (!both) add("warn", pr && pb ? "Оба щупа на одной точке — разницы нет, прибор покажет 0." : "Поставь оба щупа — красный и чёрный — на разные точки.");
+
+  if (type === "dcv" || type === "acv"){
+    let shown = 0;
+    if (MM.jack !== "V"){ if (both && !r.kzMeter) add("warn", r.short
+        ? "Красный щуп в токовом гнезде, а крутилка на вольтах: прибор закоротил кусок цепи между щупами. Тут обошлось, но на «+» и «−» блока или аккумулятора это КЗ. Красный — в VΩ."
+        : "Красный щуп в гнезде mA — вольты меряют из гнезда VΩ."); }
+    else if (type === "acv"){ if (both && !MM.off) add("warn", "Блок даёт постоянное (⎓), а прибор в режиме ~ — постоянное он не видит и показывает 0. Блок, может, жив. Переключи на V⎓."); }
+    else if (both){
+      shown = isNaN(r.v) ? 0 : r.v;
+      const av = Math.abs(shown);
+      if (isNaN(r.v)) add("warn", "Эта точка ни к чему не подключена (провод и оборван, и откручен) — показания «плавают» около нуля.");
+      else if (MM.off) add("ok", "Блок выключен — напряжения нет нигде. Для вольт и тока включи блок; для омов и прозвонки — наоборот, выключи.");
+      else if (key === "AB") add(r.blk === "prot" ? "warn" : "ok", r.blk === "prot"
+        ? "На блоке 0 — он ушёл в защиту. КЗ в линии или сломан блок? Отключи линию от блока: вернулось 12 В — ищи КЗ в линии, нет — менять блок."
+        : `Выход блока: ${f(av, 2)} В. Блок держит напряжение — с ним всё в порядке. Теперь померь на самой камере.`);
+      else if (key === "CD"){
+        if (r.blk === "prot") add("warn", "На камере 0: блок в защите из-за КЗ.");
+        else if (r.I === 0) add("warn", MM.cut && !MM.brk ? "На камере 0: провод «+» откручен — питание не доходит."
+          : "На камере 0, а на блоке 12 — обрыв по дороге. Ищи: щупы на два конца провода «+» (блок + и камера +). Целый провод покажет доли вольта, оборванный — все 12.");
+        else add(r.cam === "ok" ? "ok" : "warn", `На самой камере ${f(av, 2)} В — столько ей досталось. Блок дал 12, разница ${f(MM_U - av, 2)} В — съели два провода. ` +
+          (r.cam === "ok" ? "Норма — не ниже 10,8 В: порядок." : "Ниже 10,8 В — камера перезагружается. Ночью ток больше, и потеря больше. Лечение: толще провод, ближе блок, 24 В или PoE."));
+      }
+      else if (key === "AC" || key === "AE"){
+        if (av > 6) add("warn", MM.brk ? "На проводе «+» все 12 В — значит, он оборван: целый провод съедает доли вольта. Обрыв между этими точками."
+          : "Между точками откручённый контакт — на разрыве всё напряжение блока.");
+        else if (r.I === 0) add("ok", "Тока нет — провод ничего не съедает, на нём 0.");
+        else add("ok", `Провод «+»: щупы на два его конца — он съел ${f(av, 2)} В. Проверка: ΔU = I × R = ${f(Ic, 2)} А × 1 Ом = ${f(Ic * MM_RW, 2)} В.`);
+      }
+      else if (key === "CE") add("ok", av > 6 ? "Разрыв у клеммы камеры: на нём всё напряжение блока. Сюда и ставят амперметр — режим A⎓, гнездо 20A."
+        : "До разрыва напряжение не доходит — провод оборван ещё и по дороге.");
+      else if (key === "BD") add("ok", r.I > 0 ? `Провод «−» съел ${f(av, 2)} В — столько же, сколько «+»: ток в них один (последовательно, Т1.3).` : "Тока нет — провод «−» ничего не съедает.");
+      else add("ok", "Щупы на точках с разных сторон — число есть, но смысла мало. Меряй блок (+ и −), камеру (+ и −) или два конца одного провода.");
+      disp = mmLcd(shown, type, range);
+      if (disp.ol) add("warn", `OL — значение больше предела «${rn}». Переключи крутилку на больший.`);
+      else if (av > 0.001){
+        const best = MM_DCV.find(x => x === 1000 ? av <= x : av < x);
+        if (best < range) add("warn", `Влезет и в предел «${MM_RN[best]}» — цифр будет больше, замер точнее. Правило: ближайший больший.`);
+      }
+      if (shown < -0.0005) add("ok", "Минус перед числом — щупы наоборот: красный на минусе. Не опасно, просто подсказка, где плюс.");
+    }
+    disp = disp || mmLcd(shown, type, range);
+  } else if (type === "ohm" || type === "beep"){
+    let R = Infinity;
+    if (MM.jack !== "V"){ if (!r.kzMeter) add("warn", "Для омов и прозвонки красный щуп — в VΩ."); }
+    else if (both && !MM.off){
+      add("bad", "Омы и прозвонку под напряжением не меряют: прибор сам подаёт ток и по нему считает омы — чужие 12 В собьют расчёт, а 230 В сожгут прибор. Выключи блок и открути линию.");
+      disp = { t:"----", u:"Ω" };
+    } else if (both){
+      const lo = Math.min(MM_POS[pr], MM_POS[pb]), hi = Math.max(MM_POS[pr], MM_POS[pb]), segs = mmSegs();
+      let sum = 0, why = "";
+      for (let i = lo; i < hi; i++){
+        const x = segs[i];
+        if (x.k === "cam" && !MM.kz){ why = "nokz"; sum = Infinity; break; }
+        if (x.open){ why = x.k === "g" ? "cut" : "brk"; sum = Infinity; break; }
+        sum += x.R;
+      }
+      R = sum;
+      const viaKz = MM.kz && lo <= 2 && hi > 2;
+      add("ok", "Блок выключен, линию открутили от блока и камеры — для омов так и надо.");
+      if (isFinite(R)) add(viaKz ? "warn" : "ok", (R < 50 ? `Пищит — между точками есть путь, ${f(R, 1)} Ом. ` : `${f(R, 1)} Ом. `) +
+        (viaKz ? "Жилы «+» и «−» замкнуты между собой — КЗ в линии. Ищи место по участкам." : key === "BD" ? "Жила «−» целая." : "Жила «+» целая."));
+      else add(why === "nokz" ? "ok" : "warn", "OL — пути нет. " + (why === "nokz" ? "Между жилами «+» и «−» КЗ нет — так и должно быть."
+        : why === "brk" ? "Жила «+» оборвана." : "Тут откручённый контакт."));
+    }
+    if (!disp){ disp = mmLcd(R, "ohm", range); beep = type === "beep" && R < 50; }
+  } else {                                                        // ток, A⎓
+    const need = range < 1 ? "mA" : "20A";
+    let shown = 0;
+    if (MM.jack === "V") add("warn", "Для тока красный щуп — в токовое гнездо: 20A (больше 0,6 А) или mA (до 0,6 А). Из VΩ ток не меряется.");
+    else if (MM.jack !== need){ if (!r.kzMeter && !r.blew) add("warn", `Позиция «${rn}» читает гнездо ${need}, а щуп в гнезде ${MM.jack}. Экран покажет 0 — поставь щуп в ${need} или крутилку на «${need === "mA" ? "20" : "600m"}».`); }
+    else if (both && r.short && r.blk !== "prot"){
+      shown = r.Im * r.sign;
+      if (r.Im === 0) add("ok", "Ток 0 — цепь разорвана, ток не идёт.");
+      else if (key === "CE") add("ok", `Правильно: провод откручен, прибор стоит в разрыве — через него идут все «монеты». Ток камеры ${f(r.Im, 2)} А = ${f(r.Im * 1000, 0)} мА ${MM.night ? "(ночь, ИК включена)" : "(день)"}. Померил — красный щуп сразу обратно в VΩ.`);
+      else add("warn", "Ток показан: прибор встал параллельно куску провода, у него сопротивление меньше — ток пошёл через него. Так не делают: открути провод «+» от камеры и встань в разрыв.");
+      if (r.Im > 0 && need === "mA") add("warn", "Днём 350 мА в гнездо mA влезают, но ночью ИК поднимет ток до 800 мА — предохранитель сгорит. Для камеры бери 20A с запасом.");
+      if (shown < 0) add("ok", "Минус — ток входит в чёрный щуп: щупы наоборот. Не страшно.");
+    }
+    disp = mmLcd(shown, type, range);
+  }
+
+  const order = { bad:0, warn:1, ok:2 };
+  msgs.sort((a, b) => order[a.l] - order[b.l]);
+  const box = $("mmMsg");
+  box.className = "mm-msg " + (msgs[0] ? msgs[0].l : "ok");
+  box.innerHTML = msgs.map(m => `<p>${m.t}</p>`).join("");
+  const isOhm = type === "ohm" || type === "beep";
+  $("mmR").textContent = disp.t === "----" ? "— (под напряжением)" : disp.ol ? (isOhm ? "OL — пути нет" : "OL — перегруз")
+    : disp.t.replace(".", ",") + " " + (MM_RU[disp.u] || disp.u) + (beep ? " · пищит" : "");
+  $("mmBlk").textContent = { ok:"12 В · норма", prot:"в защите (КЗ)", off:"выключен" }[r.blk];
+  $("mmCam").textContent = { ok:"работает", low:"перезагружается", dead:"не работает", bypass:"погасла (закорочена)" }[r.cam] +
+    (r.cam === "ok" || r.cam === "low" ? " · " + f(r.vcam, 2) + " В" : "");
+
+  setSeg("mmDial", MM.dial); setSeg("mmJack", MM.jack); setSeg("mmRed", MM.red); setSeg("mmBlack", MM.black);
+  document.querySelectorAll("#mmTg button").forEach(b => b.setAttribute("aria-pressed", String(MM[b.dataset.k])));
+  document.querySelectorAll('#mmRed [data-v="E"], #mmBlack [data-v="E"]').forEach(b => { b.disabled = !MM.cut; });
+  $("mmFuse").hidden = MM.fuse;
+  const dialTxt = { dcv:"V⎓", acv:"V~", ohm:"Ω", beep:"•)))", dca:"A⎓" }[type] + " " + (type === "beep" ? "прозвонка" : rn);
+  mmDraw(r, disp, beep, dialTxt);
+}
+function mmDraw(r, disp, beep, dialTxt){
+  const powered = r.cam === "ok" || r.cam === "low";
+  $("mmSvg").classList.toggle("night", MM.night && powered);
+  const bt = $("mmBlkT");
+  bt.textContent = { ok:"12 В · норма", prot:"в защите · КЗ", off:"выключен" }[r.blk];
+  bt.setAttribute("class", "t b " + (r.blk === "ok" ? "st-ok" : r.blk === "prot" ? "st-bad blink" : "mu"));
+  $("mmCamW").textContent = MM.night ? "ночь · 9,6 Вт · ИК" : "день · 4,2 Вт";
+  const ct = $("mmCamT");
+  ct.textContent = { ok:"работает", low:"перезагружается", dead:"не работает", bypass:"погасла" }[r.cam];
+  ct.setAttribute("class", "t b " + (r.cam === "ok" ? "st-ok" : r.cam === "low" ? "st-bad blink" : "st-bad"));
+  $("mmCamV").textContent = powered ? "на клеммах " + f(r.vcam, 2) + " В" : "";
+  const dur = Math.max(0.3, 0.6 / Math.max(r.Im || r.I, 0.05)).toFixed(2);
+  const fl = d => `<path class="flow" style="--dur:${dur}s" d="${d}"/>`;
+  let s = "";
+  const endX = MM.cut ? 548 : 600;                                   // провод «+»: целый, оборванный, открученный
+  (MM.brk ? [[160, 360], [392, endX]] : [[160, endX]]).forEach(([a, b]) => s += `<line class="wire" x1="${a}" y1="70" x2="${b}" y2="70" stroke-width="4"/>`);
+  if (MM.cut) s += `<line class="wire" x1="548" y1="70" x2="566" y2="40" stroke-width="4"/><text class="t m mu" x="556" y="28" text-anchor="end">конец провода «+»</text>`;
+  if (MM.brk) s += `<text class="t b" x="376" y="96" text-anchor="middle" style="fill:var(--bad)">✂ обрыв</text>`;
+  s += `<line class="wire" x1="160" y1="140" x2="600" y2="140" stroke-width="4"/>`;
+  if (MM.kz) s += `<line x1="584" y1="70" x2="584" y2="140" stroke="var(--bad)" stroke-width="3" stroke-dasharray="6 4"/><text class="t b" x="576" y="110" text-anchor="end" style="fill:var(--bad)">КЗ</text>`;
+  if (r.blk !== "prot" && (r.I > 0 || r.Im > 0)){
+    if (r.flow[0]) s += fl(MM.cut ? "M160 70 H548 L566 40" : "M160 70 H600");
+    if (r.flow[1]) s += fl("M600 140 H160");
+  }
+  [["A","p"],["B","n"],["C","p"],["D","n"]].forEach(([k, c]) => s += `<circle class="term ${c}" cx="${MM_XY[k][0]}" cy="${MM_XY[k][1]}" r="7"/>`);
+  if (MM.cut) s += `<circle class="term p" cx="566" cy="40" r="6"/>`;
+  // щупы: провод от гнезда уходит под корпус прибора и тянется к точке
+  const park = { r:[505,232], b:[525,262] };
+  const pPath = (jack, pt, pk) => { const [jx, jy] = MM_JACK[jack], [px, py] = pt ? MM_XY[pt] : pk; return `M${jx} ${jy} C${jx} ${jy - 130} ${px} ${py + 110} ${px} ${py}`; };
+  const pR = pPath(MM.jack, MM.red, park.r), pB = pPath("COM", MM.black, park.b);
+  s += `<path class="probe b" d="${pB}"/><path class="probe r" d="${pR}"/>`;
+  if (r.short && r.Im > 0 && r.blk !== "prot" && MM.red && MM.black) s += fl(pR) + fl(pB);
+  s += `<rect class="box" x="290" y="196" width="180" height="128" rx="12"/><rect class="lcd" x="302" y="206" width="156" height="44" rx="4"/>` +
+       `<text class="lcd-t" x="404" y="238" text-anchor="end">${disp.t}</text><text class="lcd-u" x="452" y="238" text-anchor="end">${disp.u || ""}</text>` +
+       (beep ? `<text class="lcd-u" x="308" y="222">•)))</text>` : "") +
+       `<text class="t m mu" x="380" y="268" text-anchor="middle">${dialTxt}</text>`;
+  const jl = { mA:["mA µA", 334, "start"], "20A":["20A", 334, "start"], V:["VΩ", 426, "end"], COM:["COM", 426, "end"] };
+  Object.entries(MM_JACK).forEach(([k, [x, y]]) => {
+    const cls = k === "COM" ? "jack on-b" : k === MM.jack ? "jack on-r" : k === "mA" && !MM.fuse ? "jack dead" : "jack";
+    s += `<circle class="${cls}" cx="${x}" cy="${y}" r="8"/><text class="t m" x="${jl[k][1]}" y="${y + 4}" text-anchor="${jl[k][2]}">${jl[k][0]}</text>`;
+  });
+  const same = MM.red && MM.red === MM.black;                         // кончики щупов — поверх всего
+  const tip = (pt, pk, c, dx) => { const [x, y] = pt ? MM_XY[pt] : pk; return `<circle class="tip ${c}" cx="${x + dx}" cy="${y}" r="6"/>`; };
+  s += tip(MM.black, park.b, "b", same ? -5 : 0) + tip(MM.red, park.r, "r", same ? 5 : 0);
+  if (r.kzMeter) [MM.red, MM.black].forEach(pt => { if (pt){ const [x, y] = MM_XY[pt]; s += `<text class="t b blink" x="${x + 8}" y="${y - 8}" style="fill:var(--bad);font-size:20px">✶</text>`; } });
+  $("mmG").innerHTML = s;
+}
+const mmBtn = (id, fn) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; fn(b); mmRender(); });
+mmBtn("mmDial", b => { MM.dial = b.dataset.v; });
+mmBtn("mmJack", b => { MM.jack = b.dataset.v; });
+mmBtn("mmRed", b => { MM.red = b.dataset.v; });
+mmBtn("mmBlack", b => { MM.black = b.dataset.v; });
+mmBtn("mmTg", b => { MM[b.dataset.k] = !MM[b.dataset.k]; });
+mmBtn("mmPresets", b => { Object.assign(MM, MM_PRE[b.dataset.p]); });
+$("mmFuse").addEventListener("click", () => { MM.fuse = true; MM.jack = "V"; mmRender(); });   // заменил и сразу переставил щуп в VΩ
+mmRender();
 
 // Подсветка текущего раздела в левой колонке
 const links = [...document.querySelectorAll("#nav a")];
