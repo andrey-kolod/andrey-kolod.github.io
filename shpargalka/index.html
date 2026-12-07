@@ -184,6 +184,18 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 @media (prefers-reduced-motion:reduce){.conv{animation:none}}
 @media (max-width:600px){.lep-svg{min-width:560px}}
 
+/* ток через тело */
+.scale{position:relative;height:22px;border-radius:6px;overflow:hidden;display:flex;border:1px solid var(--line)}
+.scale i{flex:1} .scale .z1{background:color-mix(in srgb,var(--ok) 35%,transparent)} .scale .z2{background:color-mix(in srgb,var(--warn) 35%,transparent)}
+.scale .z3{background:color-mix(in srgb,var(--bad) 30%,transparent)} .scale .z4{background:color-mix(in srgb,var(--bad) 60%,transparent)}
+.scale-mk{position:absolute;top:-3px;bottom:-3px;width:0;border-left:3px solid var(--fg);transition:left .25s}
+.scale-txt{display:flex;justify-content:space-between;font:11px var(--f-mono);color:var(--muted);margin-top:4px}
+
+/* шлейф */
+.pin{fill:var(--panel);stroke:currentColor;stroke-width:1.5}
+.sw{stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.tg button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+
 /* ошибки */
 .mistakes{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .mistakes li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
@@ -207,13 +219,14 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#blok"><span class="code">Т1.1</span>Блок питания</a></li>
         <li><a href="#oshibki"><span class="code">Т1.1</span>Ошибки новичков</a></li>
         <li><a href="#lep"><span class="code">Т1.2</span>Выше вольты — меньше ток</a></li>
+        <li><a href="#telo"><span class="code">Т1.2</span>Ток через тело и КЗ</a></li>
+        <li><a href="#shleif"><span class="code">Т1.3</span>Шлейф: норма, обрыв, КЗ</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
-      <div class="soon"><span class="code">Т1.2</span>DC/AC и безопасность</div>
-      <div class="soon"><span class="code">Т1.3</span>Шлейф: обрыв и КЗ</div>
       <div class="soon"><span class="code">Т1.4</span>Мультиметр</div>
+      <div class="soon"><span class="code">Т1.7</span>Частота: 50 и 100 Гц</div>
       <div class="soon"><span class="code">Т2.1</span>Резерв аккумулятора</div>
     </div>
   </aside>
@@ -622,6 +635,159 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </div>
       </section>
 
+
+      <!-- ===== Т1.2: ток через тело и КЗ ===== -->
+      <section class="sec" id="telo">
+        <div>
+          <div class="eyebrow">Т1.2 · почему 12 В безопасно, а 230 В нет</div>
+          <h2>Ток через тело и короткое замыкание</h2>
+        </div>
+        <p class="lead"><b>Убивает ток, а ток решает закон Ома.</b> Человек — «глупый» потребитель: сопротивление
+          постоянное, больше вольт → больше ток. Выше ~50 В кожу пробивает, и остаётся ~1 000 Ом тела.
+          Металл между плюсом и минусом — почти ноль ом: это КЗ.</p>
+        <div class="panel">
+          <div class="ctl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+            <div>
+              <span class="lbl">Напряжение</span>
+              <div class="seg" id="segTbU">
+                <button type="button" data-v="12" aria-pressed="true">12 В</button>
+                <button type="button" data-v="24" aria-pressed="false">24 В</button>
+                <button type="button" data-v="48" aria-pressed="false">48 В PoE</button>
+                <button type="button" data-v="230" aria-pressed="false">230 В сеть</button>
+              </div>
+            </div>
+            <div>
+              <span class="lbl">Что попало между «+» и «−»</span>
+              <div class="seg" id="segTbW">
+                <button type="button" data-v="body" aria-pressed="true">Рука человека</button>
+                <button type="button" data-v="ring" aria-pressed="false">Кольцо, отвёртка</button>
+              </div>
+            </div>
+          </div>
+          <div class="calc" id="tbCalc" style="margin-top:14px"></div>
+          <div style="margin-top:12px" id="tbScaleWrap">
+            <div class="scale" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><span class="scale-mk" id="tbMark"></span></div>
+            <div class="scale-txt" aria-hidden="true"><span>0,1 мА</span><span>1</span><span>10</span><span>100</span><span>1000 мА</span></div>
+          </div>
+          <p class="big-line" aria-live="polite"><span class="pill" id="tbPill"></span> <span id="tbOut" style="font:15px var(--f-body)"></span></p>
+          <p class="note">Ток через тело (переменный 50 Гц): ~1 мА — покалывание, 10–15 мА — руку сводит, ~50 мА —
+            может остановиться дыхание, ~100 мА — смертельно.</p>
+        </div>
+        <div class="cards">
+          <div class="panel">
+            <h4>Маркировка: что нужно прибору</h4>
+            <div class="tbl"><table class="pick">
+              <tbody>
+                <tr><td class="fm">12V DC · 12 В ⎓</td><td>постоянное 12 В, важна полярность — камеры, СКУД</td></tr>
+                <tr><td class="fm">24V AC · 24 В ~</td><td>переменное 24 В от трансформатора</td></tr>
+                <tr><td class="fm">12–24V AC/DC</td><td>«всеядный»: любое из четырёх</td></tr>
+                <tr><td class="fm">PoE</td><td>~48 В ⎓ по сетевому кабелю</td></tr>
+                <tr><td class="fm">~230V 50Hz</td><td>сеть — подключает электрик</td></tr>
+              </tbody>
+            </table></div>
+            <p class="note">На блоке смотри строку <b>OUTPUT</b>. Камера 12V DC на 12V AC или на 24V DC — сгорит:
+              детали внутри рассчитаны на свой диапазон.</p>
+          </div>
+          <div class="panel">
+            <h4>DC и AC, 50 и 100</h4>
+            <p class="note" style="margin:0"><b>DC ⎓</b> — течёт в одну сторону, есть плюс и минус. <b>AC ~</b> — туда-сюда.
+              <b>50 Гц</b> — 50 полных колебаний в секунду, направление меняется <b>100 раз</b>. 230 В — действующее,
+              пик 325 В (×1,41). Лампы мигают 100 раз в секунду — на видео полосы, в камере «антимерцание 50 Гц».</p>
+          </div>
+          <div class="panel">
+            <h4>Слаботочка — сверхнизкое напряжение</h4>
+            <p class="note" style="margin:0">До <b>50 В ~</b> и <b>120 В ⎓</b> (ПУЭ): видео, ОПС, СКУД, домофон, СКС.
+              Всё <b>после</b> блока питания — твоё. Блок в щит 230 В — электрик с группой допуска.</p>
+          </div>
+          <div class="panel">
+            <h4>Аккумулятор РИПа</h4>
+            <p class="note" style="margin:0">Человека 12 В не ударит, но КЗ отдаёт сотни ампер. Аккумулятор
+              <b>подключать последним, отключать первым</b>, кольца и браслеты снять, на линиях — предохранители.
+              У аккумулятора своей защиты нет.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Т1.3: шлейф ===== -->
+      <section class="sec" id="shleif">
+        <div>
+          <div class="eyebrow">Т1.3 · прибор меряет ток в линии</div>
+          <h2>Шлейф сигнализации: норма, тревога, КЗ</h2>
+        </div>
+        <p class="lead"><b>Прибор не «видит» датчики — он меряет ток в шлейфе.</b> Охранные контакты стоят
+          последовательно, в конце — оконечный резистор 4,7 кОм. Норма — ровно ~5 мА. Ток пропал — тревога (обрыв).
+          Ток вырос — неисправность (КЗ).</p>
+        <div class="panel">
+          <div class="ctl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+            <div>
+              <span class="lbl">Как подключены датчики</span>
+              <div class="seg" id="segShMode">
+                <button type="button" data-v="ser" aria-pressed="true">Последовательно (правильно)</button>
+                <button type="button" data-v="par" aria-pressed="false">Параллельно (ошибка)</button>
+              </div>
+            </div>
+            <div>
+              <span class="lbl">Что происходит (нажимай — включить и выключить)</span>
+              <div class="seg tg" id="segShTg">
+                <button type="button" data-k="door" aria-pressed="false">Дверь открыта</button>
+                <button type="button" data-k="win" aria-pressed="false">Окно открыто</button>
+                <button type="button" data-k="cut" aria-pressed="false">✂ Провод перерезан</button>
+                <button type="button" data-k="jump" aria-pressed="false">Перемычка вора</button>
+                <button type="button" data-k="res" aria-pressed="true">Оконечный резистор</button>
+              </div>
+            </div>
+          </div>
+          <figure style="margin-top:14px">
+            <div class="tbl"><svg viewBox="0 0 760 190" class="sch lep-svg" role="img" aria-label="Шлейф: прибор слева, по верхнему проводу датчики двери, окна и движения, справа оконечный резистор, нижний провод возвращается к прибору">
+              <rect class="box" x="10" y="38" width="110" height="130" rx="8"/>
+              <text class="t b" x="65" y="62" text-anchor="middle">ППК</text>
+              <text class="t m mu" x="65" y="82" text-anchor="middle">даёт 24 В</text>
+              <text class="t m mu" x="65" y="100" text-anchor="middle">меряет ток:</text>
+              <text class="t big" id="shI" x="65" y="128" text-anchor="middle"></text>
+              <g id="shlG"></g>
+            </svg></div>
+            <figcaption>Верхний провод идёт через датчики к резистору, нижний возвращается к прибору. Перемычка вора
+              соединяет провода у прибора — ток идёт мимо датчиков.</figcaption>
+          </figure>
+          <div class="readout" aria-live="polite">
+            <div><b id="shRR"></b><span>сопротивление шлейфа</span></div>
+            <div><b id="shRI"></b><span>ток</span></div>
+            <div><b><span class="pill" id="shPill"></span></b><span>решение прибора</span></div>
+          </div>
+          <p class="note" id="shMsg" style="font-size:14px;color:var(--fg)"></p>
+          <p class="note">Попробуй: открой дверь · перережь провод · поставь перемычку с резистором и без ·
+            переключи на «Параллельно» и открой дверь. Амперы при КЗ — по закону Ома; настоящий прибор ограничит ток,
+            но он всё равно намного больше нормы.</p>
+        </div>
+        <div class="cards">
+          <div class="panel">
+            <h4>Последовательно — одна дорога</h4>
+            <p class="note" style="margin:0">Ток везде одинаковый, сопротивления складываются, напряжение делится.
+              Разорвал в одном месте — встало всё (гирлянда). Так ставят охранные контакты: открыли любую дверь —
+              ток пропал во всём шлейфе. Провод «+», камера и провод «−» — тоже последовательно.</p>
+          </div>
+          <div class="panel">
+            <h4>Параллельно — у каждого своя дорога</h4>
+            <p class="note" style="margin:0">Напряжение у всех одно, токи складываются: 4 камеры × 0,8 А = 3,2 А.
+              Один отключился — остальные работают. КЗ в одном — гаснут все (блок в защите), поэтому на каждую камеру —
+              свой предохранитель.</p>
+          </div>
+          <div class="panel">
+            <h4>Три состояния линии</h4>
+            <p class="note" style="margin:0"><b>Норма</b> — ток обычный. <b>Обрыв</b> — R бесконечное, ток 0.
+              <b>КЗ</b> — R ≈ 0, ток огромный и идёт мимо прибора. Ищи с начала линии: на выходе блока есть 12 В,
+              на камере 0 — обрыв; на блоке 0 — отключи линию: вернулось — КЗ в линии, нет — сломан блок.</p>
+          </div>
+          <div class="panel">
+            <h4>Зачем резистор в конце</h4>
+            <p class="note" style="margin:0">Резистор ничего не меряет — меряет прибор. Резистор задаёт, какой должна быть
+              норма. Без него «всё закрыто» — голый провод, ток огромный, и перемычку вора не отличить от нормы.
+              С резистором норма — <b>ровно 5 мА</b>: меньше — обрыв, больше — КЗ. Ставят <b>в конце</b> шлейфа
+              и того номинала, что требует прибор.</p>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 </div>
@@ -887,6 +1053,114 @@ $("segLepU").addEventListener("click", e => {
   LS.U = Number(b.dataset.v); renderLep();
 });
 renderLep();
+
+// Т1.2: ток через тело и КЗ — «глупый» потребитель, I = U ÷ R
+const TB = { U:12, what:"body" };
+const TB_LV = [[1,"не почувствуешь","ok"],[10,"покалывание","ok"],[50,"руку сводит — сам не отпустишь","warn"],[100,"может остановиться дыхание","bad"],[Infinity,"смертельно","bad"]];
+function renderTelo(){
+  setSeg("segTbU", TB.U); setSeg("segTbW", TB.what);
+  const ring = TB.what === "ring";
+  const R = ring ? 0.05 : (TB.U > 50 ? 1000 : 20000);
+  const I = TB.U / R, mA = I * 1000;
+  const why = ring ? "металл между + и −: почти ноль ом — это КЗ"
+    : TB.U > 50 ? "выше ~50 В кожу пробивает → остаётся ~1 000 Ом тела"
+    : "сухая кожа не пробита → ~20 000 Ом";
+  $("tbCalc").innerHTML = `<div><span class="c">${why}</span></div>` +
+    `<div>I = U ÷ R = ${f(TB.U,0)} В ÷ ${ring ? f(R,2) : f(R,0)} Ом = <mark>${ring ? f(I,0) + " А" : f(mA, mA < 10 ? 1 : 0) + " мА"}</mark></div>`;
+  const pill = $("tbPill"), out = $("tbOut");
+  $("tbScaleWrap").hidden = ring;
+  if (ring){
+    pill.className = "pill bad"; pill.textContent = "КЗ";
+    out.textContent = TB.U > 50
+      ? "В сети это короткое замыкание: вспышка, автомат отключает линию. Работа электрика, не слаботочника."
+      : `${f(I,0)} А через кольцо — оно раскаляется, как спираль: ожог, искры, пожар. Человека не ударит, но сожжёт.`;
+  } else {
+    const lv = TB_LV.find(l => mA < l[0]);
+    pill.className = "pill " + lv[2]; pill.textContent = lv[1];
+    out.textContent = mA >= 100 ? "Поэтому 230 В — только электрик с допуском."
+      : "Сверхнизкое напряжение: поэтому слаботочка — 12–48 В.";
+    $("tbMark").style.left = Math.min(100, Math.max(0, (Math.log10(mA) + 1) / 4 * 100)) + "%";
+  }
+}
+["segTbU","segTbW"].forEach(id => $(id).addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (id === "segTbU") TB.U = Number(b.dataset.v); else TB.what = b.dataset.v;
+  renderTelo();
+}));
+renderTelo();
+
+// Т1.3: шлейф — прибор считает ток по закону Ома и решает, что случилось
+const SH = { mode:"ser", res:true, door:false, win:false, cut:false, jump:false };
+const SH_U = 24, SH_RW = 20, SH_RES = 4700;           // 24 В на шлейфе, 20 Ом — провода, 4,7 кОм — оконечный
+const parR = rs => { const g = rs.filter(r => isFinite(r)).reduce((a, r) => a + 1/r, 0); return g ? 1/g : Infinity; };
+function shR(){
+  const open = (SH.door ? 1 : 0) + (SH.win ? 1 : 0);
+  const end = SH.cut ? Infinity : SH_RW + (SH.res ? SH_RES : 0);   // разрез — на нижнем проводе у резистора
+  let main;
+  if (SH.mode === "ser") main = open ? Infinity : end;
+  else main = parR([end, ...Array(3 - open).fill(10)]);           // замкнутые контакты соединяют провода накоротко
+  return SH.jump ? parR([main, 1]) : main;                         // перемычка у прибора — почти ноль ом
+}
+function drawShl(){
+  const T = 60, B = 150, xs = [240, 380, 520], names = ["дверь","окно","движение"], open = [SH.door, SH.win, false];
+  let s = "";
+  if (SH.mode === "ser"){
+    let x = 120;
+    xs.forEach((cx, i) => {
+      s += `<line class="wire" x1="${x}" y1="${T}" x2="${cx-18}" y2="${T}" stroke-width="3"/>` +
+           `<circle cx="${cx-18}" cy="${T}" r="3.5" class="pin"/><circle cx="${cx+18}" cy="${T}" r="3.5" class="pin"/>` +
+           (open[i] ? `<line class="sw" x1="${cx-18}" y1="${T}" x2="${cx+12}" y2="${T-24}"/>` : `<line class="sw" x1="${cx-18}" y1="${T}" x2="${cx+18}" y2="${T}"/>`) +
+           `<text class="t ${open[i] ? "b" : "mu"}" x="${cx}" y="${T+22}" text-anchor="middle">${names[i]}${open[i] ? " · открыто" : ""}</text>`;
+      x = cx + 18;
+    });
+    s += `<line class="wire" x1="${x}" y1="${T}" x2="660" y2="${T}" stroke-width="3"/>`;
+  } else {
+    s += `<line class="wire" x1="120" y1="${T}" x2="660" y2="${T}" stroke-width="3"/>`;
+    xs.forEach((cx, i) => {
+      s += `<line class="wire" x1="${cx}" y1="${T}" x2="${cx}" y2="${T+24}" stroke-width="2"/><line class="wire" x1="${cx}" y1="${B-24}" x2="${cx}" y2="${B}" stroke-width="2"/>` +
+           `<circle cx="${cx}" cy="${T+24}" r="3.5" class="pin"/><circle cx="${cx}" cy="${B-24}" r="3.5" class="pin"/>` +
+           (open[i] ? `<line class="sw" x1="${cx}" y1="${B-24}" x2="${cx-22}" y2="${T+30}"/>` : `<line class="sw" x1="${cx}" y1="${T+24}" x2="${cx}" y2="${B-24}"/>`) +
+           `<text class="t ${open[i] ? "b" : "mu"}" x="${cx+10}" y="${(T+B)/2+4}">${names[i]}${open[i] ? " · откр." : ""}</text>`;
+    });
+  }
+  s += `<line class="wire" x1="660" y1="${T}" x2="660" y2="${SH.res ? 82 : B}" stroke-width="3"/>`;
+  s += SH.res
+    ? `<rect class="box" x="648" y="82" width="24" height="46" rx="3"/><line class="wire" x1="660" y1="128" x2="660" y2="${B}" stroke-width="3"/><text class="t m" x="680" y="110">4,7 кОм</text>`
+    : `<text class="t mu" x="668" y="110">нет резистора</text>`;
+  s += SH.cut
+    ? `<line class="wire" x1="120" y1="${B}" x2="586" y2="${B}" stroke-width="3"/><line class="wire" x1="606" y1="${B}" x2="660" y2="${B}" stroke-width="3"/><text class="t b" x="596" y="${B+24}" text-anchor="middle" style="fill:var(--bad)">✂ перерезан</text>`
+    : `<line class="wire" x1="120" y1="${B}" x2="660" y2="${B}" stroke-width="3"/>`;
+  if (SH.jump) s += `<line x1="160" y1="${T}" x2="160" y2="${B}" stroke="var(--bad)" stroke-width="3" stroke-dasharray="6 4"/><text class="t b" x="166" y="${B-8}" style="fill:var(--bad)">перемычка</text>`;
+  $("shlG").innerHTML = s;
+}
+function renderShl(){
+  document.querySelectorAll("#segShTg button").forEach(b => b.setAttribute("aria-pressed", String(SH[b.dataset.k])));
+  setSeg("segShMode", SH.mode);
+  drawShl();
+  const R = shR(), mA = isFinite(R) ? SH_U / R * 1000 : 0;
+  const iTxt = mA === 0 ? "0 мА" : mA >= 1000 ? f(mA/1000, 1) + " А" : f(mA, mA < 10 ? 1 : 0) + " мА";
+  $("shI").textContent = iTxt; $("shRI").textContent = iTxt;
+  $("shRR").textContent = isFinite(R) ? (R < 100 ? f(R,1) : f(R,0)) + " Ом" : "∞ (обрыв)";
+  let st, txt, msg;
+  if (mA < 1.5){
+    st = "bad"; txt = "ТРЕВОГА";
+    msg = "Ток пропал — шлейф разорван: открыли дверь или окно, или перерезали провод. Прибору всё равно, что именно, — он видит обрыв.";
+  } else if (mA <= 8){
+    st = "ok"; txt = "НОРМА";
+    msg = `Ток ровно тот, что задаёт резистор: 24 В ÷ ${f(SH_RES + SH_RW, 0)} Ом ≈ ${f(mA,1)} мА. Всё закрыто, линия цела.`;
+  } else {
+    st = "warn"; txt = "НЕИСПРАВНОСТЬ";
+    if (SH.mode === "par") msg = "Контакты параллельно: замкнутые соединяют провода накоротко — это КЗ. Открой одну дверь — ток почти не изменится, тревоги не будет. Охранные контакты ставят только последовательно.";
+    else if (SH.jump && SH.res) msg = "Перемычка у прибора: ток идёт по ней, мимо датчиков, и он намного больше 5 мА. Прибор с резистором это видит — неисправность. Убери резистор и сравни.";
+    else if (SH.jump) msg = "Перемычка без резистора: ток такой же огромный, как когда всё закрыто, — прибор не отличит вора от нормы. Вот зачем резистор.";
+    else msg = "Резистора нет: «всё закрыто» — голый провод, ток огромный. Прибор показывает КЗ и не отличит закрытую дверь от перемычки вора.";
+  }
+  const pill = $("shPill"); pill.className = "pill " + st; pill.textContent = txt;
+  $("shMsg").textContent = msg;
+}
+$("segShMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; SH.mode = b.dataset.v; renderShl(); });
+$("segShTg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; SH[b.dataset.k] = !SH[b.dataset.k]; renderShl(); });
+renderShl();
 
 // Подсветка текущего раздела в левой колонке
 const links = [...document.querySelectorAll("#nav a")];
