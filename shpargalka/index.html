@@ -235,6 +235,37 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .zk .qgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .zk .note,.zk .mm-msg{margin:0}
 @media (max-width:600px){.zk .calc{white-space:normal}}
+
+/* план обучения */
+.pl-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
+.pl-sum div{border-top:2px solid var(--line);padding-top:6px}
+.pl-sum b{display:block;font:500 19px var(--f-mono);font-variant-numeric:tabular-nums}
+.pl-sum span{font-size:12px;color:var(--muted)}
+.pl-b{border-top:1px solid var(--line)}
+.pl-b summary{display:grid;grid-template-columns:44px minmax(0,1fr) 120px 48px 136px;grid-template-areas:"k n bar c d";
+  gap:10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}
+.pl-b summary::-webkit-details-marker{display:none}
+.pl-b summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.pl-k{grid-area:k;font:600 13px var(--f-mono);color:var(--gold-ink)} .pl-n{grid-area:n;font-weight:600}
+.pl-n::after{content:" ▾";color:var(--muted);font-weight:400} .pl-b[open] .pl-n::after{content:" ▴"}
+.pl-bar{grid-area:bar;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.pl-bar i{display:block;height:100%;background:var(--gold)}
+.pl-c{grid-area:c;font:500 13px var(--f-mono);color:var(--muted);text-align:right}
+.pl-d{grid-area:d;font:500 13px var(--f-mono);text-align:right}
+.pl-l{list-style:none;margin:0 0 12px;padding:0 0 0 54px;display:grid;gap:5px;font-size:14px}
+.pl-l li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.pl-l .c{font:500 12px var(--f-mono);color:var(--muted)}
+.pl-l .s{font:500 12px var(--f-mono);white-space:nowrap;text-align:right}
+.pl-l .s.done{color:var(--ok)} .pl-l .s.part{color:var(--warn)} .pl-l .s.todo{color:var(--muted)}
+.pl-ms{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.pl-ms li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.pl-ms b{font:500 13px var(--f-mono);color:var(--gold-ink)}
+.pl-side{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px;font-size:14px}
+.pl-side li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px}
+@media (max-width:600px){
+  .pl-b summary{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"k n d" ". bar c"}
+  .pl-l{padding-left:0} .pl-ms li{grid-template-columns:84px minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -257,6 +288,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#multimetr"><span class="code">Т1.4</span>Мультиметр: щупы</a></li>
         <li><a href="#nelzya"><span class="code">Т1.4</span>Чего нельзя</a></li>
         <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
+        <li><a href="#plan"><span class="code">◷</span>План и сроки</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
@@ -1033,6 +1065,55 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </div>
       </section>
 
+      <!-- ===== План обучения ===== -->
+      <section class="sec" id="plan">
+        <div>
+          <div class="eyebrow">Прогресс и сроки · учёба только по будням</div>
+          <h2>План обучения</h2>
+        </div>
+        <p class="lead">Монтажник → наладчик → диспетчеризация, АСУ, умный дом. Сроки считаются от сегодняшнего дня:
+          урок — примерно 1,5 занятия вместе с повторениями, уроки по системам и автоматике — 2. Новогодние каникулы
+          (31.12–08.01) и праздники пропускаем. Нажми на блок — откроются уроки.</p>
+        <div class="panel">
+          <div class="ctl">
+            <div>
+              <span class="lbl">Темп</span>
+              <div class="seg" id="segPace">
+                <button type="button" data-v="5">Каждый будний день</button>
+                <button type="button" data-v="3">3 раза в неделю (пн, ср, пт)</button>
+              </div>
+            </div>
+          </div>
+          <div class="pl-sum" id="plSum" aria-live="polite"></div>
+          <div id="plBlocks"></div>
+        </div>
+        <div class="cards">
+          <div class="panel"><h4>Вехи</h4><ul class="pl-ms" id="plMs"></ul></div>
+          <div class="panel"><h4>Стенд и карьера</h4><div id="plSide"></div></div>
+        </div>
+        <div class="panel">
+          <h4>Куда растём: зарплаты (Москва, на руки, в месяц)</h4>
+          <div class="tbl">
+            <table class="pick">
+              <thead><tr><th>Должность</th><th>Что делает</th><th>Зарплата</th><th>Откуда цифра</th></tr></thead>
+              <tbody>
+                <tr><td><b>Монтажник без опыта</b>, помощник</td><td>тянет кабель, ставит камеры и датчики по схеме</td><td class="ex">60–90 тыс. ₽</td><td>оценка</td></tr>
+                <tr><td><b>Монтажник слаботочных систем</b>, 1–3 года</td><td>монтаж видео, ОПС, СКУД, СКС</td><td class="ex">90–130 тыс. ₽<br>проекты — до 160–200</td><td>вакансии hh.ru, 2026</td></tr>
+                <tr><td><b>Электромонтажник</b>, III группа</td><td>силовая проводка, щиты до 1000 В</td><td class="ex">75–150 тыс. ₽</td><td>обзоры вакансий, 2026</td></tr>
+                <tr><td><b>Наладчик</b> ОПС, СКУД, видео</td><td>ПНР, настройка приборов, поиск неисправностей</td><td class="ex">85–150 тыс. ₽</td><td>вакансии hh.ru + оценка</td></tr>
+                <tr><td><b>Инженер ПНР</b> слаботочных систем</td><td>сдаёт системы, акты, программирует приборы</td><td class="ex">120–180 тыс. ₽</td><td>оценка</td></tr>
+                <tr><td><b>Инженер диспетчеризации</b> (BMS)</td><td>сводит ИТП, вентиляцию, учёт в одну систему</td><td class="ex">120–220 тыс. ₽</td><td>оценка, не проверено</td></tr>
+                <tr><td><b>Инженер АСУ ТП</b></td><td>контроллеры (ПЛК), SCADA, шкафы автоматики</td><td class="ex">старт 65–130<br>1–3 года 120–200<br>3–6 лет 180–300</td><td>Хабр Карьера по hh.ru, 2026</td></tr>
+                <tr><td><b>Умный дом</b>: монтажник → программист KNX</td><td>монтаж, затем логика и сценарии дома</td><td class="ex">70–120 → 120–200+</td><td>оценка, не проверено</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Это ориентир, а не обещание. В регионах примерно на 30–50 % ниже. Электрика до 1000 В
+            (группа III) плюс слаботочка — частая связка в вакансиях: «электромонтажник-слаботочник» берут охотнее.
+            Срез рынка по живым вакансиям — пункт К7.</p>
+        </div>
+      </section>
+
     </div>
   </main>
 </div>
@@ -1756,6 +1837,104 @@ mmBtn("mmTg", b => { MM[b.dataset.k] = !MM[b.dataset.k]; });
 mmBtn("mmPresets", b => { Object.assign(MM, MM_PRE[b.dataset.p]); });
 $("mmFuse").addEventListener("click", () => { MM.fuse = true; MM.jack = "V"; mmRender(); });   // заменил и сразу переставил щуп в VΩ
 mmRender();
+
+// План обучения: статусы уроков (синхронизировать с docs/plan.md) и прогноз сроков только по будням
+// f — сколько урока пройдено: 1 — пройден (идут повторы), 0 < f < 1 — идёт, 0 — впереди
+const PL = [
+  { k:"Т1", n:"Электричество с нуля", w:1.5, l:[
+    ["Т1.1","Ток, напряжение, сопротивление, закон Ома",1], ["Т1.2","Постоянный и переменный ток, слаботочка",1],
+    ["Т1.3","Цепь: последовательно и параллельно, шлейф",0.9], ["Т1.4","Мультиметр",0.5],
+    ["Т1.5","Электробезопасность, группы допуска",0], ["Т1.6","Электроснабжение систем и заземление",0],
+    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0], ["Т1.8","Схемы: условные обозначения",0] ] },
+  { k:"Т2", n:"Питание и кабели", w:1.5, l:[
+    ["Т2.1","Блоки питания, РИП, резерв аккумулятора",0], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
+    ["Т2.3","Падение напряжения — расчёт",0], ["Т2.4","Защита от помех",0], ["Т2.5","Монтаж проводок: канал, гофра, лоток",0] ] },
+  { k:"Т3", n:"Сети", w:1.5, l:[
+    ["Т3.1","IP-адрес, маска, шлюз",0], ["Т3.2","Коммутатор, роутер, PoE",0],
+    ["Т3.3","Витая пара: обжимка, тестер",0], ["Т3.4","Диагностика сети",0] ] },
+  { k:"Т4", n:"Слаботочные системы", w:2, l:[
+    ["Т4.0","Обзор: из чего состоит система",0], ["Т4.1","Видеонаблюдение",0], ["Т4.2","ОПС и АПС: прибор, шлейф",0],
+    ["Т4.3","Пожарные извещатели: как выбрать",0], ["Т4.4","Монтаж ППКП, модулей, РИП",0], ["Т4.5","Оповещение (СОУЭ)",0],
+    ["Т4.6","СКУД",0], ["Т4.7","Домофония и диспетчерская связь",0], ["Т4.8","СКС: кроссы, патч-панели",0],
+    ["Т4.9","Единое время, офисная АТС",0] ] },
+  { k:"Т6", n:"Документация, ТО и ПНР", w:1.5, l:[
+    ["Т6.1","Исполнительная документация, акт ПНР",0], ["Т6.2","Документы АПС, регламент ТО",0],
+    ["Т6.3","ТО и ремонт АПС",0], ["Т6.4","ПНР и диспетчеризация АПС",0] ] },
+  { k:"Т7", n:"Электрика до 1000 В (теория)", w:1.5, l:[
+    ["Т7.1","Электроснабжение здания: ВРУ, щиты, однолинейная схема",0], ["Т7.2","Заземление: TN-C, TN-S, TN-C-S, PE и N",0],
+    ["Т7.3","Автомат, УЗО, дифавтомат: как выбрать",0], ["Т7.4","Силовые кабели: сечение по току",0],
+    ["Т7.5","Трёхфазная сеть 380/220",0], ["Т7.6","Щит: устройство и сборка по схеме",0],
+    ["Т7.7","Измерения электрика: мегаомметр, петля фаза-ноль",0], ["Т7.8","Шкаф автоматики: контакторы, реле, частотник",0],
+    ["Т7.9","Нормы и допуск: ПУЭ, ПТЭЭП, группы II–IV",0] ] },
+  { k:"Т5", n:"Автоматизация", w:2, l:[
+    ["Т5.1","RS-485 и Modbus",0], ["Т5.2","Диспетчеризация зданий",0], ["Т5.3","ПЛК: языки LD и ST",0] ] },
+];
+const PL_MS = { "Т3":"основы готовы — можно идти монтажником", "Т6":"готов к экстерну «Престиж» (К6)",
+  "Т7":"электрика до 1000 В — теория пройдена", "Т5":"весь план: автоматизация, диспетчеризация" };
+const PL_SIDE = {
+  "Стенд": [["С0","Git, Docker, первый compose",0],["С1","Home Assistant",0],["С2","Датчики-моки: MQTT + Python",0],
+    ["С3","Охранная логика",0],["С4","Видео: RTSP → Frigate",0],["С5","Сеть руками (только Docker)",0],
+    ["С6","Диспетчеризация: Modbus → Node-RED",0],["С7","Контроллер: OpenPLC",0],["С8","Железо: обжимка, PoE-камера",0],
+    ["С9","Учебный щит 12 В",0]],
+  "Карьера": [["К1","Резюме на Авито",1],["К2","Статистика просмотров",0],["К3","Отклики «без опыта, научим»",0],
+    ["К4","Резюме для hh.ru",0],["К5","Инструмент — к первому офферу",0],["К6","Экстерн «Престиж»",0],
+    ["К7","Срез рынка (зарплаты)",0],["К8","Группа по электробезопасности",0]],
+};
+// праздники без занятий (будни); список — примерный, поправить при изменении календаря
+const PL_OFF = new Set(["2026-12-31","2027-01-01","2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08",
+  "2027-02-23","2027-03-08","2027-05-03","2027-05-10","2027-06-14"]);
+let plPace = 5;
+const plKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const plFmt = d => d ? d.toLocaleDateString("ru-RU", { day:"numeric", month:"short" }).replace(".", "") +
+  (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "") : "";
+function plDays(pace, n){                     // n ближайших дней занятий начиная с сегодня
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  const first = new Date(2026, 11, 8, 12); if (d < first) d.setTime(first.getTime());
+  const out = [];
+  while (out.length < n){
+    const w = d.getDay();
+    if (w !== 0 && w !== 6 && !PL_OFF.has(plKey(d)) && (pace === 5 || [1, 3, 5].includes(w))) out.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+}
+function renderPlan(){
+  setSeg("segPace", plPace);
+  const days = plDays(plPace, 600);
+  let need = 0, total = 0, done = 0;
+  const ends = {};
+  const blocks = PL.map(b => {
+    const ls = b.l.map(([c, t, f]) => {
+      total++; done += f;
+      const rem = b.w * (1 - f); need += rem;
+      return { c, t, f, date: rem > 0 ? days[Math.max(0, Math.ceil(need - 1e-9) - 1)] : null };
+    });
+    const last = ls.filter(x => x.date).pop();
+    ends[b.k] = last ? last.date : null;
+    return { b, ls };
+  });
+  const finish = ends[PL[PL.length - 1].k];
+  $("plSum").innerHTML =
+    `<div><b>${Math.round(done / total * 100)} %</b><span>пройдено (${f(done, 1)} из ${total} уроков)</span></div>` +
+    `<div><b>${plFmt(ends["Т3"])}</b><span>основы Т1–Т3 — можно в монтажники</span></div>` +
+    `<div><b>${plFmt(ends["Т4"])}</b><span>Т1–Т4 — все системы</span></div>` +
+    `<div><b>${plFmt(finish)}</b><span>весь план, ~${Math.ceil(need)} занятий</span></div>`;
+  $("plBlocks").innerHTML = blocks.map(({ b, ls }, i) => {
+    const d = ls.reduce((a, x) => a + x.f, 0), open = d > 0 && d < ls.length;
+    return `<details class="pl-b"${open ? " open" : ""}><summary><span class="pl-k">${b.k}</span><span class="pl-n">${b.n}</span>` +
+      `<span class="pl-bar"><i style="width:${Math.round(d / ls.length * 100)}%"></i></span><span class="pl-c">${f(d, d % 1 ? 1 : 0)}/${ls.length}</span>` +
+      `<span class="pl-d">${ends[b.k] ? "до " + plFmt(ends[b.k]) : "готово"}</span></summary><ol class="pl-l">` +
+      ls.map(x => `<li><span class="c">${x.c}</span><span>${x.t}</span>` +
+        (x.f >= 1 ? `<span class="s done">пройден</span>` : x.f > 0 ? `<span class="s part">идёт · ${plFmt(x.date)}</span>` : `<span class="s todo">${plFmt(x.date)}</span>`) +
+        `</li>`).join("") + `</ol></details>`;
+  }).join("");
+  $("plMs").innerHTML = Object.entries(PL_MS).map(([k, t]) => `<li><b>${plFmt(ends[k])}</b><span>${t}</span></li>`).join("");
+  $("plSide").innerHTML = Object.entries(PL_SIDE).map(([h, xs]) => `<p class="note" style="margin:0 0 6px;color:var(--fg)"><b>${h}</b></p><ul class="pl-side">` +
+    xs.map(([c, t, st]) => `<li><span class="c" style="font:500 12px var(--f-mono);color:var(--muted)">${c}</span><span>${t}</span><span class="pill ${st ? "ok" : ""}" style="${st ? "" : "background:var(--line);color:var(--muted)"}">${st ? "готово" : "впереди"}</span></li>`).join("") + `</ul>`).join("") +
+    `<p class="note">Стенд идёт параллельно теории и добавит к срокам примерно 20–30 %.</p>`;
+}
+$("segPace").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; plPace = Number(b.dataset.v); renderPlan(); });
+renderPlan();
 
 // Подсветка текущего раздела в левой колонке
 const links = [...document.querySelectorAll("#nav a")];
