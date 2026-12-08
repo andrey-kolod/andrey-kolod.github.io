@@ -1104,6 +1104,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
                 <tr><td><b>Инженер ПНР</b> слаботочных систем</td><td>сдаёт системы, акты, программирует приборы</td><td class="ex">100–160 тыс.</td><td class="ex">120–180</td><td>оценка</td></tr>
                 <tr><td><b>Инженер диспетчеризации</b> (BMS)</td><td>сводит ИТП, вентиляцию, учёт в одну систему</td><td class="ex">110–190 тыс.</td><td class="ex">120–220</td><td>оценка, не проверено</td></tr>
                 <tr><td><b>Инженер АСУ ТП</b></td><td>контроллеры (ПЛК), SCADA, шкафы автоматики</td><td class="ex">старт 60–100<br>медиана ~145<br>опытные 150–200+</td><td class="ex">65–300</td><td>hh.ru (ноябрь 2026), Роструд</td></tr>
+                <tr><td><b>КИПиА</b> ❔: слесарь → инженер</td><td>датчики, токовая петля 4–20 мА, клапаны, поверка; путь в АСУ ТП</td><td class="ex">60–100 → 90–150</td><td class="ex">—</td><td>оценка, не проверено</td></tr>
                 <tr><td><b>Умный дом</b>: монтажник → программист KNX</td><td>монтаж, затем логика и сценарии дома</td><td class="ex">60–100 → 100–170</td><td class="ex">70–200+</td><td>оценка, не проверено</td></tr>
               </tbody>
             </table>
@@ -1866,6 +1867,11 @@ const PL = [
     ["Т7.5","Трёхфазная сеть 380/220",0], ["Т7.6","Щит: устройство и сборка по схеме",0],
     ["Т7.7","Измерения электрика: мегаомметр, петля фаза-ноль",0], ["Т7.8","Шкаф автоматики: контакторы, реле, частотник",0],
     ["Т7.9","Нормы и допуск: ПУЭ, ПТЭЭП, группы II–IV",0] ] },
+  { k:"Т8", n:"КИПиА", w:1.5, opt:true, l:[
+    ["Т8.1","Контур: датчик → контроллер → исполнительный механизм",0], ["Т8.2","Токовая петля 4–20 мА, HART",0],
+    ["Т8.3","Датчики давления и уровня",0], ["Т8.4","Температура: термопары, Pt100",0], ["Т8.5","Расходомеры и учёт",0],
+    ["Т8.6","Клапаны, задвижки, приводы",0], ["Т8.7","ПИД-регулятор простыми словами",0],
+    ["Т8.8","Метрология: погрешность, поверка",0], ["Т8.9","Схемы автоматизации, взрывозащита Ex",0] ] },
   { k:"Т5", n:"Автоматизация", w:2, l:[
     ["Т5.1","RS-485 и Modbus",0], ["Т5.2","Диспетчеризация зданий",0], ["Т5.3","ПЛК: языки LD и ST",0] ] },
 ];
@@ -1904,6 +1910,7 @@ function renderPlan(){
   let need = 0, total = 0, done = 0;
   const ends = {};
   const blocks = PL.map(b => {
+    if (b.opt) return { b, ls: b.l.map(([c, t, f]) => ({ c, t, f, date:null })) };   // под вопросом — без дат
     const ls = b.l.map(([c, t, f]) => {
       total++; done += f;
       const rem = b.w * (1 - f); need += rem;
@@ -1913,7 +1920,7 @@ function renderPlan(){
     ends[b.k] = last ? last.date : null;
     return { b, ls };
   });
-  const finish = ends[PL[PL.length - 1].k];
+  const finish = ends["Т5"];
   $("plSum").innerHTML =
     `<div><b>${Math.round(done / total * 100)} %</b><span>пройдено (${f(done, 1)} из ${total} уроков)</span></div>` +
     `<div><b>${plFmt(ends["Т3"])}</b><span>основы Т1–Т3 — можно в монтажники</span></div>` +
@@ -1923,9 +1930,10 @@ function renderPlan(){
     const d = ls.reduce((a, x) => a + x.f, 0), open = d > 0 && d < ls.length;
     return `<details class="pl-b"${open ? " open" : ""}><summary><span class="pl-k">${b.k}</span><span class="pl-n">${b.n}</span>` +
       `<span class="pl-bar"><i style="width:${Math.round(d / ls.length * 100)}%"></i></span><span class="pl-c">${f(d, d % 1 ? 1 : 0)}/${ls.length}</span>` +
-      `<span class="pl-d">${ends[b.k] ? "до " + plFmt(ends[b.k]) : "готово"}</span></summary><ol class="pl-l">` +
+      `<span class="pl-d">${b.opt ? "❔ под вопросом" : ends[b.k] ? "до " + plFmt(ends[b.k]) : "готово"}</span></summary><ol class="pl-l">` +
+      (b.opt ? `<li><span></span><span class="note" style="margin:0">Другая дверь в АСУ ТП — через производство. Решим после Т4; если берём — после Т7, +${Math.ceil(b.l.length * b.w)} занятий (~${Math.ceil(b.l.length * b.w / plPace)} нед.). В сроки выше не входит.</span><span></span></li>` : "") +
       ls.map(x => `<li><span class="c">${x.c}</span><span>${x.t}</span>` +
-        (x.f >= 1 ? `<span class="s done">пройден</span>` : x.f > 0 ? `<span class="s part">идёт · ${plFmt(x.date)}</span>` : `<span class="s todo">${plFmt(x.date)}</span>`) +
+        (b.opt ? `<span class="s todo">❔</span>` : x.f >= 1 ? `<span class="s done">пройден</span>` : x.f > 0 ? `<span class="s part">идёт · ${plFmt(x.date)}</span>` : `<span class="s todo">${plFmt(x.date)}</span>`) +
         `</li>`).join("") + `</ol></details>`;
   }).join("");
   $("plMs").innerHTML = Object.entries(PL_MS).map(([k, t]) => `<li><b>${plFmt(ends[k])}</b><span>${t}</span></li>`).join("");
