@@ -266,6 +266,33 @@ svg{display:block;width:100%;height:auto;max-width:100%}
   .pl-b summary{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"k n d" ". bar c"}
   .pl-l{padding-left:0} .pl-ms li{grid-template-columns:84px minmax(0,1fr)}
 }
+/* сворачиваемые разделы (09.12): на экране — оглавление, раздел и карточка раскрываются по нажатию */
+.sheet{gap:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.tools p{margin:0;color:var(--muted);font-size:13px;max-width:52ch}
+.grp{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:28px 0 0;padding:0 0 6px}
+.sec{gap:0;border-top:1px solid var(--line)}
+.acc>summary{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 2px;cursor:pointer;list-style:none;border-radius:8px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:hover h1,.acc>summary:hover h2{color:var(--gold-ink)}
+.acc>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.acc-t{display:grid;gap:3px;min-width:0}
+.acc-t .eyebrow{display:block}
+.acc-t h1,.acc-t h2{font-size:clamp(20px,2.6vw,24px)}
+.acc-i{flex:none;width:34px;height:34px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .2s}
+.acc-i::before{content:"";width:8px;height:8px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);transform:translateY(-2px) rotate(45deg)}
+.acc[open] .acc-i{transform:rotate(180deg);border-color:var(--gold)}
+.acc-b{display:grid;gap:16px;min-width:0;padding:2px 0 32px}
+.cards{align-items:start}
+.fold>summary{display:flex;gap:10px;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h4{margin:0}
+.fold>summary::after{content:"+";font:500 18px/1 var(--f-mono);color:var(--muted);flex:none}
+.fold[open]>summary::after{content:"−"}
+.fold[open]>summary{margin-bottom:10px}
+.fold>summary:hover h4{color:var(--gold-ink)}
+.fold>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.acc-i{transition:none}}
 </style>
 </head>
 <body>
@@ -302,13 +329,18 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 
   <main>
     <div class="sheet">
+      <div class="tools">
+        <p>Нажми на раздел — он раскроется, внутри так же раскрываются карточки. Что открыто, браузер запомнит.</p>
+        <div class="seg"><button type="button" id="accAll">Развернуть всё</button><button type="button" id="accNone">Свернуть всё</button></div>
+      </div>
 
       <!-- ===== Калькулятор ===== -->
+      <p class="grp">Посчитать</p>
       <section class="sec" id="kalk">
-        <div>
-          <div class="eyebrow">Введи любые две величины — остальные посчитаются</div>
-          <h1>Калькулятор U · I · R · P</h1>
-        </div>
+        <details class="acc" data-acc="kalk" open>
+          <summary><span class="acc-t"><span class="eyebrow">Введи любые две величины — остальные посчитаются</span>
+          <h1>Калькулятор U · I · R · P</h1></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <div class="panel">
           <div class="qgrid">
             <div class="qf" data-q="U"><label for="qU">Напряжение U</label><div class="qbox"><input id="qU" inputmode="decimal" autocomplete="off" placeholder="—"><span class="qu">В</span></div><div class="qtag"></div></div>
@@ -326,14 +358,16 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           <p class="note">Считаются две последние введённые величины. Миллиамперы переводи в амперы: 500 мА = 0,5 А.
             Дробь пиши через запятую или точку.</p>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Формулы ===== -->
       <section class="sec" id="formuly">
-        <div>
-          <div class="eyebrow">Все формулы и калькулятор по задачам</div>
-          <h2>Формулы</h2>
-        </div>
+        <details class="acc" data-acc="formuly">
+          <summary><span class="acc-t"><span class="eyebrow">Все формулы и калькулятор по задачам</span>
+          <h2>Формулы</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead"><b>Напряжение толкает, ток течёт, сопротивление мешает.</b> В треугольнике закрой пальцем то, что
           ищешь: рядом — умножаешь, друг над другом — делишь.</p>
         <div class="panel">
@@ -396,20 +430,23 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               «12 В 2 А» на блоке — это максимум, прибор берёт сколько нужно.</p>
           </div>
         </div>
-        <details class="panel">
-          <summary style="cursor:pointer;font-weight:600">Что значат буквы</summary>
+        <details class="panel fold">
+          <summary><h4>Что значат буквы</h4></summary>
           <p class="note"><b>U</b> — напряжение, вольт (В); в импортных паспортах пишут V. <b>I</b> — ток, ампер (А), от франц.
             intensité. <b>R</b> — сопротивление, ом (Ом), от англ. resistance. <b>P</b> — мощность, ватт (Вт), англ. power.
             1 А = 1000 мА: камера «500 мА» — это 0,5 А.</p>
         </details>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Камера на заборе ===== -->
+      <p class="grp">Т1.1–Т1.2 · питание камеры</p>
       <section class="sec" id="kamera">
-        <div>
-          <div class="eyebrow">Т1.1 · закон Ома на объекте</div>
-          <h2>Камера на заборе</h2>
-        </div>
+        <details class="acc" data-acc="kamera">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.1 · закон Ома на объекте</span>
+          <h2>Камера на заборе</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead">Блок питания в доме, камера на заборе, между ними провод. Меняй длину, толщину провода и время суток
           и смотри, сколько вольт дойдёт до камеры.</p>
 
@@ -538,8 +575,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           </div>
         </div>
 
-        <div class="panel">
-          <h4>Лестница напряжения: путь по кругу от «+» блока обратно к «−»</h4>
+        <details class="panel fold">
+          <summary><h4>Лестница напряжения: путь по кругу от «+» блока обратно к «−»</h4></summary>
           <figure>
             <svg id="ladder" viewBox="0 0 720 250" role="img" aria-label="Напряжение уменьшается по кругу: немного теряется в проводе плюс, основное забирает камера, остаток теряется в проводе минус и возвращается к нулю.">
               <g id="ladderGrid"></g><g id="ladderPlot"></g>
@@ -547,10 +584,10 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <figcaption>Вода в отоплении возвращается в котёл вся, но уже без давления. Электроны тоже все возвращаются в «−»,
               а напряжение по дороге тратится: немного на провод туда, основное на камеру, немного на провод обратно.</figcaption>
           </figure>
-        </div>
+        </details>
 
-        <div class="panel">
-          <h4>Расчёт по шагам</h4>
+        <details class="panel fold">
+          <summary><h4>Расчёт по шагам</h4></summary>
           <div class="calc" id="calc"></div>
           <h4 style="margin-top:14px">Попробуй</h4>
           <div class="presets">
@@ -563,15 +600,17 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           </div>
           <p class="note">Камера считается по мощности: днём 6 Вт, ночью с подсветкой 9,6 Вт, ток I = P ÷ U. Расчёт упрощённый:
             настоящая камера при нехватке вольт берёт ток ещё больше, и всё становится хуже.</p>
-        </div>
+        </details>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Блок питания ===== -->
       <section class="sec" id="blok">
-        <div>
-          <div class="eyebrow">Т1.1 · мощность</div>
-          <h2>Блок питания: хватит ли на все камеры?</h2>
-        </div>
+        <details class="acc" data-acc="blok">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.1 · мощность</span>
+          <h2>Блок питания: хватит ли на все камеры?</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead">Прибор берёт меньше, чем может блок, — всё хорошо, лишнего блок не отдаёт. Больше — перегруз:
           напряжение проседает, блок греется, срабатывает защита. Одна дальняя камера сбоит — виноват провод.
           Сбоят все камеры на блоке разом — виноват блок.</p>
@@ -606,14 +645,16 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <p class="note" id="psuAdvice"></p>
           </div>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Ошибки ===== -->
       <section class="sec" id="oshibki">
-        <div>
-          <div class="eyebrow">Т1.1 · сводка</div>
-          <h2>Ошибки новичков</h2>
-        </div>
+        <details class="acc" data-acc="oshibki">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.1 · сводка</span>
+          <h2>Ошибки новичков</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <ol class="mistakes">
           <li><span class="n">1</span><div><b>Считают провод в одну сторону</b><span>Ток идёт туда и обратно: длина ×2, потеря — на обоих проводах.</span></div></li>
           <li><span class="n">2</span><div><b>«Блок вталкивает свои амперы»</b><span>Амперы на блоке — максимум. Прибор берёт сколько ему нужно.</span></div></li>
@@ -622,14 +663,16 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           <li><span class="n">5</span><div><b>Меняют «сломанную» камеру</b><span>Сначала мультиметр: напряжение на самой камере, днём и ночью.</span></div></li>
           <li><span class="n">6</span><div><b>Считают блок по дневному току</b><span>Ночью подсветка добавляет ток. Считай по максимуму, плюс 20–30% запаса.</span></div></li>
         </ol>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Выше напряжение — меньше ток ===== -->
       <section class="sec" id="lep">
-        <div>
-          <div class="eyebrow">Т1.2 · почему ЛЭП высоковольтные и зачем PoE 48 В</div>
-          <h2>Выше напряжение — меньше ток</h2>
-        </div>
+        <details class="acc" data-acc="lep">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.2 · почему ЛЭП высоковольтные и зачем PoE 48 В</span>
+          <h2>Выше напряжение — меньше ток</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead"><b>Ток задаёт не станция и не блок, а тот, кто потребляет.</b> Камере нужно 9,6 Вт, посёлку — 100 кВт,
           и это число не зависит от напряжения в линии. Ватты = вольты × амперы. Нужные ватты те же — подняли вольты,
           амперов нужно меньше. А провод съедает по числу ампер.</p>
@@ -674,41 +717,43 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           <div class="calc" id="lepCalc" style="margin-top:8px"></div>
         </div>
         <div class="cards">
-          <div class="panel">
-            <h4>Кирпичи</h4>
+          <details class="panel fold">
+            <summary><h4>Кирпичи</h4></summary>
             <p class="note" style="margin:0">Нужно перенести 96 кирпичей. По 12 за раз — 8 ходок, по 24 — 4, по 48 — 2.
               <b>Вольты</b> — сколько несёт одна ходка, <b>амперы</b> — сколько ходок. Каждая ходка стирает пол в коридоре —
               это потеря. Работа та же, ходок меньше — пол целее.</p>
-          </div>
-          <div class="panel">
-            <h4>Кто решает, сколько ампер</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Кто решает, сколько ампер</h4></summary>
             <p class="note" style="margin:0">Станция и блок питания <b>держат напряжение</b>, как водонапорная башня держит
               давление. Сколько потечёт — решают те, кто открыл краны: посёлок включил чайники, камера включила подсветку.
               Поэтому «станция дала ток» — неправильно: станция дала напряжение, а ток взяли потребители.</p>
-          </div>
-          <div class="panel">
-            <h4>Почему не как с чайником</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему не как с чайником</h4></summary>
             <p class="note" style="margin:0">Подай на чайник вдвое больше вольт — ток вырастет (закон Ома), спираль сгорит.
               С ЛЭП так не делают: напряжение поднимают <b>только на дороге</b>, а у посёлка трансформатор опускает обратно
               до 230 В. Дома получают привычные 230 В и берут свои ватты. Так же камера 12 В на 24 В сгорит — меньше ампер
               берут только приборы, рассчитанные на 24 В.</p>
-          </div>
-          <div class="panel">
-            <h4>Трансформатор — перевалочный склад</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Трансформатор — перевалочный склад</h4></summary>
             <p class="note" style="margin:0">Ничего не добавляет и не убирает, только перепаковывает:
               <b>вольты × амперы на входе ≈ вольты × амперы на выходе</b>. Поднял вольты в 10 раз — амперов стало в 10 раз
               меньше. Работает только на переменном токе — поэтому сеть переменная. Настоящие ЛЭП — 110 000–500 000 В.</p>
-          </div>
+          </details>
         </div>
+          </div>
+        </details>
       </section>
 
 
       <!-- ===== Т1.2: ток через тело и КЗ ===== -->
       <section class="sec" id="telo">
-        <div>
-          <div class="eyebrow">Т1.2 · почему 12 В безопасно, а 230 В нет</div>
-          <h2>Ток через тело и короткое замыкание</h2>
-        </div>
+        <details class="acc" data-acc="telo">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.2 · почему 12 В безопасно, а 230 В нет</span>
+          <h2>Ток через тело и короткое замыкание</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead"><b>Убивает ток, а ток решает закон Ома.</b> Человек — «глупый» потребитель: сопротивление
           постоянное, больше вольт → больше ток. Выше ~50 В кожу пробивает, и остаётся ~1 000 Ом тела.
           Металл между плюсом и минусом — почти ноль ом: это КЗ.</p>
@@ -741,8 +786,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             может остановиться дыхание, ~100 мА — смертельно.</p>
         </div>
         <div class="cards">
-          <div class="panel">
-            <h4>Маркировка: что нужно прибору</h4>
+          <details class="panel fold">
+            <summary><h4>Маркировка: что нужно прибору</h4></summary>
             <div class="tbl"><table class="pick">
               <tbody>
                 <tr><td class="fm">12V DC · 12 В ⎓</td><td>постоянное 12 В, важна полярность — камеры, СКУД</td></tr>
@@ -754,33 +799,36 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             </table></div>
             <p class="note">На блоке смотри строку <b>OUTPUT</b>. Камера 12V DC на 12V AC или на 24V DC — сгорит:
               детали внутри рассчитаны на свой диапазон.</p>
-          </div>
-          <div class="panel">
-            <h4>DC и AC, 50 и 100</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>DC и AC, 50 и 100</h4></summary>
             <p class="note" style="margin:0"><b>DC ⎓</b> — течёт в одну сторону, есть плюс и минус. <b>AC ~</b> — туда-сюда.
               <b>50 Гц</b> — 50 полных колебаний в секунду, направление меняется <b>100 раз</b>. 230 В — действующее,
               пик 325 В (×1,41). Лампы мигают 100 раз в секунду — на видео полосы, в камере «антимерцание 50 Гц».</p>
-          </div>
-          <div class="panel">
-            <h4>Слаботочка — сверхнизкое напряжение</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Слаботочка — сверхнизкое напряжение</h4></summary>
             <p class="note" style="margin:0">До <b>50 В ~</b> и <b>120 В ⎓</b> (ПУЭ): видео, ОПС, СКУД, домофон, СКС.
               Всё <b>после</b> блока питания — твоё. Блок в щит 230 В — электрик с группой допуска.</p>
-          </div>
-          <div class="panel">
-            <h4>Аккумулятор РИПа</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Аккумулятор РИПа</h4></summary>
             <p class="note" style="margin:0">Человека 12 В не ударит, но КЗ отдаёт сотни ампер. Аккумулятор
               <b>подключать последним, отключать первым</b>, кольца и браслеты снять, на линиях — предохранители.
               У аккумулятора своей защиты нет.</p>
-          </div>
+          </details>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Т1.3: шлейф ===== -->
+      <p class="grp">Т1.3–Т1.4 · шлейф и мультиметр</p>
       <section class="sec" id="shleif">
-        <div>
-          <div class="eyebrow">Т1.3 · прибор меряет ток в линии</div>
-          <h2>Шлейф сигнализации: норма, тревога, КЗ</h2>
-        </div>
+        <details class="acc" data-acc="shleif">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.3 · прибор меряет ток в линии</span>
+          <h2>Шлейф сигнализации: норма, тревога, КЗ</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead"><b>Прибор не «видит» датчики — он меряет ток в шлейфе.</b> Охранные контакты стоят
           последовательно, в конце — оконечный резистор 4,7 кОм. Норма — ровно ~5 мА. Ток пропал — тревога (обрыв).
           Ток вырос — неисправность (КЗ).</p>
@@ -827,48 +875,50 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             но он всё равно намного больше нормы.</p>
         </div>
         <div class="cards">
-          <div class="panel">
-            <h4>Последовательно — одна дорога</h4>
+          <details class="panel fold">
+            <summary><h4>Последовательно — одна дорога</h4></summary>
             <p class="note" style="margin:0">Ток везде одинаковый, сопротивления складываются, напряжение делится.
               Разорвал в одном месте — встало всё (гирлянда). Так ставят охранные контакты: открыли любую дверь —
               ток пропал во всём шлейфе. Провод «+», камера и провод «−» — тоже последовательно.</p>
-          </div>
-          <div class="panel">
-            <h4>Параллельно — у каждого своя дорога</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Параллельно — у каждого своя дорога</h4></summary>
             <p class="note" style="margin:0">Напряжение у всех одно, токи складываются: 4 камеры × 0,8 А = 3,2 А.
               Один отключился — остальные работают. КЗ в одном — гаснут все (блок в защите), поэтому на каждую камеру —
               свой предохранитель.</p>
-          </div>
-          <div class="panel">
-            <h4>Три состояния линии</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Три состояния линии</h4></summary>
             <p class="note" style="margin:0"><b>Норма</b> — ток обычный. <b>Обрыв</b> — R бесконечное, ток 0.
               <b>КЗ</b> — R ≈ 0, ток огромный и идёт мимо прибора. Ищи с начала линии: на выходе блока есть 12 В,
               на камере 0 — обрыв; на блоке 0 — отключи линию: вернулось — КЗ в линии, нет — сломан блок.</p>
-          </div>
-          <div class="panel">
-            <h4>Зачем резистор в конце</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Зачем резистор в конце</h4></summary>
             <p class="note" style="margin:0">Резистор ничего не меряет — меряет прибор. Резистор задаёт, какой должна быть
               норма. Без него «всё закрыто» — голый провод, ток огромный, и перемычку вора не отличить от нормы.
               С резистором норма — <b>ровно 5 мА</b>: меньше — обрыв, больше — КЗ. Ставят <b>в конце</b> шлейфа
               и того номинала, что требует прибор.</p>
-          </div>
-          <div class="panel">
-            <h4>Откуда номинал резистора</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Откуда номинал резистора</h4></summary>
             <p class="note" style="margin:0">Резистор ничего «не знает» — у него просто постоянное сопротивление, и ток
               получается по закону Ома: I = U ÷ R. Какое напряжение дать и какой ток считать нормой, решил
               <b>производитель прибора</b>. Номинал резистора берут из <b>паспорта (руководства по эксплуатации) ППК</b>,
               часто резисторы лежат в коробке с прибором. Из <b>паспорта извещателя</b> — какой у него контакт (НЗ или НР)
               и сколько он потребляет.</p>
-          </div>
+          </details>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Т1.4: мультиметр ===== -->
       <section class="sec" id="multimetr">
-        <div>
-          <div class="eyebrow">Т1.4 · куда ставить щупы</div>
-          <h2>Мультиметр на линии камеры</h2>
-        </div>
+        <details class="acc" data-acc="multimetr">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.4 · куда ставить щупы</span>
+          <h2>Мультиметр на линии камеры</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead"><b>Напряжение — параллельно:</b> два щупа на две точки, цепь не трогаем. <b>Ток — последовательно:</b>
           открутили провод и вставили прибор в разрыв. <b>Омы и прозвонка — только без питания.</b> Прибор как UNI-T UT89X:
           предел выбираешь сам, чёрный щуп всегда в COM.</p>
@@ -954,73 +1004,76 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           </div>
         </div>
         <div class="cards">
-          <div class="panel">
-            <h4>Напряжение — параллельно, не разрывая</h4>
+          <details class="panel fold">
+            <summary><h4>Напряжение — параллельно, не разрывая</h4></summary>
             <p class="note" style="margin:0">Щупы на две точки: «+» и «−» блока, «+» и «−» камеры или два конца одного провода.
               У вольтметра миллионы ом — ток он почти не берёт, цепь его не замечает. Мерить <b>на самой камере</b>
               и <b>ночью</b>: закрой объектив ладонью — включится ИК.</p>
-          </div>
-          <div class="panel">
-            <h4>Ток — последовательно, в разрыв</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Ток — последовательно, в разрыв</h4></summary>
             <p class="note" style="margin:0">Открути провод «+» от камеры: красный щуп — на конец провода, чёрный — на клемму
               камеры. Через прибор пойдут все «монеты». Камера 0,8 А = 800 мА — гнездо <b>20A</b> (mA — только до 600 мА).
               Мерить коротко и сразу вернуть красный в VΩ.</p>
-          </div>
-          <div class="panel">
-            <h4>Омы и прозвонка — без питания</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Омы и прозвонка — без питания</h4></summary>
             <p class="note" style="margin:0">Выключи блок и открути линию с двух сторон. Жила целая — пищит. OL — обрыв.
               Между «+» и «−» пищит — КЗ. Шлейф, отключённый от ППК: ≈ 4,7 кОм — норма.</p>
-          </div>
-          <div class="panel">
-            <h4>Предел — ближайший больший</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Предел — ближайший больший</h4></summary>
             <p class="note" style="margin:0">12 В → <b>60</b> · PoE 48 В → <b>60</b> · потеря на проводе 0,8 В → <b>6</b> ·
               шлейф 4,7 кОм → <b>6k</b> · ток камеры 0,8 А → <b>20</b>. Не знаешь, сколько там, — начни с большого.
               OL — перегруз, переключи выше.</p>
-          </div>
-          <div class="panel">
-            <h4>Где беда: блок → камера → по участкам</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где беда: блок → камера → по участкам</h4></summary>
             <p class="note" style="margin:0">На блоке 12, на камере 10,4 — провод съедает много. На блоке 12, на камере 0 —
               обрыв: щупы на концы провода, 12 В на проводе = он оборван. На блоке 0 — отключи линию: вернулось 12 —
               КЗ в линии, нет — менять блок.</p>
-          </div>
-          <div class="panel">
-            <h4>Обрыв — делим пополам, КЗ — по омам</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Обрыв — делим пополам, КЗ — по омам</h4></summary>
             <p class="note" style="margin:0"><b>Обрыв:</b> на блоке 12, на камере 0 — мерь в середине (клеммная коробка):
               есть 12 → обрыв дальше, нет → ближе. Каждый замер отрезает половину мест. По омам обрыв не найти —
               OL откуда угодно. <b>КЗ:</b> отключи линию с двух концов, омы между «+» и «−» у блока →
               L = R × S ÷ 0,035 (калькулятор «Где КЗ»). Это оценка: вычти омы щупов, ищи глазами с запасом.</p>
-          </div>
-          <div class="panel">
-            <h4>Ток без амперметра — по падению на проводе</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Ток без амперметра — по падению на проводе</h4></summary>
             <p class="note" style="margin:0">Провод — «глупый»: I = ΔU ÷ R. Числа — <b>одного участка</b>: вольты, которые
               съел провод, и омы провода. Блок 12,0, камера 10,4 → провода съели 1,6 В; R = 2 Ом → 1,6 ÷ 2 = <b>0,8 А</b>.
               Не 12 ÷ 10,4 — это вольты на вольты.</p>
-          </div>
+          </details>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Т1.4: чего нельзя ===== -->
+      <p class="grp">Т1.4–Т1.5 · безопасность</p>
       <section class="sec" id="nelzya">
-        <div>
-          <div class="eyebrow">Т1.4 · Т1.5 · безопасность</div>
-          <h2>Чего нельзя: чтобы не ударило и не сгорело</h2>
-        </div>
+        <details class="acc" data-acc="nelzya">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.4 · Т1.5 · безопасность</span>
+          <h2>Чего нельзя: чтобы не ударило и не сгорело</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead">12–48 В человека не бьют (Т1.2). Бьют <b>230 В, которые всегда рядом</b>: в РИП, в боксе с блоком
           питания, в розетке у камеры, в соседнем кабеле. А 12 В при КЗ жгут: кольцо на клеммах аккумулятора — ожог,
           щупы в гнезде 20A — искры.</p>
         <div class="cards">
-          <div class="panel">
-            <h4>Где рядом 230 В</h4>
+          <details class="panel fold">
+            <summary><h4>Где рядом 230 В</h4></summary>
             <p class="note" style="margin:0">Внутри РИП и блока питания: клеммы «~220 В», «L» и «N», сетевой шнур — под той же
               крышкой, что и выход 12 В. В ППК с питанием от сети. Первичная обмотка трансформатора 24 В ~. Силовые
               кабели в том же лотке или в стене, где сверлишь.</p>
-          </div>
-          <div class="panel">
-            <h4>Если ударило током</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Если ударило током</h4></summary>
             <p class="note" style="margin:0">Человека под током голыми руками не трогать: сначала отключи питание — вилку
               из розетки, автомат. Нельзя отключить — откинь провод сухой палкой или доской, стоя на сухом. Звони 112.
               После удара током — к врачу, даже если всё хорошо: сбой ритма сердца может прийти позже.</p>
-          </div>
+          </details>
         </div>
         <div class="panel">
           <ol class="mistakes">
@@ -1036,20 +1089,22 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <li><span class="n">10</span><div><b>На стремянке опасно даже покалывание.</b><span>Рука дёрнется — и падаешь. Сухие руки, сухой пол, устойчивая опора.</span></div></li>
           </ol>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Т1.5: группы и допуск ===== -->
       <section class="sec" id="dopusk">
-        <div>
-          <div class="eyebrow">Т1.5 · кто имеет право трогать 230 В</div>
-          <h2>Электробезопасность: группы и допуск</h2>
-        </div>
+        <details class="acc" data-acc="dopusk">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.5 · кто имеет право трогать 230 В</span>
+          <h2>Электробезопасность: группы и допуск</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead"><b>Группа — это права, допуск — ключи.</b> Группа говорит «я знаю, как безопасно», допуск —
           «мне разрешили эту работу здесь и сейчас». С правами не садятся в чужую машину: ключи даёт хозяин установки.
           Граница слаботочника — клеммы РИП: 230 В — электрик, 12–24 В — ты.</p>
         <div class="cards">
-          <div class="panel">
-            <h4>Три документа</h4>
+          <details class="panel fold">
+            <summary><h4>Три документа</h4></summary>
             <div class="tbl"><table class="pick">
               <tbody>
                 <tr><td class="fm">ПУЭ</td><td><b>как построить</b>: сечение, заземление, где автомат</td></tr>
@@ -1058,9 +1113,9 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               </tbody>
             </table></div>
             <p class="note">Дом: построить (ПУЭ) → жить и чинить (ПТЭЭП) → не упасть с крыши, пока чинишь (ПОТЭЭ).</p>
-          </div>
-          <div class="panel">
-            <h4>Группы I–V — по порядку, через ступень не прыгают</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Группы I–V — по порядку, через ступень не прыгают</h4></summary>
             <div class="tbl"><table class="pick">
               <tbody>
                 <tr><td class="fm">I</td><td>инструктаж, без экзамена. Приборами пользоваться можно, <b>в установках</b> — ничего</td></tr>
@@ -1070,10 +1125,10 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               </tbody>
             </table></div>
             <p class="note">Оформляет работодатель, пересдача регулярно (обычно раз в год).</p>
-          </div>
+          </details>
         </div>
-        <div class="panel">
-          <h4>Пять шагов перед работой на 230 В</h4>
+        <details class="panel fold">
+          <summary><h4>Пять шагов перед работой на 230 В</h4></summary>
           <ol class="mistakes">
             <li><span class="n">1</span><div><b>Отключить</b><span>автомат или рубильник.</span></div></li>
             <li><span class="n">2</span><div><b>Не дать включить</b><span>плакат «Не включать! Работают люди», замок на автомат.</span></div></li>
@@ -1082,47 +1137,50 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <li><span class="n">5</span><div><b>Оградить и обозначить</b><span>«Работать здесь»; соседние автоматы — под напряжением.</span></div></li>
           </ol>
           <p class="note">С группой I шаги делает электрик. «Обесточено» на словах ≠ обесточено: проверка — при тебе.</p>
-        </div>
+        </details>
         <div class="cards">
-          <div class="panel">
-            <h4>Средства защиты</h4>
+          <details class="panel fold">
+            <summary><h4>Средства защиты</h4></summary>
             <p class="note" style="margin:0"><b>Основные</b> — можно касаться частей под напряжением: диэлектрические перчатки,
               инструмент 1000 В, указатель напряжения. <b>Дополнительные</b> — только вместе с основными: галоши, коврик.
               Перчатки — со штампом испытания и без проколов (скрутить — воздух не выходит). Строительные и без штампа — нельзя.</p>
-          </div>
-          <div class="panel">
-            <h4>Плакаты по цвету</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Плакаты по цвету</h4></summary>
             <p class="note" style="margin:0"><b>Красный</b> — запрещает: «Не включать! Работают люди». <b>Жёлтый треугольник</b> —
               предупреждает: «Осторожно! Напряжение». <b>Зелёный</b> — «Работать здесь». <b>Синий</b> — «Заземлено».
               Не ты вешал — не ты снимаешь: плакат абсолютен, даже если камеры третий день не работают.</p>
-          </div>
-          <div class="panel">
-            <h4>Отвёртка, контролька, указатель</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Отвёртка, контролька, указатель</h4></summary>
             <p class="note" style="margin:0">Индикаторная отвёртка показывает, что фаза <b>есть</b>, но молчание ≠ «нет»:
               батарейка, контакт, свет, обрыв нуля. Контролька для проверки запрещена. Проверять — двухполюсным
               указателем, на живой розетке до и после.</p>
-          </div>
-          <div class="panel">
-            <h4>Заказчик: «подключи в щит, чего электрика ждать»</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Заказчик: «подключи в щит, чего электрика ждать»</h4></summary>
             <p class="note" style="margin:0"><b>Отказ + причина для него + план.</b> «Без допуска не могу: при проверке
               или после пожара проблемы будут у вас, страховая может отказать. Свободный автомат ещё надо проверить.
               Я доделываю сторону 12 В, электрик подключит РИП — когда ему удобно?»</p>
-          </div>
-          <div class="panel">
-            <h4>Дома и у знакомых</h4>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Дома и у знакомых</h4></summary>
             <p class="note" style="margin:0">ПОТЭЭ — для работы по найму, в своей квартире группа не нужна. Но физика та же:
               отключил → проверил указателем. Этажный щит — управляющей компании, туда нельзя. Чужая квартира за деньги —
               ответственность на тебе: 230 В пока не брать.</p>
-          </div>
+          </details>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== Словарь ===== -->
+      <p class="grp">Справка</p>
       <section class="sec" id="slovar">
-        <div>
-          <div class="eyebrow">Закрой правую колонку и объясни своими словами</div>
-          <h2>Словарь</h2>
-        </div>
+        <details class="acc" data-acc="slovar">
+          <summary><span class="acc-t"><span class="eyebrow">Закрой правую колонку и объясни своими словами</span>
+          <h2>Словарь</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <div class="panel tbl">
           <table class="pick">
             <tbody>
@@ -1155,14 +1213,16 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             </tbody>
           </table>
         </div>
+          </div>
+        </details>
       </section>
 
       <!-- ===== План обучения ===== -->
       <section class="sec" id="plan">
-        <div>
-          <div class="eyebrow">Прогресс и сроки · учёба только по будням</div>
-          <h2>План обучения</h2>
-        </div>
+        <details class="acc" data-acc="plan">
+          <summary><span class="acc-t"><span class="eyebrow">Прогресс и сроки · учёба только по будням</span>
+          <h2>План обучения</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
         <p class="lead">Монтажник → наладчик → диспетчеризация, АСУ, умный дом. Сроки считаются от сегодняшнего дня:
           урок — примерно 1,5 занятия вместе с повторениями, уроки по системам и автоматике — 2. Новогодние каникулы
           (31.12–08.01) и праздники пропускаем. Нажми на блок — откроются уроки.</p>
@@ -1180,11 +1240,11 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           <div id="plBlocks"></div>
         </div>
         <div class="cards">
-          <div class="panel"><h4>Вехи</h4><ul class="pl-ms" id="plMs"></ul></div>
-          <div class="panel"><h4>Стенд и карьера</h4><div id="plSide"></div></div>
+          <details class="panel fold"><summary><h4>Вехи</h4></summary><ul class="pl-ms" id="plMs"></ul></details>
+          <details class="panel fold"><summary><h4>Стенд и карьера</h4></summary><div id="plSide"></div></details>
         </div>
-        <div class="panel">
-          <h4>Куда растём: зарплаты (Санкт-Петербург, на руки, в месяц)</h4>
+        <details class="panel fold">
+          <summary><h4>Куда растём: зарплаты (Санкт-Петербург, на руки, в месяц)</h4></summary>
           <div class="tbl">
             <table class="pick">
               <thead><tr><th>Должность</th><th>Что делает</th><th>СПб</th><th>Москва</th><th>Откуда цифра (СПб)</th></tr></thead>
@@ -1204,7 +1264,9 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           <p class="note">Это ориентир по объявлениям, а не средняя зарплата и не обещание. Петербург обычно на 10–20 % ниже Москвы. Электрика до 1000 В
             (группа III) плюс слаботочка — частая связка в вакансиях: «электромонтажник-слаботочник» берут охотнее.
             Срез рынка по живым вакансиям — пункт К7.</p>
-        </div>
+        </details>
+          </div>
+        </details>
       </section>
 
     </div>
@@ -1952,7 +2014,7 @@ mmRender();
 const PL = [
   { k:"Т1", n:"Электричество с нуля", w:1.5, l:[
     ["Т1.1","Ток, напряжение, сопротивление, закон Ома",1], ["Т1.2","Постоянный и переменный ток, слаботочка",1],
-    ["Т1.3","Цепь: последовательно и параллельно, шлейф",1], ["Т1.4","Мультиметр",0.9],
+    ["Т1.3","Цепь: последовательно и параллельно, шлейф",1], ["Т1.4","Мультиметр",1],
     ["Т1.5","Электробезопасность, группы допуска",0.9], ["Т1.6","Электроснабжение систем и заземление",0],
     ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0], ["Т1.8","Схемы: условные обозначения",0] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
@@ -2060,6 +2122,23 @@ if ("IntersectionObserver" in window){
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin:"-30% 0px -60% 0px" });
   document.querySelectorAll("section.sec").forEach(s => io.observe(s));
 }
+// Сворачиваемые разделы: открытые помним в браузере — только для удобства, без хранилища всё работает
+const ACC_KEY = "shp-open";
+const accs = [...document.querySelectorAll("details.acc")];
+try {
+  const saved = JSON.parse(localStorage.getItem(ACC_KEY) || "null");
+  if (Array.isArray(saved)) accs.forEach(d => { d.open = saved.includes(d.dataset.acc); });
+} catch (e) { /* хранилище недоступно — оставляем как в разметке */ }
+const accSave = () => { try { localStorage.setItem(ACC_KEY, JSON.stringify(accs.filter(d => d.open).map(d => d.dataset.acc))); } catch (e) {} };
+accs.forEach(d => d.addEventListener("toggle", accSave));
+// переход по ссылке на раздел — раскрыть его
+const openSec = id => { const d = id && document.querySelector(`details.acc[data-acc="${CSS.escape(id)}"]`); if (d) d.open = true; };
+links.forEach(a => a.addEventListener("click", () => openSec(a.getAttribute("href").slice(1))));
+window.addEventListener("hashchange", () => openSec(location.hash.slice(1)));
+openSec(location.hash.slice(1));
+const setAll = open => document.querySelectorAll("details.acc, details.fold").forEach(d => { d.open = open; });
+$("accAll").addEventListener("click", () => setAll(true));
+$("accNone").addEventListener("click", () => setAll(false));
 render();
 </script>
 </body>
