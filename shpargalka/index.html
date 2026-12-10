@@ -138,6 +138,15 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .term{fill:var(--panel);stroke-width:2} .term.p{stroke:var(--plus)} .term.n{stroke:var(--minus)}
 .flow{fill:none;stroke:var(--bg);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 15;animation:dash var(--dur,1s) linear infinite}
 @keyframes dash{to{stroke-dashoffset:-32}}
+/* Т1.6 тренажёр щитка: провода L/N/PE, ток, авария, утечка */
+.shw line,.shw polyline{fill:none;stroke-width:3;stroke-linecap:round}
+.shw.L line,.shw.L polyline{stroke:#b06a2c} .shw.N line,.shw.N polyline{stroke:#2f6fdd} .shw.PE line,.shw.PE polyline{stroke:#3c9a3c;stroke-dasharray:10 5}
+.shw.cur line,.shw.cur polyline{stroke-width:6;stroke-dasharray:12 8;animation:dash .8s linear infinite}
+.shw.hot line,.shw.hot polyline{stroke:var(--bad);stroke-width:8;stroke-dasharray:14 6;animation:dash .35s linear infinite}
+.shw.leak line,.shw.leak polyline{stroke:var(--warn);stroke-width:6;stroke-dasharray:6 6;animation:dash .8s linear infinite}
+.shdev{fill:var(--bg);stroke:currentColor;stroke-width:1.5} .shdev.off{fill:var(--line)} .shdev.trip{fill:var(--bad)}
+.shbody{fill:none;stroke:var(--warn);stroke-width:4;stroke-dasharray:4 5;animation:dash .5s linear infinite}
+.shbody.zero{stroke:var(--muted);animation:none}
 .ir{fill:var(--line)} .night .ir{fill:var(--ir)}
 .ir-glow{fill:var(--ir);opacity:0} .night .ir-glow{opacity:.18}
 .st-ok{fill:var(--ok)} .st-warn{fill:var(--warn)} .st-bad{fill:var(--bad)}
@@ -316,13 +325,14 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#nelzya"><span class="code">Т1.4</span>Чего нельзя</a></li>
         <li><a href="#dopusk"><span class="code">Т1.5</span>Группы и допуск</a></li>
         <li><a href="#pitanie"><span class="code">Т1.6</span>Питание АПС и резерв</a></li>
+        <li><a href="#shitok"><span class="code">Т1.6</span>Щиток: земля, ноль, УЗО</a></li>
         <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
         <li><a href="#plan"><span class="code">◷</span>План и сроки</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
-      <div class="soon"><span class="code">Т1.6</span>Заземление и экран</div>
+      <div class="soon"><span class="code">Т1.6</span>Экран: проверки</div>
       <div class="soon"><span class="code">Т1.7</span>Частота: 50 и 100 Гц</div>
       <div class="soon"><span class="code">Т2.1</span>Резерв аккумулятора</div>
     </div>
@@ -1175,7 +1185,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
-      <p class="grp">Т1.6 · питание систем</p>
+      <p class="grp">Т1.6 · питание и заземление</p>
       <!-- ===== Т1.6: питание АПС и резерв (разделы 1–3; земля и экран — после разделов 4–6) ===== -->
       <section class="sec" id="pitanie">
         <details class="acc" data-acc="pitanie">
@@ -1251,6 +1261,109 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <li><span class="n">4</span><div><b>Ёмкость без часа тревоги, мА без перевода</b><span>300 мА + 0,5 А ≠ 300,5. Округлять только вверх.</span></div></li>
           </ol>
         </details>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===== Т1.6: щиток — земля, ноль, УЗО (раздел 4 + вопросы 10.12) ===== -->
+      <section class="sec" id="shitok">
+        <details class="acc" data-acc="shitok">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.6 · заземление · тренажёр</span>
+          <h2>Щиток: земля, ноль, УЗО — кто от чего спасает</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Ток всегда возвращается к трансформатору.</b> Автомат смотрит «сколько» — ловит КЗ (сотни ампер).
+          УЗО смотрит «всё ли вернулось» — ловит утечку через человека (30 мА). PE даёт аварии лёгкий путь мимо тела и
+          превращает пробой в КЗ, чтобы автомат проснулся. Выбери сценарий и пощёлкай рычажками.</p>
+        <div class="panel">
+          <div class="tbl"><svg id="grSvg" class="sch" viewBox="0 0 760 372" role="img" aria-label="Щиток: ввод с проводами L, N и PE, УЗО на фазе и нуле, автомат А1 на линию чайника, автомат А2 на линию РИП с металлическим корпусом, шина PE к корпусу РИП. Подсвечивается путь тока в выбранном сценарии.">
+            <rect class="shdev" x="10" y="30" width="80" height="295" rx="6"/>
+            <text class="t b" x="50" y="22" text-anchor="middle">Ввод</text>
+            <text class="t mu" x="50" y="190" text-anchor="middle">к трансфор-</text><text class="t mu" x="50" y="204" text-anchor="middle">матору</text>
+            <text class="t m" x="78" y="56" text-anchor="end">L</text><text class="t m" x="78" y="96" text-anchor="end">N</text><text class="t m" x="80" y="306" text-anchor="end">PE</text>
+            <g id="sw-L0" class="shw L"><line x1="90" y1="60" x2="150" y2="60"/></g>
+            <g id="sw-N0" class="shw N"><line x1="90" y1="100" x2="150" y2="100"/></g>
+            <rect id="sd-uzo" class="shdev" x="150" y="38" width="56" height="84" rx="6"/>
+            <text class="t b" x="178" y="76" text-anchor="middle">УЗО</text><text class="t m mu" x="178" y="92" text-anchor="middle" id="st-uzo">вкл</text>
+            <g id="sw-Lb" class="shw L"><polyline points="206,60 272,60"/><polyline points="246,60 246,200 272,200"/></g>
+            <g id="sw-Nb" class="shw N"><polyline points="206,100 232,100 232,242"/></g>
+            <text class="t mu" x="226" y="178" text-anchor="end">шина N</text>
+            <rect id="sd-a1" class="shdev" x="272" y="44" width="56" height="32" rx="5"/>
+            <text class="t b" x="300" y="64" text-anchor="middle" id="st-a1">А1</text>
+            <rect id="sd-a2" class="shdev" x="272" y="184" width="56" height="32" rx="5"/>
+            <text class="t b" x="300" y="204" text-anchor="middle" id="st-a2">А2</text>
+            <g id="sw-L1" class="shw L"><line x1="328" y1="60" x2="600" y2="60"/></g>
+            <g id="sw-N1" class="shw N"><line x1="600" y1="112" x2="232" y2="112"/></g>
+            <rect id="sd-k" class="shdev" x="600" y="38" width="110" height="92" rx="8"/>
+            <text class="t b" x="655" y="76" text-anchor="middle">Чайник</text><text class="t m mu" x="655" y="94" text-anchor="middle">2 кВт · 26 Ом</text>
+            <text class="t m" x="655" y="114" text-anchor="middle" id="st-k"></text>
+            <text class="t mu" x="560" y="50" text-anchor="middle">розетка</text>
+            <g id="sw-L2" class="shw L"><line x1="328" y1="200" x2="600" y2="200"/></g>
+            <g id="sw-N2" class="shw N"><line x1="600" y1="242" x2="232" y2="242"/></g>
+            <rect id="sd-r" class="shdev" x="600" y="178" width="110" height="92" rx="4" style="stroke-width:4"/>
+            <text class="t b" x="655" y="216" text-anchor="middle">РИП</text><text class="t m mu" x="655" y="234" text-anchor="middle">металл. корпус</text>
+            <text class="t m" x="655" y="254" text-anchor="middle" id="st-r"></text>
+            <g id="sw-PE" class="shw PE"><polyline points="90,310 655,310 655,270"/></g>
+            <g id="sw-PEk" class="shw PE"><polyline points="480,310 480,118"/></g>
+            <text class="t mu" x="486" y="300">шина PE</text>
+            <g id="grMarks"></g>
+            <line x1="380" y1="352" x2="752" y2="352" stroke="currentColor" stroke-width="1" opacity=".4"/>
+            <text class="t mu" x="745" y="366" text-anchor="end">пол / земля</text>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div><label for="grSc">Сценарий</label><select class="zk-sel" id="grSc"></select></div>
+              <div><span class="lbl">УЗО (на фазе и нуле, общее на обе линии)</span><div class="seg" id="grUzo">
+                <button type="button" data-v="on" aria-pressed="true">Вкл</button><button type="button" data-v="off" aria-pressed="false">Выкл (рычаг)</button><button type="button" data-v="none" aria-pressed="false">Нет УЗО</button></div></div>
+              <div><span class="lbl">Автомат А1 — розетка, однополюсный (рвёт только фазу)</span><div class="seg" id="grA1">
+                <button type="button" data-v="1" aria-pressed="true">Вкл</button><button type="button" data-v="0" aria-pressed="false">Выкл</button></div></div>
+              <div><span class="lbl">Автомат А2 — РИП</span><div class="seg" id="grA2">
+                <button type="button" data-v="1" aria-pressed="true">Вкл</button><button type="button" data-v="0" aria-pressed="false">Выкл</button></div></div>
+              <div><span class="lbl">Чайник</span><div class="seg" id="grK">
+                <button type="button" data-v="1" aria-pressed="true">Включён</button><button type="button" data-v="0" aria-pressed="false">Выключен</button></div></div>
+              <div><span class="lbl">PE к корпусу РИП</span><div class="seg" id="grPE">
+                <button type="button" data-v="1" aria-pressed="true">Подключён</button><button type="button" data-v="0" aria-pressed="false">Нет (старый дом, TN-C)</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b id="grIb"></b><span>через человека</span></div>
+                <div><b id="grTrip"></b><span>что отключило</span></div>
+                <div><b><span class="pill" id="grPill"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="grTxt"></div>
+              <div class="calc" id="grCalc" style="margin-top:10px;white-space:normal;line-height:1.6"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Кто что видит: автомат, УЗО, PE</h4></summary>
+            <p class="note" style="margin:0"><b>Автомат</b> — «сколько»: отключает КЗ и перегруз. 230 мА через тело для
+              автомата 16 А — ноль (в 70 раз меньше номинала). <b>УЗО</b> — «всё ли вернулось» (турникеты на входе и
+              выходе): ушло по фазе больше, чем вернулось по нулю, на 30 мА → отключает за ~0,03 с. Не видит КЗ и человека
+              между фазой и нулём. <b>PE</b> — путь аварии мимо тела (Т1.3: параллельно, ток идёт больше по лёгкому) +
+              пробой становится КЗ → автомат отключает (по ПУЭ для 230 В — не дольше 0,4 с).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Ноль — тоже опасный провод</h4></summary>
+            <p class="note" style="margin:0">По нулю идёт тот же ток, что по фазе (одна цепь, Т1.3). Целый ноль — несколько
+              вольт (ΔU = I × R провода). <b>Оборван</b> — после включённого прибора на нём 230 В: тока нет — падения нет.
+              <b>Разорвал руками</b> — ты стал проводом: 220 мА, и УЗО не видит. Однополюсный автомат ноль не рвёт:
+              отключать УЗО/двухполюсный и проверять указателем фазу И ноль.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Куда идёт PE</h4></summary>
+            <p class="note" style="margin:0">Корпус → жёлто-зелёная жила → <b>шина PE щитка</b> (не автомат!) → ВРУ, главная
+              шина → контур в грунте и PEN к трансформатору. Ток аварии идёт по меди к нейтрали трансформатора, а не «в
+              грунт». Цвета: PE — жёлто-зелёный, N — синий, фаза — коричневый/чёрный/серый. Минус 12 В — НЕ земля.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Экран шлейфа — другая задача</h4></summary>
+            <p class="note" style="margin:0">PE спасает человека, экран — сигнал от наводки 50 Гц (ложные тревоги, полосы).
+              Заземлять с <b>одной</b> стороны: две «земли» в здании разные (по земляным проводам течёт ток → ΔU), экран их
+              соединит — по нему потечёт ток вплотную к жилам (0,5 В ÷ 2 Ом = 250 мА при норме шлейфа 5 мА). Экран
+              непрерывен по линии, ничего не касается. <b>Разнос с силовыми — первым</b>: убирает источник, экран лишь ослабляет.</p>
+          </details>
+        </div>
           </div>
         </details>
       </section>
@@ -1748,6 +1861,147 @@ function ripRender(){
 $("ripV").addEventListener("input", e => { RIP.v = Number(e.target.value); ripRender(); });
 ripRender();
 
+// Т1.6: щиток — земля, ноль, УЗО. Модель упрощённая: тело 1000 Ом, петля «фаза + PE» 0,6 Ом, чайник 26 Ом
+const SH6 = { sc:"faultTouch", uzo:"on", a1:1, a2:1, k:1, pe:1 };
+const SH6SC = {
+  norm:"Норма: всё работает", fault:"Пробой фазы на корпус РИП, никто не трогает", faultTouch:"Пробой на корпус РИП + человек трогает корпус",
+  phase:"Коснулся фазы в розетке (стоит на полу)", nTouch:"Коснулся нуля в розетке (целого)", nBreak:"Ноль оборван, коснулся нуля после чайника",
+  hands:"Разорвал ноль руками — держит два конца", nPE:"Ноль коснулся земли в коробке (случай «а» из розетки)", kz:"КЗ фаза–ноль в розетке (случай «б»)"
+};
+function sh6Calc(){
+  const S6 = SH6, live = S6.uzo !== "off", uzo = S6.uzo === "on", l1 = live && S6.a1, l2 = live && S6.a2, kon = l1 && S6.k;
+  const U = 230, RB = 1000, RK = 26.45, IK = 8.7, IR = 0.2;
+  const r = { cur:new Set(), hot:new Set(), leak:new Set(), body:null, ib:0, trip:[], st:"ok", pill:"безопасно", txt:"", calc:[], marks:"" };
+  if (kon) ["L0","N0","Lb","Nb","L1","N1"].forEach(x => r.cur.add(x));
+  if (l2) ["L0","N0","Lb","Nb","L2","N2"].forEach(x => r.cur.add(x));
+  const shock = (ib, path) => { r.ib = ib; r.body = path; };
+  const uzoSaves = () => { r.trip.push("uzo"); r.st = "warn"; r.pill = "удар, УЗО спасло"; };
+  const dead = () => { r.st = "bad"; r.pill = "смертельно"; };
+  const off = what => { r.txt = what; r.st = "ok"; r.pill = "безопасно"; };
+  switch (S6.sc){
+    case "norm":
+      r.txt = "Чайник: по фазе и по нулю линии 1 — один и тот же ток (одна цепь). РИП — свой ток по линии 2. Ноль ОБЩИЙ: по шине N и через УЗО идёт сумма. PE в норме без тока.";
+      r.calc = [`Чайник: I = P ÷ U = 2000 ÷ 230 ≈ ${kon ? "8,7" : "0"} А`, `РИП: ≈ ${l2 ? "0,2" : "0"} А`, `По общему нулю: ${f((kon ? IK : 0) + (l2 ? IR : 0), 1)} А`];
+      if (!live) r.txt = "УЗО выключено рычагом — оно рвёт и фазу, и ноль: обе линии обесточены.";
+      break;
+    case "fault": case "faultTouch": {
+      const touch = S6.sc === "faultTouch";
+      r.marks = `<text class="t b" x="655" y="172" text-anchor="middle" fill="var(--bad)">⚡ пробой на корпус</text>`;
+      if (!l2){ off(S6.uzo === "off" ? "УЗО выключено — фазы нет нигде, пробою неоткуда взяться." : "Автомат А2 выключен — фазы на РИП нет, корпус без напряжения."); break; }
+      if (S6.pe){
+        const I = U / 0.6, Ut = I * 0.3;
+        ["L0","Lb","L2","PE"].forEach(x => { r.hot.add(x); r.cur.delete(x); });
+        r.trip.push("a2"); if (uzo) r.trip.push("uzo");
+        r.calc = ["Петля аварии: фаза 0,3 Ом + PE 0,3 Ом = 0,6 Ом", `Ток аварии: I = 230 ÷ 0,6 ≈ ${f(I, 0)} А — это КЗ, автомат 16 А видит сразу`,
+          `Корпус до отключения: U = I × R(PE) = ${f(I, 0)} × 0,3 ≈ ${f(Ut, 0)} В (ΔU на проводе PE)`];
+        if (touch){ shock(Ut / RB, "rip"); r.st = "warn"; r.pill = "удар на доли секунды";
+          r.calc.push(`Через тело: ${f(Ut, 0)} ÷ 1000 ≈ ${f(Ut, 0)} мА, но не дольше 0,4 с — автомат${uzo ? " и УЗО" : ""} отключат`);
+          r.txt = `PE увёл ток аварии к трансформатору мимо тебя (Т1.3: параллельно, ток идёт больше по лёгкому). Пробой стал КЗ → автомат А2 отключил.${uzo ? " УЗО тоже: ток вернулся по PE, мимо него." : ""} Земля не делает корпус безопасным мгновенно — она делает аварию КОРОТКОЙ.`;
+        } else { r.st = "ok"; r.pill = "авария отключена";
+          r.txt = `Никто не трогал — а авария уже отключена: PE превратил пробой в КЗ, автомат А2 проснулся. Корпус обесточен, электрик ищет причину.${uzo ? " УЗО тоже сработало — ток ушёл по PE, мимо него." : ""}`; }
+      } else {
+        r.marks += `<text class="t b" x="560" y="296" fill="var(--bad)">PE нет ✂</text>`;
+        if (!touch){ r.st = "bad"; r.pill = "скрытая опасность";
+          r.txt = "PE нет: тока аварии нет — пути к трансформатору нет. Автомат молчит, УЗО молчит (утечки пока нет). Корпус стоит под 230 В неделю, месяц — и ждёт, кто дотронется.";
+          r.calc = ["Ток аварии: 0 — пути нет", "Корпус РИП: 230 В относительно пола"];
+        } else {
+          shock(U / RB, "rip");
+          r.calc = ["Корпус под 230 В, тело 1000 Ом: I = 230 ÷ 1000 = 230 мА (> 100 мА — смертельно, Т1.2)", "Автомат 16 А: 0,23 А в 70 раз меньше номинала — не видит"];
+          if (uzo){ uzoSaves(); r.txt = "Тока через PE нет, автомат не видит 230 мА. Спасло УЗО: по фазе ушло на 230 мА больше, чем вернулось по нулю (ток ушёл через тебя в пол) → отключило за ~0,03 с."; }
+          else { dead(); r.txt = "PE нет, УЗО нет. Автомат 230 мА не видит — ток идёт через тело, пока не отпустишь (а при 10–15 мА уже не отпустишь, Т1.2). Ровно для этого и PE, и УЗО."; }
+        }
+      }
+      break; }
+    case "phase":
+      r.marks = `<circle cx="560" cy="60" r="7" fill="var(--warn)"/>`;
+      if (!l1){ off(`Фаза линии 1 отключена (${S6.uzo === "off" ? "УЗО" : "А1"}) — касаться безопасно. Но проверь указателем: автомат мог быть не тот (Т1.5, шаг 3).`); break; }
+      shock(U / RB, "phase");
+      r.calc = ["I = 230 ÷ 1000 = 230 мА через тело в пол", "Автомат: 0,23 А ≪ 16 А — не видит. PE тут ни при чём: корпуса в пробое нет"];
+      if (uzo){ uzoSaves(); r.txt = "Ток ушёл через тебя в пол и вернулся к трансформатору мимо нуля → УЗО увидело разницу 230 мА и отключило. Земля и автомат тут не помогают — только УЗО и пять шагов Т1.5."; }
+      else { dead(); r.txt = "Без УЗО защиты нет: автомат 230 мА не видит, PE не участвует. Единственная защита — отключить и проверить указателем ДО работы."; }
+      break;
+    case "nTouch": {
+      r.marks = `<circle cx="560" cy="112" r="7" fill="var(--warn)"/>`;
+      const i1 = kon ? IK : 0, iAll = i1 + (l2 ? IR : 0), Un = i1 * 0.14 + iAll * 0.1;
+      shock(Un / RB, "n"); r.st = "ok"; r.pill = Un > 0.05 ? "чуть-чуть, не опасно" : "безопасно";
+      r.calc = ["Ноль от розетки до щитка: 20 м, 2,5 мм² → R = 0,0175 × 20 ÷ 2,5 = 0,14 Ом", `ΔU = ${f(i1, 1)} А × 0,14 + общий ноль ${f(iAll, 1)} А × 0,1 ≈ ${f(Un, 1)} В`, `Через тело: ≈ ${f(Un, 1)} мА`];
+      r.txt = `Целый ноль соединён с землёй на трансформаторе — на нём только ΔU = I × R самого провода. ${kon ? "Чайник работает → по нулю 8,7 А → пара вольт." : "Чайник выключен → по линии 1 тока нет."}${!kon && l2 ? " Но ноль ОБЩИЙ: ток РИП тоже идёт по шине N." : ""} Опасно при обрыве — следующий сценарий.`;
+      break; }
+    case "nBreak":
+      r.marks = `<text class="t b" x="410" y="106" fill="var(--bad)">✂</text><circle cx="560" cy="112" r="7" fill="var(--warn)"/>`;
+      if (!l1){ off("Фаза линии 1 отключена — через чайник напряжение не придёт."); break; }
+      if (!S6.k){ off("Выключатель чайника разорвал цепь — фаза до нуля не доходит. Включат чайник — ноль после обрыва станет фазой."); break; }
+      ["L1","N1"].forEach(x => r.cur.delete(x)); r.leak.add("L1");
+      shock(U / (RB + RK), "n");
+      r.calc = ["Ноль оборван → тока в цепи нет → на чайнике ΔU = I × R = 0", "Значит, на «нуле» после чайника — те же 230 В, что на фазе", "Коснулся: I = 230 ÷ (26 + 1000) ≈ 224 мА"];
+      if (uzo){ uzoSaves(); r.txt = "Оборванный ноль после включённого прибора — под фазой (нет тока — нет падения). Ток пошёл через тебя в пол — УЗО увидело и отключило."; }
+      else { dead(); r.txt = "Оборванный ноль после включённого прибора — под фазой: тока нет, падения нет, на обоих концах чайника 230 В. Без УЗО — смертельно. Поэтому ноль проверяют указателем так же, как фазу."; }
+      break;
+    case "hands":
+      r.marks = `<text class="t b" x="410" y="106" fill="var(--bad)">✂</text>`;
+      if (!l1){ off("Фаза линии 1 отключена — тока нет. Однополюсный А1 ноль не рвёт: если по общему нулю идёт ток других линий — проверь указателем."); break; }
+      if (!S6.k){ off("Чайник выключен — цепь разорвана его выключателем, тока нет. Включит кто-нибудь — ток пойдёт через тебя."); break; }
+      ["L1","N1"].forEach(x => { r.cur.delete(x); r.leak.add(x); });
+      shock(U / (RB + RK), "hands"); dead();
+      r.calc = ["Ты встал вместо куска провода — последовательно с чайником (Т1.3)", "I = 230 ÷ (26 + 1000) ≈ 224 мА", "УЗО: ушло по фазе 224 мА, вернулось по нулю 224 мА — разницы нет, НЕ видит"];
+      r.txt = `Ты для сети — просто часть чайника. Автомат не видит (0,22 А), УЗО не видит (всё вернулось). ${uzo ? "Даже с УЗО — смертельно. " : ""}Спасает только одно: отключить (УЗО или двухполюсный — рвут и ноль) и проверить указателем.`;
+      break;
+    case "nPE": {
+      r.marks = `<circle cx="480" cy="112" r="7" fill="var(--warn)"/><text class="t mu" x="488" y="132">коробка: N коснулся PE</text>`;
+      const iAll = (kon ? IK : 0) + (l2 ? IR : 0), leak = iAll * 0.3;
+      if (!live){ off("УЗО выключено — тока нет ни в одной линии."); break; }
+      if (iAll === 0){ off("Ни одна линия не работает — по нулю ничего не идёт, утечки нет. Включи РИП или чайник."); break; }
+      r.leak.add("PEk"); r.leak.add("PE");
+      r.calc = [`Ток по общему нулю: ${f(iAll, 1)} А${!S6.a1 ? " (А1 выключен, но РИП работает — ноль общий!)" : ""}`, `Часть уходит в PE мимо УЗО: ≈ 30 % → ${f(leak * 1000, 0)} мА`, `УЗО: вернулось меньше, чем ушло, на ${f(leak * 1000, 0)} мА ${leak >= 0.03 ? "≥" : "<"} 30 мА`];
+      if (uzo && leak >= 0.03){ r.trip.push("uzo"); r.st = "warn"; r.pill = "выбило УЗО";
+        r.txt = `Твой случай. ${!S6.a1 ? "Автомат розетки выключен, а ноль" : "Ноль"} общий — по нему идёт ток ${!S6.a1 ? "РИП" : "работающих приборов"}. Коснулся земли — часть тока вернулась по PE мимо УЗО → «ушло больше, чем вернулось» → выбило. Вывод: однополюсный автомат ноль не обесточивает.`; }
+      else if (!uzo){ r.st = "bad"; r.pill = "скрытая неисправность";
+        r.txt = "Без УЗО никто не заметит: ток частично бежит по PE, корпуса и трубы под небольшим напряжением, помехи. Ищут такие ошибки только УЗО и замером."; }
+      else { r.st = "warn"; r.pill = "пока не выбило"; r.txt = "Утечка меньше 30 мА — УЗО пока держит. Включи чайник — ток вырастет, и выбьет."; }
+      break; }
+    case "kz":
+      r.marks = `<line x1="560" y1="60" x2="560" y2="112" stroke="var(--bad)" stroke-width="6"/><text class="t b" x="566" y="92" fill="var(--bad)">КЗ</text>`;
+      if (!l1){ off("Фаза линии 1 отключена — КЗ нет, ничего не выбьет. Выбило УЗО? Значит, ноль коснулся земли — сценарий «Ноль коснулся земли»."); break; }
+      ["L0","Lb","L1","N1","Nb","N0"].forEach(x => { r.hot.add(x); r.cur.delete(x); });
+      r.trip.push("a1"); r.st = "ok"; r.pill = "авария отключена";
+      r.calc = ["Петля: фаза + ноль ≈ 0,6 Ом", `I = 230 ÷ 0,6 ≈ ${f(U / 0.6, 0)} А → автомат А1 отключает за сотые доли секунды`];
+      r.txt = "КЗ фазы на ноль — работа автомата. УЗО по идее не видит (сколько ушло, столько вернулось), но при КЗ иногда выбивает и его: огромный ток сбивает датчик или искра задевает землю.";
+      break;
+  }
+  return r;
+}
+function sh6Render(){
+  const r = sh6Calc(), S6 = SH6;
+  ["L0","N0","Lb","Nb","L1","N1","L2","N2","PE","PEk"].forEach(id => {
+    const g = $("sw-" + id); g.classList.remove("cur","hot","leak");
+    if (r.hot.has(id)) g.classList.add("hot"); else if (r.leak.has(id)) g.classList.add("leak"); else if (r.cur.has(id)) g.classList.add("cur");
+  });
+  $("sw-PE").style.display = S6.pe ? "" : "none";
+  $("sw-PEk").style.display = S6.sc === "nPE" ? "" : "none";
+  const dev = (id, on, tr) => { const e = $("sd-" + id); e.classList.toggle("off", !on); e.classList.toggle("trip", tr); };
+  dev("uzo", S6.uzo !== "off", r.trip.includes("uzo")); $("sd-uzo").style.display = S6.uzo === "none" ? "none" : "";
+  $("st-uzo").textContent = S6.uzo === "none" ? "" : r.trip.includes("uzo") ? "откл ⚡" : S6.uzo === "on" ? "вкл" : "выкл";
+  dev("a1", S6.a1, r.trip.includes("a1")); dev("a2", S6.a2, r.trip.includes("a2"));
+  $("st-a1").textContent = r.trip.includes("a1") ? "А1 ⚡" : S6.a1 ? "А1" : "А1 выкл";
+  $("st-a2").textContent = r.trip.includes("a2") ? "А2 ⚡" : S6.a2 ? "А2" : "А2 выкл";
+  $("st-k").textContent = S6.k ? "включён" : "выключен";
+  $("st-r").textContent = S6.pe ? "PE ⏚ подключён" : "PE нет";
+  const B = { rip:"M712,232 L738,232 L738,350", phase:"M560,60 L560,24 L742,24 L742,350", n:"M560,112 L560,150 L742,150 L742,350", hands:"M400,112 L400,146 L440,146 L440,112" }[r.body];
+  const who = { rip:[744,226], phase:[744,20], n:[746,146], hands:[420,178] }[r.body];
+  $("grMarks").innerHTML = r.marks + (B ? `<path class="shbody${r.ib < 0.005 ? " zero" : ""}" d="${B}"/><text x="${who[0]}" y="${who[1]}" font-size="30" text-anchor="middle">🧍</text>` : "");
+  $("grIb").textContent = r.body ? (r.ib >= 0.001 ? f(r.ib * 1000, 0) + " мА" : "≈ 0") : "—";
+  $("grTrip").textContent = r.trip.length ? r.trip.map(t => ({ uzo:"УЗО", a1:"автомат А1", a2:"автомат А2" })[t]).join(" + ") : "ничего";
+  $("grPill").className = "pill " + r.st; $("grPill").textContent = r.pill;
+  $("grTxt").className = "mm-msg " + r.st; $("grTxt").textContent = r.txt;
+  $("grCalc").innerHTML = r.calc.map(c => `<div>${c}</div>`).join("");
+}
+$("grSc").innerHTML = Object.entries(SH6SC).map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
+$("grSc").value = SH6.sc;
+$("grSc").addEventListener("change", e => { SH6.sc = e.target.value; sh6Render(); });
+[["grUzo","uzo",v => v],["grA1","a1",Number],["grA2","a2",Number],["grK","k",Number],["grPE","pe",Number]].forEach(([id, k, cv]) =>
+  document.querySelectorAll("#" + id + " button").forEach(b => b.addEventListener("click", () => { SH6[k] = cv(b.dataset.v); setSeg(id, b.dataset.v); sh6Render(); })));
+sh6Render();
+
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
   cam:{ src:"Блок питания", dst:"Камера",  P:9.6,    pTxt:"9,6 Вт",     R:2, Us:[12,24,48],              box:0.1 },
@@ -2156,7 +2410,7 @@ const PL = [
   { k:"Т1", n:"Электричество с нуля", w:1.5, l:[
     ["Т1.1","Ток, напряжение, сопротивление, закон Ома",1], ["Т1.2","Постоянный и переменный ток, слаботочка",1],
     ["Т1.3","Цепь: последовательно и параллельно, шлейф",1], ["Т1.4","Мультиметр",1],
-    ["Т1.5","Электробезопасность, группы допуска",0.9], ["Т1.6","Электроснабжение систем и заземление",0.4],
+    ["Т1.5","Электробезопасность, группы допуска",0.9], ["Т1.6","Электроснабжение систем и заземление",0.7],
     ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0], ["Т1.8","Схемы: условные обозначения",0] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
     ["Т2.1","Блоки питания, РИП, резерв аккумулятора",0], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
