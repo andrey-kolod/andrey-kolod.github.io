@@ -123,7 +123,7 @@ input[type=range]{width:100%;accent-color:var(--gold-ink)}
 .readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
 .readout div{border-top:2px solid var(--line);padding-top:6px}
 .readout b{display:block;font:500 20px var(--f-mono);font-variant-numeric:tabular-nums}
-.readout span{font-size:12px;color:var(--muted)}
+.readout span{font-size:12px;color:var(--muted)} .readout .pill{color:var(--bg)}
 .pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;color:var(--bg)}
 .pill.ok{background:var(--ok)} .pill.warn{background:var(--warn)} .pill.bad{background:var(--bad)}
 
@@ -326,13 +326,13 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#dopusk"><span class="code">Т1.5</span>Группы и допуск</a></li>
         <li><a href="#pitanie"><span class="code">Т1.6</span>Питание АПС и резерв</a></li>
         <li><a href="#shitok"><span class="code">Т1.6</span>Щиток: земля, ноль, УЗО</a></li>
+        <li><a href="#ekran"><span class="code">Т1.6</span>Экран: вид и проверки</a></li>
         <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
         <li><a href="#plan"><span class="code">◷</span>План и сроки</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
-      <div class="soon"><span class="code">Т1.6</span>Экран: проверки</div>
       <div class="soon"><span class="code">Т1.7</span>Частота: 50 и 100 Гц</div>
       <div class="soon"><span class="code">Т2.1</span>Резерв аккумулятора</div>
     </div>
@@ -1313,7 +1313,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <div class="ctl">
               <div><label for="grSc">Сценарий</label><select class="zk-sel" id="grSc"></select></div>
               <div><span class="lbl">УЗО (на фазе и нуле, общее на обе линии)</span><div class="seg" id="grUzo">
-                <button type="button" data-v="on" aria-pressed="true">Вкл</button><button type="button" data-v="off" aria-pressed="false">Выкл (рычаг)</button><button type="button" data-v="none" aria-pressed="false">Нет УЗО</button></div></div>
+                <button type="button" data-v="on" aria-pressed="true">30 мА</button><button type="button" data-v="300" aria-pressed="false">300 мА</button><button type="button" data-v="off" aria-pressed="false">Выкл (рычаг)</button><button type="button" data-v="none" aria-pressed="false">Нет УЗО</button></div></div>
               <div><span class="lbl">Автомат А1 — розетка, однополюсный (рвёт только фазу)</span><div class="seg" id="grA1">
                 <button type="button" data-v="1" aria-pressed="true">Вкл</button><button type="button" data-v="0" aria-pressed="false">Выкл</button></div></div>
               <div><span class="lbl">Автомат А2 — РИП</span><div class="seg" id="grA2">
@@ -1357,6 +1357,21 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               грунт». Цвета: PE — жёлто-зелёный, N — синий, фаза — коричневый/чёрный/серый. Минус 12 В — НЕ земля.</p>
           </details>
           <details class="panel fold">
+            <summary><h4>Читаем щиток: что написано на приборах</h4></summary>
+            <p class="note" style="margin:0"><b>C16</b> — держит 16 А долго, мгновенно отключает при 5–10 номиналах
+              (80–160 А). <b>4500</b> — КЗ до 4 500 А разорвёт и не сгорит. <b>1P</b> — рвёт только фазу, <b>2P</b> и
+              <b>1P+N</b> — фазу и ноль. <b>IΔn</b> — порог утечки: 10 и 30 мА — для человека, 100–300 мА — от пожара.
+              <b>63 А на УЗО</b> — сколько оно выдержит, а не «отключит»: от перегрузки само УЗО не защищает.
+              <b>Кнопка «Т»</b> имитирует утечку: нажал — должно отключиться. Проверять раз в месяц.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Дифавтоматы на всю квартиру?</h4></summary>
+            <p class="note" style="margin:0">Да, но <b>на каждую линию</b>, а не один на всё: приборы чуть «утекают» и без
+              аварии, в сумме один прибор на 30 мА отключался бы без причины. Схема: ввод — УЗО 100–300 мА (от пожара) и
+              реле напряжения (обрыв нуля в стояке); розетки — 30 мА; ванная — 10 или 30 мА; свет — C10, если кабель
+              1,5 мм². <b>Не спасёт</b>, если взяться за фазу и ноль сразу: сколько ушло, столько вернулось. Работы — электрик.</p>
+          </details>
+          <details class="panel fold">
             <summary><h4>Экран шлейфа — другая задача</h4></summary>
             <p class="note" style="margin:0">PE спасает человека, экран — сигнал от наводки 50 Гц (ложные тревоги, полосы).
               Заземлять с <b>одной</b> стороны: две «земли» в здании разные (по земляным проводам течёт ток → ΔU), экран их
@@ -1364,6 +1379,86 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               непрерывен по линии, ничего не касается. <b>Разнос с силовыми — первым</b>: убирает источник, экран лишь ослабляет.</p>
           </details>
         </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===== Т1.6: экран кабеля — как выглядит, три проверки, «загадай неисправность» (раздел 6) ===== -->
+      <section class="sec" id="ekran">
+        <details class="acc" data-acc="ekran">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.6 · экран кабеля · тренажёр</span>
+          <h2>Экран: как выглядит и как проверить</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Водосточная труба вокруг сигнала.</b> Ловит чужое поле раньше жил и сливает в землю — в одном месте,
+          у ППК. Перед каждым замером спроси: эти две точки должны быть <b>соединены</b> (ждём писк) или
+          <b>разделены</b> (ждём OL)?</p>
+        <div class="panel">
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 236" role="img" aria-label="Кабель от ППК через распаечную коробку к извещателю: жилы плюс и минус, экран вокруг них, снизу металлический лоток. Показаны точки касания щупов и место неисправности.">
+            <rect class="shdev" x="10" y="44" width="92" height="122" rx="6"/><text class="t b" x="56" y="36" text-anchor="middle">ППК</text>
+            <text class="t m" x="20" y="84">+</text><text class="t m" x="20" y="109">−</text><text class="t m" x="20" y="144">⏚</text>
+            <rect class="shdev" x="650" y="44" width="100" height="122" rx="6"/><text class="t b" x="700" y="36" text-anchor="middle">Извещатель</text>
+            <rect x="140" y="58" width="470" height="96" rx="10" fill="none" stroke="var(--bad)" stroke-width="2" opacity=".6"/>
+            <text class="t mu" x="150" y="50">кабель с буквой «Э»</text>
+            <rect class="shdev" x="345" y="50" width="70" height="112" rx="6"/><text class="t mu" x="380" y="42" text-anchor="middle">коробка</text>
+            <line x1="140" y1="80" x2="610" y2="80" stroke="var(--plus)" stroke-width="3"/><line x1="140" y1="105" x2="610" y2="105" stroke="var(--minus)" stroke-width="3"/>
+            <g id="ekWire" stroke="currentColor" stroke-width="5"></g>
+            <text class="t m mu" x="160" y="130">экран + дренажная жила</text>
+            <line x1="10" y1="206" x2="750" y2="206" stroke="var(--muted)" stroke-width="7"/>
+            <text class="t mu" x="20" y="228">металлический лоток = земля здания</text>
+            <g id="ekMarks"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div><label for="ekF">Что с кабелем</label><select class="zk-sel" id="ekF">
+                <option value="ok">Всё исправно</option><option value="cut">Экран не соединён в коробке</option>
+                <option value="core">Экран касается жилы «+»</option><option value="tray">Экран касается лотка на дальнем конце</option>
+                <option value="hid" hidden>🎲 загадано — измеряй</option></select></div>
+              <div><span class="lbl">Проверка: кабель отключён с обоих концов</span><div class="seg" id="ekM">
+                <button type="button" data-v="1" aria-pressed="true">1. Из конца в конец</button><button type="button" data-v="2" aria-pressed="false">2. Экран ↔ «+»</button><button type="button" data-v="3" aria-pressed="false">3. Экран ↔ лоток</button></div></div>
+              <div id="ekWorkBox"><span class="lbl">Кабель подключили, система работает</span><div class="seg" id="ekW">
+                <button type="button" data-v="4" aria-pressed="false">Экран вернули на ⏚ ППК</button><button type="button" data-v="5" aria-pressed="false">Забыли вернуть</button></div></div>
+              <div><button type="button" class="preset" id="ekRnd">🎲 Загадай неисправность</button></div>
+              <div id="ekGuess" hidden><span class="lbl">Измерил? Твой диагноз:</span><div>
+                <button type="button" class="preset" data-v="ok">Исправен</button> <button type="button" class="preset" data-v="cut">Обрыв экрана</button>
+                <button type="button" class="preset" data-v="core">Касается жилы</button> <button type="button" class="preset" data-v="tray">Касается лотка</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b id="ekVal"></b><span id="ekValL">мультиметр</span></div>
+                <div><b id="ekWant"></b><span>должно быть</span></div>
+                <div><b><span class="pill" id="ekPill"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="ekTxt" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что увидишь под оболочкой</h4></summary>
+            <p class="note" style="margin:0">Красная оболочка → <b>фольга</b>, как от шоколадки (экран) → две жилы шлейфа.
+              Вдоль фольги лежит голая медная проволока — <b>дренажная жила</b>: фольгу под винт не зажать, подключают её.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Куда подключить</h4></summary>
+            <p class="note" style="margin:0"><b>У ППК</b> — к клемме экрана/земли (⏚), не к «минусу» питания.
+              <b>В коробке</b> — экраны двух кусков соединить между собой. <b>У последнего извещателя</b> — обрезать и
+              закрыть термоусадкой. Точнее — в паспорте прибора.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>OL — хорошо или плохо</h4></summary>
+            <p class="note" style="margin:0">Закрытая дверь хороша для сейфа и плоха для входа. Экран из конца в конец —
+              «вход»: OL = обрыв. Экран и жила, экран и лоток — «сейф»: OL = всё хорошо.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ol class="mistakes">
+            <li><span class="n">1</span><div><b>Звонят, не отключив кабель</b><span>прибор показывает внутренности ППК, а не кабель.</span></div></li>
+            <li><span class="n">2</span><div><b>«Экран на жиле — выбьет УЗО»</b><span>УЗО следит за 230 В. Шлейф — сторона 12/24 В после блока питания: неисправность покажет ППК.</span></div></li>
+            <li><span class="n">3</span><div><b>После проверки не вернули экран на ⏚</b><span>кабель целый, а защиты нет: наводке некуда стекать.</span></div></li>
+            <li><span class="n">4</span><div><b>Прикрутили экран и к лотку «для надёжности»</b><span>две земли → ток по экрану → помеха у самых жил.</span></div></li>
+          </ol>
+        </details>
           </div>
         </details>
       </section>
@@ -1790,6 +1885,19 @@ const ZK = {
         zkL("3. Реально (старение, холод) — около 80 %", `${f(h, 1)} × 0,8 ≈ <mark>${f(h8, 1)} ч</mark> → ${zkOk(h8 >= 25, "не меньше 25 ч", "меньше 25 ч — для АПС мало")} <span class="c">(в тревоге ток больше — точный подбор: «Ёмкость АКБ»)</span>`),
         zkU("А·ч ÷ А = ч")];  },
     err:"делят на миллиамперы: 7 ÷ 300 = 0,02 ч — бессмыслица. И считают по надписи на старом АКБ: через 3–5 лет он отдаёт заметно меньше." },
+  // Т1.6 (11.12): характеристика автомата — хватит ли тока КЗ для мгновенного отключения
+  kzA: { q:"Отключит ли автомат КЗ сразу", t:"Хватит ли тока КЗ, чтобы автомат C отключил мгновенно", f:"Iкз = U ÷ Rпетли, сравнить с 10 × Iном",
+    w:"сопротивление петли и номинал автомата", ex1:"230 ÷ 0,6 ≈ 383 А ≥ 160 → C16 сразу",
+    when:"хочешь понять, сработает ли автомат при КЗ или пробое на заземлённый корпус. Петля — весь путь тока: фаза туда + ноль или PE обратно. Её измеряет электрик.",
+    fields:[["U","Напряжение","В",230],["R","Сопротивление петли","Ом",0.6],["In","Номинал автомата (C)","А",16]],
+    ex:[["C16, петля 0,6 Ом",{U:230,R:0.6,In:16}],["C40, петля 0,6 Ом",{U:230,R:0.6,In:40}],["C16, человек 1000 Ом",{U:230,R:1000,In:16}]],
+    calc:v => { const I = v.U / v.R, lo = v.In * 5, hi = v.In * 10;
+      return [zkL("1. Ток аварии (закон Ома)", `${qn(v.U)} В ÷ ${qn(v.R)} Ом = <mark>${zkA(I)}</mark>`),
+        zkL("2. Порог характеристики C: от 5 до 10 номиналов", `5 × ${qn(v.In)} = ${qn(lo)} А · 10 × ${qn(v.In)} = <mark>${qn(hi)} А</mark>`),
+        zkL("3. Сравни", I >= hi ? zkOk(true, "сразу — ток выше верхнего порога", "") : I >= lo ? zkOk(false, "", "может сразу, а может с задержкой — ток между порогами") : I > v.In ? zkOk(false, "", "только с задержкой, по нагреву") : zkOk(false, "", "не отключит совсем — ток не больше номинала")),
+        zkU("В ÷ Ом = А"),
+        `<div><span class="c">${I <= v.In ? "Человека автомат не видит. Для этого УЗО 10–30 мА." : "Для защиты людей берут верхний порог — 10 номиналов: ниже него мгновенное отключение не гарантировано."}</span></div>`]; },
+    err:"сравнивают ток КЗ с номиналом (16 А), а не с 10 номиналами (160 А). Больше номинала — ещё не значит «сразу»." },
   pw: { q:"Мощность, Вт", t:"Мощность", f:"P = U × I",
     w:"знаешь вольты и амперы", ex1:"12 В × 2 А = 24 Вт",
     when:"знаешь вольты и амперы, нужны ватты: сколько может дать блок или сколько берёт прибор.",
@@ -1869,7 +1977,7 @@ const SH6SC = {
   hands:"Разорвал ноль руками — держит два конца", nPE:"Ноль коснулся земли в коробке (случай «а» из розетки)", kz:"КЗ фаза–ноль в розетке (случай «б»)"
 };
 function sh6Calc(){
-  const S6 = SH6, live = S6.uzo !== "off", uzo = S6.uzo === "on", l1 = live && S6.a1, l2 = live && S6.a2, kon = l1 && S6.k;
+  const S6 = SH6, live = S6.uzo !== "off", u300 = S6.uzo === "300", uzo = S6.uzo === "on" || u300, l1 = live && S6.a1, l2 = live && S6.a2, kon = l1 && S6.k;
   const U = 230, RB = 1000, RK = 26.45, IK = 8.7, IR = 0.2;
   const r = { cur:new Set(), hot:new Set(), leak:new Set(), body:null, ib:0, trip:[], st:"ok", pill:"безопасно", txt:"", calc:[], marks:"" };
   if (kon) ["L0","N0","Lb","Nb","L1","N1"].forEach(x => r.cur.add(x));
@@ -1877,6 +1985,9 @@ function sh6Calc(){
   const shock = (ib, path) => { r.ib = ib; r.body = path; };
   const uzoSaves = () => { r.trip.push("uzo"); r.st = "warn"; r.pill = "удар, УЗО спасло"; };
   const dead = () => { r.st = "bad"; r.pill = "смертельно"; };
+  const lottery = () => { r.st = "bad"; r.pill = "смертельно опасно"; r.maybe = 1;
+    r.calc.push("УЗО 300 мА: может сработать уже при 150–300 мА, но ОБЯЗАНО только с 300");
+    r.txt = "УЗО 300 мА — противопожарное. Через тебя ~230 мА: сработает или нет — лотерея, а смертельно уже около 100 мА. Человека защищает только УЗО 10 или 30 мА."; };
   const off = what => { r.txt = what; r.st = "ok"; r.pill = "безопасно"; };
   switch (S6.sc){
     case "norm":
@@ -1907,7 +2018,8 @@ function sh6Calc(){
         } else {
           shock(U / RB, "rip");
           r.calc = ["Корпус под 230 В, тело 1000 Ом: I = 230 ÷ 1000 = 230 мА (> 100 мА — смертельно, Т1.2)", "Автомат 16 А: 0,23 А в 70 раз меньше номинала — не видит"];
-          if (uzo){ uzoSaves(); r.txt = "Тока через PE нет, автомат не видит 230 мА. Спасло УЗО: по фазе ушло на 230 мА больше, чем вернулось по нулю (ток ушёл через тебя в пол) → отключило за ~0,03 с."; }
+          if (u300) lottery();
+          else if (uzo){ uzoSaves(); r.txt = "Тока через PE нет, автомат не видит 230 мА. Спасло УЗО: по фазе ушло на 230 мА больше, чем вернулось по нулю (ток ушёл через тебя в пол) → отключило за ~0,03 с."; }
           else { dead(); r.txt = "PE нет, УЗО нет. Автомат 230 мА не видит — ток идёт через тело, пока не отпустишь (а при 10–15 мА уже не отпустишь, Т1.2). Ровно для этого и PE, и УЗО."; }
         }
       }
@@ -1917,7 +2029,8 @@ function sh6Calc(){
       if (!l1){ off(`Фаза линии 1 отключена (${S6.uzo === "off" ? "УЗО" : "А1"}) — касаться безопасно. Но проверь указателем: автомат мог быть не тот (Т1.5, шаг 3).`); break; }
       shock(U / RB, "phase");
       r.calc = ["I = 230 ÷ 1000 = 230 мА через тело в пол", "Автомат: 0,23 А ≪ 16 А — не видит. PE тут ни при чём: корпуса в пробое нет"];
-      if (uzo){ uzoSaves(); r.txt = "Ток ушёл через тебя в пол и вернулся к трансформатору мимо нуля → УЗО увидело разницу 230 мА и отключило. Земля и автомат тут не помогают — только УЗО и пять шагов Т1.5."; }
+      if (u300) lottery();
+      else if (uzo){ uzoSaves(); r.txt = "Ток ушёл через тебя в пол и вернулся к трансформатору мимо нуля → УЗО увидело разницу 230 мА и отключило. Земля и автомат тут не помогают — только УЗО и пять шагов Т1.5."; }
       else { dead(); r.txt = "Без УЗО защиты нет: автомат 230 мА не видит, PE не участвует. Единственная защита — отключить и проверить указателем ДО работы."; }
       break;
     case "nTouch": {
@@ -1934,7 +2047,8 @@ function sh6Calc(){
       ["L1","N1"].forEach(x => r.cur.delete(x)); r.leak.add("L1");
       shock(U / (RB + RK), "n");
       r.calc = ["Ноль оборван → тока в цепи нет → на чайнике ΔU = I × R = 0", "Значит, на «нуле» после чайника — те же 230 В, что на фазе", "Коснулся: I = 230 ÷ (26 + 1000) ≈ 224 мА"];
-      if (uzo){ uzoSaves(); r.txt = "Оборванный ноль после включённого прибора — под фазой (нет тока — нет падения). Ток пошёл через тебя в пол — УЗО увидело и отключило."; }
+      if (u300) lottery();
+      else if (uzo){ uzoSaves(); r.txt = "Оборванный ноль после включённого прибора — под фазой (нет тока — нет падения). Ток пошёл через тебя в пол — УЗО увидело и отключило."; }
       else { dead(); r.txt = "Оборванный ноль после включённого прибора — под фазой: тока нет, падения нет, на обоих концах чайника 230 В. Без УЗО — смертельно. Поэтому ноль проверяют указателем так же, как фазу."; }
       break;
     case "hands":
@@ -1948,16 +2062,16 @@ function sh6Calc(){
       break;
     case "nPE": {
       r.marks = `<circle cx="480" cy="112" r="7" fill="var(--warn)"/><text class="t mu" x="488" y="132">коробка: N коснулся PE</text>`;
-      const iAll = (kon ? IK : 0) + (l2 ? IR : 0), leak = iAll * 0.3;
+      const iAll = (kon ? IK : 0) + (l2 ? IR : 0), leak = iAll * 0.3, idn = u300 ? 0.3 : 0.03;
       if (!live){ off("УЗО выключено — тока нет ни в одной линии."); break; }
       if (iAll === 0){ off("Ни одна линия не работает — по нулю ничего не идёт, утечки нет. Включи РИП или чайник."); break; }
       r.leak.add("PEk"); r.leak.add("PE");
-      r.calc = [`Ток по общему нулю: ${f(iAll, 1)} А${!S6.a1 ? " (А1 выключен, но РИП работает — ноль общий!)" : ""}`, `Часть уходит в PE мимо УЗО: ≈ 30 % → ${f(leak * 1000, 0)} мА`, `УЗО: вернулось меньше, чем ушло, на ${f(leak * 1000, 0)} мА ${leak >= 0.03 ? "≥" : "<"} 30 мА`];
-      if (uzo && leak >= 0.03){ r.trip.push("uzo"); r.st = "warn"; r.pill = "выбило УЗО";
+      r.calc = [`Ток по общему нулю: ${f(iAll, 1)} А${!S6.a1 ? " (А1 выключен, но РИП работает — ноль общий!)" : ""}`, `Часть уходит в PE мимо УЗО: ≈ 30 % → ${f(leak * 1000, 0)} мА`, `УЗО: вернулось меньше, чем ушло, на ${f(leak * 1000, 0)} мА ${leak >= idn ? "≥" : "<"} ${idn * 1000} мА`];
+      if (uzo && leak >= idn){ r.trip.push("uzo"); r.st = "warn"; r.pill = "выбило УЗО";
         r.txt = `Твой случай. ${!S6.a1 ? "Автомат розетки выключен, а ноль" : "Ноль"} общий — по нему идёт ток ${!S6.a1 ? "РИП" : "работающих приборов"}. Коснулся земли — часть тока вернулась по PE мимо УЗО → «ушло больше, чем вернулось» → выбило. Вывод: однополюсный автомат ноль не обесточивает.`; }
       else if (!uzo){ r.st = "bad"; r.pill = "скрытая неисправность";
         r.txt = "Без УЗО никто не заметит: ток частично бежит по PE, корпуса и трубы под небольшим напряжением, помехи. Ищут такие ошибки только УЗО и замером."; }
-      else { r.st = "warn"; r.pill = "пока не выбило"; r.txt = "Утечка меньше 30 мА — УЗО пока держит. Включи чайник — ток вырастет, и выбьет."; }
+      else { r.st = "warn"; r.pill = "пока не выбило"; r.txt = `Утечка меньше ${f(idn * 1000, 0)} мА — УЗО пока держит. Включи чайник — ток вырастет, и выбьет.`; }
       break; }
     case "kz":
       r.marks = `<line x1="560" y1="60" x2="560" y2="112" stroke="var(--bad)" stroke-width="6"/><text class="t b" x="566" y="92" fill="var(--bad)">КЗ</text>`;
@@ -1980,7 +2094,7 @@ function sh6Render(){
   $("sw-PEk").style.display = S6.sc === "nPE" ? "" : "none";
   const dev = (id, on, tr) => { const e = $("sd-" + id); e.classList.toggle("off", !on); e.classList.toggle("trip", tr); };
   dev("uzo", S6.uzo !== "off", r.trip.includes("uzo")); $("sd-uzo").style.display = S6.uzo === "none" ? "none" : "";
-  $("st-uzo").textContent = S6.uzo === "none" ? "" : r.trip.includes("uzo") ? "откл ⚡" : S6.uzo === "on" ? "вкл" : "выкл";
+  $("st-uzo").textContent = S6.uzo === "none" ? "" : r.trip.includes("uzo") ? "откл ⚡" : S6.uzo === "on" ? "30 мА" : S6.uzo === "300" ? "300 мА" : "выкл";
   dev("a1", S6.a1, r.trip.includes("a1")); dev("a2", S6.a2, r.trip.includes("a2"));
   $("st-a1").textContent = r.trip.includes("a1") ? "А1 ⚡" : S6.a1 ? "А1" : "А1 выкл";
   $("st-a2").textContent = r.trip.includes("a2") ? "А2 ⚡" : S6.a2 ? "А2" : "А2 выкл";
@@ -1990,7 +2104,7 @@ function sh6Render(){
   const who = { rip:[744,226], phase:[744,20], n:[746,146], hands:[420,178] }[r.body];
   $("grMarks").innerHTML = r.marks + (B ? `<path class="shbody${r.ib < 0.005 ? " zero" : ""}" d="${B}"/><text x="${who[0]}" y="${who[1]}" font-size="30" text-anchor="middle">🧍</text>` : "");
   $("grIb").textContent = r.body ? (r.ib >= 0.001 ? f(r.ib * 1000, 0) + " мА" : "≈ 0") : "—";
-  $("grTrip").textContent = r.trip.length ? r.trip.map(t => ({ uzo:"УЗО", a1:"автомат А1", a2:"автомат А2" })[t]).join(" + ") : "ничего";
+  $("grTrip").textContent = r.trip.length ? r.trip.map(t => ({ uzo:"УЗО", a1:"автомат А1", a2:"автомат А2" })[t]).join(" + ") : r.maybe ? "УЗО — лотерея" : "ничего";
   $("grPill").className = "pill " + r.st; $("grPill").textContent = r.pill;
   $("grTxt").className = "mm-msg " + r.st; $("grTxt").textContent = r.txt;
   $("grCalc").innerHTML = r.calc.map(c => `<div>${c}</div>`).join("");
@@ -2001,6 +2115,59 @@ $("grSc").addEventListener("change", e => { SH6.sc = e.target.value; sh6Render()
 [["grUzo","uzo",v => v],["grA1","a1",Number],["grA2","a2",Number],["grK","k",Number],["grPE","pe",Number]].forEach(([id, k, cv]) =>
   document.querySelectorAll("#" + id + " button").forEach(b => b.addEventListener("click", () => { SH6[k] = cv(b.dataset.v); setSeg(id, b.dataset.v); sh6Render(); })));
 sh6Render();
+
+// Т1.6 раздел 6: экран кабеля. Неисправность f × проверка m (1–3 — прозвонка, 4–5 — кабель в работе)
+const EK = { f:"ok", m:1, hid:0 };
+const EKN = { ok:"кабель исправен", cut:"экран не соединён в коробке", core:"экран касается жилы «+»", tray:"экран касается лотка" };
+function ekCalc(){
+  const { f:F, m } = EK, bad = { 1:"cut", 2:"core", 3:"tray" }[m] === F;
+  if (m === 1) return { v:bad ? "OL" : "0,6 Ом 🔊", w:"писк", st:bad ? "bad" : "ok", p:bad ? "обрыв" : "норма",
+    t:bad ? "Экран должен быть соединён по всей длине, а пути нет. Первым делом — распаечная коробка: забыли соединить дренажные жилы двух кусков." : "Экран — непрерывная труба от ППК до извещателя. Но это только первая проверка: касания жил и лотка она не покажет." };
+  if (m === 2) return { v:bad ? "0,4 Ом 🔊" : "OL", w:"OL", st:bad ? "bad" : "ok", p:bad ? "замыкание" : "норма",
+    t:bad ? "Экран замкнут на жилу: содрали изоляцию при разделке или волосок оплётки попал под клемму. Смотри концы кабеля и коробку." : "Экран и жила разделены — изоляция цела. Так же проверь экран и жилу «−»." };
+  if (m === 3) return { v:bad ? "0,3 Ом 🔊" : "OL", w:"OL", st:bad ? "bad" : "ok", p:bad ? "вторая земля" : "норма",
+    t:bad ? "Экран отсоединён у ППК, но всё равно соединён с землёй — значит, где-то касается лотка. Найти место, убрать, закрыть термоусадкой." : "Лишних касаний земли нет. Не забудь вернуть экран на ⏚ ППК!" };
+  if (m === 5) return { v:F === "tray" ? "на лотке" : "нигде", w:"у ППК", st:"bad", p:"защиты нет",
+    t:F === "tray" ? "Экран заземлён случайным касанием о лоток, а не у ППК. Контакт ненадёжный, работать так нельзя." : "Экран ни к чему не подключён: пойманной наводке некуда стекать, она попадает на жилы. ППК видит скачки тока → ложные тревоги." + (F === "ok" ? " Кабель при этом целый — искать будут долго." : " И это вдобавок к самой неисправности кабеля.") };
+  return Object.assign({ w:"у ППК" }, EKW[F]);
+}
+const EKW = {
+  ok:{ v:"у ППК", st:"ok", p:"защита есть", t:"Земля одна: наводка стекает через ⏚ ППК, а тока между разными землями нет — второй точки нет." },
+  cut:{ v:"у ППК", st:"warn", p:"часть без защиты", t:"До коробки экран работает. После коробки кусок экрана ни к чему не подключён — эта часть линии ловит помехи." },
+  core:{ v:"у ППК", st:"bad", p:"неисправность шлейфа", t:"Жила «+» через экран соединена с землёй. ППК увидит неисправность или неправильный ток шлейфа. УЗО молчит: это сторона 12/24 В после блока питания." },
+  tray:{ v:"в 2 точках", st:"bad", p:"контур", t:"Две земли отличаются, например, на 0,5 В: 0,5 ÷ 2 Ом = 250 мА по экрану, вплотную к жилам. Норма шлейфа — 5 мА. Экран сам стал источником помехи → ложные тревоги." }
+};
+function ekRender(){
+  const r = ekCalc(), F = EK.f, m = EK.m, show = !EK.hid, dot = (x, y, c, t) => `<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="var(--bg)" stroke-width="2"/><text class="t b" x="${x}" y="${y + 24}" text-anchor="middle">${t}</text>`;
+  const gnd = m === 4;
+  $("ekWire").innerHTML = (show && F === "cut" ? `<line x1="140" y1="140" x2="362" y2="140"/><line x1="398" y1="140" x2="610" y2="140"/>` : `<line x1="140" y1="140" x2="610" y2="140"/>`) + (gnd ? `<line x1="40" y1="140" x2="140" y2="140"/>` : "");
+  let k = "";
+  if (m > 3) k += `<g stroke-width="3"><line x1="40" y1="80" x2="140" y2="80" stroke="var(--plus)"/><line x1="610" y1="80" x2="650" y2="80" stroke="var(--plus)"/><line x1="40" y1="105" x2="140" y2="105" stroke="var(--minus)"/><line x1="610" y1="105" x2="650" y2="105" stroke="var(--minus)"/></g>`;
+  if (show && F === "cut") k += `<text class="t b" x="380" y="146" text-anchor="middle" fill="var(--bad)">✂</text>`;
+  if (show && F === "core") k += `<line x1="510" y1="80" x2="510" y2="140" stroke="var(--bad)" stroke-width="5"/>`;
+  if (show && F === "tray") k += `<line x1="575" y1="140" x2="575" y2="206" stroke="var(--bad)" stroke-width="5"/>`;
+  if (gnd && F === "tray") k += `<polyline class="shbody" points="56,140 575,140 575,206 56,206 56,140"/>`;
+  if (m === 1) k += dot(140, 140, "var(--bad)", "щуп") + dot(610, 140, "currentColor", "щуп");
+  if (m === 2) k += dot(140, 140, "currentColor", "щуп") + `<circle cx="140" cy="80" r="8" fill="var(--bad)" stroke="var(--bg)" stroke-width="2"/>`;
+  if (m === 3) k += dot(610, 140, "var(--bad)", "щуп") + `<circle cx="610" cy="206" r="8" fill="currentColor" stroke="var(--bg)" stroke-width="2"/>`;
+  $("ekMarks").innerHTML = k;
+  $("ekF").value = EK.hid ? "hid" : F;
+  setSeg("ekM", String(m)); setSeg("ekW", String(m));
+  $("ekGuess").hidden = !EK.hid; $("ekWorkBox").style.display = EK.hid ? "none" : "";
+  $("ekVal").textContent = r.v; $("ekWant").textContent = EK.hid ? "?" : r.w;
+  $("ekValL").textContent = m > 3 ? "экран заземлён" : "мультиметр";
+  $("ekPill").className = "pill " + (EK.hid ? "warn" : r.st); $("ekPill").textContent = EK.hid ? "реши сам" : r.p;
+  $("ekTxt").className = "mm-msg " + (EK.hid ? "" : r.st);
+  $("ekTxt").textContent = EK.hid ? "Сделай все три проверки. Перед каждой скажи вслух: эти точки должны быть соединены или разделены? Потом выбери диагноз." : r.t;
+}
+$("ekF").addEventListener("change", e => { EK.f = e.target.value; EK.hid = 0; ekRender(); });
+["ekM","ekW"].forEach(id => document.querySelectorAll("#" + id + " button").forEach(b => b.addEventListener("click", () => { EK.m = Number(b.dataset.v); ekRender(); })));
+$("ekRnd").addEventListener("click", () => { EK.f = Object.keys(EKN)[Math.floor(Math.random() * 4)]; EK.m = 1; EK.hid = 1; ekRender(); });
+document.querySelectorAll("#ekGuess button").forEach(b => b.addEventListener("click", () => {
+  const hit = b.dataset.v === EK.f; EK.hid = 0; EK.m = { ok:1, cut:1, core:2, tray:3 }[EK.f]; ekRender();
+  const st = hit ? "ok" : "bad"; $("ekTxt").className = "mm-msg " + st;
+  $("ekTxt").textContent = (hit ? "Верно: " : "Нет. Было: ") + EKN[EK.f] + ". " + ekCalc().t; }));
+ekRender();
 
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
@@ -2410,7 +2577,7 @@ const PL = [
   { k:"Т1", n:"Электричество с нуля", w:1.5, l:[
     ["Т1.1","Ток, напряжение, сопротивление, закон Ома",1], ["Т1.2","Постоянный и переменный ток, слаботочка",1],
     ["Т1.3","Цепь: последовательно и параллельно, шлейф",1], ["Т1.4","Мультиметр",1],
-    ["Т1.5","Электробезопасность, группы допуска",0.9], ["Т1.6","Электроснабжение систем и заземление",0.7],
+    ["Т1.5","Электробезопасность, группы допуска",0.9], ["Т1.6","Электроснабжение систем и заземление",0.85],
     ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0], ["Т1.8","Схемы: условные обозначения",0] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
     ["Т2.1","Блоки питания, РИП, резерв аккумулятора",0], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
