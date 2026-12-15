@@ -1801,6 +1801,19 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <summary><h4>Чем проверяют, что напряжения нет</h4></summary>
             <p class="note" style="margin:0"><b>Двухполюсным указателем</b>: он берёт заметный ток — призрак гаснет, фаза — нет. Мультиметр может показать призрак, а с севшей батарейкой или не в том режиме — <b>не показать фазу</b>. NCV чувствует поле, а не провод: подсказка, не проверка.</p>
           </details>
+          <details class="panel fold">
+            <summary><h4>Индикаторная отвёртка: почему не бьёт</h4></summary>
+            <p class="note" style="margin:0">Внутри жало → <b>резистор ≈ 1 МОм</b> → неонка → контакт на торце; ты — часть цепи до земли.
+              230 ÷ 1 000 000 ≈ <b>0,23 мА</b> — меньше порога ощущения (1 мА, Т1.2). Ударит, если резистор пробит (упала, влага),
+              корпус треснул, палец на <b>жале</b> или руки мокрые.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Индикаторная отвёртка: как проверить</h4></summary>
+            <p class="note" style="margin:0">1) Осмотр: корпус без трещин, жало не болтается, на нём изоляция, всё сухое.
+              2) На <b>заведомо рабочей розетке</b>: фаза — горит, ноль — нет. Держать за ручку, к жалу не прикасаться.
+              3) Со светодиодом и батарейкой — самотест: палец на жало и торец — загорится. Отвечает только «где фаза»;
+              «напряжения нет» — двухполюсным указателем.</p>
+          </details>
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
@@ -1809,6 +1822,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <li><span class="n">2</span><div><b>Мультиметр показал 0 — «можно трогать»</b><span>не тот режим (V⎓ на переменке), севшая батарейка, щуп не в том гнезде. Отсутствие напряжения — только указателем.</span></div></li>
             <li><span class="n">3</span><div><b>NCV молчит — «напряжения нет»</b><span>24 В ⎓ она не чувствует вообще, а у силового кабеля пищит и без фазы на твоём проводе.</span></div></li>
             <li><span class="n">4</span><div><b>Меряют шлейф только на V⎓</b><span>24 В есть, а ложные тревоги идут. Переключи на V~ — увидишь наводку.</span></div></li>
+            <li><span class="n">5</span><div><b>«Указатель + NCV в помощь»</b><span>NCV не помощник в проверке: у силового кабеля она пищит и над мёртвым проводом. Достаточно указателя, проверенного на живом до и после (15.12).</span></div></li>
+            <li><span class="n">6</span><div><b>Индикаторной отвёрткой проверяют «напряжения нет»</b><span>на сухом полу или коврике она может не загореться и на фазе. Только «где фаза».</span></div></li>
           </ol>
         </details>
           </div>
@@ -2785,7 +2800,7 @@ function pzRender(){
 }
 $("pzSc").addEventListener("change", e => { PZ.sc = e.target.value; PZ.hid = 0; pzRender(); });
 document.querySelectorAll("#pzT button").forEach(b => b.addEventListener("click", () => { PZ.t = b.dataset.v; pzRender(); }));
-$("pzRnd").addEventListener("click", () => { PZ.sc = ["ghost","phase","dead"][Math.floor(Math.random() * 3)]; PZ.ghostV = 40 + Math.floor(Math.random() * 170);   // на длинных линиях призрак бывает и под 200 В — по числу не угадать PZ.t = "vac"; PZ.hid = 1; pzRender(); });
+$("pzRnd").addEventListener("click", () => { PZ.sc = ["ghost","phase","dead"][Math.floor(Math.random() * 3)]; PZ.ghostV = 40 + Math.floor(Math.random() * 170) /* призрак бывает и под 200 В — по числу не угадать */; PZ.t = "vac"; PZ.hid = 1; pzRender(); });
 document.querySelectorAll("#pzGuess button").forEach(b => b.addEventListener("click", () => {
   const hit = b.dataset.v === PZ.sc; PZ.hid = 0; PZ.t = "ind"; pzRender();
   $("pzMsg").className = "mm-msg " + (hit ? "ok" : "bad");
