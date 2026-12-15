@@ -162,6 +162,17 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .gl-scr.bands{background:repeating-linear-gradient(180deg,rgba(0,0,0,.45) 0 14px,rgba(0,0,0,0) 14px 46px),linear-gradient(180deg,#5d86a8,#3f6b52);
   background-size:100% 46px,100% 100%;animation:glroll 2.4s linear infinite}
 @keyframes glroll{to{background-position:0 46px,0 0}}
+.ug-card{display:grid;place-items:center;min-height:150px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:10px}
+.ug-card svg{width:min(260px,90%);height:auto;color:var(--fg)}
+.ug-card .ug-letter{font:600 56px var(--f-mono)}
+.ug-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ug-opts .preset{text-align:left;min-height:44px}
+.ug-opts .preset.ok{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.ug-opts .preset.bad{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.ug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ug-grid figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
+.ug-grid svg{width:100%;height:auto;color:var(--fg)}
+.ug-grid figcaption{font-size:13px} .ug-grid figcaption b{font-family:var(--f-mono)}
 @media (prefers-reduced-motion:reduce){.gl-scr.bands{animation:none}}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0}
 .grid-l{stroke:var(--line);stroke-width:1}
@@ -348,13 +359,13 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#navodka"><span class="code">Т1.7</span>Наводка: полосы, витая пара</a></li>
         <li><a href="#radio"><span class="code">Т1.7</span>Радио: 433 МГц … 5 ГГц</a></li>
         <li><a href="#prizrak"><span class="code">Т1.7</span>Призрак или фаза: Hz, V~</a></li>
+        <li><a href="#ugo"><span class="code">Т1.8</span>Схемы и значки (УГО)</a></li>
         <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
         <li><a href="#plan"><span class="code">◷</span>План и сроки</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
-      <div class="soon"><span class="code">Т1.8</span>Схемы: условные обозначения</div>
       <div class="soon"><span class="code">Т2.1</span>Резерв аккумулятора</div>
     </div>
   </aside>
@@ -1830,6 +1841,77 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
+      <p class="grp">Т1.8 · схемы</p>
+      <section class="sec" id="ugo">
+        <details class="acc" data-acc="ugo">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.8 · условные обозначения · тренажёр</span>
+          <h2>Схемы и значки (УГО): читать как дорожные знаки</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Схема — язык.</b> Выучил значки один раз — читаешь любую схему. Главное правило проводов:
+          <b>точка — соединены, нет точки — просто пересеклись.</b></p>
+        <div class="panel">
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Что показываю</span><div class="seg" id="ugM">
+                <button type="button" data-v="pic" aria-pressed="true">Значок → что это</button><button type="button" data-v="let" aria-pressed="false">Буква → что это</button></div></div>
+              <div class="ug-card" id="ugCard" aria-live="polite"></div>
+              <div class="readout">
+                <div><b id="ugScore"></b><span>верно</span></div>
+                <div><b id="ugLeft"></b><span>осталось в колоде</span></div>
+                <div><b><span class="pill" id="ugPill"></span></b><span>ответ</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="ug-opts" id="ugOpts"></div>
+              <div class="mm-msg" id="ugMsg" aria-live="polite"></div>
+              <button type="button" class="preset" id="ugNext" style="margin-top:8px">Дальше →</button>
+            </div>
+          </div>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Все значки: картинка, буква, где встретишь</h4></summary>
+          <div class="ug-grid" id="ugAll"></div>
+          <p class="note">Значки приборов (извещатели, камеры, коробки) в проектах свои — расшифровка на листе «Условные обозначения» проекта.</p>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Какие бывают схемы</h4></summary>
+            <p class="note" style="margin:0"><b>Структурная</b> (Э1) — блоки и связи, как схема метро. <b>Принципиальная</b> (Э3) — все элементы,
+              как работает: наладчику. <b>Соединений</b> (Э4) — внутри шкафа. <b>Подключения</b> (Э5) — какой кабель в какую клемму: монтажнику.
+              <b>План расположения</b> — где висит и где идёт трасса. <b>Исполнительная</b> — что реально смонтировано.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Буква + номер</h4></summary>
+            <p class="note" style="margin:0">R1, SB3, FU1 — позиционное обозначение: буква — <b>что это</b>, цифра — <b>какой из них</b>.
+              Номинал и модель — в <b>перечне элементов</b>. R резистор · C конденсатор · VD диод · HL сигнальная лампа, светодиод ·
+              GB батарея · FU предохранитель · SA выключатель · SB кнопка · K реле · XT клеммник · EL лампа освещения.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как читать: порядок</h4></summary>
+            <p class="note" style="margin:0">1) <b>Штамп</b> — что за объект и лист. 2) Лист <b>«Условные обозначения»</b> — словарь проекта.
+              3) <b>Перечень элементов</b>. 4) Питание: «+» и «−» (L, N, PE). 5) Путь тока <b>пальцем</b> от «+» через нагрузку к «−» —
+              где рвётся, там и ищи. 6) <b>Маркировка</b> жил и клемм — такие же метки на объекте.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Контакты — в «нормальном» состоянии</h4></summary>
+            <p class="note" style="margin:0">Без тока в катушках и без воздействия: кнопка не нажата, реле не сработало. Поэтому
+              <b>НЗ нарисован замкнутым</b>, НР — разомкнутым. Замкнутый НЗ на схеме ≠ «сработал».</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ol class="mistakes">
+            <li><span class="n">1</span><div><b>Пересечение без точки считают соединением</b><span>соединение — только точка.</span></div></li>
+            <li><span class="n">2</span><div><b>Читают проект без листа «Условные обозначения»</b><span>значки приборов в проектах свои — ставят не тот прибор.</span></div></li>
+            <li><span class="n">3</span><div><b>«НЗ нарисован замкнутым — значит, сработал»</b><span>на схеме нормальное состояние: НЗ в покое замкнут.</span></div></li>
+            <li><span class="n">4</span><div><b>Подключают по памяти, не по паспорту модели</b><span>клеммы у моделей разные — переплюсовка.</span></div></li>
+            <li><span class="n">5</span><div><b>Сделали не как в проекте и не отметили</b><span>исполнительная схема врёт — наладчик ищет не там.</span></div></li>
+          </ol>
+        </details>
+          </div>
+        </details>
+      </section>
+
       <!-- ===== Словарь ===== -->
       <p class="grp">Справка</p>
       <section class="sec" id="slovar">
@@ -1876,6 +1958,9 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <tr><td><b>Развязка</b></td><td>коробочка на линии: вход и выход не соединены металлом — круг разорван, сигнал проходит</td></tr>
               <tr><td><b>Витая пара</b></td><td>сигнал = разница двух проводов; витки делят помеху поровну → она вычитается</td></tr>
               <tr><td><b>Призрачное напряжение</b></td><td>наводка на отключённом проводе: мультиметр видит десятки, а то и 200 В~, указатель — нет. Давление без запаса</td></tr>
+              <tr><td><b>УГО</b></td><td>условные графические обозначения — значки элементов на схеме. Точка на пересечении = соединение</td></tr>
+              <tr><td><b>Схема подключения</b> (Э5)</td><td>какой внешний кабель в какую клемму — главная схема монтажника</td></tr>
+              <tr><td><b>Исполнительная схема</b></td><td>то, что реально смонтировано; отличия от проекта — отметить</td></tr>
               <tr><td><b>Длина волны λ</b></td><td>λ (м) = 300 ÷ f (МГц). Ниже частота — дальше и сквозь стены, выше — больше данных</td></tr>
             </tbody>
           </table>
@@ -2807,6 +2892,57 @@ document.querySelectorAll("#pzGuess button").forEach(b => b.addEventListener("cl
   $("pzMsg").textContent = (hit ? "Верно: " : "Нет. Было: ") + PZN[PZ.sc] + ". Отличает только указатель: " + PZD[PZ.sc].ind[2]; }));
 pzRender();
 
+// ===== Т1.8: карточки УГО — «значок → что это» и «буква → что это» =====
+const ugL = (x1, y1, x2, y2, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${w || 3}" stroke-linecap="round"/>`;
+const ugS = inner => `<svg viewBox="0 0 120 60" aria-hidden="true">${inner}</svg>`;
+const UG = [   // [ключ, название, буква, где встретишь, рисунок]
+  ["xno", "Пересечение без точки — НЕ соединены", "", "провода просто легли друг на друга", ugL(10, 30, 110, 30) + ugL(60, 4, 60, 56)],
+  ["xdot", "Пересечение с точкой — соединены", "", "жирная точка = соединение", ugL(10, 30, 110, 30) + ugL(60, 4, 60, 56) + '<circle cx="60" cy="30" r="5" fill="currentColor"/>'],
+  ["res", "Резистор", "R", "оконечный резистор шлейфа (ОР)", ugL(10, 30, 35, 30) + '<rect x="35" y="21" width="50" height="18" fill="none" stroke="currentColor" stroke-width="3"/>' + ugL(85, 30, 110, 30)],
+  ["cap", "Конденсатор", "C", "платы блоков питания и извещателей", ugL(10, 30, 54, 30) + ugL(54, 12, 54, 48) + ugL(66, 12, 66, 48) + ugL(66, 30, 110, 30)],
+  ["dio", "Диод", "VD", "защита от переплюсовки; ток — по стрелке", ugL(10, 30, 45, 30) + '<polygon points="45,14 45,46 74,30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>' + ugL(76, 14, 76, 46) + ugL(76, 30, 110, 30)],
+  ["led", "Светодиод", "HL", "индикаторы на ППК и РИП", ugL(10, 30, 45, 30) + '<polygon points="45,16 45,44 70,30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>' + ugL(72, 16, 72, 44) + ugL(72, 30, 110, 30) + ugL(62, 12, 74, 2, 2) + ugL(74, 2, 68, 3, 2) + ugL(74, 2, 73, 8, 2) + ugL(72, 16, 84, 6, 2) + ugL(84, 6, 78, 7, 2) + ugL(84, 6, 83, 12, 2)],
+  ["bat", "Батарея, АКБ", "GB", "АКБ в РИП; длинная черта — «+»", ugL(10, 30, 54, 30) + ugL(54, 10, 54, 50, 2) + ugL(66, 20, 66, 40, 6) + ugL(66, 30, 110, 30) + '<text x="40" y="16" font-size="14" fill="currentColor">+</text>'],
+  ["fu", "Предохранитель", "FU", "вход РИП, выходы ППК", ugL(10, 30, 110, 30, 2) + '<rect x="35" y="21" width="50" height="18" fill="none" stroke="currentColor" stroke-width="3"/>'],
+  ["no", "Контакт замыкающий (НР)", "SA, SB, K", "кнопки, выход «Пожар» — в покое разомкнут", ugL(10, 30, 45, 30) + ugL(45, 30, 80, 12) + ugL(80, 30, 110, 30)],
+  ["nc", "Контакт размыкающий (НЗ)", "SA, SB, K", "охранный извещатель — в покое замкнут", ugL(10, 30, 45, 30) + ugL(45, 30, 82, 40) + ugL(76, 30, 110, 30) + ugL(76, 30, 76, 42)],
+  ["lamp", "Лампа", "EL / HL", "табло «Выход», лампа сигнализации", ugL(10, 30, 40, 30) + '<circle cx="60" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="3"/>' + ugL(46, 16, 74, 44, 2) + ugL(74, 16, 46, 44, 2) + ugL(80, 30, 110, 30)],
+  ["gnd", "Заземление", "⏚ / PE", "клемма земли РИП, экран (Т1.6)", ugL(60, 4, 60, 30) + ugL(38, 30, 82, 30) + ugL(46, 39, 74, 39) + ugL(54, 48, 66, 48)],
+  ["xt", "Клемма", "XT", "клеммники ППК, РИП, шкафа", ugL(10, 30, 54, 30) + '<circle cx="60" cy="30" r="6" fill="none" stroke="currentColor" stroke-width="3"/>']
+];
+const UGLET = [["R","резистор"],["C","конденсатор"],["VD","диод"],["HL","сигнальная лампа, светодиод"],["GB","батарея, АКБ"],["FU","предохранитель"],
+  ["SA","выключатель"],["SB","кнопка"],["K","реле"],["XT","клеммник"],["EL","лампа освещения"]];
+const UGQ = { m:"pic", deck:[], cur:null, opts:[], done:0, ok:0, answered:0 };
+const ugShuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+function ugPool(){ return UGQ.m === "pic" ? UG.map(u => ({ q:ugS(u[4]), a:u[1], h:(u[2] ? "Буква " + u[2] + ". " : "") + u[3] })) : UGLET.map(([l, n]) => ({ q:`<span class="ug-letter">${l}</span>`, a:n, h:l + " — " + n })); }
+function ugDeal(reset){
+  if (reset || !UGQ.deck.length){ UGQ.deck = ugShuffle(ugPool()); if (reset){ UGQ.done = 0; UGQ.ok = 0; } }
+  UGQ.cur = UGQ.deck.pop(); UGQ.answered = 0;
+  const wrong = ugShuffle(ugPool().filter(x => x.a !== UGQ.cur.a)).slice(0, 3).map(x => x.a);
+  UGQ.opts = ugShuffle([UGQ.cur.a, ...wrong]); ugRender();
+}
+function ugRender(){
+  setSeg("ugM", UGQ.m);
+  $("ugCard").innerHTML = UGQ.cur.q;
+  $("ugOpts").innerHTML = UGQ.opts.map((o, i) => `<button type="button" class="preset" data-i="${i}">${o}</button>`).join("");
+  $("ugScore").textContent = UGQ.ok + " из " + UGQ.done; $("ugLeft").textContent = UGQ.deck.length;
+  $("ugPill").className = "pill"; $("ugPill").textContent = ""; $("ugMsg").className = "mm-msg"; $("ugMsg").textContent = "Выбери ответ. Ошибся — не страшно: карточка вернётся в колоду.";
+  document.querySelectorAll("#ugOpts button").forEach(b => b.addEventListener("click", () => ugAnswer(Number(b.dataset.i), b)));
+}
+function ugAnswer(i, btn){
+  if (UGQ.answered) return; UGQ.answered = 1; UGQ.done++;
+  const hit = UGQ.opts[i] === UGQ.cur.a; if (hit) UGQ.ok++; else UGQ.deck.unshift(UGQ.cur);   // ошибся — карточка вернётся
+  document.querySelectorAll("#ugOpts button").forEach((b, k) => { if (UGQ.opts[k] === UGQ.cur.a) b.classList.add("ok"); });
+  if (!hit) btn.classList.add("bad");
+  $("ugScore").textContent = UGQ.ok + " из " + UGQ.done; $("ugLeft").textContent = UGQ.deck.length;
+  $("ugPill").className = "pill " + (hit ? "ok" : "bad"); $("ugPill").textContent = hit ? "верно" : "нет";
+  $("ugMsg").className = "mm-msg " + (hit ? "ok" : "bad"); $("ugMsg").textContent = (hit ? "Верно. " : "Это: " + UGQ.cur.a + ". ") + UGQ.cur.h;
+}
+document.querySelectorAll("#ugM button").forEach(b => b.addEventListener("click", () => { UGQ.m = b.dataset.v; ugDeal(true); }));
+$("ugNext").addEventListener("click", () => ugDeal(false));
+$("ugAll").innerHTML = UG.map(u => `<figure>${ugS(u[4])}<figcaption>${u[1]}${u[2] ? " · <b>" + u[2] + "</b>" : ""}<br><span class="c">${u[3]}</span></figcaption></figure>`).join("");
+ugDeal(true);
+
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
   cam:{ src:"Блок питания", dst:"Камера",  P:9.6,    pTxt:"9,6 Вт",     R:2, Us:[12,24,48],              box:0.1 },
@@ -3216,7 +3352,7 @@ const PL = [
     ["Т1.1","Ток, напряжение, сопротивление, закон Ома",1], ["Т1.2","Постоянный и переменный ток, слаботочка",1],
     ["Т1.3","Цепь: последовательно и параллельно, шлейф",1], ["Т1.4","Мультиметр",1],
     ["Т1.5","Электробезопасность, группы допуска",0.95], ["Т1.6","Электроснабжение систем и заземление",0.9],
-    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0.75], ["Т1.8","Схемы: условные обозначения",0] ] },
+    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0.75], ["Т1.8","Схемы: условные обозначения",0.3] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
     ["Т2.1","Блоки питания, РИП, резерв аккумулятора",0], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
     ["Т2.3","Падение напряжения — расчёт",0], ["Т2.4","Защита от помех",0], ["Т2.5","Монтаж проводок: канал, гофра, лоток",0] ] },
