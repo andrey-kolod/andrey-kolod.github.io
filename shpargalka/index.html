@@ -156,6 +156,14 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin var(--spin,3s) linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.flow,.blink,.spin{animation:none}}
+.fl-frame{display:grid;grid-template-rows:repeat(24,1fr);height:150px;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.gl-scr{height:96px;border-radius:6px;border:1px solid var(--line);margin-bottom:10px;display:grid;place-items:center;font-size:13px;color:#fff;
+  background:linear-gradient(180deg,#5d86a8,#3f6b52)}
+.gl-scr.bands{background:repeating-linear-gradient(180deg,rgba(0,0,0,.45) 0 14px,rgba(0,0,0,0) 14px 46px),linear-gradient(180deg,#5d86a8,#3f6b52);
+  background-size:100% 46px,100% 100%;animation:glroll 2.4s linear infinite}
+@keyframes glroll{to{background-position:0 46px,0 0}}
+@media (prefers-reduced-motion:reduce){.gl-scr.bands{animation:none}}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0}
 .grid-l{stroke:var(--line);stroke-width:1}
 .ideal{stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1;fill:none}
 .lossP{stroke:var(--plus);stroke-width:3;fill:none} .lossN{stroke:var(--minus);stroke-width:3;fill:none}
@@ -336,13 +344,16 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#pitanie"><span class="code">Т1.6</span>Питание АПС и резерв</a></li>
         <li><a href="#shitok"><span class="code">Т1.6</span>Щиток: земля, ноль, УЗО</a></li>
         <li><a href="#ekran"><span class="code">Т1.6</span>Экран: вид и проверки</a></li>
+        <li><a href="#mercanie"><span class="code">Т1.7</span>Мерцание 100 Гц</a></li>
+        <li><a href="#navodka"><span class="code">Т1.7</span>Наводка: полосы, витая пара</a></li>
+        <li><a href="#radio"><span class="code">Т1.7</span>Радио: 433 МГц … 5 ГГц</a></li>
         <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
         <li><a href="#plan"><span class="code">◷</span>План и сроки</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
-      <div class="soon"><span class="code">Т1.7</span>Частота: 50 и 100 Гц</div>
+      <div class="soon"><span class="code">Т1.8</span>Схемы: условные обозначения</div>
       <div class="soon"><span class="code">Т2.1</span>Резерв аккумулятора</div>
     </div>
   </aside>
@@ -405,6 +416,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <tr><td class="fm">C = (Iд × 24 + Iт × 1) × 1,25</td><td>аккумулятор АПС</td><td>подбор АКБ в РИП; ближайший больший</td><td class="ex">0,3 и 0,8 А → 12 А·ч</td><td><button type="button" class="preset" data-zk="akbC">Посчитать</button></td></tr>
               <tr><td class="fm">t = C ÷ I</td><td>аккумулятор</td><td>сколько часов продержится</td><td class="ex">7 А·ч ÷ 0,3 А ≈ 23 ч</td><td><button type="button" class="preset" data-zk="akbH">Посчитать</button></td></tr>
               <tr><td class="fm">Iкз = U ÷ Rпетли ≥ 10 × Iном</td><td>автомат C при КЗ</td><td>отключит ли мгновенно</td><td class="ex">383 ≥ 160 А → C16 сразу</td><td><button type="button" class="preset" data-zk="kzA">Посчитать</button></td></tr>
+              <tr><td class="fm">T = 1 ÷ f; вспышка = T ÷ 2</td><td>сеть и <b>лампы</b> (мерцание)</td><td>полосы на камере: кратна ли выдержка вспышке</td><td class="ex">50 Гц → 20 мс, вспышка 10 мс</td><td><button type="button" class="preset" data-zk="flick">Посчитать</button></td></tr>
+              <tr><td class="fm">λ = 300 ÷ f (МГц)</td><td><b>радио</b>: датчик, Wi-Fi</td><td>прикинуть волну и антенну (λ ÷ 4)</td><td class="ex">868 МГц → 35 см</td><td><button type="button" class="preset" data-zk="lam">Посчитать</button></td></tr>
             </tbody>
           </table>
         </div>
@@ -1155,12 +1168,12 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <summary><h4>Три документа</h4></summary>
             <div class="tbl"><table class="pick">
               <tbody>
-                <tr><td class="fm">ПУЭ</td><td><b>как построить</b>: сечение, заземление, где автомат</td></tr>
-                <tr><td class="fm">ПТЭЭП</td><td><b>как содержать</b>: кто отвечает за электрохозяйство, проверки</td></tr>
-                <tr><td class="fm">ПОТЭЭ</td><td><b>как работать, чтобы не убило</b>: группы, допуск, наряд, пять шагов</td></tr>
+                <tr><td class="fm">ПУЭ</td><td><i>Правила устройства электроустановок</i> — <b>как построить</b>: сечение, заземление, где автомат</td></tr>
+                <tr><td class="fm">ПТЭЭП</td><td><i>Правила технической эксплуатации электроустановок потребителей</i> (с 2023 — приказ Минэнерго № 811) — <b>как содержать</b>: кто отвечает за электрохозяйство, проверки</td></tr>
+                <tr><td class="fm">ПОТЭЭ</td><td><i>Правила по охране труда при эксплуатации электроустановок</i> (приказ Минтруда № 903н) — <b>как работать, чтобы не убило</b>: группы, допуск, наряд, пять шагов</td></tr>
               </tbody>
             </table></div>
-            <p class="note">Дом: построить (ПУЭ) → жить и чинить (ПТЭЭП) → не упасть с крыши, пока чинишь (ПОТЭЭ).</p>
+            <p class="note">Дом: построить (ПУЭ) → жить и чинить (ПТЭЭП) → не упасть с крыши, пока чинишь (ПОТЭЭ). Правила переиздают — перед экзаменом сверь действующую редакцию и номер приказа.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Группы I–V — по порядку, через ступень не прыгают</h4></summary>
@@ -1500,6 +1513,239 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
+      <p class="grp">Т1.7 · частота</p>
+      <section class="sec" id="mercanie">
+        <details class="acc" data-acc="mercanie">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.7 · 50 и 100 Гц · тренажёр</span>
+          <h2>Мерцание: почему камера видит полосы</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Ведро под краном, который открывают 100 раз в секунду.</b> Выдержка — сколько ведро стоит под краном. Поймало целые вспышки — все строки одинаковые. Кусок вспышки — одна строка светлее, другая темнее: полосы.</p>
+        <div class="panel">
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 190" role="img" aria-label="График света лампы во времени: 100 вспышек в секунду. Прямоугольники — выдержка камеры для верхней строки кадра и для середины кадра.">
+            <g id="flG"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div><span class="lbl">Сеть</span><div class="seg" id="flNet">
+                <button type="button" data-v="50" aria-pressed="true">50 Гц (Россия)</button><button type="button" data-v="60" aria-pressed="false">60 Гц (США)</button></div></div>
+              <div><span class="lbl">Антимерцание в меню камеры</span><div class="seg" id="flAf">
+                <button type="button" data-v="0" aria-pressed="true">Выкл — выдержка вручную</button><button type="button" data-v="50" aria-pressed="false">50 Гц</button><button type="button" data-v="60" aria-pressed="false">60 Гц</button></div></div>
+              <div id="flShBox"><span class="lbl">Выдержка, с</span><div class="seg" id="flSh">
+                <button type="button" data-v="1000" aria-pressed="true">1/1000</button><button type="button" data-v="500" aria-pressed="false">1/500</button><button type="button" data-v="250" aria-pressed="false">1/250</button><button type="button" data-v="100" aria-pressed="false">1/100</button><button type="button" data-v="75" aria-pressed="false">1/75</button><button type="button" data-v="50" aria-pressed="false">1/50</button></div></div>
+              <div><span class="lbl">Кадров в секунду</span><div class="seg" id="flFps">
+                <button type="button" data-v="25" aria-pressed="true">25</button><button type="button" data-v="30" aria-pressed="false">30</button></div></div>
+              <div><button type="button" class="preset" id="flPlay">▶ Пустить кадры</button></div>
+            </div>
+            <div>
+              <span class="lbl">Кадр камеры: 24 строки, снятые сверху вниз</span>
+              <div class="fl-frame" id="flFrame" aria-hidden="true"></div>
+              <div class="readout" aria-live="polite">
+                <div><b id="flN"></b><span>вспышек в выдержку</span></div>
+                <div><b id="flDev"></b><span>перепад яркости строк</span></div>
+                <div><b><span class="pill" id="flPill"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="flMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Частота и период</h4></summary>
+            <p class="note" style="margin:0"><b>T = 1 ÷ f.</b> 50 Гц → 20 мс, 60 Гц → 16,7 мс. За период два пика — «плюсом» и «минусом», лампе направление не важно → <b>100 вспышек в секунду</b>, одна вспышка — <b>10 мс</b>. Приставки: кГц × 1 000, МГц × 1 000 000, ГГц × 1 000 000 000.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Какие лампы мерцают</h4></summary>
+            <p class="note" style="margin:0"><b>Накаливания</b> — почти нет: нить не остывает за 10 мс. <b>Дешёвые LED, лампы дневного света</b> — сильно. <b>Хорошие LED</b> — нет: драйвер даёт постоянный ток. Свет на объекте обычно чужой — лечим в камере.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>«Ведро света» — почему 1/100</h4></summary>
+            <p class="note" style="margin:0">Выдержка — сколько матрица собирает свет. 1/1000 = 1 мс — ловит то пик, то тень. <b>1/100 = 10 мс — ровно одна вспышка целиком</b>, где бы ни начала → всегда одинаково. 1/50 — две. 1/75 ≈ 13 мс = 1⅓: лишняя треть то на пике, то в тени → полосы. Глаз ~50 мс = 5 вспышек → ровный свет.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему полосы, а не мигание</h4></summary>
+            <p class="note" style="margin:0">Матрица читает кадр <b>строками сверху вниз</b>, как принтер, ~20–30 мс. Строки в пик — светлые, в тень — тёмные. Кадров в секунду не ровно на вспышки (30 к/с при 50 Гц) → каждый кадр начинается в другой момент → полосы <b>ползут</b>.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как лечить</h4></summary>
+            <p class="note" style="margin:0">Меню камеры: <b>антимерцание 50 Гц</b> или выдержка, <b>кратная 10 мс</b>: 1/100, 1/50. Камера с настройкой 60 Гц в России → полосы: проверь первым делом.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ol class="mistakes">
+            <li><span class="n">1</span><div><b>«Лампа мерцает 50 раз»</b><span>100: два пика за период. Вспышка — 10 мс, не 20.</span></div></li>
+            <li><span class="n">2</span><div><b>«Длиннее выдержка — лучше»</b><span>1/75 длиннее 1/100, но даёт полосы. Нужна кратность 10 мс, а не длина.</span></div></li>
+            <li><span class="n">3</span><div><b>Антимерцание стоит на 60 Гц</b><span>камера подбирает 1/120 под чужую частоту → полосы. В России — 50 Гц.</span></div></li>
+            <li><span class="n">4</span><div><b>«Поменяем лампы»</b><span>верно по сути, но свет чужой (арендатор, УК). Слаботочник лечит настройкой камеры.</span></div></li>
+          </ol>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="navodka">
+        <details class="acc" data-acc="navodka">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.7 · наводка 50 Гц · два тренажёра</span>
+          <h2>Наводка: полосы на коаксиале и витая пара</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Тяжёлые качели раскачивают лёгкие.</b> Силовой кабель качается 50 раз в секунду — и соседний провод получает переменное 50 Гц. Вторая причина — круг через две «земли».</p>
+        <div class="panel">
+          <h3 style="margin-top:0">Полосы на коаксиале: контур заземления или силовой рядом</h3>
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="Камера на кронштейне, коаксиал до регистратора, у каждого своя земля; рядом может лежать силовой кабель; на коаксиале может стоять развязка.">
+            <g id="glG"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div id="glCamBox"><span class="lbl">Камера касается металлоконструкции здания</span><div class="seg" id="glCam">
+                <button type="button" data-v="1" aria-pressed="true">Да, кронштейн на каркасе</button><button type="button" data-v="0" aria-pressed="false">Нет, прокладка</button></div></div>
+              <div id="glPowBox"><span class="lbl">Силовой кабель 230 В</span><div class="seg" id="glPow">
+                <button type="button" data-v="1" aria-pressed="false">В том же лотке</button><button type="button" data-v="0" aria-pressed="true">Разнесён</button></div></div>
+              <div id="glSepBox" hidden><span class="lbl">Проверка: силовой кабель</span><div class="seg" id="glSep">
+                <button type="button" data-v="0" aria-pressed="true">Не трогали</button><button type="button" data-v="1" aria-pressed="false">Разнёс на время</button></div></div>
+              <div><span class="lbl">Развязка на коаксиале</span><div class="seg" id="glIso">
+                <button type="button" data-v="0" aria-pressed="true">Нет</button><button type="button" data-v="1" aria-pressed="false">Поставил</button></div></div>
+              <div><button type="button" class="preset" id="glRnd">🎲 Загадай причину</button></div>
+              <div id="glGuess" hidden><span class="lbl">Твой диагноз:</span><div>
+                <button type="button" class="preset" data-v="loop">Контур заземления</button> <button type="button" class="preset" data-v="near">Силовой рядом</button>
+                <button type="button" class="preset" data-v="both">Обе причины</button> <button type="button" class="preset" data-v="ok">Всё исправно</button></div></div>
+            </div>
+            <div>
+              <div class="gl-scr" id="glScr" aria-hidden="true">экран регистратора</div>
+              <div class="readout" aria-live="polite">
+                <div><b id="glCur"></b><span>ток по оплётке</span></div>
+                <div><b id="glInd"></b><span>наводка от силового</span></div>
+                <div><b><span class="pill" id="glPill"></span></b><span>картинка</span></div>
+              </div>
+              <div class="mm-msg" id="glMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">Витая пара: «лифт» или «табуретка»</h3>
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 150" role="img" aria-label="Силовой кабель сверху, под ним два провода пары А и Б: лежат рядом, свиты или раскручены у разъёма.">
+            <g id="tpG"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div><span class="lbl">Провода пары</span><div class="seg" id="tpM">
+                <button type="button" data-v="par" aria-pressed="true">Просто рядом</button><button type="button" data-v="tw" aria-pressed="false">Свиты</button><button type="button" data-v="unt" aria-pressed="false">Раскрутили 10 см у разъёма</button></div></div>
+              <div><label for="tpN">Помеха от силового (условные вольты): <span class="val" id="tpNv"></span></label>
+                <input id="tpN" type="range" min="0" max="4" step="0.5" value="2"></div>
+              <p class="note" style="margin:0">Передатчик отправил <b>2</b>: А = 5, Б = 3. Приёмник смотрит только на <b>А − Б</b>.</p>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b id="tpA"></b><span>провод А</span></div>
+                <div><b id="tpB"></b><span>провод Б</span></div>
+                <div><b id="tpD"></b><span>приёмник: А − Б</span></div>
+              </div>
+              <div style="margin-top:8px"><span class="pill" id="tpPill"></span></div>
+              <div class="mm-msg" id="tpMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Откуда наводка</h4></summary>
+            <p class="note" style="margin:0">Ток силового кабеля качается 50 раз в секунду → его поле качается → в соседнем проводе появляется переменное <b>50 Гц</b>. Наводит только <b>изменение</b>: у постоянного 24 В поле есть, но стоит → не наводит (как трансформатор на постоянном). Качели раскачивают соседние.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как выглядит и звучит</h4></summary>
+            <p class="note" style="margin:0">Коаксиал — широкие полосы плывут. Звук (СОУЭ, домофон) — гул «ммм», 50 Гц. Трансформатор, щит — «жжж», 100 Гц: железо сжимается на каждом пике. Шлейф АПС — ложные «неисправность».</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Контур заземления</h4></summary>
+            <p class="note" style="margin:0">Камера на каркасе (земля №1), регистратор через PE (земля №2). Земли отличаются на доли вольта, оплётка замкнула круг → ток 50 Гц. Оплётка — <b>«ноль» картинки</b>, он качается (рост на палубе лодки) → полосы. <b>Развязка</b>: вход и выход не соединены металлом, сигнал идёт через трансформатор → нет пути → нет тока.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как отличить за 2 минуты</h4></summary>
+            <p class="note" style="margin:0">Поставь развязку на коаксиал (или прокладку под кронштейн). Полосы пропали → контур заземления. Остались → силовой рядом: разнести, пересекать под 90°, экран с одной стороны, витая пара.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Витая пара — числа</h4></summary>
+            <p class="note" style="margin:0">Сообщение — разница: 5 − 3 = 2. <b>Рядом</b>: А ближе к силовому +3, Б +1 → 8 − 4 = 4 ❌ (табуретка). <b>Свиты</b>: меняются местами на каждом витке → оба +2 → 7 − 5 = 2 ✅ (лифт). Помеха на проводах есть, в разнице — нет. Раскрутка у разъёма — не больше 1–1,5 см.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ol class="mistakes">
+            <li><span class="n">1</span><div><b>Шлейф или коаксиал в одном лотке с силовым</b><span>ложные тревоги, полосы. Разнос, перекрёст под 90°.</span></div></li>
+            <li><span class="n">2</span><div><b>Экран заземлён у камеры и у регистратора</b><span>контур заземления — плывущие полосы. Одна точка или развязка.</span></div></li>
+            <li><span class="n">3</span><div><b>Раскрутили пару на 5–10 см «для удобства»</b><span>там провода «просто рядом» → ошибки сети, PoE-камера отваливается.</span></div></li>
+            <li><span class="n">4</span><div><b>Развязку ставят от любых полос</b><span>от силового рядом она не поможет — разрывает только круг через землю.</span></div></li>
+          </ol>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="radio">
+        <details class="acc" data-acc="radio">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.7 · радиочастоты · тренажёр</span>
+          <h2>Радио: 433 и 868 МГц, 2,4 и 5 ГГц</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Ниже частота — дальше и сквозь стены, выше — больше данных.</b> Подвигай частоту, стены и расстояние: где датчик держит связь, а где камера уже нет.</p>
+        <div class="panel">
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Частота</span><div class="seg" id="rdF">
+                <button type="button" data-v="433" aria-pressed="false">433 МГц</button><button type="button" data-v="868" aria-pressed="true">868 МГц</button><button type="button" data-v="2400" aria-pressed="false">2,4 ГГц</button><button type="button" data-v="5000" aria-pressed="false">5 ГГц</button></div></div>
+              <div><span class="lbl">Что передаём</span><div class="seg" id="rdW">
+                <button type="button" data-v="s" aria-pressed="true">Датчик: «открыто/закрыто»</button><button type="button" data-v="c" aria-pressed="false">Камера: видео</button></div></div>
+              <div><label for="rdD">Расстояние до приёмника: <span class="val" id="rdDv"></span></label>
+                <input id="rdD" type="range" min="5" max="150" step="5" value="30"></div>
+              <div><span class="lbl">Бетонных стен по пути</span><div class="seg" id="rdWall">
+                <button type="button" data-v="0" aria-pressed="false">0</button><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button></div></div>
+              <label class="chk"><input type="checkbox" id="rdMetal"> Металл: лифт, металлический шкаф</label>
+              <label class="chk"><input type="checkbox" id="rdMir"> Зеркало или тонированное стекло</label>
+              <label class="chk"><input type="checkbox" id="rdMw"> Рядом микроволновка</label>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b id="rdLam"></b><span>длина волны λ = 300 ÷ f</span></div>
+                <div><b id="rdR"></b><span>дальность в этих условиях</span></div>
+                <div><b><span class="pill" id="rdPill"></span></b><span>связь</span></div>
+              </div>
+              <div class="mm-msg" id="rdMsg" aria-live="polite"></div>
+              <p class="note">Модель условная: показывает правило, а не цифры для проекта. На объекте — замер уровня сигнала с места установки.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что такое радио</h4></summary>
+            <p class="note" style="margin:0">Тот же переменный ток, только в антенне и миллионы раз в секунду — «улетает» волной. <b>λ (м) = 300 ÷ f (МГц)</b>: 433 МГц → 69 см, 868 → 35 см, 2,4 ГГц → 12,5 см, 5 ГГц → 6 см.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Главное правило</h4></summary>
+            <p class="note" style="margin:0"><b>Ниже частота</b> → дальше и сквозь стены, но <b>мало данных</b>. <b>Выше</b> → много данных, но стены хуже. Бас у соседей слышно через две стены, слова — нет. Датчику (одно слово) хватает 868 МГц, камере (видео) нужен Wi-Fi или кабель.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Кто на какой частоте</h4></summary>
+            <p class="note" style="margin:0"><b>433 МГц</b> — брелоки ворот, дешёвые датчики: эфир забит. <b>868 МГц</b> — охранные и пожарные радиоизвещатели: эфир чище. <b>2,4 ГГц</b> — Wi-Fi, Zigbee, Bluetooth, микроволновка (2,45 ГГц). <b>5 ГГц</b> — Wi-Fi 5, радиомосты для камер: нужна прямая видимость. 433 и 868 — маломощные, без разрешения на частоту.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Что глушит</h4></summary>
+            <p class="note" style="margin:0">Бетон с арматурой, металл (лифт, шкаф, сэндвич-панели), зеркала и тонировка (напыление металла), вода (аквариум, толпа), соседи по частоте (микроволновка, десятки Wi-Fi в ТЦ), глушилки — поэтому охранные системы шлют «потеря связи».</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Проверка на ПНР</h4></summary>
+            <p class="note" style="margin:0">Уровень сигнала каждого датчика — <b>с места установки</b>, двери закрыты, смотреть число в приложении системы, а не «работает / не работает». На столе у пульта проверка ничего не говорит.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ol class="mistakes">
+            <li><span class="n">1</span><div><b>Проверили датчик в руках у пульта</b><span>за бетонной стеной у лифта — «потеря связи». Замер с места установки.</span></div></li>
+            <li><span class="n">2</span><div><b>«Выше частота — чётче сигнал»</b><span>не чётче, а больше данных за секунду. Расплата — хуже стены и дальность (вопрос 15.12).</span></div></li>
+            <li><span class="n">3</span><div><b>Видео по 433/868 МГц</b><span>мало данных: видео не пролезет. Камере — Wi-Fi, радиомост или кабель.</span></div></li>
+            <li><span class="n">4</span><div><b>Wi-Fi-камера у кухни с микроволновкой</b><span>2,45 ГГц — та же частота, картинка рвётся, когда греют обед.</span></div></li>
+          </ol>
+        </details>
+          </div>
+        </details>
+      </section>
+
       <!-- ===== Словарь ===== -->
       <p class="grp">Справка</p>
       <section class="sec" id="slovar">
@@ -1539,6 +1785,13 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <tr><td><b>Допуск</b></td><td>наряд или распоряжение: разрешение на эту работу от хозяина установки. Группа = права, допуск = ключи</td></tr>
               <tr><td><b>Указатель напряжения</b></td><td>двухполюсный — чем проверяют, что напряжения нет; на живом до и после</td></tr>
               <tr><td><b>Граница работ</b></td><td>клеммы РИП: 230 В — электрик, 12–24 В — слаботочник</td></tr>
+              <tr><td><b>Частота f, Гц</b> / <b>период T</b></td><td>сколько раз в секунду «туда-обратно» / сколько длится одно. T = 1 ÷ f: 50 Гц → 20 мс</td></tr>
+              <tr><td><b>Мерцание 100 Гц</b></td><td>лампа вспыхивает на каждом пике (плюс и минус) → 100 раз в секунду; камера видит полосы</td></tr>
+              <tr><td><b>Антимерцание</b> (anti-flicker)</td><td>настройка камеры: выдержка под 50 Гц сети (1/100, 1/50) — полос нет</td></tr>
+              <tr><td><b>Контур заземления</b></td><td>две «земли» соединены экраном или оплёткой → по ней ток 50 Гц → полосы, гул</td></tr>
+              <tr><td><b>Развязка</b></td><td>коробочка на линии: вход и выход не соединены металлом — круг разорван, сигнал проходит</td></tr>
+              <tr><td><b>Витая пара</b></td><td>сигнал = разница двух проводов; витки делят помеху поровну → она вычитается</td></tr>
+              <tr><td><b>Длина волны λ</b></td><td>λ (м) = 300 ÷ f (МГц). Ниже частота — дальше и сквозь стены, выше — больше данных</td></tr>
             </tbody>
           </table>
         </div>
@@ -1962,6 +2215,32 @@ const ZK = {
     ex:[["Блок 12 В 2 А",{U:12,I:2}],["Камера: 12 В, 0,8 А",{U:12,I:0.8}]],
     calc:v => [zkL("Мощность = напряжение × ток", `P = ${qn(v.U)} В × ${qn(v.I)} А = <mark>${qn(v.U * v.I)} Вт</mark>`), zkU("В × А = Вт")],
     err:"ватты — не вольты. Вольты, которые съел провод, — только через I × R." },
+  // 15.12, Т1.7: будут ли полосы от ламп — сколько вспышек влезает в выдержку
+  flick: { q:"Будут ли полосы от ламп", t:"Будут ли полосы от ламп на камере", f:"T = 1 ÷ f → вспышка = T ÷ 2 → выдержка ÷ вспышка",
+    w:"сеть и лампы", ex1:"1/100 при 50 Гц = 1 вспышка → нет полос",
+    when:"на картинке ползут тёмные полосы под LED-панелями или лампами дневного света; подбираешь выдержку вручную.",
+    fields:[["f","Частота сети","Гц",50],["den","Выдержка 1/… (знаменатель)","",100]],
+    ex:[["Сеть 50 Гц, 1/100",{f:50,den:100}],["1/75 — «длиннее, значит лучше»?",{f:50,den:75}],["1/1000 под LED",{f:50,den:1000}],["Камера под 60 Гц: 1/120",{f:50,den:120}]],
+    calc:v => { const T = 1000 / v.f, Pf = T / 2, e = 1000 / v.den, n = e / Pf, whole = Math.abs(n - Math.round(n)) < 0.02 && n >= 0.98;
+      return [zkW("сеть", "Период: T = 1 ÷ f", `T = 1 ÷ ${qn(v.f)} Гц = ${qn(T)} мс`),
+        zkW("лампа", "Два пика за период → вспышек вдвое больше", `${qn(2 * v.f)} вспышек в секунду, одна вспышка = ${qn(T)} ÷ 2 = ${qn(Pf)} мс`),
+        zkW("камера", "Выдержка в миллисекундах", `1/${qn(v.den)} с = 1 000 ÷ ${qn(v.den)} = ${qn(e)} мс`),
+        zkL("Сколько вспышек влезает в выдержку", `${qn(e)} ÷ ${qn(Pf)} = <mark>${qn(n)}</mark>`),
+        `<div>${whole ? zkOk(true, "Целое число — каждое «ведро» ловит целые вспышки, полос нет.", "")
+          : n < 1 ? zkOk(false, "", "Меньше одной вспышки — ловит то пик, то тень: сильные полосы.")
+          : zkOk(false, "", "Дробное — лишний кусок вспышки то на пике, то в тени: бледные полосы.")}</div>`,
+        whole ? "" : `<div><span class="c">Нужна выдержка, кратная ${qn(Pf)} мс: 1/${qn(2 * v.f)}, 1/${qn(v.f)} — или антимерцание ${qn(v.f)} Гц.</span></div>`]; },
+    err:"«длиннее — лучше» неверно: 1/75 длиннее 1/100, но даёт полосы. Важна кратность вспышке (10 мс при 50 Гц), а не длина." },
+  lam: { q:"Длина волны радио", t:"Длина волны радиосигнала", f:"λ (м) = 300 ÷ f (МГц)",
+    w:"радиодатчик, Wi-Fi", ex1:"868 МГц → 0,35 м",
+    when:"почувствовать частоту: чем длиннее волна, тем лучше обходит препятствия; прикинуть длину антенны (≈ λ ÷ 4).",
+    fields:[["f","Частота","МГц",868]],
+    ex:[["433 МГц — брелок",{f:433}],["868 МГц — радиоизвещатель",{f:868}],["2,4 ГГц — Wi-Fi",{f:2400}],["5 ГГц — радиомост",{f:5000}]],
+    calc:v => { const l = 300 / v.f;
+      return [zkW("радио", "Длина волны: 300 ÷ частота в МГц", `λ = 300 ÷ ${qn(v.f)} = <mark>${qn(l)} м = ${qn(l * 100)} см</mark>`),
+        zkL("Четвертьволновая антенна", `λ ÷ 4 = ${qn(l * 100 / 4)} см`),
+        `<div><span class="c">${v.f < 1000 ? "Ниже 1 ГГц: далеко и сквозь стены, но мало данных — для датчиков." : "Выше 1 ГГц: много данных (видео), но стены и расстояние хуже."}</span></div>`]; },
+    err:"ГГц переведи в МГц: 2,4 ГГц = 2 400 МГц. 300 — это скорость света, сокращённая до удобного числа." },
 };
 const ZKM = [
   ["Камеры и блок питания", [["camW","Хватит ли камере вольт","кабель длинный · камера перезагружается"], ["iP","Какой ток берёт камера","есть ватты из паспорта"],
@@ -1970,7 +2249,8 @@ const ZKM = [
   ["Шлейф, мультиметр, человек", [["iDumb","Ток через резистор, человека или КЗ","сопротивление постоянное"],
     ["iDrop","Ток без амперметра","померил вольты на блоке и на камере"], ["kzWhere","Где КЗ на линии","прозвонка показала омы"]]],
   ["Пожарная сигнализация и щиток", [["akbC","Какой аккумулятор поставить в РИП","24 ч дежурства + 1 ч тревоги"],
-    ["akbH","Сколько продержится аккумулятор","АКБ уже стоит"], ["kzA","Отключит ли автомат КЗ сразу","петля и номинал"]]]
+    ["akbH","Сколько продержится аккумулятор","АКБ уже стоит"], ["kzA","Отключит ли автомат КЗ сразу","петля и номинал"]]],
+  ["Частота и радио", [["flick","Будут ли полосы от ламп","выдержка и сеть 50 Гц"], ["lam","Длина волны радио","433 МГц, 2,4 ГГц…"]]]
 ];
 let zkCur = "camW";
 const zkVals = {};                                   // числа, введённые в каждой задаче, — не теряются при переключении
@@ -2239,6 +2519,152 @@ document.querySelectorAll("#ekGuess button").forEach(b => b.addEventListener("cl
   const st = hit ? "ok" : "bad"; $("ekTxt").className = "mm-msg " + st;
   $("ekTxt").textContent = (hit ? "Верно: " : "Нет. Было: ") + EKN[EK.f] + ". " + ekCalc().t; }));
 ekRender();
+
+// ===== Т1.7: мерцание 100 Гц — «ведро света» и построчное чтение кадра =====
+const flq = x => (Math.round(x * 100) / 100).toLocaleString("ru-RU");   // до сотых: 1,33, а не 1,333
+const FL = { net:50, af:0, den:1000, fps:25, off:0, timer:0 };
+const FLROWS = 24, FLREAD = 25, FLMAX = 50;       // строк в кадре; за сколько мс матрица читает кадр; ось графика, мс
+const flLight = (t, Pf) => Math.abs(Math.sin(Math.PI * t / Pf));
+function flBucket(t0, e, Pf){ let s = 0; const N = 120; for (let i = 0; i < N; i++) s += flLight(t0 + e * (i + .5) / N, Pf); return s / N / (2 / Math.PI); }
+function flCalc(){
+  const Pf = 1000 / (2 * FL.net), e = FL.af ? 1000 / (2 * FL.af) : 1000 / FL.den, n = e / Pf;
+  const rows = Array.from({ length: FLROWS }, (_, i) => flBucket(FL.off + i * FLREAD / FLROWS, e, Pf));
+  const mx = Math.max(...rows), mn = Math.min(...rows);
+  return { Pf, e, n, rows, dev: (mx - mn) / ((mx + mn) / 2) * 100 };
+}
+function flRender(){
+  const r = flCalc(), X = t => 40 + Math.min(t, FLMAX) / FLMAX * 700, Y = v => 160 - 120 * v;
+  let d = ""; for (let t = 0; t <= FLMAX; t += 0.25) d += (t ? "L" : "M") + X(t).toFixed(1) + " " + Y(flLight(t, r.Pf)).toFixed(1);
+  const bucket = (t0, lbl) => `<rect x="${X(t0)}" y="34" width="${Math.max(2, X(t0 + r.e) - X(t0))}" height="126" fill="var(--gold)" opacity=".22" stroke="var(--gold)"/><text class="t mu" x="${X(t0) + 3}" y="30">${lbl}</text>`;
+  let ticks = ""; for (let t = 0; t <= FLMAX; t += 10) ticks += `<line class="grid-l" x1="${X(t)}" y1="34" x2="${X(t)}" y2="160"/><text class="t mu" x="${X(t)}" y="178" text-anchor="middle">${t} мс</text>`;
+  $("flG").innerHTML = ticks + bucket(FL.off, "верх кадра") + bucket(FL.off + FLREAD / 2, "середина") +
+    `<path d="${d}" fill="none" stroke="var(--warn)" stroke-width="2.5"/><text class="t b" x="40" y="14">свет лампы: вспышка каждые ${flq(r.Pf)} мс</text>`;
+  $("flFrame").innerHTML = r.rows.map(v => { const c = Math.round(30 + 210 * Math.min(1, v / 1.6)); return `<div style="background:rgb(${c},${c},${c})"></div>`; }).join("");
+  setSeg("flNet", FL.net); setSeg("flAf", FL.af); setSeg("flSh", FL.den); setSeg("flFps", FL.fps);
+  $("flShBox").style.opacity = FL.af ? ".45" : "";
+  const whole = Math.abs(r.n - Math.round(r.n)) < 0.02 && r.n >= 0.98;
+  const mis = FL.af && FL.af !== FL.net ? `Антимерцание стоит на ${FL.af} Гц, а в сети ${FL.net} Гц — камера взяла выдержку 1/${2 * FL.af} под чужую частоту. ` : "";
+  let st, p, t;
+  if (whole){ st = "ok"; p = "полос нет"; t = `${mis}В выдержку ${flq(r.e)} мс влезает ${Math.round(r.n) === 1 ? "ровно одна целая вспышка" : "ровно " + Math.round(r.n) + " целые вспышки"} по ${flq(r.Pf)} мс: каждое «ведро» ловит и пик, и тень — все строки одинаковые.`; }
+  else if (r.n < 1){ st = "bad"; p = "сильные полосы"; t = `${mis}Выдержка ${flq(r.e)} мс короче одной вспышки (${flq(r.Pf)} мс): одни строки ловят пик, другие — тень. Лечение: антимерцание ${FL.net} Гц или выдержка 1/${2 * FL.net}.`; }
+  else { st = "warn"; p = "бледные полосы"; t = `${mis}Влезает ${flq(r.n)} вспышки: целые одинаковые, а лишний кусок (${flq(r.n - Math.floor(r.n))}) попадает то на пик, то на тень. Длиннее — не значит лучше: нужна выдержка, кратная ${flq(r.Pf)} мс.`; }
+  if (st !== "ok"){ const fr = 1000 / FL.fps / r.Pf, still = Math.abs(fr - Math.round(fr)) < 0.02;
+    t += still ? ` ${FL.fps} кадров в секунду делятся на вспышки ровно — полосы стоят на месте.` : ` ${FL.fps} кадров в секунду не делятся на вспышки ровно — каждый кадр начинается в другой момент, полосы ползут (нажми «▶»).`; }
+  $("flN").textContent = flq(r.n); $("flDev").textContent = Math.round(r.dev) + " %";
+  $("flPill").className = "pill " + st; $("flPill").textContent = p;
+  $("flMsg").className = "mm-msg " + st; $("flMsg").textContent = t;
+}
+[["flNet","net"],["flAf","af"],["flSh","den"],["flFps","fps"]].forEach(([id, k]) =>
+  document.querySelectorAll("#" + id + " button").forEach(b => b.addEventListener("click", () => { FL[k] = Number(b.dataset.v); FL.off = 0; flRender(); })));
+$("flPlay").addEventListener("click", () => {
+  if (FL.timer){ clearInterval(FL.timer); FL.timer = 0; $("flPlay").textContent = "▶ Пустить кадры"; return; }
+  $("flPlay").textContent = "⏸ Стоп";
+  FL.timer = setInterval(() => { const Pf = 1000 / (2 * FL.net); FL.off = (FL.off + 1000 / FL.fps) % Pf; flRender(); }, 220);
+});
+flRender();
+
+// ===== Т1.7: контур заземления или силовой рядом =====
+const GL = { loop:1, near:0, iso:0, sep:0, hid:0 };
+const GLN = { loop:"контур заземления (камера на каркасе + регистратор через PE)", near:"силовой кабель в том же лотке", both:"обе причины сразу", ok:"всё исправно" };
+const glKey = () => GL.loop && GL.near ? "both" : GL.loop ? "loop" : GL.near ? "near" : "ok";
+function glRender(){
+  const cur = GL.loop && !GL.iso, ind = GL.near && !GL.sep, bands = cur || ind, H = GL.hid;
+  const gnd = (x, y, lbl) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 18}" stroke="var(--ok)" stroke-width="3"/><line x1="${x - 16}" y1="${y + 18}" x2="${x + 16}" y2="${y + 18}" stroke="var(--ok)" stroke-width="3"/><line x1="${x - 10}" y1="${y + 24}" x2="${x + 10}" y2="${y + 24}" stroke="var(--ok)" stroke-width="3"/><text class="t mu" x="${x}" y="${y + 42}" text-anchor="middle">${lbl}</text>`;
+  const showLoop = H ? true : GL.loop;
+  let g = `<rect class="shdev" x="20" y="40" width="110" height="60" rx="6"/><text class="t b" x="75" y="75" text-anchor="middle">Камера</text>
+    <rect class="shdev" x="630" y="40" width="110" height="60" rx="6"/><text class="t b" x="685" y="75" text-anchor="middle">Регистратор</text>`;
+  g += GL.iso ? `<line x1="130" y1="70" x2="345" y2="70" stroke="var(--fg)" stroke-width="4"/><line x1="415" y1="70" x2="630" y2="70" stroke="var(--fg)" stroke-width="4"/>
+      <rect x="345" y="52" width="70" height="36" rx="5" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><text class="t m" x="380" y="75" text-anchor="middle">развязка</text>`
+    : `<line x1="130" y1="70" x2="630" y2="70" stroke="var(--fg)" stroke-width="4"/>`;
+  g += `<text class="t mu" x="230" y="60">коаксиал: оплётка = «ноль» картинки</text>`;
+  g += showLoop && !H ? `<line x1="75" y1="100" x2="75" y2="128" stroke="var(--fg)" stroke-width="3"/>${gnd(75, 128, "каркас здания (№1)")}`
+    : H ? `<line x1="75" y1="100" x2="75" y2="128" stroke="var(--muted)" stroke-width="3" stroke-dasharray="4 4"/>${gnd(75, 128, "№1 — ?")}`
+    : `<rect x="55" y="100" width="40" height="8" fill="var(--muted)"/><text class="t mu" x="75" y="128" text-anchor="middle">прокладка</text>`;
+  g += `<line x1="685" y1="100" x2="685" y2="128" stroke="var(--fg)" stroke-width="3"/>${gnd(685, 128, "PE розетки (№2)")}`;
+  if (ind || (H && !GL.sep && GL.near)) g += `<line x1="140" y1="96" x2="620" y2="96" stroke="var(--bad)" stroke-width="4"/><text class="t" x="380" y="116" text-anchor="middle" fill="var(--bad)">силовой 230 В ~ рядом</text>`;
+  if (cur && !H) g += `<polyline class="flow" points="130,66 630,66 685,140 75,140 130,66" style="fill:none;stroke:var(--warn);stroke-width:2.5;stroke-dasharray:6 6"/><text class="t" x="380" y="160" text-anchor="middle" fill="var(--warn)">ток 50 Гц по кругу через две земли</text>`;
+  $("glG").innerHTML = g;
+  setSeg("glCam", GL.loop); setSeg("glPow", GL.near); setSeg("glIso", GL.iso); setSeg("glSep", GL.sep);
+  $("glCamBox").hidden = $("glPowBox").hidden = !!H; $("glSepBox").hidden = !H; $("glGuess").hidden = !H;
+  $("glScr").className = "gl-scr" + (bands ? " bands" : "");
+  $("glCur").textContent = H ? "?" : cur ? "есть, 50 Гц" : "нет";
+  $("glInd").textContent = H ? "?" : ind ? "есть" : "нет";
+  $("glPill").className = "pill " + (bands ? "bad" : "ok"); $("glPill").textContent = bands ? "полосы плывут" : "чистая";
+  let t;
+  if (H) t = "Причина загадана. Проверяй как на объекте: поставь развязку, потом разнеси силовой. Смотри, что убирает полосы, и выбери диагноз.";
+  else {
+    const a = [];
+    if (cur) a.push("Две «земли» (каркас и PE розетки) отличаются на доли вольта. Оплётка замкнула круг → по ней ток 50 Гц → «ноль» картинки качается → плывут полосы. Лечение: развязка или прокладка под кронштейн.");
+    if (GL.loop && GL.iso) a.push("Развязка разорвала круг металла: разница земель осталась, а пути нет → тока нет (Т1.1).");
+    if (ind) a.push("Силовой рядом: его поле качается 50 раз в секунду и наводит переменное в коаксиале. Развязка тут не поможет — разнести кабели, перекрёст под 90°.");
+    t = a.length ? a.join(" ") : "Одна земля и силовой далеко — тока по оплётке нет, наводки нет, картинка чистая.";
+  }
+  $("glMsg").className = "mm-msg " + (H ? "" : bands ? "bad" : "ok"); $("glMsg").textContent = t;
+}
+[["glCam","loop"],["glPow","near"],["glIso","iso"],["glSep","sep"]].forEach(([id, k]) =>
+  document.querySelectorAll("#" + id + " button").forEach(b => b.addEventListener("click", () => { GL[k] = Number(b.dataset.v); glRender(); })));
+$("glRnd").addEventListener("click", () => { const k = Math.floor(Math.random() * 4); GL.loop = k & 1; GL.near = k >> 1 & 1; GL.iso = 0; GL.sep = 0; GL.hid = 1; glRender(); });
+document.querySelectorAll("#glGuess button").forEach(b => b.addEventListener("click", () => {
+  const ans = glKey(), hit = b.dataset.v === ans; GL.hid = 0; GL.iso = 0; GL.sep = 0; glRender();
+  $("glMsg").className = "mm-msg " + (hit ? "ok" : "bad");
+  $("glMsg").textContent = (hit ? "Верно: " : "Нет. Было: ") + GLN[ans] + ". " + $("glMsg").textContent; }));
+glRender();
+
+// ===== Т1.7: витая пара — «лифт» или «табуретка» =====
+const TP = { m:"par", n:2 };
+function tpRender(){
+  const n = TP.n, [a, b] = TP.m === "par" ? [n, n / 2] : TP.m === "tw" ? [.75 * n, .75 * n] : [.9 * n, .8 * n];
+  const A = 5 + a, B = 3 + b, D = A - B, err = Math.abs(D - 2);
+  const wave = (sgn, x0, x1) => { let d = ""; for (let x = x0; x <= x1; x += 4) d += (x === x0 ? "M" : "L") + x + " " + (85 + sgn * 18 * Math.cos((x - 40) / 60 * 2 * Math.PI)).toFixed(1); return d; };
+  let g = `<line x1="40" y1="20" x2="720" y2="20" stroke="var(--bad)" stroke-width="5"/><text class="t" x="40" y="44" fill="var(--bad)">силовой 230 В ~ — помеха</text>`;
+  if (TP.m === "par") g += `<line x1="40" y1="67" x2="720" y2="67" stroke="var(--plus)" stroke-width="3"/><line x1="40" y1="103" x2="720" y2="103" stroke="var(--minus)" stroke-width="3"/>`;
+  else { const end = TP.m === "tw" ? 720 : 600;
+    g += `<path d="${wave(-1, 40, end)}" fill="none" stroke="var(--plus)" stroke-width="3"/><path d="${wave(1, 40, end)}" fill="none" stroke="var(--minus)" stroke-width="3"/>`;
+    if (TP.m === "unt") g += `<line x1="600" y1="67" x2="720" y2="67" stroke="var(--plus)" stroke-width="3"/><line x1="600" y1="103" x2="720" y2="103" stroke="var(--minus)" stroke-width="3"/><text class="t mu" x="660" y="130" text-anchor="middle">раскрутили</text>`; }
+  g += `<text class="t b" x="20" y="72">А</text><text class="t b" x="20" y="108">Б</text><text class="t mu" x="730" y="90">→ А − Б</text>`;
+  $("tpG").innerHTML = g; setSeg("tpM", TP.m); $("tpNv").textContent = qn(n) + " В";
+  $("tpA").textContent = qn(A); $("tpB").textContent = qn(B); $("tpD").textContent = qn(D);
+  const st = err < 0.01 ? "ok" : err < 0.6 ? "warn" : "bad";
+  $("tpPill").className = "pill " + st; $("tpPill").textContent = st === "ok" ? "дошло 2 ✓" : "пришло " + qn(D) + " вместо 2";
+  const t = n === 0 ? "Помехи нет: 5 − 3 = 2. Сдвинь ползунок — поднеси силовой ближе."
+    : TP.m === "par" ? `А ближе к силовому → +${qn(a)}, Б дальше → +${qn(b)}. ${qn(A)} − ${qn(B)} = ${qn(D)} вместо 2 — «табуретка» под одним проводом, сообщение испорчено.`
+    : TP.m === "tw" ? `Провода меняются местами на каждом витке → оба получили по +${qn(a)}. ${qn(A)} − ${qn(B)} = 2 — «лифт» поднял обоих: помеха на проводах есть, в разнице её нет.`
+    : `На раскрученных 10 см провода снова «просто рядом»: А +${qn(a)}, Б +${qn(b)}. Пришло ${qn(D)} вместо 2 — меньше ошибка, чем без витков, но есть. Раскрутка — не больше 1–1,5 см.`;
+  $("tpMsg").className = "mm-msg " + st; $("tpMsg").textContent = t;
+}
+document.querySelectorAll("#tpM button").forEach(b => b.addEventListener("click", () => { TP.m = b.dataset.v; tpRender(); }));
+$("tpN").addEventListener("input", e => { TP.n = Number(e.target.value); tpRender(); });
+tpRender();
+
+// ===== Т1.7: радио — частота, стены, расстояние (условная модель) =====
+const RD = { f:868, w:"s", d:30, wall:1 };
+const RDB = { 433:[600,.55,.6,"брелоки ворот, дешёвые датчики: далеко и сквозь стены, но эфир забит"], 868:[500,.5,.55,"охранные и пожарные радиоизвещатели: далеко и сквозь стены, эфир чище"],
+  2400:[120,.3,.35,"Wi-Fi, Zigbee, Bluetooth: ближе, стены хуже, рядом микроволновка (2,45 ГГц)"], 5000:[60,.15,.25,"Wi-Fi 5 ГГц, радиомосты: быстро, но стены почти не проходит"] };
+function rdRender(){
+  const [base, w, mi, about] = RDB[RD.f], metal = $("rdMetal").checked, mir = $("rdMir").checked, mw = $("rdMw").checked;
+  const R = base * Math.pow(w, RD.wall) * (metal ? .1 : 1) * (mir ? mi : 1) * (mw && RD.f === 2400 ? .4 : 1), lam = 300 / RD.f, k = RD.d / R;
+  setSeg("rdF", RD.f); setSeg("rdW", RD.w); setSeg("rdWall", RD.wall); $("rdDv").textContent = RD.d + " м";
+  $("rdLam").textContent = lam >= 1 ? qn(lam) + " м" : qn(Math.round(lam * 1000) / 10) + " см";
+  $("rdR").textContent = "≈ " + Math.round(R) + " м";
+  let st, p, t = (RD.f >= 1000 ? qn(RD.f / 1000) + " ГГц" : RD.f + " МГц") + " — " + about + ". ";
+  if (RD.w === "c" && RD.f < 1000){ st = "bad"; p = "видео не пролезет"; t += "Низкая частота — мало данных за секунду: датчику хватит, видео — нет. Камере нужен Wi-Fi, радиомост или кабель."; }
+  else {
+    const lim = RD.w === "c" ? .5 : .6;
+    st = k < lim ? "ok" : k < 1 ? "warn" : "bad"; p = { ok:"уверенная", warn:"на грани", bad:"потеря связи" }[st];
+    t += st === "ok" ? `До приёмника ${RD.d} м из ≈ ${Math.round(R)} — запас есть.` : st === "warn" ? `${RD.d} м из ≈ ${Math.round(R)} — связь на грани: двери закрыли, люди прошли — пропадёт.` : `${RD.d} м больше, чем ≈ ${Math.round(R)} — связи нет.`;
+    if (RD.w === "c") t += " Видео нужен сильный сигнал — запас больше, чем датчику.";
+  }
+  if (metal) t += " Металл экранирует почти всё — первое, что убрать с пути.";
+  if (mw && RD.f === 2400) t += " Микроволновка на той же частоте 2,45 ГГц — помеха, пока греют обед.";
+  if (mw && RD.f !== 2400) t += " Микроволновке эта частота не мешает: она на 2,45 ГГц.";
+  $("rdPill").className = "pill " + st; $("rdPill").textContent = p;
+  $("rdMsg").className = "mm-msg " + st; $("rdMsg").textContent = t;
+}
+[["rdF","f",Number],["rdW","w",String],["rdWall","wall",Number]].forEach(([id, k, cv]) =>
+  document.querySelectorAll("#" + id + " button").forEach(b => b.addEventListener("click", () => { RD[k] = cv(b.dataset.v); rdRender(); })));
+$("rdD").addEventListener("input", e => { RD.d = Number(e.target.value); rdRender(); });
+["rdMetal","rdMir","rdMw"].forEach(id => $(id).addEventListener("change", rdRender));
+rdRender();
 
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
@@ -2649,7 +3075,7 @@ const PL = [
     ["Т1.1","Ток, напряжение, сопротивление, закон Ома",1], ["Т1.2","Постоянный и переменный ток, слаботочка",1],
     ["Т1.3","Цепь: последовательно и параллельно, шлейф",1], ["Т1.4","Мультиметр",1],
     ["Т1.5","Электробезопасность, группы допуска",0.95], ["Т1.6","Электроснабжение систем и заземление",0.9],
-    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0], ["Т1.8","Схемы: условные обозначения",0] ] },
+    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0.6], ["Т1.8","Схемы: условные обозначения",0] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
     ["Т2.1","Блоки питания, РИП, резерв аккумулятора",0], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
     ["Т2.3","Падение напряжения — расчёт",0], ["Т2.4","Защита от помех",0], ["Т2.5","Монтаж проводок: канал, гофра, лоток",0] ] },
