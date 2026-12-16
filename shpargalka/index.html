@@ -395,7 +395,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
       <p class="grp">Посчитать</p>
       <!-- ===== Что считаю на объекте: задачи по ситуациям (14.12, вместо «Калькулятор» и списка «Что ищу?») ===== -->
       <section class="sec" id="schet">
-        <details class="acc" data-acc="schet" open>
+        <details class="acc" data-acc="schet">
           <summary><span class="acc-t"><span class="eyebrow">Выбери ситуацию — дальше по шагам</span>
           <h1>Что считаю на объекте</h1></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
@@ -1231,12 +1231,21 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             провода с зажимами. <b>1)</b> Сначала зажим — на шину PE (земли). <b>2)</b> Проверить, что напряжения нет. <b>3)</b> Потом зажимы —
             на все отключённые жилы. Снимают в обратном порядке: с жил, потом с земли. Почему земля первой: если на жилах вдруг напряжение,
             ты держишь провод, уже соединённый с землёй, а не с фазой.</p>
+          <p class="note" style="margin:8px 0 0"><b>Автомат и УЗО (устройство защитного отключения) — не путать.</b> Автомат считает
+            <b>сколько</b> тока: много (КЗ — сотни ампер) → отключил. УЗО считает <b>разницу</b>: ушло по фазе ≠ вернулось по нулю
+            (утечка от 30 мА) → отключило. Пробой на заземлённый корпус: ток огромный — автомат; утечка через человека — малый ток,
+            автомат его не видит, видит только УЗО.</p>
           <p class="note" style="margin:8px 0 0"><b>Как защищает</b> (Т1.3, параллельно): кто-то включил автомат — ток идёт по толстой меди
             (доли ома), а не через человека (около 1 000 Ом), будет КЗ (короткое замыкание), и автомат отключит за доли секунды.</p>
           <p class="note" style="margin:8px 0 0"><b>«Выключил автомат — свет погас» — не доказательство.</b> Погасла лампа, а не провод:
             <b>1)</b> выключатель на стене мог разрывать ноль, а не фазу — фаза в люстре осталась; <b>2)</b> у той же линии бывает второй
             автомат или перемычка из соседней группы; <b>3)</b> подписи в щитке врут; <b>4)</b> общий ноль под нагрузкой соседей (Т1.6).
             Дома для себя — хотя бы проверить мультиметром V~ «живое — проверяемое — живое»: L–N, L–PE, N–PE.</p>
+          <p class="note" style="margin:8px 0 0"><b>Куда какой щуп.</b> Чёрный — в гнездо COM, красный — в V. В режиме <b>V~</b> полярности нет:
+            какой щуп на какой провод — всё равно. «L–N» = один щуп на фазу, другой на ноль. Цвета жил: <b>L</b> (фаза) — коричневый,
+            чёрный, серый, иногда белый или красный; <b>N</b> (ноль) — синий; <b>PE</b> (земля) — жёлто-зелёный. В розетке L и N — два
+            отверстия (где какое — заранее не знаешь, поэтому меряют все пары), PE — металлические «усики» по бокам.
+            Держать щупы только за изолированные ручки, пальцы — за упорами.</p>
         </details>
         <div class="cards">
           <details class="panel fold">
@@ -4061,15 +4070,8 @@ if ("IntersectionObserver" in window){
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin:"-30% 0px -60% 0px" });
   document.querySelectorAll("section.sec").forEach(s => io.observe(s));
 }
-// Сворачиваемые разделы: открытые помним в браузере — только для удобства, без хранилища всё работает
-const ACC_KEY = "shp-open";
-const accs = [...document.querySelectorAll("details.acc")];
-try {
-  const saved = JSON.parse(localStorage.getItem(ACC_KEY) || "null");
-  if (Array.isArray(saved)) accs.forEach(d => { d.open = saved.includes(d.dataset.acc); });
-} catch (e) { /* хранилище недоступно — оставляем как в разметке */ }
-const accSave = () => { try { localStorage.setItem(ACC_KEY, JSON.stringify(accs.filter(d => d.open).map(d => d.dataset.acc))); } catch (e) {} };
-accs.forEach(d => d.addEventListener("toggle", accSave));
+// Сворачиваемые разделы: при открытии страницы ВСЁ свёрнуто (решение 16.12); прежнюю память браузера стираем
+try { localStorage.removeItem("shp-open"); } catch (e) { /* хранилище недоступно — не страшно */ }
 // переход по ссылке на раздел — раскрыть его
 const openSec = id => { const d = id && document.querySelector(`details.acc[data-acc="${CSS.escape(id)}"]`); if (d) d.open = true; };
 links.forEach(a => a.addEventListener("click", () => openSec(a.getAttribute("href").slice(1))));
