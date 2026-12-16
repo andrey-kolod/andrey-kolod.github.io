@@ -1930,7 +1930,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 
       <section class="sec" id="shema">
         <details class="acc" data-acc="shema">
-          <summary><span class="acc-t"><span class="eyebrow">Т1.8 · схема в деле · три тренажёра</span>
+          <summary><span class="acc-t"><span class="eyebrow">Т1.8 · схема в деле · четыре тренажёра</span>
           <h2>Клеммник РИП, сухой контакт и поиск обрыва</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <p class="lead"><b>Схема подключения — инструкция IKEA, принципиальная — карта для поиска.</b> По первой крутишь провода
@@ -1947,6 +1947,34 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <div><b id="rkScore"></b><span>верно</span></div>
           </div>
           <div class="mm-msg" id="rkMsg" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">Вся цепочка по шагам: от 230 В до пульта</h3>
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 310" role="img" aria-label="Щит 230 вольт, РИП: контроль сети на входе, преобразователь в 12 вольт, АКБ на шине 12 вольт, контакт «Авария». ППК: питание, измеритель шлейфа ШС2, экран, шлейф ШС1 с извещателями. Пульт ПЦН.">
+            <g id="chG"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div><span class="lbl">Сценарий — жми «Шаг ▶», золотом подсвечено, где мы</span><div class="seg" id="chSc">
+                <button type="button" data-v="norm" aria-pressed="false">Норма: что куда идёт</button><button type="button" data-v="off" aria-pressed="false">Сеть пропала</button><button type="button" data-v="back" aria-pressed="false">Сеть вернулась</button><button type="button" data-v="dead" aria-pressed="false">АКБ сел</button></div></div>
+              <div class="pd-pts"><button type="button" class="preset" id="chPrev">◀ Назад</button><button type="button" class="preset" id="chNext">Шаг ▶</button></div>
+              <div><span class="lbl">Или сам: сеть на входе РИП</span><div class="seg" id="chNet">
+                <button type="button" data-v="on" aria-pressed="true">Есть</button><button type="button" data-v="off" aria-pressed="false">Пропала</button></div></div>
+              <div><span class="lbl">АКБ</span><div class="seg" id="chAkb">
+                <button type="button" data-v="on" aria-pressed="true">Заряжен</button><button type="button" data-v="off" aria-pressed="false">Сел</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="chIn"></b><span>вход РИП</span></div>
+                <div><b class="txt" id="chSrc"></b><span>12 В⎓ на выходе</span></div>
+                <div><b class="txt" id="chK"></b><span>контакт «Авария»</span></div>
+                <div><b class="txt" id="chI"></b><span>ток в ШС2</span></div>
+                <div><b class="txt" id="chU"></b><span>V⎓ на клеммах ШС2</span></div>
+                <div><b><span class="pill" id="chPill"></span></b><span>экран ППК</span></div>
+              </div>
+              <div class="mm-msg" id="chMsg" aria-live="polite"></div>
+            </div>
+          </div>
         </div>
         <div class="panel">
           <h3 style="margin-top:0">Сухой контакт «Авария»: что видит ППК</h3>
@@ -2071,6 +2099,10 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <p class="note" style="margin:8px 0 0"><b>Это датчик двери, только следит за розеткой.</b> Геркон держит замкнутым магнит двери,
               контакт «Авария» — сеть 230 В через катушку-магнит реле. <b>Ток в обоих — от ППК</b>: ШС2+ → провод → контакт в РИП →
               провод → ОР → ШС2−. Катушка проводом с контактом не связана — только двигает его, как рука клавишу.</p>
+            <p class="note" style="margin:8px 0 0"><b>АКБ «Аварию» не обманет:</b> контроль сети смотрит на <b>вход</b> 230 В, а АКБ подключён
+              <b>после</b> преобразователя — к шине 12 В. На выходе 12 В есть, на входе пусто → контакт разомкнут.
+              <b>Ток в «Аварии»</b> — от ППК: например, 24 В через его резистор 1 кОм и ОР 4,7 кОм — примерно 4,2 мА (на клеммах примерно 19,8 В).
+              Контакт разомкнут — 0 мА и полные 24 В. ППК меряет ток по напряжению на своём резисторе.</p>
             <p class="note" style="margin:8px 0 0"><b>Кто что делает, когда пропала сеть.</b> <b>РИП</b> ничего не «видит» и никуда не сообщает:
               его выход 12 В сам переходит на АКБ (АКБ всегда подключён параллельно выходу и подзаряжается), а реле просто отпускает контакт.
               <b>Видит и сообщает ППК</b>: его ток не вернулся → «Авария питания» → на пульт. Как дверь: она просто открылась, тревогу поднимает тот, кто следит.</p>
@@ -3327,6 +3359,112 @@ document.querySelectorAll("#skGuess button").forEach(b => b.addEventListener("cl
   $("skMsg").className = "mm-msg " + (hit ? "ok" : "bad");
   $("skMsg").textContent = (hit ? "Верно. " : "Нет. ") + st.t; }));
 skRender();
+
+// ===== Т1.8: вся цепочка по шагам — от 230 В до пульта =====
+// Числа условные, как в уроке: ППК даёт в ШС2 24 В через свой резистор 1 кОм, ОР 4,7 кОм
+const CH = { net:true, akb:true, sc:"", i:0 };
+const CHR = { shield:[0,118,82,64], in:[75,138,130,24], mon:[103,52,104,56], conv:[193,122,94,56], bus:[280,138,122,24], akb:[258,212,84,62],
+  ppkpow:[400,136,90,40], k:[270,26,76,86], sh2:[338,38,70,94], meas:[414,29,142,92], screen:[424,174,152,57], sh1:[592,226,166,72], pcn:[614,14,142,62] };
+function chFree(net, akb){ const out = net || akb;
+  return { net, akb, k:net, scr:out ? (net ? "Норма" : "Авария питания") : "погас", pcn:out ? (net ? "на связи" : "неисправность питания") : "потеря связи" }; }
+const CHS = {
+  norm:{ net:true, akb:true, steps:[
+    [["shield","in"], "Щит даёт 230 В~ на вход РИП (клеммы L, N, ⏚ подключает электрик)."],
+    [["conv","bus"], "Преобразователь РИП делает из 230 В~ 12 В⎓ — это «шина 12 В» внутри РИП."],
+    [["akb"], "АКБ подключён к шине 12 В параллельно. Пока сеть есть, он только подзаряжается — ток из него не берут."],
+    [["bus","ppkpow"], "Шина 12 В → выход РИП → питание ППК. Это пара проводов №1."],
+    [["mon","k"], "Контроль сети следит за ВХОДОМ 230 В — не за шиной 12 В. Сеть есть → реле притянуто → контакт «Авария» замкнут. Своего напряжения на контакте нет."],
+    [["meas","sh2"], "ППК из своего питания делает 24 В и через свой резистор 1 кОм пускает ток в ШС2: ШС2+ → провод → контакт «Авария» → провод → ОР 4,7 кОм → ШС2−. Ток: 24 ÷ (1 + 4,7) кОм — примерно 4,2 мА."],
+    [["meas","screen"], "ППК всё время меряет этот ток — по напряжению на своём резисторе, как амперметр, встроенный в разрыв. 4,2 мА — в окне нормы → «Норма». Мультиметр на клеммах ШС2 покажет примерно 19,8 В."],
+    [["sh1"], "Так же ППК проверяет ШС1 с извещателями: свой ток, свой ОР. К «Аварии» извещатели не подключены."],
+    [["pcn"], "ППК (сам или через передатчик) по GSM регулярно сообщает ПЦН: «я на связи, всё в норме»."]]},
+  off:{ net:true, akb:true, steps:[
+    [["shield","in"], "Авария на линии: на вход РИП больше не приходит 230 В.", { net:false }],
+    [["akb","bus","ppkpow"], "В тот же миг шину 12 В держит АКБ — он всегда был подключён, переключать нечего. ППК и извещатели работают без перерыва."],
+    [["mon","k"], "Почему «Авария» это замечает, хотя 12 В есть? Контроль сети смотрит на ВХОД, а АКБ подключён ПОСЛЕ — к шине 12 В. На входе пусто → реле отпустило → контакт разомкнулся.", { k:false }],
+    [["meas","sh2"], "Круг ШС2 разорван: ток 0 мА. Мультиметр на клеммах ШС2 покажет полные 24 В: тока нет — на резисторе ППК ничего не теряется."],
+    [["screen"], "ППК: ток 0 — вне окна нормы → «Авария питания». Жёлтый «Неисправность», зуммер. Сирена молчит: это не пожар.", { scr:"Авария питания" }],
+    [["pcn"], "ППК → ПЦН: «объект такой-то, неисправность питания». Оператор звонит ответственному → тот вызывает электрика.", { pcn:"неисправность питания" }]]},
+  back:{ net:false, akb:true, steps:[
+    [["shield","in"], "Электрик починил линию: на вход РИП снова 230 В.", { net:true }],
+    [["conv","bus","akb"], "Шину 12 В снова держит преобразователь, АКБ подзаряжается."],
+    [["mon","k"], "Контроль сети видит вход → реле притянуто → контакт «Авария» замкнулся.", { k:true }],
+    [["meas","sh2"], "Круг ШС2 снова цел: примерно 4,2 мА, на клеммах — примерно 19,8 В."],
+    [["screen"], "ППК: ток в окне нормы → «Норма».", { scr:"Норма" }],
+    [["pcn"], "ППК → ПЦН: «восстановление питания».", { pcn:"восстановление" }]]},
+  dead:{ net:false, akb:true, steps:[
+    [["akb"], "Сутки никто не приехал: АКБ разрядился.", { akb:false }],
+    [["bus","ppkpow","screen"], "РИП отключает выход, чтобы не убить АКБ глубоким разрядом. ППК погас: ни ШС1, ни ШС2 больше не проверяет — пожар никто не увидит.", { scr:"погас" }],
+    [["pcn"], "ПЦН не дождался «я на связи» → «потеря связи с объектом». Вторая линия защиты, но объект уже без сигнализации.", { pcn:"потеря связи" }]]}
+};
+function chState(){
+  if (!CH.sc) return chFree(CH.net, CH.akb);
+  const S = CHS[CH.sc], st = chFree(S.net, S.akb);
+  for (let j = 0; j <= CH.i; j++) if (S.steps[j][2]) Object.assign(st, S.steps[j][2]);
+  return st;
+}
+function chRender(){
+  const st = chState(), out = st.net || st.akb, cur = out && st.k, I = cur ? 4.2 : 0, U = !out ? 0 : st.k ? 19.8 : 24;
+  const hl = CH.sc ? CHS[CH.sc].steps[CH.i][0] : [];
+  const OK = "var(--ok)", MU = "var(--muted)", WA = "var(--warn)", BAD = "var(--bad)";
+  const cIn = st.net ? OK : MU, cBus = !out ? MU : st.net ? OK : WA, cAkb = st.net ? OK : st.akb ? WA : MU, cSh = cur ? OK : MU, cP = out ? OK : MU;
+  const scr = out ? st.scr : "погас", cScr = scr === "Норма" ? OK : scr === "погас" ? MU : WA;
+  const cPcn = st.pcn === "потеря связи" ? BAD : st.pcn === "неисправность питания" ? WA : OK;
+  let g = `<rect class="shdev" x="5" y="125" width="70" height="50" rx="5"/><text class="t b" x="40" y="146" text-anchor="middle">Щит</text><text class="t m" x="40" y="164" text-anchor="middle">230 В~</text>
+    <rect class="shdev" x="95" y="20" width="245" height="280" rx="6"/><text class="t b" x="105" y="40">РИП-12</text>
+    <rect class="shdev" x="400" y="20" width="200" height="280" rx="6"/><text class="t b" x="577" y="40" text-anchor="middle">ППК</text>
+    <rect class="shdev" x="620" y="20" width="130" height="50" rx="5"/><text class="t b" x="685" y="38" text-anchor="middle">ПЦН (пульт)</text>
+    <text class="t" x="685" y="58" text-anchor="middle" fill="${cPcn}">${st.pcn}</text>
+    <line x1="600" y1="45" x2="620" y2="45" stroke="${cP}" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="75" y1="150" x2="200" y2="150" stroke="${cIn}" stroke-width="3"/>
+    <line x1="150" y1="100" x2="150" y2="150" stroke="${cIn}" stroke-width="2"/>
+    <rect x="110" y="60" width="90" height="40" rx="4" fill="var(--bg)" stroke="${cIn}" stroke-width="2"/><text class="t" x="155" y="77" text-anchor="middle">контроль</text><text class="t" x="155" y="93" text-anchor="middle">сети</text>
+    <rect x="200" y="130" width="80" height="40" rx="4" fill="var(--bg)" stroke="${cIn}" stroke-width="2"/><text class="t m" x="240" y="155" text-anchor="middle">230 → 12</text>
+    <line x1="280" y1="150" x2="400" y2="150" stroke="${cBus}" stroke-width="4"/><text class="t m" x="368" y="143" text-anchor="middle">12 В⎓</text>
+    <line x1="300" y1="150" x2="300" y2="220" stroke="${cAkb}" stroke-width="3"/>
+    <rect x="265" y="220" width="70" height="45" rx="4" fill="var(--bg)" stroke="${cAkb}" stroke-width="2"/><text class="t b" x="300" y="238" text-anchor="middle">АКБ 12 В</text>
+    <text class="t mu" x="300" y="256" text-anchor="middle">${st.net ? "заряжается" : st.akb ? "отдаёт ток" : "разряжен"}</text>
+    <line x1="200" y1="80" x2="${st.k ? 310 : 301}" y2="80" stroke="${MU}" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text class="t" x="290" y="36" text-anchor="middle">«Авария»</text>
+    <polyline points="340,50 310,50 310,62" fill="none" stroke="${cSh}" stroke-width="3"/><polyline points="310,96 310,100 340,100" fill="none" stroke="${cSh}" stroke-width="3"/>
+    <line x1="310" y1="96" x2="${st.k ? 310 : 292}" y2="${st.k ? 62 : 66}" stroke="${cSh}" stroke-width="3"/><circle cx="310" cy="62" r="3" fill="var(--fg)"/><circle cx="310" cy="96" r="3" fill="var(--fg)"/>
+    <line x1="346" y1="50" x2="420" y2="50" stroke="${cSh}" stroke-width="3"/><line x1="346" y1="100" x2="420" y2="100" stroke="${cSh}" stroke-width="3"/>
+    <circle cx="340" cy="50" r="5" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><circle cx="340" cy="100" r="5" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+    <rect x="355" y="93" width="30" height="14" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><text class="t mu" x="370" y="124" text-anchor="middle">ОР</text>
+    <rect x="420" y="35" width="130" height="80" rx="4" fill="var(--bg)" stroke="${cP}" stroke-width="2"/><text class="t" x="485" y="52" text-anchor="middle">измеритель ШС2</text>
+    <text class="t mu" x="485" y="68" text-anchor="middle">24 В через 1 кОм</text><text class="t big" x="485" y="102" text-anchor="middle" fill="${cSh}">${f1(I)} мА</text>
+    <text class="t mu" x="408" y="168">питание</text>
+    <rect x="430" y="180" width="140" height="45" rx="4" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.5"/><text class="t b" x="500" y="208" text-anchor="middle" fill="${cScr}">${scr}</text>
+    <text class="t m" x="594" y="269" text-anchor="end">ШС1</text>
+    <line x1="600" y1="240" x2="746" y2="240" stroke="${cP}" stroke-width="3"/><line x1="600" y1="290" x2="746" y2="290" stroke="${cP}" stroke-width="3"/>
+    <g stroke="var(--fg)" stroke-width="2"><line x1="640" y1="240" x2="640" y2="250"/><line x1="640" y1="280" x2="640" y2="290"/><line x1="690" y1="240" x2="690" y2="250"/><line x1="690" y1="280" x2="690" y2="290"/></g>
+    <rect class="shdev" x="625" y="250" width="30" height="30" rx="4"/><rect class="shdev" x="675" y="250" width="30" height="30" rx="4"/>
+    <text class="t b" x="640" y="270" text-anchor="middle">И1</text><text class="t b" x="690" y="270" text-anchor="middle">И2</text>
+    <rect x="740" y="250" width="12" height="30" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><text class="t mu" x="734" y="305" text-anchor="middle">ОР</text>`;
+  g += hl.map(h => { const r = CHR[h]; return `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="8" fill="var(--gold)" opacity=".3" stroke="var(--gold)" stroke-width="2"/>`; }).join("");
+  $("chG").innerHTML = g;
+  setSeg("chSc", CH.sc); setSeg("chNet", st.net ? "on" : "off"); setSeg("chAkb", st.akb ? "on" : "off");
+  $("chIn").textContent = st.net ? "230 В~" : "0";
+  $("chSrc").textContent = !out ? "нет" : st.net ? "от сети" : "от АКБ";
+  $("chK").textContent = st.k ? "замкнут" : "разомкнут";
+  $("chI").textContent = f1(I) + " мА"; $("chU").textContent = f1(U) + " В";
+  $("chPill").className = "pill " + (scr === "Норма" ? "ok" : scr === "погас" ? "bad" : "warn"); $("chPill").textContent = scr;
+  const n = CH.sc ? CHS[CH.sc].steps.length : 0;
+  $("chPrev").disabled = !CH.sc || CH.i === 0; $("chNext").textContent = !CH.sc ? "Шаг ▶ (с начала: норма)" : CH.i < n - 1 ? "Шаг ▶" : "Готово ✓";
+  let t;
+  if (CH.sc) t = `Шаг ${CH.i + 1} из ${n}. ` + CHS[CH.sc].steps[CH.i][1];
+  else if (st.net && st.akb) t = "Сеть есть: шину 12 В держит преобразователь, АКБ подзаряжается. Контроль сети видит вход → контакт «Авария» замкнут → ток ППК примерно 4,2 мА → «Норма».";
+  else if (!st.net && st.akb) t = "Сети нет: шину 12 В держит АКБ — ППК работает. Но контроль сети смотрит на вход, а не на 12 В → контакт разомкнут → ток 0 → «Авария питания» → ПЦН.";
+  else if (st.net) t = "Сеть есть, АКБ сел: всё работает от сети, АКБ заряжается. Многие РИП сообщают и про неисправный АКБ — тем же или отдельным контактом: смотри паспорт.";
+  else t = "Ни сети, ни АКБ: РИП отключил выход, ППК погас, ПЦН — «потеря связи с объектом».";
+  $("chMsg").className = "mm-msg " + (scr === "Норма" ? "ok" : scr === "погас" ? "bad" : CH.sc ? "" : "warn"); $("chMsg").textContent = t;
+}
+document.querySelectorAll("#chSc button").forEach(b => b.addEventListener("click", () => { CH.sc = b.dataset.v; CH.i = 0; chRender(); }));
+$("chNext").addEventListener("click", () => { if (!CH.sc){ CH.sc = "norm"; CH.i = 0; } else if (CH.i < CHS[CH.sc].steps.length - 1) CH.i++; chRender(); });
+$("chPrev").addEventListener("click", () => { if (CH.sc && CH.i > 0){ CH.i--; chRender(); } });
+document.querySelectorAll("#chNet button").forEach(b => b.addEventListener("click", () => { const st = chState(); CH.akb = st.akb; CH.net = b.dataset.v === "on"; CH.sc = ""; chRender(); }));
+document.querySelectorAll("#chAkb button").forEach(b => b.addEventListener("click", () => { const st = chState(); CH.net = st.net; CH.akb = b.dataset.v === "on"; CH.sc = ""; chRender(); }));
+chRender();
 
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
