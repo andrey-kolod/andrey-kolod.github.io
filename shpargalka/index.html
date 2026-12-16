@@ -124,6 +124,7 @@ input[type=range]{width:100%;accent-color:var(--gold-ink)}
 .readout div{border-top:2px solid var(--line);padding-top:6px}
 .readout b{display:block;font:500 20px var(--f-mono);font-variant-numeric:tabular-nums}
 .readout span{font-size:12px;color:var(--muted)} .readout .pill{color:var(--bg)}
+.readout b.txt{font:600 14px var(--f-body)}
 .pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;color:var(--bg)}
 .pill.ok{background:var(--ok)} .pill.warn{background:var(--warn)} .pill.bad{background:var(--bad)}
 
@@ -1929,8 +1930,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 
       <section class="sec" id="shema">
         <details class="acc" data-acc="shema">
-          <summary><span class="acc-t"><span class="eyebrow">Т1.8 · схема в деле · два тренажёра</span>
-          <h2>Клеммник РИП и поиск обрыва по схеме</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <summary><span class="acc-t"><span class="eyebrow">Т1.8 · схема в деле · три тренажёра</span>
+          <h2>Клеммник РИП, сухой контакт и поиск обрыва</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <p class="lead"><b>Схема подключения — инструкция IKEA, принципиальная — карта для поиска.</b> По первой крутишь провода
           в нужные клеммы, по второй ведёшь путь тока пальцем и ищешь, где он рвётся.</p>
@@ -1948,17 +1949,43 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           <div class="mm-msg" id="rkMsg" aria-live="polite"></div>
         </div>
         <div class="panel">
+          <h3 style="margin-top:0">Сухой контакт «Авария»: что видит ППК</h3>
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="РИП: катушка реле К1 питается от сети 230 В, контакт К1 выведен на две клеммы «Авария». От них два провода к шлейфу ППК или, по ошибке, к выходу +12 В.">
+            <g id="skG"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div><span class="lbl">Сеть 230 В на РИП</span><div class="seg" id="skNet">
+                <button type="button" data-v="on" aria-pressed="true">Есть</button><button type="button" data-v="off" aria-pressed="false">Пропала</button></div></div>
+              <div><span class="lbl">Что подключено к клеммам «Авария»</span><div class="seg" id="skW">
+                <button type="button" data-v="ppk" aria-pressed="true">Шлейф ППК</button><button type="button" data-v="cut" aria-pressed="false">Провод до ППК оборван</button><button type="button" data-v="v12" aria-pressed="false">+12 В и − от РИП</button></div></div>
+              <div><button type="button" class="preset" id="skRnd">🎲 Угадай, что покажет ППК</button></div>
+              <div id="skGuess" hidden><span class="lbl">Что на экране ППК?</span><div class="pd-pts">
+                <button type="button" class="preset" data-v="norm">Норма</button><button type="button" class="preset" data-v="avar">Авария</button><button type="button" class="preset" data-v="err">Ничего: ППК не подключён</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="skK"></b><span>контакт К1</span></div>
+                <div><b class="txt" id="skI"></b><span>ток через контакт</span></div>
+                <div><b><span class="pill" id="skPill"></span></b><span>экран ППК</span></div>
+              </div>
+              <div class="mm-msg" id="skMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
           <h3 style="margin-top:0">Найди обрыв: вольтметр и «половинное деление»</h3>
-          <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="Шлейф: ППК, три извещателя И1–И3, оконечный резистор. Точки П0–П4 на линии плюс, у каждой — показание вольтметра относительно ШС минус.">
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="Шлейф: ППК, три извещателя И1–И3, оконечный резистор. Точки П0–П4: у каждой — показание вольтметра между плюсом и минусом в этой же точке.">
             <g id="pdG"></g>
           </svg></div>
           <div class="psu-grid" style="margin-top:12px">
             <div class="ctl">
               <div id="pdFBox"><label for="pdF">Что со шлейфом</label><select class="zk-sel" id="pdF">
                 <option value="ok">Норма</option><option value="s1">Обрыв ППК → И1</option><option value="s2">Обрыв И1 → И2</option>
-                <option value="s3">Обрыв И2 → И3</option><option value="s4">Обрыв И3 → ОР</option><option value="kz">КЗ между жилами</option>
+                <option value="s3">Обрыв И2 → И3</option><option value="s4">Обрыв И3 → ОР</option>
+                <option value="s2m">Обрыв И1 → И2 в жиле «−»</option><option value="s3m">Обрыв И2 → И3 в жиле «−»</option><option value="kz">КЗ между жилами</option>
                 <option value="hid" hidden>🎲 загадано — ищи</option></select></div>
-              <div><span class="lbl">Красный щуп на точку «+» (чёрный — на ШС−), V⎓</span><div class="pd-pts" id="pdPts">
+              <div><span class="lbl">Щупы в одной точке: красный — «+», чёрный — «−» того же извещателя. V⎓, шлейф под питанием</span><div class="pd-pts" id="pdPts">
                 <button type="button" class="preset" data-v="0">П0 у ППК</button><button type="button" class="preset" data-v="1">П1 у И1</button>
                 <button type="button" class="preset" data-v="2">П2 у И2</button><button type="button" class="preset" data-v="3">П3 у И3</button>
                 <button type="button" class="preset" data-v="4">П4 у ОР</button></div></div>
@@ -1987,10 +2014,13 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           </details>
           <details class="panel fold">
             <summary><h4>Поиск обрыва: почему «24 → 0»</h4></summary>
-            <p class="note" style="margin:0">Обрыв — тока нет — нет потерь: <b>до обрыва</b> каждая точка «+» показывает полные ~24 В,
-              <b>после</b> — 0 (связаны с ШС− только через ОР). Граница и есть обрыв. <b>Начни с середины</b>: есть напряжение — обрыв правее,
-              нет — левее. 5 точек — 2–3 замера, 30 извещателей — 5. Как git bisect. КЗ так не найти: везде ≈ 0 —
-              снять питание и мерить омы.</p>
+            <p class="note" style="margin:0"><b>V⎓, шлейф под питанием</b> — это не омметр. <b>Щупы в одной точке</b>: красный на «+»,
+              чёрный на «−» того же извещателя (провод щупа — метр, от ППК до дальнего извещателя не дотянуться).
+              Обрыв — тока нет — нет потерь: <b>до обрыва</b> полные 24 В, <b>после</b> — 0, в какой бы жиле ни был обрыв.
+              Граница и есть обрыв. <b>Начни с середины</b>: есть напряжение — обрыв правее, нет — левее. 5 точек — 2–3 замера,
+              30 извещателей — 5 (от края — до 30). Это двоичный поиск, как git bisect.</p>
+            <p class="note" style="margin:8px 0 0">«Один щуп стоит, другой ходит» — только в шкафу или на коротком куске, и ловит обрыв лишь в той жиле,
+              по которой ходишь. КЗ вольтметром не найти: везде почти 0 — снять питание и мерить омы.</p>
             <p style="margin:8px 0 0"><button type="button" class="preset" data-zk="kzWhere">Посчитать: где КЗ на линии</button></p>
           </details>
           <details class="panel fold">
@@ -2001,9 +2031,19 @@ svg{display:block;width:100%;height:auto;max-width:100%}
           </details>
           <details class="panel fold">
             <summary><h4>Сухой контакт</h4></summary>
-            <p class="note" style="margin:0">Контакт реле <b>без своего напряжения</b>: просто «замкнут / разомкнут», как выключатель.
-              ППК сам подаёт на него свой ток и смотрит, есть ли проход. Видишь пару клемм без «+» и «−» с надписью «Авария», «Сеть», «Пожар» —
-              это он. Подать на них +12 В — ошибка.</p>
+            <p class="note" style="margin:0"><b>Выключатель внутри прибора без своего электричества</b>: две клеммы, между ними контакт реле —
+              «замкнут / разомкнут». Ток через него пускает тот, кто слушает, — ППК. <b>Нет «+» и «−»</b>: выключателю всё равно,
+              куда течёт ток. Видишь пару клемм с надписью «Авария», «Сеть», «Пожар» без полярности — это он.</p>
+            <p class="note" style="margin:8px 0 0">«Авария» РИП: сеть есть — реле держит контакт <b>замкнутым</b>; сеть пропала — разомкнулся →
+              ППК: «Авария питания». <b>Почему в норме замкнут:</b> оборвётся провод — тоже «авария», неисправность не спрячется.
+              На схеме реле рисуют без тока на катушке — контакт может быть нарисован разомкнутым: верь паспорту.
+              +12 В на эти клеммы — КЗ через контакт.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Значки ≈, ~ и ⎓ — не путать</h4></summary>
+            <p class="note" style="margin:0"><b>≈</b> — «примерно» (математика). <b>~</b> — переменный ток: V~ на приборе, ~230 В в сети.
+              <b>⎓</b> — постоянный: V⎓, 12 В⎓ у блока. «≈ 24 В» — это «примерно 24», а не «переменные 24».
+              Где рядом вольты, в шпаргалке «примерно» пишем словом.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Правило монтажника</h4></summary>
@@ -2020,12 +2060,14 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
           <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Подали +12 В на клеммы «Авария»</b><span>это сухой контакт, а не вход питания: сгорит контакт реле или ППК не увидит аварию.</span></div></li>
+            <li><span class="n">1</span><div><b>Подали +12 В на клеммы «Авария»</b><span>это сухой контакт, а не вход питания: сеть есть — контакт замкнут — выход 12 В закорочен через него. Контакт сгорит, ППК аварию не увидит.</span></div></li>
             <li><span class="n">2</span><div><b>Переплюсовали АКБ</b><span>сгорит предохранитель или РИП. АКБ подключают последним, сверив красный с «+».</span></div></li>
             <li><span class="n">3</span><div><b>Сами подключили 230 В</b><span>граница работ: L, N, ⏚ — электрик с допуском.</span></div></li>
             <li><span class="n">4</span><div><b>Ищут обрыв от края по порядку</b><span>начни с середины — в разы меньше замеров.</span></div></li>
-            <li><span class="n">5</span><div><b>Ищут КЗ вольтметром</b><span>при КЗ везде ≈ 0. Снять питание, омы, расчёт расстояния.</span></div></li>
+            <li><span class="n">5</span><div><b>Ищут КЗ вольтметром</b><span>при КЗ везде почти 0. Снять питание, омы, расчёт расстояния.</span></div></li>
             <li><span class="n">6</span><div><b>Прозванивают под питанием</b><span>прозвонка и омы — только без питания (Т1.4).</span></div></li>
+            <li><span class="n">7</span><div><b>Держат чёрный щуп у ППК и идут красным по линии</b><span>провод щупа — метр, до дальнего извещателя не дотянуть. Щупы в одной точке: «+» и «−» того же извещателя.</span></div></li>
+            <li><span class="n">8</span><div><b>Путают «≈» и «~»</b><span>«примерно 24 В» читают как «переменные 24 В» и ставят V~. ≈ — примерно, ~ — переменный, ⎓ — постоянный.</span></div></li>
           </ol>
         </details>
           </div>
@@ -2054,6 +2096,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <tr><td><b>Извещатель</b></td><td>официальное название датчика сигнализации: магнитоконтакт, датчик движения, дымовой</td></tr>
               <tr><td><b>ППК</b></td><td>прибор приёмно-контрольный — «мозг» сигнализации. ППКП — пожарный, ППКОП — охранно-пожарный</td></tr>
               <tr><td><b>Шлейф</b></td><td>два провода от ППК через извещатели к оконечному резистору</td></tr>
+              <tr><td><b>ШС</b></td><td>шлейф сигнализации. ШС+ и ШС− — две его клеммы на ППК; ШС1, ШС2 — номера шлейфов</td></tr>
               <tr><td><b>ОР</b></td><td>оконечный резистор: задаёт ток нормы, ставится в последнем извещателе</td></tr>
               <tr><td><b>НЗ / НР</b></td><td>контакт нормально-замкнутый (в покое замкнут) / нормально-разомкнутый</td></tr>
               <tr><td><b>РИП</b></td><td>резервированный источник питания: блок питания + аккумулятор, работает без света. На выходе 13,6 В — так он заряжает АКБ</td></tr>
@@ -2081,7 +2124,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <tr><td><b>Призрачное напряжение</b></td><td>наводка на отключённом проводе: мультиметр видит десятки, а то и 200 В~, указатель — нет. Давление без запаса</td></tr>
               <tr><td><b>УГО</b></td><td>условные графические обозначения — значки элементов на схеме. Точка на пересечении = соединение</td></tr>
               <tr><td><b>Схема подключения</b> (Э5)</td><td>какой внешний кабель в какую клемму — главная схема монтажника</td></tr>
-              <tr><td><b>Сухой контакт</b></td><td>контакт реле без своего напряжения: «замкнут / разомкнут». «Авария» РИП, «Пожар» ППК. +12 В не подавать</td></tr>
+              <tr><td><b>Сухой контакт</b></td><td>выключатель внутри прибора без своего напряжения: «замкнут / разомкнут», без «+» и «−». Ток пускает ППК. «Авария» РИП в норме замкнут. +12 В не подавать — КЗ</td></tr>
+              <tr><td><b>≈ · ~ · ⎓</b></td><td>≈ — «примерно»; ~ — переменный ток (V~, ~230 В); ⎓ — постоянный (V⎓). Где рядом вольты, «примерно» — словом</td></tr>
               <tr><td><b>Половинное деление</b></td><td>поиск неисправности с середины: есть напряжение — правее, нет — левее. 30 точек — 5 замеров</td></tr>
               <tr><td><b>Исполнительная схема</b></td><td>то, что реально смонтировано; отличия от проекта — отметить</td></tr>
               <tr><td><b>Длина волны λ</b></td><td>λ (м) = 300 ÷ f (МГц). Ниже частота — дальше и сквозь стены, выше — больше данных</td></tr>
@@ -3138,6 +3182,8 @@ rkRender();
 const PDX = [150, 290, 430, 570, 700];   // x точек П0–П4 на линии «+»
 const PDN = { ok:"шлейф в норме", s1:"обрыв на участке ППК → И1", s2:"обрыв на участке И1 → И2 (часто — распаечная коробка)", s3:"обрыв на участке И2 → И3", s4:"обрыв на участке И3 → ОР (или ОР не поставили)", kz:"КЗ между жилами" };
 const PD = { f:"ok", hid:0, meas:{}, n:0 };
+// f: ok, kz, s1–s4 — участок обрыва; «m» в конце (s2m) — обрыв в жиле «−»
+const pdName = f => PDN[f.slice(0, 2)] + (f[0] === "s" ? (f[2] === "m" ? ", жила «−»" : ", жила «+»") : "");
 function pdV(i){ const f = PD.f; if (f === "ok") return 19.8; if (f === "kz") return 0; return i < Number(f[1]) ? 24 : 0; }
 function pdRender(){
   const H = PD.hid, f = PD.f, show = !H;
@@ -3146,33 +3192,93 @@ function pdRender(){
     <line x1="100" y1="60" x2="${PDX[4]}" y2="60" stroke="var(--plus)" stroke-width="3"/><line x1="100" y1="150" x2="${PDX[4]}" y2="150" stroke="var(--minus)" stroke-width="3"/>`;
   [1, 2, 3].forEach(i => { const x = PDX[i]; g += `<rect class="shdev" x="${x - 26}" y="78" width="52" height="54" rx="5"/><text class="t b" x="${x}" y="110" text-anchor="middle">И${i}</text>`; });
   g += `<rect x="${PDX[4] - 9}" y="80" width="18" height="50" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/><line x1="${PDX[4]}" y1="60" x2="${PDX[4]}" y2="80" stroke="var(--fg)" stroke-width="3"/><line x1="${PDX[4]}" y1="130" x2="${PDX[4]}" y2="150" stroke="var(--fg)" stroke-width="3"/><text class="t mu" x="${PDX[4] + 14}" y="110">ОР</text>`;
-  if (show && f[0] === "s"){ const k = Number(f[1]), x = (PDX[k - 1] + PDX[k]) / 2;
-    g += `<line x1="${x - 9}" y1="51" x2="${x + 9}" y2="69" stroke="var(--bad)" stroke-width="4"/><line x1="${x + 9}" y1="51" x2="${x - 9}" y2="69" stroke="var(--bad)" stroke-width="4"/><text class="t" x="${x}" y="186" text-anchor="middle" fill="var(--bad)">обрыв</text>`; }
+  if (show && f[0] === "s"){ const k = Number(f[1]), x = (PDX[k - 1] + PDX[k]) / 2, y = f[2] === "m" ? 150 : 60;
+    g += `<line x1="${x - 9}" y1="${y - 9}" x2="${x + 9}" y2="${y + 9}" stroke="var(--bad)" stroke-width="4"/><line x1="${x + 9}" y1="${y - 9}" x2="${x - 9}" y2="${y + 9}" stroke="var(--bad)" stroke-width="4"/><text class="t" x="${x}" y="186" text-anchor="middle" fill="var(--bad)">обрыв</text>`; }
   if (show && f === "kz") g += `<line x1="${PDX[3] + 50}" y1="60" x2="${PDX[3] + 50}" y2="150" stroke="var(--bad)" stroke-width="4" stroke-dasharray="6 4"/><text class="t" x="${PDX[3] + 50}" y="186" text-anchor="middle" fill="var(--bad)">КЗ</text>`;
-  PDX.forEach((x, i) => { const m = PD.meas[i]; g += `<circle cx="${x}" cy="60" r="7" fill="${m === undefined ? "var(--bg)" : m > 1 ? "var(--ok)" : "var(--bad)"}" stroke="var(--fg)" stroke-width="2"/><text class="t b" x="${x}" y="24" text-anchor="middle">П${i}</text>` +
+  PDX.forEach((x, i) => { const m = PD.meas[i], c = m === undefined ? "var(--bg)" : m > 1 ? "var(--ok)" : "var(--bad)";
+    g += `<circle cx="${x}" cy="150" r="5" fill="${c}" stroke="var(--fg)" stroke-width="2"/><circle cx="${x}" cy="60" r="7" fill="${c}" stroke="var(--fg)" stroke-width="2"/><text class="t b" x="${x}" y="24" text-anchor="middle">П${i}</text>` +
     (m !== undefined ? `<text class="t m" x="${x}" y="44" text-anchor="middle">${f1(m)} В</text>` : ""); });
   $("pdG").innerHTML = g;
   $("pdF").value = H ? "hid" : f; $("pdGuess").hidden = !H;
   $("pdPpk").textContent = f === "ok" ? "Норма" : f === "kz" ? "КЗ ШС1" : "Обрыв ШС1";
   $("pdN").textContent = PD.n;
-  $("pdPill").className = "pill " + (H ? "warn" : f === "ok" ? "ok" : "bad"); $("pdPill").textContent = H ? "ищи" : PDN[f].split(" (")[0];
+  $("pdPill").className = "pill " + (H ? "warn" : f === "ok" ? "ok" : "bad"); $("pdPill").textContent = H ? "ищи" : PDN[f.slice(0, 2)].split(" (")[0];
   let t;
   if (H) t = "ППК пишет «" + $("pdPpk").textContent + "». Меряй точки. Совет: начни с середины — П2. Есть напряжение — неисправность правее, нет — левее.";
-  else if (f === "ok") t = "Ток нормы идёт через ОР — во всех точках «+» одинаковое напряжение (часть «съедает» сам ППК). Нажми на точки, сравни с обрывом.";
-  else if (f === "kz") t = "При КЗ «+» соединён с «−» почти без сопротивления — везде ≈ 0. Вольтметром место КЗ не найти: снять питание, мерить омы и считать расстояние (Т1.4).";
-  else t = "До обрыва тока нет — нет потерь: точки показывают полные 24 В. После обрыва точки связаны с ШС− только через ОР — 0 В. Граница «24 → 0» — место обрыва.";
+  else if (f === "ok") t = "Ток нормы идёт через ОР — во всех точках одинаково, условно 20 В: часть из 24 В остаётся внутри ППК, по ней он меряет ток. Нажми на точки, сравни с обрывом.";
+  else if (f === "kz") t = "При КЗ «+» соединён с «−» почти без сопротивления — везде почти 0 В. Вольтметром место КЗ не найти: снять питание, мерить омы и считать расстояние (Т1.4).";
+  else t = "Тока нет — нет потерь: до обрыва между «+» и «−» полные 24 В. После обрыва точка отрезана от ППК по одной жиле — 0 В. Граница «24 → 0» — место обрыва. Какая жила оборвана — неважно: щупы в одной точке ловят любую.";
   $("pdMsg").className = "mm-msg " + (H ? "" : f === "ok" ? "ok" : "bad"); $("pdMsg").textContent = t;
 }
 const f1 = x => x.toLocaleString("ru-RU", { minimumFractionDigits:1, maximumFractionDigits:1 });
 document.querySelectorAll("#pdPts button").forEach(b => b.addEventListener("click", () => { const i = Number(b.dataset.v); PD.meas[i] = pdV(i); PD.n++; pdRender(); }));
 $("pdF").addEventListener("change", e => { PD.f = e.target.value; PD.hid = 0; PD.meas = {}; PD.n = 0; pdRender(); });
-$("pdRnd").addEventListener("click", () => { PD.f = ["s1","s2","s3","s4","s2","s3","kz","ok"][Math.floor(Math.random() * 8)]; PD.hid = 1; PD.meas = {}; PD.n = 0; pdRender(); });
+$("pdRnd").addEventListener("click", () => { const L = ["s1","s2","s3","s4","s2m","s3m","kz","ok"]; PD.f = L[Math.floor(Math.random() * L.length)]; PD.hid = 1; PD.meas = {}; PD.n = 0; pdRender(); });
 document.querySelectorAll("#pdGuess button").forEach(b => b.addEventListener("click", () => {
-  const hit = b.dataset.v === PD.f, n = PD.n; PD.hid = 0; pdRender();
-  const tip = PD.f[0] === "s" ? (n <= 3 ? ` Замеров: ${n} — отлично, это и есть половинное деление.` : ` Замеров: ${n}. Хватило бы 2–3: П2, потом середина оставшегося куска.`) : "";
+  const hit = b.dataset.v === PD.f.slice(0, 2), n = PD.n; PD.hid = 0; pdRender();
+  const tip = PD.f[0] === "s" ? (n === 0 ? " Без замеров — это угадайка; на объекте начни с П2." : n <= 3 ? ` Замеров: ${n} — отлично, это и есть половинное деление.` : ` Замеров: ${n}. Хватило бы 2–3: П2, потом середина оставшегося куска.`) : "";
   $("pdMsg").className = "mm-msg " + (hit ? "ok" : "bad");
-  $("pdMsg").textContent = (hit ? "Верно: " : "Нет. Было: ") + PDN[PD.f] + "." + tip + " " + $("pdMsg").textContent; }));
+  $("pdMsg").textContent = (hit ? "Верно: " : "Нет. Было: ") + pdName(PD.f) + "." + tip + " " + $("pdMsg").textContent; }));
 pdRender();
+
+// ===== Т1.8: сухой контакт «Авария» РИП — что видит ППК =====
+const SK = { net:"on", w:"ppk", hid:0 };
+// Состояние: k — контакт замкнут, i — ток через контакт, scr — экран ППК, ans — правильный ответ угадайки
+function skState(){
+  const on = SK.net === "on", w = SK.w;
+  if (w === "v12") return { k:on, i:on ? "КЗ, амперы" : "0", scr:"не подключён", ans:"err", cls:"bad",
+    t: on ? "Сеть есть → контакт К1 замкнут → выход +12 В закорочен через него: КЗ. Контакт рассчитан на малый ток (часто десятые доли ампера) — сгорит или «сварится». А ППК к «Аварии» не подключён: пропажу сети никто не увидит."
+          : "Сейчас контакт разомкнут — тока нет, ничего не горит. Но сеть вернётся — реле замкнёт +12 В на «−»: КЗ. И ППК всё равно не подключён: аварию никто не увидит." };
+  if (w === "cut") return { k:on, i:"0", scr:"Авария", ans:"avar", cls:"warn",
+    t: on ? "Сеть есть, контакт замкнут, но провод до ППК оборван — тока нет, ППК пишет «Авария». Так и задумано: в норме контакт замкнут, поэтому обрыв провода тоже виден. А если наоборот (в норме разомкнут) — обрыв выглядел бы как «норма», и при пропаже сети ППК промолчал бы."
+          : "Сеть пропала и провод оборван — ППК видит «Аварию» в любом случае. Неисправность не спрячется: и сеть, и провод приводят к «аварии»." };
+  return on ? { k:true, i:"мА от ППК", scr:"Норма", ans:"norm", cls:"ok",
+      t:"Сеть есть → катушка реле под током → контакт К1 замкнут. ППК пускает свой маленький ток по двум проводам и видит проход: «Норма». Своего напряжения у контакта нет — ток только от ППК." }
+    : { k:false, i:"0", scr:"Авария", ans:"avar", cls:"warn",
+      t:"Сеть пропала → катушка без тока → реле отпустило → контакт разомкнулся. ППК не видит прохода — «Авария питания». РИП уже работает от АКБ: всё живо, но сеть надо чинить." };
+}
+function skRender(){
+  const st = skState(), on = SK.net === "on", H = SK.hid, v12 = SK.w === "v12";
+  const flow = !H && st.k && SK.w !== "cut", wc = !flow ? "var(--muted)" : v12 ? "var(--bad)" : "var(--ok)", ww = flow ? 4 : 2;
+  let g = `<rect class="shdev" x="10" y="20" width="350" height="160" rx="6"/><text class="t b" x="22" y="40">РИП</text>
+    <text class="t ${on ? "b" : "mu"}" x="22" y="104">~230 В${on ? "" : " нет"}</text>
+    <line x1="82" y1="88" x2="110" y2="88" stroke="${on ? "var(--fg)" : "var(--muted)"}" stroke-width="2"/><line x1="82" y1="112" x2="110" y2="112" stroke="${on ? "var(--fg)" : "var(--muted)"}" stroke-width="2"/>
+    <rect x="110" y="78" width="60" height="44" rx="4" fill="var(--bg)" stroke="${on ? "var(--ok)" : "var(--muted)"}" stroke-width="3"/>
+    <text class="t b" x="140" y="104" text-anchor="middle">К1</text><text class="t mu" x="140" y="140" text-anchor="middle">${on ? "под током" : "без тока"}</text>
+    <line x1="170" y1="100" x2="${st.k ? 270 : 259}" y2="100" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <polyline points="360,60 270,60 270,78" fill="none" stroke="${wc}" stroke-width="${ww}"/><polyline points="270,122 270,140 360,140" fill="none" stroke="${wc}" stroke-width="${ww}"/>
+    <line x1="270" y1="122" x2="${st.k ? 270 : 248}" y2="${st.k ? 78 : 84}" stroke="${wc}" stroke-width="${ww}"/>
+    <circle cx="270" cy="78" r="3.5" fill="var(--fg)"/><circle cx="270" cy="122" r="3.5" fill="var(--fg)"/>
+    <text class="t m" x="282" y="104">«Авария»</text>
+    <line x1="366" y1="60" x2="560" y2="60" stroke="${wc}" stroke-width="${ww}"/><line x1="366" y1="140" x2="560" y2="140" stroke="${wc}" stroke-width="${ww}"/>
+    <circle cx="360" cy="60" r="6" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><circle cx="360" cy="140" r="6" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>`;
+  if (SK.w === "cut") g += `<line x1="451" y1="51" x2="469" y2="69" stroke="var(--bad)" stroke-width="4"/><line x1="469" y1="51" x2="451" y2="69" stroke="var(--bad)" stroke-width="4"/><text class="t" x="460" y="92" text-anchor="middle" fill="var(--bad)">обрыв</text>`;
+  if (v12){
+    g += `<rect class="shdev" x="560" y="20" width="190" height="160" rx="6"/><text class="t b" x="655" y="40" text-anchor="middle">Выход РИП</text>
+      <text class="t m plus" x="570" y="64">+12 В</text><text class="t m minus" x="570" y="144">−</text>
+      <text class="t mu" x="655" y="104" text-anchor="middle">ППК не подключён</text>`;
+    if (!H && on) g += `<text class="t b" x="460" y="104" text-anchor="middle" fill="var(--bad)">КЗ через контакт!</text>`;
+  } else {
+    g += `<rect class="shdev" x="560" y="20" width="190" height="160" rx="6"/><text class="t b" x="655" y="40" text-anchor="middle">ППК</text>
+      <text class="t m" x="570" y="64">ШС2+</text><text class="t m" x="570" y="144">ШС2−</text>
+      <rect x="620" y="80" width="120" height="40" rx="4" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.5"/>
+      <text class="t b" x="680" y="105" text-anchor="middle" ${H ? "" : `fill="${st.ans === "norm" ? "var(--ok)" : "var(--warn)"}"`}>${H ? "?" : st.scr}</text>`;
+  }
+  $("skG").innerHTML = g;
+  setSeg("skNet", SK.net); setSeg("skW", SK.w); $("skGuess").hidden = !H;
+  $("skK").textContent = st.k ? "замкнут" : "разомкнут";
+  $("skI").textContent = H ? "?" : st.i;
+  $("skPill").className = "pill " + (H ? "warn" : st.cls); $("skPill").textContent = H ? "угадай" : st.scr;
+  $("skMsg").className = "mm-msg " + (H ? "" : st.cls); $("skMsg").textContent = H ? "Посмотри: есть ли сеть (значит, замкнут ли контакт) и куда идут провода. Что напишет ППК?" : st.t;
+}
+document.querySelectorAll("#skNet button").forEach(b => b.addEventListener("click", () => { SK.net = b.dataset.v; SK.hid = 0; skRender(); }));
+document.querySelectorAll("#skW button").forEach(b => b.addEventListener("click", () => { SK.w = b.dataset.v; SK.hid = 0; skRender(); }));
+$("skRnd").addEventListener("click", () => { SK.net = Math.random() < 0.5 ? "on" : "off"; SK.w = ["ppk","ppk","cut","v12"][Math.floor(Math.random() * 4)]; SK.hid = 1; skRender(); });
+document.querySelectorAll("#skGuess button").forEach(b => b.addEventListener("click", () => {
+  const st = skState(), hit = b.dataset.v === st.ans; SK.hid = 0; skRender();
+  $("skMsg").className = "mm-msg " + (hit ? "ok" : "bad");
+  $("skMsg").textContent = (hit ? "Верно. " : "Нет. ") + st.t; }));
+skRender();
 
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
