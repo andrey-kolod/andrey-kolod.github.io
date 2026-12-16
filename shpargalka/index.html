@@ -374,13 +374,14 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#prizrak"><span class="code">Т1.7</span>Призрак или фаза: Hz, V~</a></li>
         <li><a href="#ugo"><span class="code">Т1.8</span>Схемы и значки (УГО)</a></li>
         <li><a href="#shema"><span class="code">Т1.8</span>Клеммник РИП, поиск обрыва</a></li>
+        <li><a href="#korobki"><span class="code">Т2.1</span>Три коробки: БП, РИП, ИБП</a></li>
         <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
         <li><a href="#plan"><span class="code">◷</span>План и сроки</a></li>
       </ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
-      <div class="soon"><span class="code">Т2.1</span>Резерв аккумулятора</div>
+      <div class="soon"><span class="code">Т2.1</span>Паспорт РИП, АКБ, ИБП</div>
     </div>
   </aside>
 
@@ -2255,6 +2256,101 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
+      <!-- ===== Т2.1, раздел 1: три коробки — БП, РИП, ИБП (16.12) ===== -->
+      <p class="grp">Т2.1 · блоки питания, РИП, ИБП</p>
+      <section class="sec" id="korobki">
+        <details class="acc" data-acc="korobki">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 1 · что на выходе и кто узнает</span>
+          <h2>Три коробки: блок питания, РИП, ИБП</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Все три делают питание из розетки. Разница — что на выходе, что будет без сети и кто об этом узнает.</b>
+          БП — кран от водопровода. РИП — водопровод и бак на той же трубе. ИБП — бак и насос, который выдаёт «городскую» воду 230 В~.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>БП</b></td><td>блок питания: из 230 В~ делает 12 или 24 В⎓. Аккумулятора нет — нет сети, нет питания</td></tr>
+            <tr><td><b>РИП</b></td><td>резервированный источник питания: блок питания + АКБ внутри. Выход 12 (24) В⎓, есть контакт «Авария»</td></tr>
+            <tr><td><b>ИБП</b></td><td>источник бесперебойного питания: коробка с розетками, на выходе 230 В~, внутри АКБ</td></tr>
+            <tr><td><b>АКБ</b></td><td>аккумуляторная батарея — «бак» с запасом энергии, в РИП и ИБП обычно свинцовая 12 В</td></tr>
+            <tr><td><b>Инвертор</b></td><td>часть ИБП: из 12 В⎓ аккумулятора делает 230 В~ для розеток</td></tr>
+            <tr><td><b>ППК</b></td><td>прибор приёмно-контрольный — «мозг» сигнализации: следит за шлейфами и «Аварией», сообщает на пульт</td></tr>
+            <tr><td><b>ПЦН</b></td><td>пульт централизованного наблюдения — пульт охраны</td></tr>
+          </table></div>
+        </details>
+        <div class="panel">
+          <h3 style="margin-top:0">🎛 Тренажёр: пропала сеть — что с нагрузкой и кто узнает</h3>
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 220" role="img" aria-label="Щит 230 вольт, коробка питания (блок питания, РИП или ИБП) с тем, что у неё внутри, и нагрузка: камера, ППК или регистратор.">
+            <g id="kbG"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div><span class="lbl">Коробка</span><div class="seg" id="kbDev">
+                <button type="button" data-v="bp" aria-pressed="false">БП → камера</button><button type="button" data-v="rip" aria-pressed="true">РИП → ППК</button><button type="button" data-v="ibp" aria-pressed="false">ИБП → регистратор</button></div></div>
+              <div><span class="lbl">Сеть 230 В</span><div class="seg" id="kbNet">
+                <button type="button" data-v="on" aria-pressed="true">Есть</button><button type="button" data-v="off" aria-pressed="false">Пропала</button><button type="button" data-v="dead" aria-pressed="false">Давно нет — АКБ сел</button></div></div>
+              <div><button type="button" class="preset" id="kbRnd">🎲 Угадай: что с нагрузкой</button></div>
+              <div id="kbGuess" hidden><span class="lbl">Что с нагрузкой и кто знает?</span><div class="pd-pts">
+                <button type="button" class="preset" data-v="known">Работает, пульт знает</button><button type="button" class="preset" data-v="silent">Работает, никто не знает</button><button type="button" class="preset" data-v="dead">Погасла</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="kbOut"></b><span>на выходе</span></div>
+                <div><b class="txt" id="kbLoad"></b><span>нагрузка</span></div>
+                <div><b class="txt" id="kbWho"></b><span>кто узнает</span></div>
+                <div><b class="txt" id="kbTime"></b><span>сколько продержится</span></div>
+              </div>
+              <div class="mm-msg" id="kbMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Три коробки — таблица</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>БП</b></td><td>выход 12/24 В⎓ · сеть пропала — <b>всё гаснет</b> · никто не узнает · камеры, считыватели, где резерв не нужен</td></tr>
+              <tr><td><b>РИП</b></td><td>выход 12/24 В⎓ · АКБ держит <b>сутки и больше</b> · узнаёт <b>ППК</b> через «Аварию» → пульт · АПС, охрана, СКУД</td></tr>
+              <tr><td><b>ИБП</b></td><td>выход <b>230 В~</b> · держит <b>минуты — около часа</b> · ИБП только пищит · регистратор, коммутатор, роутер</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему у ИБП на выходе 230 В~</h4></summary>
+            <p class="note" style="margin:0">Регистратор, коммутатор, компьютер — с <b>вилкой</b>: блок питания у них свой, им нужна «городская» 230 В~.
+              Значит, ИБП должен <b>сделать</b> 230 В~ из 12 В⎓ аккумулятора — это <b>инвертор</b>. Трансформатором не выйдет:
+              он работает только на <b>переменном</b> токе (Т1.2), постоянные 12 В он не повысит.</p>
+            <p class="note" style="margin:8px 0 0"><b>Переключает только ИБП.</b> Пока сеть есть, розетки берут её напрямую через реле.
+              Пропала — реле за несколько миллисекунд переводит розетки на инвертор, регистратор не перезагрузится.
+              В РИП переключать нечего: АКБ <b>всегда</b> стоит на выходе (Т1.6).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Пожарную сигнализацию — не от ИБП: три «почему»</h4></summary>
+            <p class="note" style="margin:0"><b>1. Время.</b> Норма АПС — сутки дежурного режима + час тревоги (Т1.6). ИБП держит минуты:
+              12 В⎓ → 230 В~ в инверторе, потом ППК своим блоком снова 230 В~ → 12 В⎓. Двойное преобразование — двойные потери.</p>
+            <p class="note" style="margin:8px 0 0"><b>2. Кто узнает.</b> ИБП пищит в пустом здании ночью. Контакта «Авария» для шлейфа нет —
+              ППК и пульт не узнают. ИБП сел — объект молча без сигнализации.</p>
+            <p class="note" style="margin:8px 0 0"><b>3. Документы.</b> Источник питания систем противопожарной защиты — с сертификатом на пожарные
+              требования (ГОСТ Р 53325 — сверять редакцию). У компьютерного ИБП его нет — при сдаче не примут.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>На объекте: два шкафа рядом</h4></summary>
+            <p class="note" style="margin:0"><b>Видео:</b> щит → ИБП → регистратор и коммутатор PoE (питание камер по сетевому кабелю).
+              Свет мигнул на 2 секунды — запись не прервалась. Без ИБП регистратор перезапускается минуту-две, бывает, портит диск.</p>
+            <p class="note" style="margin:8px 0 0"><b>Пожарная:</b> щит → отдельный автомат «АПС» → РИП (АКБ внутри) → ППКП и оповещатели;
+              «Авария» РИП → шлейф ППКП. Свет пропал на ночь — всё работает, пульт знает.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ol class="mistakes">
+            <li><span class="n">1</span><div><b>Обычный БП для ППК — «он же тоже 12 В»</b><span>напряжение то же, но резерва нет и сообщить некому: свет пропал — сигнализация молча выключилась.</span></div></li>
+            <li><span class="n">2</span><div><b>ИБП для пожарной сигнализации — «он же с батареей»</b><span>минуты вместо суток, ППК не узнает, нет сертификата.</span></div></li>
+            <li><span class="n">3</span><div><b>Камеры на РИП, а регистратор в обычной розетке</b><span>камеры живы, а писать некому. Резерв — всей цепочке: камера → коммутатор → регистратор.</span></div></li>
+            <li><span class="n">4</span><div><b>«РИП переключает на АКБ»</b><span>в РИП АКБ всегда на выходе, переключать нечего. Реле-переключатель — в ИБП.</span></div></li>
+          </ol>
+        </details>
+          </div>
+        </details>
+      </section>
+
       <!-- ===== Словарь ===== -->
       <p class="grp">Справка</p>
       <section class="sec" id="slovar">
@@ -3572,6 +3668,98 @@ document.querySelectorAll("#chNet button").forEach(b => b.addEventListener("clic
 document.querySelectorAll("#chAkb button").forEach(b => b.addEventListener("click", () => { const st = chState(); CH.net = st.net; CH.akb = b.dataset.v === "on"; CH.sc = ""; chRender(); }));
 chRender();
 
+// ===== Т2.1, раздел 1: три коробки — пропала сеть: что с нагрузкой и кто узнает =====
+const KB = { dev:"rip", net:"on", hid:0 };
+const KBN = { bp:"камера", rip:"ППК", ibp:"регистратор" };
+const KBT = { bp:"БП — блок питания", rip:"РИП — АКБ внутри, на выходе", ibp:"ИБП — розетки 230 В~" };
+const KBS = {
+  bp:{
+    on:{ out:"12 В⎓ от сети", load:"работает", who:"—", time:"пока есть сеть", cls:"ok",
+      t:"Сеть есть: блок делает из 230 В~ 12 В⎓. Аккумулятора внутри нет — резерв ему просто не из чего сделать." },
+    off:{ out:"0", load:"погасла", who:"никто", time:"0 — сразу", cls:"bad", ans:"dead",
+      t:"Нет сети — нет выхода: АКБ внутри нет. И сообщить некому — выхода «Авария» нет. Камера молча погасла. Для сигнализации так нельзя — нужен РИП." },
+    dead:{ out:"0", load:"погасла", who:"никто", time:"0 — сразу", cls:"bad", ans:"dead",
+      t:"У БП нет АКБ — ему всё равно, сколько прошло: погас в ту же секунду, когда пропала сеть." } },
+  rip:{
+    on:{ out:"13,6 В⎓ от сети", load:"работает", who:"— («Авария» замкнут)", time:"пока есть сеть", cls:"ok",
+      t:"Сеть есть: преобразователь даёт 13,6 В⎓, АКБ на тех же клеммах подзаряжается. Контроль сети видит вход — контакт «Авария» замкнут, ППК: «Норма»." },
+    off:{ out:"~12,5 В⎓ от АКБ", load:"работает", who:"ППК → пульт", time:"сутки и больше", cls:"warn", ans:"known",
+      t:"АКБ всегда стоит на выходе — подхватил сам, переключать нечего, ППК не моргнул. Контроль сети смотрит на ВХОД → контакт «Авария» разомкнулся → ток шлейфа пропал → ППК сообщил на пульт: «авария питания». Электрик едет, пока АКБ держит (норма АПС: 24 ч + 1 ч тревоги)." },
+    dead:{ out:"0 — РИП отключил выход", load:"погас", who:"пульт: «нет связи»", time:"АКБ кончился", cls:"bad", ans:"dead",
+      t:"За сутки никто не приехал: АКБ разрядился до ~10,5 В, РИП отключил выход, чтобы не убить АКБ глубоким разрядом. ППК погас. Пульт не дождался «я на связи» → «потеря связи с объектом»." } },
+  ibp:{
+    on:{ out:"230 В~ из сети", load:"работает", who:"—", time:"пока есть сеть", cls:"ok",
+      t:"Сеть есть: розетки ИБП берут 230 В~ из сети напрямую через реле, АКБ подзаряжается." },
+    off:{ out:"230 В~ от инвертора", load:"работает", who:"никто — ИБП пищит", time:"минуты — около часа", cls:"warn", ans:"silent",
+      t:"Реле за несколько миллисекунд перевело розетки на инвертор: 12 В⎓ АКБ → 230 В~. Регистратор не перезагрузился. Но ИБП только пищит — ночью в пустом здании никто не услышит, ППК и пульт не знают." },
+    dead:{ out:"0 — ИБП отключился", load:"погас", who:"никто", time:"кончился", cls:"bad", ans:"dead",
+      t:"Через минуты — около часа АКБ ИБП сел, регистратор погас, запись остановилась. ИБП — чтобы пережить мигание света, дождаться генератора или правильно выключить регистратор. Не для суток резерва." } }
+};
+function kbRender(){
+  const d = KB.dev, n = KB.net, st = KBS[d][n], H = KB.hid;
+  const OK = "var(--ok)", WA = "var(--warn)", MU = "var(--muted)", FG = "var(--fg)";
+  const net = n === "on", akb = n !== "dead", live = st.cls !== "bad";
+  const cIn = net ? OK : MU, cAkb = net ? OK : akb ? WA : MU;
+  const cOut = H ? FG : !live ? MU : net ? OK : WA;
+  const loadTxt = H ? "?" : st.load;
+  let g = `<rect class="shdev" x="5" y="85" width="80" height="50" rx="5"/><text class="t b" x="45" y="106" text-anchor="middle">Щит</text>
+    <text class="t m" x="45" y="124" text-anchor="middle" fill="${cIn}">${net ? "230 В~" : "нет"}</text>
+    <rect class="shdev" x="140" y="15" width="430" height="195" rx="6"/><text class="t b" x="150" y="35">${KBT[d]}</text>
+    <rect class="shdev" x="620" y="80" width="135" height="60" rx="6"/><text class="t b" x="687" y="104" text-anchor="middle">${KBN[d]}</text>
+    <text class="t" x="687" y="126" text-anchor="middle" fill="${H ? FG : live ? OK : MU}">${loadTxt}</text>`;
+  if (d === "bp"){
+    g += `<line x1="85" y1="110" x2="190" y2="110" stroke="${cIn}" stroke-width="3"/>
+      <rect x="190" y="90" width="130" height="40" rx="4" fill="var(--bg)" stroke="${cIn}" stroke-width="2"/><text class="t m" x="255" y="115" text-anchor="middle">230~ → 12⎓</text>
+      <line x1="320" y1="110" x2="620" y2="110" stroke="${cOut}" stroke-width="4"/><text class="t m" x="560" y="102" text-anchor="middle">12 В⎓</text>
+      <text class="t mu" x="355" y="180" text-anchor="middle">аккумулятора нет · выхода «Авария» нет</text>`;
+  } else if (d === "rip"){
+    const cK = !akb ? MU : net ? OK : WA;
+    g += `<line x1="85" y1="110" x2="190" y2="110" stroke="${cIn}" stroke-width="3"/>
+      <line x1="170" y1="110" x2="170" y2="78" stroke="${cIn}" stroke-width="2"/>
+      <rect x="150" y="48" width="100" height="30" rx="4" fill="var(--bg)" stroke="${cIn}" stroke-width="2"/><text class="t m" x="200" y="68" text-anchor="middle">контроль сети</text>
+      <line x1="250" y1="63" x2="455" y2="63" stroke="${MU}" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text class="t" x="490" y="40" text-anchor="middle">«Авария» ${net ? "замкнут" : "разомкнут"}</text>
+      <circle cx="470" cy="63" r="3" fill="${FG}"/><circle cx="510" cy="63" r="3" fill="${FG}"/>
+      <line x1="510" y1="63" x2="${net ? 470 : 476}" y2="${net ? 63 : 46}" stroke="${cK}" stroke-width="3"/>
+      <polyline points="510,63 687,63 687,80" fill="none" stroke="${cK}" stroke-width="2"/>
+      <rect x="190" y="90" width="130" height="40" rx="4" fill="var(--bg)" stroke="${cIn}" stroke-width="2"/><text class="t m" x="255" y="115" text-anchor="middle">230~ → 13,6⎓</text>
+      <line x1="320" y1="110" x2="620" y2="110" stroke="${cOut}" stroke-width="4"/><text class="t m" x="560" y="102" text-anchor="middle">12 В⎓</text>
+      <line x1="400" y1="110" x2="400" y2="150" stroke="${cAkb}" stroke-width="3"/>
+      <rect x="355" y="150" width="90" height="45" rx="4" fill="var(--bg)" stroke="${cAkb}" stroke-width="2"/><text class="t b" x="400" y="168" text-anchor="middle">АКБ 12 В</text>
+      <text class="t mu" x="400" y="186" text-anchor="middle">${net ? "заряжается" : akb ? "отдаёт ток" : "разряжен"}</text>`;
+  } else {
+    const cInv = !net && akb ? WA : MU;
+    g += `<line x1="85" y1="110" x2="160" y2="110" stroke="${cIn}" stroke-width="3"/>
+      <polyline points="160,110 160,60 520,60 520,80" fill="none" stroke="${cIn}" stroke-width="3"/><text class="t mu" x="340" y="52" text-anchor="middle">сеть напрямую</text>
+      <polyline points="160,110 160,160 185,160" fill="none" stroke="${cIn}" stroke-width="3"/>
+      <rect x="185" y="142" width="80" height="36" rx="4" fill="var(--bg)" stroke="${cIn}" stroke-width="2"/><text class="t m" x="225" y="165" text-anchor="middle">зарядка</text>
+      <line x1="265" y1="160" x2="290" y2="160" stroke="${cAkb}" stroke-width="3"/>
+      <rect x="290" y="142" width="80" height="36" rx="4" fill="var(--bg)" stroke="${cAkb}" stroke-width="2"/><text class="t b" x="330" y="165" text-anchor="middle">АКБ 12 В</text>
+      <line x1="370" y1="160" x2="395" y2="160" stroke="${cInv}" stroke-width="3"/>
+      <rect x="395" y="142" width="110" height="36" rx="4" fill="var(--bg)" stroke="${cInv}" stroke-width="2"/><text class="t m" x="450" y="165" text-anchor="middle">12⎓ → 230~</text>
+      <polyline points="505,160 520,160 520,140" fill="none" stroke="${cInv}" stroke-width="3"/>
+      <circle cx="520" cy="80" r="3" fill="${FG}"/><circle cx="520" cy="140" r="3" fill="${FG}"/><circle cx="545" cy="110" r="3" fill="${FG}"/>
+      <line x1="545" y1="110" x2="520" y2="${net ? 80 : 140}" stroke="${FG}" stroke-width="3"/><text class="t mu" x="552" y="132">реле</text>
+      <line x1="545" y1="110" x2="620" y2="110" stroke="${cOut}" stroke-width="4"/><text class="t m" x="585" y="102" text-anchor="middle">230 В~</text>
+      <text class="t mu" x="450" y="200" text-anchor="middle">${!net && akb ? "пищит — слышно только рядом" : "инвертор"}</text>`;
+  }
+  $("kbG").innerHTML = g;
+  setSeg("kbDev", d); setSeg("kbNet", n); $("kbGuess").hidden = !H;
+  $("kbOut").textContent = H ? "?" : st.out; $("kbLoad").textContent = loadTxt;
+  $("kbWho").textContent = H ? "?" : st.who; $("kbTime").textContent = H ? "?" : st.time;
+  $("kbMsg").className = "mm-msg " + (H ? "" : st.cls);
+  $("kbMsg").textContent = H ? "Посмотри на схему: что стоит между щитом и нагрузкой, есть ли АКБ и кто следит за входом. Что с нагрузкой и знает ли пульт?" : st.t;
+}
+document.querySelectorAll("#kbDev button").forEach(b => b.addEventListener("click", () => { KB.dev = b.dataset.v; KB.hid = 0; kbRender(); }));
+document.querySelectorAll("#kbNet button").forEach(b => b.addEventListener("click", () => { KB.net = b.dataset.v; KB.hid = 0; kbRender(); }));
+$("kbRnd").addEventListener("click", () => {
+  KB.dev = ["bp","rip","ibp"][Math.floor(Math.random() * 3)]; KB.net = Math.random() < 0.7 ? "off" : "dead"; KB.hid = 1; kbRender(); });
+document.querySelectorAll("#kbGuess button").forEach(b => b.addEventListener("click", () => {
+  const st = KBS[KB.dev][KB.net], hit = b.dataset.v === st.ans; KB.hid = 0; kbRender();
+  $("kbMsg").className = "mm-msg " + (hit ? "ok" : "bad");
+  $("kbMsg").textContent = (hit ? "Верно. " : "Нет. ") + st.t; }));
+kbRender();
+
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
   cam:{ src:"Блок питания", dst:"Камера",  P:9.6,    pTxt:"9,6 Вт",     R:2, Us:[12,24,48],              box:0.1 },
@@ -3981,9 +4169,9 @@ const PL = [
     ["Т1.1","Ток, напряжение, сопротивление, закон Ома",1], ["Т1.2","Постоянный и переменный ток, слаботочка",1],
     ["Т1.3","Цепь: последовательно и параллельно, шлейф",1], ["Т1.4","Мультиметр",1],
     ["Т1.5","Электробезопасность, группы допуска",1], ["Т1.6","Электроснабжение систем и заземление",1],
-    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0.9], ["Т1.8","Схемы: условные обозначения",0.9] ] },
+    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",1], ["Т1.8","Схемы: условные обозначения",1] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
-    ["Т2.1","Блоки питания, РИП, резерв аккумулятора",0], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
+    ["Т2.1","Блоки питания, РИП, АКБ, ИБП",0.15], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
     ["Т2.3","Падение напряжения — расчёт",0], ["Т2.4","Защита от помех",0], ["Т2.5","Монтаж проводок: канал, гофра, лоток",0],
     ["Т2.6","Соединение жил: клеммы, НШВИ, пайка",0], ["Т2.7","Охрана труда монтажника: высота, первая помощь",0] ] },
   { k:"Т3", n:"Сети", w:1.5, l:[
