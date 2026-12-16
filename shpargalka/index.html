@@ -1218,7 +1218,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <li><span class="n">1</span><div><b>Отключить</b><span>автомат или рубильник.</span></div></li>
             <li><span class="n">2</span><div><b>Не дать включить</b><span>плакат «Не включать! Работают люди», замок на автомат.</span></div></li>
             <li><span class="n">3</span><div><b>Проверить, что напряжения нет</b><span>указателем напряжения (до 1000 В — двухполюсным) или проверенным вольтметром — мультиметр в V~ подходит (ПОТЭЭ, п. 19.5). Прибор сначала — на заведомо живом. Не NCV, не индикаторной отвёрткой; контролька запрещена. Чаще всего гибнут, пропустив этот шаг: «я же выключил» — а выключил не тот.</span></div></li>
-            <li><span class="n">4</span><div><b>Заземлить</b><span>если подадут напряжение или в линии остался заряд — ток уйдёт в землю, а не в человека.</span></div></li>
+            <li><span class="n">4</span><div><b>Заземлить</b><span>главное — <b>если по ошибке подадут напряжение</b>: КЗ (короткое замыкание) на землю, автомат тут же отключит, а не ток через человека. И остаточный заряд кабеля уйдёт в землю. Ставят переносное заземление (толстые провода с зажимами) — на линиях, кабелях, в щитах предприятий; в квартире при замене розетки его обычно не делают, поэтому про этот шаг мало слышно.</span></div></li>
             <li><span class="n">5</span><div><b>Оградить и обозначить</b><span>«Работать здесь»; соседние автоматы — под напряжением.</span></div></li>
           </ol>
           <p class="note">С группой I шаги делает электрик. «Обесточено» на словах ≠ обесточено: проверка — при тебе.</p>
@@ -1466,7 +1466,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <p class="lead"><b>Водосточная труба вокруг сигнала.</b> Ловит чужое поле раньше жил и сливает в землю — в одном месте,
           у ППК. Перед каждым замером спроси: эти две точки должны быть <b>соединены</b> (ждём писк) или
           <b>разделены</b> (ждём OL)?</p>
-        <div class="panel">
+        <details class="panel fold">
+          <summary><h4>🎛 Тренажёр: проверь экран мультиметром</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 236" role="img" aria-label="Кабель от ППК через распаечную коробку к извещателю: жилы плюс и минус, экран вокруг них, снизу металлический лоток. Показаны точки касания щупов и место неисправности.">
             <rect class="shdev" x="10" y="44" width="92" height="122" rx="6"/><text class="t b" x="56" y="36" text-anchor="middle">ППК</text>
             <text class="t m" x="20" y="84">+</text><text class="t m" x="20" y="109">−</text><text class="t m" x="20" y="144">⏚</text>
@@ -1505,7 +1506,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <div class="mm-msg" id="ekTxt" aria-live="polite"></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Что увидишь под оболочкой</h4></summary>
@@ -1930,12 +1931,12 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 
       <section class="sec" id="shema">
         <details class="acc" data-acc="shema">
-          <summary><span class="acc-t"><span class="eyebrow">Т1.8 · схема в деле · четыре тренажёра</span>
+          <summary><span class="acc-t"><span class="eyebrow">Т1.8 · схема в деле · четыре тренажёра (каждый сворачивается)</span>
           <h2>Клеммник РИП, сухой контакт и поиск обрыва</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <p class="lead"><b>Схема подключения — инструкция IKEA, принципиальная — карта для поиска.</b> По первой крутишь провода
           в нужные клеммы, по второй ведёшь путь тока пальцем и ищешь, где он рвётся.</p>
-        <details class="panel fold" open>
+        <details class="panel fold">
           <summary><h4>Сокращения раздела — простыми словами</h4></summary>
           <div class="tbl"><table class="pick">
               <tr><td colspan="2" style="padding-top:10px"><b>Приборы</b></td></tr>
@@ -1969,8 +1970,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <tr><td><b>Ω, мА</b></td><td>омы (сопротивление); миллиамперы — тысячные доли ампера</td></tr>
           </table></div>
         </details>
-        <div class="panel">
-          <h3 style="margin-top:0">Клеммник РИП: что это и кто подключает</h3>
+        <details class="panel fold">
+          <summary><h4>🎛 Тренажёр: Клеммник РИП: что это и кто подключает</h4></summary>
           <div class="seg" id="rkM" style="margin-bottom:10px">
             <button type="button" data-v="learn" aria-pressed="true">Изучаю: нажми на клемму</button><button type="button" data-v="quiz" aria-pressed="false">🎲 Проверь себя</button></div>
           <div class="rk-row" id="rkRow"></div>
@@ -1981,9 +1982,9 @@ svg{display:block;width:100%;height:auto;max-width:100%}
             <div><b id="rkScore"></b><span>верно</span></div>
           </div>
           <div class="mm-msg" id="rkMsg" aria-live="polite"></div>
-        </div>
-        <div class="panel">
-          <h3 style="margin-top:0">Вся цепочка по шагам: от 230 В до пульта</h3>
+        </details>
+        <details class="panel fold">
+          <summary><h4>🎛 Тренажёр: Вся цепочка по шагам: от 230 В до пульта</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 310" role="img" aria-label="Щит 230 вольт, РИП: контроль сети на входе, преобразователь в 12 вольт, АКБ на шине 12 вольт, контакт «Авария». ППК: питание, измеритель шлейфа ШС2, экран, шлейф ШС1 с извещателями. Пульт ПЦН.">
             <g id="chG"></g>
           </svg></div>
@@ -2015,9 +2016,9 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <div class="mm-msg" id="chMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
-        <div class="panel">
-          <h3 style="margin-top:0">Сухой контакт «Авария»: что видит ППК</h3>
+        </details>
+        <details class="panel fold">
+          <summary><h4>🎛 Тренажёр: Сухой контакт «Авария»: что видит ППК</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="РИП: катушка реле К1 питается от сети 230 В, контакт К1 выведен на две клеммы «Авария». От них два провода к шлейфу ППК или, по ошибке, к выходу +12 В.">
             <g id="skG"></g>
           </svg></div>
@@ -2040,9 +2041,9 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <div class="mm-msg" id="skMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
-        <div class="panel">
-          <h3 style="margin-top:0">Найди обрыв: вольтметр и «половинное деление»</h3>
+        </details>
+        <details class="panel fold">
+          <summary><h4>🎛 Тренажёр: Найди обрыв: вольтметр и «половинное деление»</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="Шлейф: ППК, три извещателя И1–И3, оконечный резистор. Точки П0–П4: у каждой — показание вольтметра между плюсом и минусом в этой же точке.">
             <g id="pdG"></g>
           </svg></div>
@@ -2072,7 +2073,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <div class="mm-msg" id="pdMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Шлейф на схеме</h4></summary>
