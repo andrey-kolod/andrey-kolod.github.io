@@ -162,6 +162,16 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .gl-scr.bands{background:repeating-linear-gradient(180deg,rgba(0,0,0,.45) 0 14px,rgba(0,0,0,0) 14px 46px),linear-gradient(180deg,#5d86a8,#3f6b52);
   background-size:100% 46px,100% 100%;animation:glroll 2.4s linear infinite}
 @keyframes glroll{to{background-position:0 46px,0 0}}
+.rk-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.rk-grp{border:1px dashed var(--line);border-radius:8px;padding:8px 8px 6px}
+.rk-grp.hv{border-color:var(--bad)}
+.rk-grp .lbl{display:block;margin-bottom:6px}
+.rk-t{display:flex;gap:6px}
+.rk-btn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:54px;padding:6px 6px 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font:inherit;font-size:13px}
+.rk-btn::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(135deg,transparent 44%,currentColor 44% 56%,transparent 56%)}
+.rk-btn:hover{border-color:var(--fg)}
+.rk-btn[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:1px}
+.pd-pts{display:flex;flex-wrap:wrap;gap:6px}
 .ug-card{display:grid;place-items:center;min-height:150px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:10px}
 .ug-card svg{width:min(260px,90%);height:auto;color:var(--fg)}
 .ug-card .ug-letter{font:600 56px var(--f-mono)}
@@ -360,6 +370,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         <li><a href="#radio"><span class="code">Т1.7</span>Радио: 433 МГц … 5 ГГц</a></li>
         <li><a href="#prizrak"><span class="code">Т1.7</span>Призрак или фаза: Hz, V~</a></li>
         <li><a href="#ugo"><span class="code">Т1.8</span>Схемы и значки (УГО)</a></li>
+        <li><a href="#shema"><span class="code">Т1.8</span>Клеммник РИП, поиск обрыва</a></li>
         <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
         <li><a href="#plan"><span class="code">◷</span>План и сроки</a></li>
       </ul>
@@ -1916,6 +1927,111 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
+      <section class="sec" id="shema">
+        <details class="acc" data-acc="shema">
+          <summary><span class="acc-t"><span class="eyebrow">Т1.8 · схема в деле · два тренажёра</span>
+          <h2>Клеммник РИП и поиск обрыва по схеме</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Схема подключения — инструкция IKEA, принципиальная — карта для поиска.</b> По первой крутишь провода
+          в нужные клеммы, по второй ведёшь путь тока пальцем и ищешь, где он рвётся.</p>
+        <div class="panel">
+          <h3 style="margin-top:0">Клеммник РИП: что это и кто подключает</h3>
+          <div class="seg" id="rkM" style="margin-bottom:10px">
+            <button type="button" data-v="learn" aria-pressed="true">Изучаю: нажми на клемму</button><button type="button" data-v="quiz" aria-pressed="false">🎲 Проверь себя</button></div>
+          <div class="rk-row" id="rkRow"></div>
+          <div id="rkQ" hidden><span class="lbl" id="rkQL"></span><div class="ug-opts" id="rkOpts"></div></div>
+          <div class="readout" style="margin-top:10px">
+            <div><b id="rkName"></b><span>клемма</span></div>
+            <div><b id="rkWho"></b><span>кто подключает</span></div>
+            <div><b id="rkScore"></b><span>верно</span></div>
+          </div>
+          <div class="mm-msg" id="rkMsg" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">Найди обрыв: вольтметр и «половинное деление»</h3>
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="Шлейф: ППК, три извещателя И1–И3, оконечный резистор. Точки П0–П4 на линии плюс, у каждой — показание вольтметра относительно ШС минус.">
+            <g id="pdG"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div id="pdFBox"><label for="pdF">Что со шлейфом</label><select class="zk-sel" id="pdF">
+                <option value="ok">Норма</option><option value="s1">Обрыв ППК → И1</option><option value="s2">Обрыв И1 → И2</option>
+                <option value="s3">Обрыв И2 → И3</option><option value="s4">Обрыв И3 → ОР</option><option value="kz">КЗ между жилами</option>
+                <option value="hid" hidden>🎲 загадано — ищи</option></select></div>
+              <div><span class="lbl">Красный щуп на точку «+» (чёрный — на ШС−), V⎓</span><div class="pd-pts" id="pdPts">
+                <button type="button" class="preset" data-v="0">П0 у ППК</button><button type="button" class="preset" data-v="1">П1 у И1</button>
+                <button type="button" class="preset" data-v="2">П2 у И2</button><button type="button" class="preset" data-v="3">П3 у И3</button>
+                <button type="button" class="preset" data-v="4">П4 у ОР</button></div></div>
+              <div><button type="button" class="preset" id="pdRnd">🎲 Загадай неисправность</button></div>
+              <div id="pdGuess" hidden><span class="lbl">Где неисправность?</span><div class="pd-pts">
+                <button type="button" class="preset" data-v="s1">ППК → И1</button><button type="button" class="preset" data-v="s2">И1 → И2</button>
+                <button type="button" class="preset" data-v="s3">И2 → И3</button><button type="button" class="preset" data-v="s4">И3 → ОР</button>
+                <button type="button" class="preset" data-v="kz">КЗ</button><button type="button" class="preset" data-v="ok">Норма</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b id="pdPpk"></b><span>экран ППК</span></div>
+                <div><b id="pdN"></b><span>замеров</span></div>
+                <div><b><span class="pill" id="pdPill"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="pdMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Шлейф на схеме</h4></summary>
+            <p class="note" style="margin:0">Точки на линиях — клеммы извещателей: провод <b>заходит и выходит</b>, шлейф идёт <b>через</b> каждый.
+              <b>R в конце</b> — оконечный резистор (Т1.3): по нему ППК видит «линия целая». У охранного шлейфа внутри извещателей —
+              <b>НЗ-контакты последовательно</b>: сработал — разомкнулся — ток пропал — тревога. У пожарного — ток растёт.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Поиск обрыва: почему «24 → 0»</h4></summary>
+            <p class="note" style="margin:0">Обрыв — тока нет — нет потерь: <b>до обрыва</b> каждая точка «+» показывает полные ~24 В,
+              <b>после</b> — 0 (связаны с ШС− только через ОР). Граница и есть обрыв. <b>Начни с середины</b>: есть напряжение — обрыв правее,
+              нет — левее. 5 точек — 2–3 замера, 30 извещателей — 5. Как git bisect. КЗ так не найти: везде ≈ 0 —
+              снять питание и мерить омы.</p>
+            <p style="margin:8px 0 0"><button type="button" class="preset" data-zk="kzWhere">Посчитать: где КЗ на линии</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Клеммник РИП из паспорта</h4></summary>
+            <p class="note" style="margin:0"><b>~230 В, L, N, ⏚</b> — сеть: <b>электрик</b> (граница работ, Т1.5). <b>+12 В и −</b> — выход на нагрузку,
+              <b>АКБ + и −</b> — аккумулятор, <b>«Авария»</b> — сухой контакт в шлейф контроля ППК: всё это — <b>слаботочник</b>.
+              ОР — в комплекте ППК.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Сухой контакт</h4></summary>
+            <p class="note" style="margin:0">Контакт реле <b>без своего напряжения</b>: просто «замкнут / разомкнут», как выключатель.
+              ППК сам подаёт на него свой ток и смотрит, есть ли проход. Видишь пару клемм без «+» и «−» с надписью «Авария», «Сеть», «Пожар» —
+              это он. Подать на них +12 В — ошибка.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Правило монтажника</h4></summary>
+            <p class="note" style="margin:0">Перед подключением — <b>паспорт этой модели</b> и <b>схема подключения проекта</b>. Совпадают — крутим.
+              Не совпадают — уточняем у проектировщика или наладчика. Клеммы у моделей разные: «по памяти» — переплюсовка и сгоревший прибор.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как нарисовать свою схему</h4></summary>
+            <p class="note" style="margin:0">От руки в клетку — для черновика и стенда. <b>draw.io</b> — бесплатно в браузере, файл в git рядом с актом.
+              <b>QElectroTech</b> — бесплатная программа для электросхем. Профи — КОМПАС-Электрик, AutoCAD. На любой схеме: название и дата,
+              понятные значки, позиционные обозначения, <b>маркировка жил и клемм</b>, полярность, где земля.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ol class="mistakes">
+            <li><span class="n">1</span><div><b>Подали +12 В на клеммы «Авария»</b><span>это сухой контакт, а не вход питания: сгорит контакт реле или ППК не увидит аварию.</span></div></li>
+            <li><span class="n">2</span><div><b>Переплюсовали АКБ</b><span>сгорит предохранитель или РИП. АКБ подключают последним, сверив красный с «+».</span></div></li>
+            <li><span class="n">3</span><div><b>Сами подключили 230 В</b><span>граница работ: L, N, ⏚ — электрик с допуском.</span></div></li>
+            <li><span class="n">4</span><div><b>Ищут обрыв от края по порядку</b><span>начни с середины — в разы меньше замеров.</span></div></li>
+            <li><span class="n">5</span><div><b>Ищут КЗ вольтметром</b><span>при КЗ везде ≈ 0. Снять питание, омы, расчёт расстояния.</span></div></li>
+            <li><span class="n">6</span><div><b>Прозванивают под питанием</b><span>прозвонка и омы — только без питания (Т1.4).</span></div></li>
+          </ol>
+        </details>
+          </div>
+        </details>
+      </section>
+
       <!-- ===== Словарь ===== -->
       <p class="grp">Справка</p>
       <section class="sec" id="slovar">
@@ -1965,6 +2081,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
               <tr><td><b>Призрачное напряжение</b></td><td>наводка на отключённом проводе: мультиметр видит десятки, а то и 200 В~, указатель — нет. Давление без запаса</td></tr>
               <tr><td><b>УГО</b></td><td>условные графические обозначения — значки элементов на схеме. Точка на пересечении = соединение</td></tr>
               <tr><td><b>Схема подключения</b> (Э5)</td><td>какой внешний кабель в какую клемму — главная схема монтажника</td></tr>
+              <tr><td><b>Сухой контакт</b></td><td>контакт реле без своего напряжения: «замкнут / разомкнут». «Авария» РИП, «Пожар» ППК. +12 В не подавать</td></tr>
+              <tr><td><b>Половинное деление</b></td><td>поиск неисправности с середины: есть напряжение — правее, нет — левее. 30 точек — 5 замеров</td></tr>
               <tr><td><b>Исполнительная схема</b></td><td>то, что реально смонтировано; отличия от проекта — отметить</td></tr>
               <tr><td><b>Длина волны λ</b></td><td>λ (м) = 300 ÷ f (МГц). Ниже частота — дальше и сквозь стены, выше — больше данных</td></tr>
             </tbody>
@@ -2954,6 +3072,108 @@ $("ugNext").addEventListener("click", () => ugDeal(false));
 $("ugAll").innerHTML = UG.map(u => `<figure>${ugS(u[4])}<figcaption>${u[1]}${u[2] ? " · <b>" + u[2] + "</b>" : ""}<br><span class="c">${u[3]}</span></figcaption></figure>`).join("");
 ugDeal(true);
 
+// ===== Т1.8: клеммник РИП — что за клемма и кто её подключает =====
+const RKT = {   // ключ: [надпись, что это, кто: el — электрик / sl — слаботочник, пояснение]
+  L:["L","Фаза 230 В ~","el","Сюда приходит сеть от отдельного автомата «АПС» в щите. Граница работ (Т1.5): 230 В подключает электрик с допуском."],
+  N:["N","Ноль 230 В","el","Рабочий ноль сети — тоже сторона 230 В. Подключает электрик."],
+  PE:["⏚","Защитная земля (PE)","el","Корпус РИП на землю (Т1.6): пробой фазы на корпус → ток уйдёт по PE, автомат отключит. Подключают вместе с 230 В."],
+  "U+":["+12 В","Выход питания «+»","sl","Питание нагрузки: «+» ППК, извещателей, камер. Красный провод. Сумма токов нагрузки — не больше тока РИП (Т1.1)."],
+  "U-":["−","Выход питания «−»","sl","Общий «минус» нагрузки. Синий или чёрный провод."],
+  "B+":["АКБ +","Аккумулятор «+»","sl","Красная клемма АКБ. Переплюсовка — сгорит предохранитель или РИП. АКБ подключают последним."],
+  "B-":["АКБ −","Аккумулятор «−»","sl","Чёрная клемма АКБ."],
+  A1:["Авария","«Авария» — сухой контакт","sl","Пара клемм без «+» и «−»: контакт реле «замкнут / разомкнут». Сообщает ППК «нет сети» или «АКБ разряжен». Включают в шлейф контроля ППК — ток подаёт сам ППК. +12 В сюда не подавать."],
+  A2:["Авария","«Авария» — сухой контакт","sl","Вторая клемма той же пары: контакт реле «замкнут / разомкнут». ППК подаёт свой ток и смотрит, есть ли проход."]
+};
+const RKG = [["Сеть ~230 В", ["L","N","PE"], "hv"], ["Выход 12 В", ["U+","U-"], ""], ["АКБ", ["B+","B-"], ""], ["Авария (сухой контакт)", ["A1","A2"], ""]];
+const RKWHO = { el:"электрик", sl:"слаботочник (ты)" };
+const RKQ = { m:"learn", cur:null, step:0, ok:0, n:0, opts:[] };
+$("rkRow").innerHTML = RKG.map(([g, ks, c]) => `<div class="rk-grp ${c}"><span class="lbl">${g}</span><div class="rk-t">` +
+  ks.map(k => `<button type="button" class="rk-btn" data-k="${k}" aria-pressed="false">${RKT[k][0]}</button>`).join("") + "</div></div>").join("");
+function rkShow(k){ document.querySelectorAll("#rkRow .rk-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k))); }
+function rkRender(){
+  setSeg("rkM", RKQ.m); $("rkScore").textContent = RKQ.m === "quiz" ? RKQ.ok + " из " + RKQ.n : "—";
+  if (RKQ.m === "learn"){
+    $("rkQ").hidden = true; const k = RKQ.cur; rkShow(k);
+    $("rkName").textContent = k ? RKT[k][1] : "—"; $("rkWho").textContent = k ? RKWHO[RKT[k][2]] : "—";
+    $("rkMsg").className = "mm-msg " + (k ? (RKT[k][2] === "el" ? "bad" : "ok") : "");
+    $("rkMsg").textContent = k ? RKT[k][3] : "Нажми на любую клемму — расскажу, что это и кто её подключает. Красная рамка — сторона 230 В.";
+    return;
+  }
+  $("rkQ").hidden = false; rkShow(RKQ.cur); $("rkName").textContent = "?"; $("rkWho").textContent = "?";
+  if (RKQ.step === 0){
+    $("rkQL").textContent = "Что это за клемма (в золотой рамке)?";
+    $("rkOpts").innerHTML = RKQ.opts.map((o, i) => `<button type="button" class="preset" data-i="${i}">${o}</button>`).join("");
+  } else if (RKQ.step === 1){
+    $("rkQL").textContent = "Кто её подключает?";
+    $("rkOpts").innerHTML = `<button type="button" class="preset" data-i="sl">Слаботочник (я)</button><button type="button" class="preset" data-i="el">Электрик с допуском</button>`;
+  }
+  document.querySelectorAll("#rkOpts button").forEach(b => b.addEventListener("click", () => rkAnswer(b)));
+}
+function rkAsk(){
+  const keys = Object.keys(RKT); RKQ.cur = keys[Math.floor(Math.random() * keys.length)]; RKQ.step = 0;
+  const names = [...new Set(Object.values(RKT).map(v => v[1]))], right = RKT[RKQ.cur][1];
+  RKQ.opts = ugShuffle([right, ...ugShuffle(names.filter(x => x !== right)).slice(0, 3)]);
+  $("rkMsg").className = "mm-msg"; $("rkMsg").textContent = "Посмотри на подпись и на группу, в которой стоит клемма.";
+  rkRender();
+}
+function rkAnswer(b){
+  const t = RKT[RKQ.cur]; RKQ.n++;
+  if (RKQ.step === 0){
+    const hit = RKQ.opts[Number(b.dataset.i)] === t[1]; if (hit) RKQ.ok++;
+    RKQ.step = 1; rkRender(); $("rkName").textContent = t[1];
+    $("rkMsg").className = "mm-msg " + (hit ? "ok" : "bad"); $("rkMsg").textContent = (hit ? "Верно: " : "Нет, это: ") + t[1] + ". Теперь — кто подключает?";
+  } else {
+    const hit = b.dataset.i === t[2]; if (hit) RKQ.ok++;
+    RKQ.step = 2; $("rkOpts").innerHTML = `<button type="button" class="preset" id="rkNext">Следующая клемма →</button>`;
+    $("rkNext").addEventListener("click", rkAsk);
+    $("rkName").textContent = t[1]; $("rkWho").textContent = RKWHO[t[2]]; $("rkScore").textContent = RKQ.ok + " из " + RKQ.n;
+    $("rkMsg").className = "mm-msg " + (hit ? "ok" : "bad"); $("rkMsg").textContent = (hit ? "Верно. " : "Нет: подключает " + RKWHO[t[2]] + ". ") + t[3];
+  }
+}
+document.querySelectorAll("#rkRow .rk-btn").forEach(b => b.addEventListener("click", () => { if (RKQ.m === "learn"){ RKQ.cur = b.dataset.k; rkRender(); } }));
+document.querySelectorAll("#rkM button").forEach(b => b.addEventListener("click", () => { RKQ.m = b.dataset.v; RKQ.cur = null; if (RKQ.m === "quiz"){ RKQ.ok = 0; RKQ.n = 0; rkAsk(); } else rkRender(); }));
+rkRender();
+
+// ===== Т1.8: поиск обрыва вольтметром — «половинное деление» =====
+const PDX = [150, 290, 430, 570, 700];   // x точек П0–П4 на линии «+»
+const PDN = { ok:"шлейф в норме", s1:"обрыв на участке ППК → И1", s2:"обрыв на участке И1 → И2 (часто — распаечная коробка)", s3:"обрыв на участке И2 → И3", s4:"обрыв на участке И3 → ОР (или ОР не поставили)", kz:"КЗ между жилами" };
+const PD = { f:"ok", hid:0, meas:{}, n:0 };
+function pdV(i){ const f = PD.f; if (f === "ok") return 19.8; if (f === "kz") return 0; return i < Number(f[1]) ? 24 : 0; }
+function pdRender(){
+  const H = PD.hid, f = PD.f, show = !H;
+  let g = `<rect class="shdev" x="10" y="40" width="90" height="120" rx="6"/><text class="t b" x="55" y="32" text-anchor="middle">ППК</text>
+    <text class="t m" x="20" y="64">ШС+</text><text class="t m" x="20" y="154">ШС−</text>
+    <line x1="100" y1="60" x2="${PDX[4]}" y2="60" stroke="var(--plus)" stroke-width="3"/><line x1="100" y1="150" x2="${PDX[4]}" y2="150" stroke="var(--minus)" stroke-width="3"/>`;
+  [1, 2, 3].forEach(i => { const x = PDX[i]; g += `<rect class="shdev" x="${x - 26}" y="78" width="52" height="54" rx="5"/><text class="t b" x="${x}" y="110" text-anchor="middle">И${i}</text>`; });
+  g += `<rect x="${PDX[4] - 9}" y="80" width="18" height="50" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/><line x1="${PDX[4]}" y1="60" x2="${PDX[4]}" y2="80" stroke="var(--fg)" stroke-width="3"/><line x1="${PDX[4]}" y1="130" x2="${PDX[4]}" y2="150" stroke="var(--fg)" stroke-width="3"/><text class="t mu" x="${PDX[4] + 14}" y="110">ОР</text>`;
+  if (show && f[0] === "s"){ const k = Number(f[1]), x = (PDX[k - 1] + PDX[k]) / 2;
+    g += `<line x1="${x - 9}" y1="51" x2="${x + 9}" y2="69" stroke="var(--bad)" stroke-width="4"/><line x1="${x + 9}" y1="51" x2="${x - 9}" y2="69" stroke="var(--bad)" stroke-width="4"/><text class="t" x="${x}" y="186" text-anchor="middle" fill="var(--bad)">обрыв</text>`; }
+  if (show && f === "kz") g += `<line x1="${PDX[3] + 50}" y1="60" x2="${PDX[3] + 50}" y2="150" stroke="var(--bad)" stroke-width="4" stroke-dasharray="6 4"/><text class="t" x="${PDX[3] + 50}" y="186" text-anchor="middle" fill="var(--bad)">КЗ</text>`;
+  PDX.forEach((x, i) => { const m = PD.meas[i]; g += `<circle cx="${x}" cy="60" r="7" fill="${m === undefined ? "var(--bg)" : m > 1 ? "var(--ok)" : "var(--bad)"}" stroke="var(--fg)" stroke-width="2"/><text class="t b" x="${x}" y="24" text-anchor="middle">П${i}</text>` +
+    (m !== undefined ? `<text class="t m" x="${x}" y="44" text-anchor="middle">${f1(m)} В</text>` : ""); });
+  $("pdG").innerHTML = g;
+  $("pdF").value = H ? "hid" : f; $("pdGuess").hidden = !H;
+  $("pdPpk").textContent = f === "ok" ? "Норма" : f === "kz" ? "КЗ ШС1" : "Обрыв ШС1";
+  $("pdN").textContent = PD.n;
+  $("pdPill").className = "pill " + (H ? "warn" : f === "ok" ? "ok" : "bad"); $("pdPill").textContent = H ? "ищи" : PDN[f].split(" (")[0];
+  let t;
+  if (H) t = "ППК пишет «" + $("pdPpk").textContent + "». Меряй точки. Совет: начни с середины — П2. Есть напряжение — неисправность правее, нет — левее.";
+  else if (f === "ok") t = "Ток нормы идёт через ОР — во всех точках «+» одинаковое напряжение (часть «съедает» сам ППК). Нажми на точки, сравни с обрывом.";
+  else if (f === "kz") t = "При КЗ «+» соединён с «−» почти без сопротивления — везде ≈ 0. Вольтметром место КЗ не найти: снять питание, мерить омы и считать расстояние (Т1.4).";
+  else t = "До обрыва тока нет — нет потерь: точки показывают полные 24 В. После обрыва точки связаны с ШС− только через ОР — 0 В. Граница «24 → 0» — место обрыва.";
+  $("pdMsg").className = "mm-msg " + (H ? "" : f === "ok" ? "ok" : "bad"); $("pdMsg").textContent = t;
+}
+const f1 = x => x.toLocaleString("ru-RU", { minimumFractionDigits:1, maximumFractionDigits:1 });
+document.querySelectorAll("#pdPts button").forEach(b => b.addEventListener("click", () => { const i = Number(b.dataset.v); PD.meas[i] = pdV(i); PD.n++; pdRender(); }));
+$("pdF").addEventListener("change", e => { PD.f = e.target.value; PD.hid = 0; PD.meas = {}; PD.n = 0; pdRender(); });
+$("pdRnd").addEventListener("click", () => { PD.f = ["s1","s2","s3","s4","s2","s3","kz","ok"][Math.floor(Math.random() * 8)]; PD.hid = 1; PD.meas = {}; PD.n = 0; pdRender(); });
+document.querySelectorAll("#pdGuess button").forEach(b => b.addEventListener("click", () => {
+  const hit = b.dataset.v === PD.f, n = PD.n; PD.hid = 0; pdRender();
+  const tip = PD.f[0] === "s" ? (n <= 3 ? ` Замеров: ${n} — отлично, это и есть половинное деление.` : ` Замеров: ${n}. Хватило бы 2–3: П2, потом середина оставшегося куска.`) : "";
+  $("pdMsg").className = "mm-msg " + (hit ? "ok" : "bad");
+  $("pdMsg").textContent = (hit ? "Верно: " : "Нет. Было: ") + PDN[PD.f] + "." + tip + " " + $("pdMsg").textContent; }));
+pdRender();
+
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
   cam:{ src:"Блок питания", dst:"Камера",  P:9.6,    pTxt:"9,6 Вт",     R:2, Us:[12,24,48],              box:0.1 },
@@ -3363,7 +3583,7 @@ const PL = [
     ["Т1.1","Ток, напряжение, сопротивление, закон Ома",1], ["Т1.2","Постоянный и переменный ток, слаботочка",1],
     ["Т1.3","Цепь: последовательно и параллельно, шлейф",1], ["Т1.4","Мультиметр",1],
     ["Т1.5","Электробезопасность, группы допуска",0.95], ["Т1.6","Электроснабжение систем и заземление",0.9],
-    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0.9], ["Т1.8","Схемы: условные обозначения",0.3] ] },
+    ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",0.9], ["Т1.8","Схемы: условные обозначения",0.75] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
     ["Т2.1","Блоки питания, РИП, резерв аккумулятора",0], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
     ["Т2.3","Падение напряжения — расчёт",0], ["Т2.4","Защита от помех",0], ["Т2.5","Монтаж проводок: канал, гофра, лоток",0],
