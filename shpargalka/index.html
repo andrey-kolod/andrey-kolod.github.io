@@ -30,7 +30,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* каркас */
@@ -318,9 +318,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 }
 /* сворачиваемые разделы (09.12): на экране — оглавление, раздел и карточка раскрываются по нажатию */
 .sheet{gap:0}
-.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-.tools p{margin:0;color:var(--muted);font-size:13px;max-width:52ch}
-.grp{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:28px 0 0;padding:0 0 6px}
 .sec{gap:0;border-top:1px solid var(--line)}
 .acc>summary{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 2px;cursor:pointer;list-style:none;border-radius:8px}
 .acc>summary::-webkit-details-marker{display:none}
@@ -343,6 +340,55 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .fold>summary:hover h4{color:var(--gold-ink)}
 .fold>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.acc-i{transition:none}}
+
+/* модули (17.12): главная — плитки, открыт всегда один модуль */
+[hidden]{display:none!important}
+.side .sub{display:grid;gap:1px;margin:2px 0 8px 12px;border-left:1px solid #ffffff2b;padding-left:6px}
+.side .sub a{font-size:14px;padding:5px 8px;border-left:0}
+.side .sub a[aria-current="true"]{color:var(--gold);background:none}
+@media (max-width:900px){.side .sub{display:none} .side .code{min-width:0}}
+.mod-head{display:grid;gap:8px;margin-bottom:18px}
+.mod-head h1{font-size:clamp(26px,4vw,34px)}
+.mod-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mod-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+a.preset{text-decoration:none;display:inline-flex;align-items:center}
+.mod-bar .preset,.mod-nav .preset,.run .preset{min-height:44px;padding:8px 14px;font-size:14px}
+.preset.main{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:600}
+.preset.main:hover{border-color:var(--fg)}
+.today{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:18px 0}
+.today b{display:block;font-size:17px} .today p{margin:0}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mod{display:grid;gap:8px;align-content:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--fg);text-decoration:none}
+.mod:hover{border-color:var(--fg)} .mod:focus-visible,a.preset:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mod h2{font-size:20px}
+.mod .note{margin:0}
+.mod .pl-bar{display:block;grid-area:auto;align-self:end}
+/* учебный материал: текст урока внутри свёрнутой карточки */
+.mat>summary h4 small,.chkp>summary h4 small{display:block;font:400 13px var(--f-body);color:var(--muted);margin-top:2px}
+.mat{border-left:4px solid var(--gold)}
+.mat-p{border-top:1px solid var(--line)}
+.mat-p>summary{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:11px 0;min-height:44px;cursor:pointer;list-style:none;font-weight:600}
+.mat-p>summary::-webkit-details-marker{display:none}
+.mat-p>summary::after{content:"+";font:500 18px/1 var(--f-mono);color:var(--muted)} .mat-p[open]>summary::after{content:"−"}
+.mat-p>summary:hover{color:var(--gold-ink)} .mat-p>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mat-p>summary .pl-k{margin-right:8px}
+.txt{min-width:0;padding-bottom:14px;overflow-wrap:break-word}
+.txt>:is(p,ul,ol,blockquote,h5){max-width:78ch}   /* строки — не длиннее удобных, схемы и таблицы — во всю ширину */
+.txt>:first-child{margin-top:0} .txt>:last-child{margin-bottom:0}
+.txt p,.txt ul,.txt ol,.txt pre,.txt blockquote,.txt .tbl{margin:0 0 12px}
+.txt ul,.txt ol{padding-left:22px} .txt li{margin:4px 0}
+.txt h5{font:600 16px var(--f-body);margin:20px 0 8px}
+.txt pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-variant-ligatures:none}
+.txt blockquote{border-left:3px solid var(--gold);padding-left:12px}
+.txt code{font:500 .92em var(--f-mono)}
+@media (max-width:600px){.txt pre{font-size:11.5px}}
+/* карточки вопросов и «Верно — неверно» */
+.run{display:grid;gap:14px;margin-top:12px}
+.run-top{display:flex;justify-content:space-between;gap:10px;font:500 13px var(--f-mono);color:var(--muted)}
+.run-q{font-size:18px;line-height:1.45;font-weight:600} .run-q .txt{padding:0}
+.run-b{display:flex;flex-wrap:wrap;gap:8px}
+.run .mm-msg{margin:0} .run .mm-msg .txt{padding:0}
+.run:focus{outline:none}
 </style>
 </head>
 <body>
@@ -351,33 +397,9 @@ svg{display:block;width:100%;height:auto;max-width:100%}
   <aside class="side" aria-label="Разделы">
     <p class="brand">Шпаргалка слаботочника</p>
     <p class="brand-sub">тренажёры к урокам · открыть на объекте и посчитать</p>
-    <h3>Пройдено</h3>
+    <h3>Модули</h3>
     <nav>
-      <ul id="nav">
-        <li><a href="#schet"><span class="code">=</span>Что считаю</a></li>
-        <li><a href="#formuly"><span class="code">∑</span>Формулы: про кого, когда</a></li>
-        <li><a href="#kamera"><span class="code">Т1.1</span>Камера на заборе</a></li>
-        <li><a href="#blok"><span class="code">Т1.1</span>Блок питания</a></li>
-        <li><a href="#oshibki"><span class="code">Т1.1</span>Ошибки новичков</a></li>
-        <li><a href="#lep"><span class="code">Т1.2</span>Выше вольты — меньше ток</a></li>
-        <li><a href="#telo"><span class="code">Т1.2</span>Ток через тело и КЗ</a></li>
-        <li><a href="#shleif"><span class="code">Т1.3</span>Шлейф: норма, обрыв, КЗ</a></li>
-        <li><a href="#multimetr"><span class="code">Т1.4</span>Мультиметр: щупы</a></li>
-        <li><a href="#nelzya"><span class="code">Т1.4</span>Чего нельзя</a></li>
-        <li><a href="#dopusk"><span class="code">Т1.5</span>Группы и допуск</a></li>
-        <li><a href="#pitanie"><span class="code">Т1.6</span>Питание АПС и резерв</a></li>
-        <li><a href="#shitok"><span class="code">Т1.6</span>Щиток: земля, ноль, УЗО</a></li>
-        <li><a href="#ekran"><span class="code">Т1.6</span>Экран: вид и проверки</a></li>
-        <li><a href="#mercanie"><span class="code">Т1.7</span>Мерцание 100 Гц</a></li>
-        <li><a href="#navodka"><span class="code">Т1.7</span>Наводка: полосы, витая пара</a></li>
-        <li><a href="#radio"><span class="code">Т1.7</span>Радио: 433 МГц … 5 ГГц</a></li>
-        <li><a href="#prizrak"><span class="code">Т1.7</span>Призрак или фаза: Hz, V~</a></li>
-        <li><a href="#ugo"><span class="code">Т1.8</span>Схемы и значки (УГО)</a></li>
-        <li><a href="#shema"><span class="code">Т1.8</span>Клеммник РИП, поиск обрыва</a></li>
-        <li><a href="#korobki"><span class="code">Т2.1</span>Три коробки: БП, РИП, ИБП</a></li>
-        <li><a href="#slovar"><span class="code">Аа</span>Словарь</a></li>
-        <li><a href="#plan"><span class="code">◷</span>План и сроки</a></li>
-      </ul>
+      <ul id="nav"></ul>
     </nav>
     <h3>Скоро</h3>
     <div class="soon-list">
@@ -387,18 +409,19 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 
   <main>
     <div class="sheet">
-      <div class="tools">
-        <p>Нажми на раздел — он раскроется, внутри так же раскрываются карточки. Что открыто, браузер запомнит.</p>
-        <div class="seg"><button type="button" id="accAll">Развернуть всё</button><button type="button" id="accNone">Свернуть всё</button></div>
-      </div>
+      <!-- главная: плитки модулей и «повторить сегодня» -->
+      <div id="vHome"></div>
+      <!-- экран «Повторение»: вопросы вперемешку -->
+      <div id="vRep" hidden></div>
+      <!-- шапка открытого модуля; ниже — разделы, видны только его -->
+      <div class="mod-head" id="modHead" hidden></div>
 
       <!-- ===== Калькулятор ===== -->
-      <p class="grp">Посчитать</p>
       <!-- ===== Что считаю на объекте: задачи по ситуациям (14.12, вместо «Калькулятор» и списка «Что ищу?») ===== -->
       <section class="sec" id="schet">
         <details class="acc" data-acc="schet">
           <summary><span class="acc-t"><span class="eyebrow">Выбери ситуацию — дальше по шагам</span>
-          <h1>Что считаю на объекте</h1></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <h2>Что считаю на объекте</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <div class="panel">
           <div class="zk-menu" id="zkMenu"></div>
@@ -529,7 +552,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
       </section>
 
       <!-- ===== Камера на заборе ===== -->
-      <p class="grp">Т1.1–Т1.2 · питание камеры</p>
       <section class="sec" id="kamera">
         <details class="acc" data-acc="kamera">
           <summary><span class="acc-t"><span class="eyebrow">Т1.1 · закон Ома на объекте</span>
@@ -911,7 +933,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
       </section>
 
       <!-- ===== Т1.3: шлейф ===== -->
-      <p class="grp">Т1.3–Т1.4 · шлейф и мультиметр</p>
       <section class="sec" id="shleif">
         <details class="acc" data-acc="shleif">
           <summary><span class="acc-t"><span class="eyebrow">Т1.3 · прибор меряет ток в линии</span>
@@ -1140,7 +1161,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
       </section>
 
       <!-- ===== Т1.4: чего нельзя ===== -->
-      <p class="grp">Т1.4–Т1.5 · безопасность</p>
       <section class="sec" id="nelzya">
         <details class="acc" data-acc="nelzya">
           <summary><span class="acc-t"><span class="eyebrow">Т1.4 · Т1.5 · безопасность</span>
@@ -1284,7 +1304,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
-      <p class="grp">Т1.6 · питание и заземление</p>
       <!-- ===== Т1.6: питание АПС и резерв (разделы 1–3; земля и экран — после разделов 4–6) ===== -->
       <section class="sec" id="pitanie">
         <details class="acc" data-acc="pitanie">
@@ -1594,7 +1613,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
-      <p class="grp">Т1.7 · частота</p>
       <section class="sec" id="mercanie">
         <details class="acc" data-acc="mercanie">
           <summary><span class="acc-t"><span class="eyebrow">Т1.7 · 50 и 100 Гц · тренажёр</span>
@@ -1913,7 +1931,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
-      <p class="grp">Т1.8 · схемы</p>
       <section class="sec" id="ugo">
         <details class="acc" data-acc="ugo">
           <summary><span class="acc-t"><span class="eyebrow">Т1.8 · условные обозначения · тренажёр</span>
@@ -2257,7 +2274,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
       </section>
 
       <!-- ===== Т2.1, раздел 1: три коробки — БП, РИП, ИБП (16.12) ===== -->
-      <p class="grp">Т2.1 · блоки питания, РИП, ИБП</p>
       <section class="sec" id="korobki">
         <details class="acc" data-acc="korobki">
           <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 1 · что на выходе и кто узнает</span>
@@ -2352,7 +2368,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
       </section>
 
       <!-- ===== Словарь ===== -->
-      <p class="grp">Справка</p>
       <section class="sec" id="slovar">
         <details class="acc" data-acc="slovar">
           <summary><span class="acc-t"><span class="eyebrow">Закрой правую колонку и объясни своими словами</span>
@@ -2466,10 +2481,12 @@ svg{display:block;width:100%;height:auto;max-width:100%}
         </details>
       </section>
 
+      <nav class="mod-nav" id="modNav" aria-label="Соседние модули" hidden></nav>
     </div>
   </main>
 </div>
 
+<script src="material.js"></script>
 <script>
 // Состояние тренажёра
 const S = { mode:"day", U:12, L:100, s:0.5, view:"elec" };
@@ -2895,7 +2912,7 @@ function zkCalc(){
 }
 // кнопка ситуации или «Посчитать» в таблице формул → задача открыта, экран к ней
 document.querySelectorAll("[data-zk]").forEach(b => b.addEventListener("click", () => {
-  zkSelect(b.dataset.zk); document.querySelector('[data-acc="schet"]').open = true;
+  zkSelect(b.dataset.zk); openSec("schet");
   $("zk").scrollIntoView({ behavior:"smooth", block:"start" });
 }));
 $("zkIn").addEventListener("input", zkCalc);
@@ -4269,24 +4286,198 @@ function renderPlan(){
 $("segPace").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; plPace = Number(b.dataset.v); renderPlan(); });
 renderPlan();
 
-// Подсветка текущего раздела в левой колонке
-const links = [...document.querySelectorAll("#nav a")];
-const mark = id => links.forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href")==="#"+id)));
-mark("schet");
+// ===== Модули, учебный материал и повторение (17.12) =====
+// [код, название, о чём, разделы]. Новый раздел страницы — сюда (и в material-map.js, если это урок)
+const MODS = [
+  { id:"m0", c:"=",    n:"Расчёты и формулы", d:"Выбрать ситуацию и посчитать по шагам", s:[["schet","Что считаю"],["formuly","Формулы: про кого, когда"]] },
+  { id:"m1", c:"Т1.1–1.2", n:"Ток и питание камеры", d:"Вольты, амперы, потери на проводе, безопасное напряжение", s:[["kamera","Камера на заборе"],["blok","Блок питания"],["oshibki","Ошибки новичков"],["lep","Выше вольты — меньше ток"],["telo","Ток через тело и КЗ"]] },
+  { id:"m2", c:"Т1.3–1.4", n:"Шлейф и мультиметр", d:"Норма, обрыв, короткое замыкание и как их измерить", s:[["shleif","Шлейф: норма, обрыв, КЗ"],["multimetr","Мультиметр: щупы"]] },
+  { id:"m3", c:"Т1.4–1.5", n:"Безопасность", d:"Чего нельзя, группы и допуск к 230 В", s:[["nelzya","Чего нельзя"],["dopusk","Группы и допуск"]] },
+  { id:"m4", c:"Т1.6", n:"Питание сигнализации, земля и экран", d:"Аккумулятор и резерв, щиток, УЗО, экран кабеля", s:[["pitanie","Питание АПС и резерв"],["shitok","Щиток: земля, ноль, УЗО"],["ekran","Экран: вид и проверки"]] },
+  { id:"m5", c:"Т1.7", n:"Частота и помехи", d:"Полосы на видео, наводка, радио, «призрачное» напряжение", s:[["mercanie","Мерцание 100 Гц"],["navodka","Наводка: полосы, витая пара"],["radio","Радио: 433 МГц … 5 ГГц"],["prizrak","Призрак или фаза: Hz, V~"]] },
+  { id:"m6", c:"Т1.8", n:"Схемы", d:"Значки, клеммы, сухой контакт, поиск обрыва", s:[["ugo","Схемы и значки (УГО)"],["shema","Клеммник РИП, поиск обрыва"]] },
+  { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, ИБП — что куда ставить", s:[["korobki","Три коробки: БП, РИП, ИБП"]] },
+  { id:"ms", c:"Аа", n:"Словарь и план", d:"Термины, прогресс и сроки", s:[["slovar","Словарь"],["plan","План и сроки"]] },
+];
+const MAT = window.MAT || { parts:{}, cards:{}, secs:{} };      // material.js не загрузился — тренажёры всё равно работают
+const uniq = a => [...new Set(a)];
+const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
+const secMat = id => MAT.secs[id] || { mat:[], q:[], tf:[] };
+const modCards = m => uniq(m.s.flatMap(([id]) => secMat(id).q));
+const modTf = m => m.s.flatMap(([id]) => secMat(id).tf);
+const ALLQ = uniq(MODS.slice(1).concat(MODS[0]).flatMap(modCards));   // порядок новых вопросов: с Т1.1, расчёты — последними
+
+// --- память карточек: k — ступень (0 — не знал, 1…4 — знал), d — день, когда спросить снова. Хранится в этом браузере
+const STEP = [1, 1, 3, 7, 30];                                  // дней до следующего повтора: после «не знал» и после 1…4-го «знал»
+let mem = {};
+try { const x = JSON.parse(localStorage.getItem("shp-cards")); if (x && typeof x === "object") mem = x; } catch (e) { /* нет хранилища — без памяти */ }
+const dayKey = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return plKey(d); };
+function rate(id, r){                                           // r: 2 знал, 1 частично, 0 не знал
+  const old = mem[id] ? mem[id].k : 0;
+  const k = r === 2 ? Math.min(4, old + 1) : r === 1 ? Math.max(0, old - 1) : 0;
+  mem[id] = { k, d: dayKey(r === 2 ? STEP[k] : 1) };
+  try { localStorage.setItem("shp-cards", JSON.stringify(mem)); } catch (e) { /* не страшно */ }
+}
+const known = ids => ids.filter(id => mem[id] && mem[id].k > 0).length;
+const dueIds = () => ALLQ.filter(id => mem[id] && mem[id].d <= dayKey(0));
+const PACK = 10;                                                // за раз — не больше 10: меньше, но каждый день
+const todayIds = () => dueIds().concat(ALLQ.filter(id => !mem[id])).slice(0, PACK);
+
+// --- вопросы по одному: ответить вслух → открыть ответ → честно отметить
+function cardRun(box, ids, onEnd){
+  const queue = ids.slice(), again = new Set(), res = [0, 0, 0];
+  let i = 0;
+  const step = () => {
+    if (i >= queue.length){
+      box.innerHTML = `<div class="run" tabindex="-1"><div class="run-q">Готово: ${ids.length} ${plural(ids.length, "вопрос", "вопроса", "вопросов")}</div>` +
+        `<p class="note" style="margin:0">Знал — ${res[2]}, частично — ${res[1]}, не знал — ${res[0]}. Что не вспомнил, спрошу завтра.</p>` +
+        `<div class="run-b"><button type="button" class="preset" data-r="again">Ещё раз эти же</button></div></div>`;
+      box.querySelector("[data-r]").onclick = () => { cardRun(box, ids, onEnd); box.firstChild.focus(); };
+      box.firstChild.focus(); if (onEnd) onEnd(); return;
+    }
+    const id = queue[i], c = MAT.cards[id], rep = again.has(id) && i >= ids.length;
+    box.innerHTML = `<div class="run" tabindex="-1"><div class="run-top"><span>${rep ? "Ещё раз" : `Вопрос ${i + 1} из ${ids.length}`}</span><span>${id.replace("/", " · ")}</span></div>` +
+      `<div class="run-q"><div class="txt">${c.q}</div></div><p class="note" style="margin:0">Ответь вслух и добавь «почему». Потом открой ответ.</p>` +
+      `<div class="run-b"><button type="button" class="preset main" data-r="show">Показать ответ</button></div></div>`;
+    box.querySelector("[data-r]").onclick = () => {
+      const b = box.querySelector(".run-b");
+      b.insertAdjacentHTML("beforebegin", `<div class="mm-msg ok"><div class="txt">${c.a}</div></div>`);
+      b.innerHTML = `<button type="button" class="preset" data-r="2">Знал</button><button type="button" class="preset" data-r="1">Частично</button><button type="button" class="preset" data-r="0">Не знал</button>`;
+      b.querySelectorAll("button").forEach(x => x.onclick = () => {
+        const r = Number(x.dataset.r);
+        if (!rep){ rate(id, r); res[r]++; if (r === 0){ again.add(id); queue.push(id); } }   // не знал — спросим ещё раз в конце
+        i++; step(); if (i < queue.length) box.firstChild.focus();
+      });
+      b.firstChild.focus();
+    };
+  };
+  step();
+}
+// --- «Верно — неверно»: нажал → сразу объяснение
+function tfRun(box, list){
+  const deck = ugShuffle(list); let i = 0, ok = 0;
+  const step = () => {
+    if (i >= deck.length){
+      box.innerHTML = `<div class="run" tabindex="-1"><div class="run-q">Верных ответов: ${ok} из ${deck.length}</div><div class="run-b"><button type="button" class="preset">Ещё раз</button></div></div>`;
+      box.querySelector("button").onclick = () => { tfRun(box, list); box.firstChild.focus(); };
+      box.firstChild.focus(); return;
+    }
+    const [t, yes, why] = deck[i];
+    box.innerHTML = `<div class="run" tabindex="-1"><div class="run-top"><span>${i + 1} из ${deck.length}</span><span>верно: ${ok}</span></div><div class="run-q">${t}</div>` +
+      `<div class="run-b"><button type="button" class="preset" data-v="1">Верно</button><button type="button" class="preset" data-v="0">Неверно</button></div></div>`;
+    box.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+      const hit = Number(b.dataset.v) === yes, row = box.querySelector(".run-b"); if (hit) ok++;
+      row.insertAdjacentHTML("beforebegin", `<div class="mm-msg ${hit ? "ok" : "bad"}" role="status"><p><b>${hit ? "Правильно" : "Не так"}: это ${yes ? "верно" : "неверно"}.</b></p><p>${why}</p></div>`);
+      row.innerHTML = `<button type="button" class="preset main">${i + 1 < deck.length ? "Дальше" : "Итог"}</button>`;
+      row.firstChild.onclick = () => { i++; step(); if (i < deck.length) box.firstChild.focus(); };
+      row.firstChild.focus();
+    });
+  };
+  step();
+}
+// переключатель «Вопросы / Верно — неверно» над карточкой
+function checkUi(box, ids, tf, onEnd){
+  box.innerHTML = `<div class="seg"><button type="button" data-v="q">Вопросы · ${ids.length}</button><button type="button" data-v="tf">Верно — неверно · ${tf.length}</button></div><div></div>`;
+  const run = box.lastChild, pick = v => {
+    box.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    v === "q" ? cardRun(run, ids, onEnd) : tfRun(run, tf);
+  };
+  box.querySelectorAll(".seg button").forEach(b => b.onclick = () => pick(b.dataset.v));
+  pick("q");
+}
+
+// --- в каждый раздел: сверху «Учебный материал», снизу «Проверь себя»; содержимое — при первом открытии
+const lazy = (d, fill) => d.addEventListener("toggle", () => { if (d.open && !d.dataset.full){ d.dataset.full = "1"; fill(); } });
+for (const [id, s] of Object.entries(MAT.secs)){
+  const body = document.querySelector(`#${id} .acc-b`); if (!body) continue;
+  const min = s.mat.reduce((a, k) => a + MAT.parts[k].m, 0);
+  body.insertAdjacentHTML("afterbegin", `<details class="panel fold mat"><summary><h4>Учебный материал<small>${s.mat.length} ${plural(s.mat.length, "тема", "темы", "тем")} · читать ~${min} мин</small></h4></summary><div></div></details>`);
+  const m = body.firstChild;
+  lazy(m, () => {
+    m.lastChild.innerHTML = s.mat.map(k => `<details class="mat-p"${s.mat.length === 1 ? " open" : ""}><summary><span><span class="pl-k">${k.split("/")[0]}</span>${MAT.parts[k].t}</span></summary><div class="txt">${MAT.parts[k].h}</div></details>`).join("");
+  });
+  body.insertAdjacentHTML("beforeend", `<details class="panel fold chkp"><summary><h4>Проверь себя<small>${s.q.length} ${plural(s.q.length, "вопрос", "вопроса", "вопросов")} и ${s.tf.length} «Верно — неверно»</small></h4></summary><div></div></details>`);
+  const c = body.lastChild;
+  lazy(c, () => checkUi(c.lastChild, s.q, s.tf));
+}
+
+// --- экраны: главная, повторение, модуль
+const modOf = id => MODS.find(m => m.id === id || m.s.some(([x]) => x === id));
+function drawHome(){
+  const due = dueIds().length, fresh = ALLQ.filter(id => !mem[id]).length, n = todayIds().length;
+  const text = due ? `Пора повторить: ${due}. ${due > PACK ? `Сначала первые ${PACK}.` : "Займёт несколько минут."}` : fresh ? `Новых вопросов: ${fresh}. Бери по ${PACK} в день.` : "На сегодня всё. Загляни завтра.";
+  $("vHome").innerHTML = `<h1>Шпаргалка по модулям</h1>` +
+    (ALLQ.length ? `<div class="panel today"><div><b>Повторение на сегодня</b><p class="note">${text}</p></div><a class="preset ${n ? "main" : ""}" href="#povtor" style="min-height:44px;padding:8px 14px;font-size:14px">${n ? `Начать · ${n}` : "Открыть"}</a></div>`
+      : `<div class="mm-msg bad" style="margin:18px 0"><p>Учебный материал не загрузился. Обнови страницу. Тренажёры работают.</p></div>`) +
+    `<div class="mods">` + MODS.map(m => {
+      const q = modCards(m), k = known(q);
+      return `<a class="mod" href="#${m.id}"><span class="eyebrow">${m.c}</span><h2>${m.n}</h2><p class="note">${m.d}</p>` +
+        (q.length ? `<span class="pl-bar"><i style="width:${Math.round(k / q.length * 100)}%"></i></span><span class="note">знаю ${k} из ${q.length}</span>` : "") + `</a>`;
+    }).join("") + `</div>`;
+}
+function drawRep(){
+  const R = { set: todayIds().length ? "today" : "all" };
+  $("vRep").innerHTML = `<div class="mod-head"><h1>Повторение</h1><p class="lead">Знал — вопрос вернётся через 1, 3, 7, потом 30 дней. Не знал — завтра. Отметки хранятся в этом браузере: на телефоне и компьютере они свои.</p>` +
+    `<label class="zk-lbl" for="repSel" style="margin:6px 0 0">Что повторяем</label><select class="zk-sel" id="repSel"><option value="today">На сегодня</option><option value="all">Вперемешку из всех модулей</option>` +
+    MODS.filter(m => modCards(m).length).map(m => `<option value="${m.id}">${m.n}</option>`).join("") + `</select></div><div class="panel" id="repBox"></div>`;
+  const start = v => {
+    $("repSel").value = v;
+    const m = MODS.find(x => x.id === v), ids = v === "today" ? todayIds() : ugShuffle(m ? modCards(m) : ALLQ).slice(0, m ? 99 : PACK);
+    const tf = ugShuffle(m ? modTf(m) : MODS.flatMap(modTf)).slice(0, m ? 99 : PACK);
+    if (!ids.length){ $("repBox").innerHTML = `<p style="margin:0">На сегодня всё. Хочешь ещё — выбери «Вперемешку» или модуль.</p>`; return; }
+    checkUi($("repBox"), ids, tf);
+  };
+  $("repSel").onchange = e => start(e.target.value);
+  start(repWant || R.set); repWant = null;
+}
+let repWant = null, curMod = null;
+function drawModule(m){
+  const i = MODS.indexOf(m), q = modCards(m), a = MODS[i - 1], b = MODS[i + 1];
+  $("modHead").innerHTML = `<span class="eyebrow">${m.c}</span><h1>${m.n}</h1><p class="lead">${m.d}</p><div class="mod-bar">` +
+    (q.length ? `<button type="button" class="preset main" id="modRep">Проверить модуль · ${q.length}</button>` : "") +
+    `<button type="button" class="preset" id="accAll">Развернуть всё</button><button type="button" class="preset" id="accNone">Свернуть всё</button></div>`;
+  if (q.length) $("modRep").onclick = () => { repWant = m.id; location.hash = "povtor"; };
+  const setAll = open => document.querySelectorAll("section.sec:not([hidden]) :is(details.acc, details.fold)").forEach(d => { d.open = open; });
+  $("accAll").onclick = () => setAll(true); $("accNone").onclick = () => setAll(false);
+  $("modNav").innerHTML = (a ? `<a class="preset" href="#${a.id}">← ${a.n}</a>` : `<a class="preset" href="#home">← Все модули</a>`) + (b ? `<a class="preset" href="#${b.id}">${b.n} →</a>` : "");
+}
+function drawNav(view){
+  const link = (h, c, t, on) => `<a href="#${h}"${on ? ' aria-current="true"' : ""}><span class="code">${c}</span>${t}</a>`;
+  $("nav").innerHTML = `<li>${link("home", "⌂", "Все модули", view === "home")}</li>` + (ALLQ.length ? `<li>${link("povtor", "↻", "Повторение", view === "povtor")}</li>` : "") +
+    MODS.map(m => `<li>${link(m.id, m.c.replace(/–.*/, ""), m.n, view === m)}` +
+      (view === m ? `<ul class="sub">${m.s.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ul>` : "") + `</li>`).join("");
+  const on = $("nav").querySelector('[aria-current="true"]'), ul = $("nav");      // на телефоне меню — полоска: подвинуть к текущему
+  if (on) ul.scrollLeft = on.offsetLeft - ul.offsetLeft - 16;
+}
+function show(view){                                            // "home" | "povtor" | модуль
+  const m = typeof view === "object" ? view : null;
+  $("vHome").hidden = view !== "home"; $("vRep").hidden = view !== "povtor";
+  $("modHead").hidden = $("modNav").hidden = !m;
+  document.querySelectorAll("section.sec").forEach(s => { s.hidden = !m || !m.s.some(([id]) => id === s.id); });
+  if (m) drawModule(m); else view === "home" ? drawHome() : drawRep();
+  drawNav(view); curMod = view;
+}
+// раскрыть раздел, даже если он в другом модуле (кнопка «Посчитать» в таблице формул)
+function openSec(id){
+  const d = document.querySelector(`details.acc[data-acc="${CSS.escape(id)}"]`); if (!d) return;
+  if (curMod !== modOf(id)) show(modOf(id));
+  d.open = true;
+}
+const markSec = id => document.querySelectorAll("#nav .sub a").forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + id)));
+function route(){                                               // адрес → экран; старые ссылки вида #shleif работают
+  const id = decodeURIComponent(location.hash.slice(1)), m = modOf(id);
+  if (m && m.id !== id){ openSec(id); markSec(id); $(id).scrollIntoView({ block:"start" }); return; }
+  show(m || (id === "povtor" && ALLQ.length ? "povtor" : "home"));
+  window.scrollTo({ top:0, behavior:"instant" });
+}
+window.addEventListener("hashchange", route);
+$("nav").addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) route(); });   // повторное нажатие на тот же раздел
 if ("IntersectionObserver" in window){
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin:"-30% 0px -60% 0px" });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) markSec(e.target.id); }), { rootMargin:"-30% 0px -60% 0px" });
   document.querySelectorAll("section.sec").forEach(s => io.observe(s));
 }
-// Сворачиваемые разделы: при открытии страницы ВСЁ свёрнуто (решение 16.12); прежнюю память браузера стираем
-try { localStorage.removeItem("shp-open"); } catch (e) { /* хранилище недоступно — не страшно */ }
-// переход по ссылке на раздел — раскрыть его
-const openSec = id => { const d = id && document.querySelector(`details.acc[data-acc="${CSS.escape(id)}"]`); if (d) d.open = true; };
-links.forEach(a => a.addEventListener("click", () => openSec(a.getAttribute("href").slice(1))));
-window.addEventListener("hashchange", () => openSec(location.hash.slice(1)));
-openSec(location.hash.slice(1));
-const setAll = open => document.querySelectorAll("details.acc, details.fold").forEach(d => { d.open = open; });
-$("accAll").addEventListener("click", () => setAll(true));
-$("accNone").addEventListener("click", () => setAll(false));
+// при открытии страницы разделы свёрнуты (решение 16.12)
+route();
 render();
 </script>
 </body>
