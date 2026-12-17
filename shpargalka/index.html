@@ -201,6 +201,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .mk{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--fg)} .m80{left:64%;border-left-style:dashed} .m100{left:80%}
 .meter-scale{position:relative;height:18px;font:13px var(--f-mono);color:var(--muted);margin-top:4px}
 .meter-scale span{position:absolute;transform:translateX(-50%)} .meter-scale span:first-child{transform:none}
+.mini{display:block;width:100%;max-width:460px;height:auto;margin-top:10px;color:var(--fg)} .mini text{font:15px var(--f-body);fill:var(--fg)} .mini .b{font-weight:600} .mini .mu{fill:var(--muted)}
 .big-line{font:500 16px var(--f-mono);font-variant-numeric:tabular-nums;margin:12px 0 0}
 
 /* какая формула когда */
@@ -754,7 +755,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <input id="nCam" type="range" min="1" max="8" step="1" value="3">
             </div>
             <div>
-              <span class="lbl">Максимум блока (написан на корпусе)</span>
+              <span class="lbl">Номинальный ток блока (написан на корпусе)</span>
               <div class="seg" id="segMax">
                 <button type="button" data-v="1" aria-pressed="false">1 А</button>
                 <button type="button" data-v="1.5" aria-pressed="false">1,5 А</button>
@@ -790,7 +791,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <div class="acc-b">
         <ul class="mistakes" aria-label="Ошибки">
           <li><span class="n no" aria-hidden="true">✗</span><div><b>Считают провод в одну сторону</b><span>Ток идёт туда и обратно: длина ×2, потеря — на обоих проводах.</span></div></li>
-          <li><span class="n no" aria-hidden="true">✗</span><div><b>«Блок вталкивает свои амперы»</b><span>Амперы на блоке — максимум. Прибор берёт сколько ему нужно.</span></div></li>
+          <li><span class="n no" aria-hidden="true">✗</span><div><b>«Блок вталкивает свои амперы»</b><span>Амперы на блоке — номинальный ток: сколько он может. Прибор берёт, сколько ему нужно.</span></div></li>
           <li><span class="n no" aria-hidden="true">✗</span><div><b>Путают вольты и амперы</b><span>Вольты — давление, амперы — сколько течёт. Напряжение есть и без тока.</span></div></li>
           <li><span class="n no" aria-hidden="true">✗</span><div><b>«Толстый провод — потерь нет»</b><span>Потерь меньше, но они есть всегда. Все 12 В до камеры не дойдут.</span></div></li>
           <li><span class="n no" aria-hidden="true">✗</span><div><b>Меняют «сломанную» камеру</b><span>Сначала мультиметр: напряжение на самой камере, днём и ночью.</span></div></li>
@@ -1398,7 +1399,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <div class="fl">
             <div class="fl-i"><span class="fm">мА ÷ 1 000 = А</span><span><b>перевод</b> — <b>всегда первой строкой</b>, до любой формулы</span><span class="ex">Пример: 400 мА = 0,4 А</span></div>
             <div class="fl-i"><span class="fm">Uблока &gt; Uакб → ток в АКБ</span><span><b>зарядка аккумулятора</b> — ток идёт туда, где давят слабее: нет разницы — нет тока</span><span class="ex">Пример: 13,6 &gt; 12,7 — заряжает; 12 &lt; 12,7 — нет</span></div>
-            <div class="fl-i"><span class="fm">(Iтрев + Iзаряд) × 1,25 ≤ Iрип</span><span><b>ток РИП (резервированного источника питания)</b> — хватит ли его на тревогу и на заряд АКБ сразу: свет вернулся после аварии, а сирены ещё воют</span><span class="ex">Пример: (0,8 + 1) × 1,25 = 2,25 А → РИП на 3 А</span></div>
+            <div class="fl-i"><span class="fm">Iтрев × 1,25 ≤ Iном РИП</span><span><b>ток РИП (резервированного источника питания)</b> — хватит ли его приборам в тревоге. <b>Iном</b> — номинальный ток с наклейки РИП. В паспорте «включая ток заряда АКБ» — к Iтрев прибавь ток заряда</span><span class="ex">Пример: 0,8 × 1,25 = 1 А → РИП на 2 А. С зарядом: (0,8 + 1) × 1,25 = 2,25 А → РИП на 3 А</span></div>
             <div class="fl-i"><span class="fm">C = (Iд × 24 + Iт × 1) × 1,25</span><span><b>аккумулятор АПС</b> — подбор АКБ: 24 ч дежурства + 1 ч тревоги, ближайший <b>больший</b>. <b>В Iд и Iт входит ток самого РИП</b> (из паспорта)</span><span class="ex">Пример: 0,3 + 0,085 и 0,8 + 0,085 А → 12,7 → 17 А·ч</span><span class="note" style="margin:0">Прикидка: итог считает проектировщик.</span><span><button type="button" class="preset" data-zk="akbC">Посчитать</button></span></div>
             <div class="fl-i"><span class="fm">t = C ÷ I</span><span><b>аккумулятор, который уже стоит</b> — сколько часов продержится. I — нагрузка вместе с самим РИП; реально × 0,8 (старение, холод)</span><span class="ex">Пример: 17 ÷ 0,4 = 42 ч, реально 34 ч</span><span><button type="button" class="preset" data-zk="akbH">Посчитать</button></span></div>
           </div>
@@ -2450,63 +2451,142 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </details>
       </section>
 
-      <!-- ===== Т2.1, раздел 2: паспорт РИП — куда уходит ток (17.12) ===== -->
+      <!-- ===== Т2.1, раздел 2: паспорт РИП — номинальный ток, заряд, диапазон вольт (17.12) ===== -->
       <section class="sec" id="pasport">
         <details class="acc" data-acc="pasport">
-          <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 2 · хватит ли тока</span>
+          <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 2 · сколько вольт и сколько ампер</span>
           <h2>Паспорт РИП: ток, напряжение, выходы</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
-        <p class="lead"><b>РИП (резервированный источник питания) кормит двоих: приборы и свой аккумулятор.</b>
-          Труба одна, а вода нужна и крану, и баку. Поэтому считаем тревогу и заряд вместе.</p>
+        <p class="lead"><b>Вольты задаёт РИП (резервированный источник питания), амперы берут приборы.</b>
+          Номинальный ток — сколько ампер РИП может отдавать сутками. Его не меряют и не считают: он написан на наклейке.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Номинальный ток</b></td><td>сколько ампер РИП <b>может</b> отдавать постоянно и не перегреваться. Написан на наклейке и в паспорте</td></tr>
+            <tr><td><b>Максимальный ток</b></td><td>больше номинального, но только на минуты — сколько минут, сказано в паспорте</td></tr>
+            <tr><td><b>Ток нагрузки</b></td><td>сколько ампер <b>берут</b> приборы. Складываем из их паспортов</td></tr>
+            <tr><td><b>Ток заряда</b></td><td>сколько ампер берёт АКБ, пока заряжается</td></tr>
+            <tr><td><b>РИП</b></td><td>резервированный источник питания: блок питания + АКБ внутри</td></tr>
+            <tr><td><b>АКБ</b></td><td>аккумуляторная батарея — «бак» с запасом энергии</td></tr>
+            <tr><td><b>ППК</b></td><td>прибор приёмно-контрольный — «мозг» сигнализации, сообщает на пульт</td></tr>
+          </table></div>
+        </details>
         <div class="panel">
-          <h3 style="margin-top:0">🎛 Тренажёр: хватит ли тока РИП</h3>
-          <div class="tbl"><svg class="sch" viewBox="0 0 760 230" role="img" aria-label="Сеть 230 вольт, РИП, нагрузка и аккумулятор. Внизу полоса: ток нагрузки и ток заряда рядом с номинальным током РИП.">
-            <g id="prG"></g>
-          </svg></div>
-          <div class="psu-grid" style="margin-top:12px">
+          <h3 style="margin-top:0">🎛 Номинальный ток: сколько РИП выдержит</h3>
+          <p class="note" style="margin:0 0 12px">Числа — из этикетки Болид РИП-12 исп. 50: номинальный ток 3 А, максимальный 4 А — до 10 минут.</p>
+          <div class="psu-grid">
             <div class="ctl">
-              <div><span class="lbl">Что происходит</span><div class="seg" id="prSt">
-                <button type="button" data-v="chg" aria-pressed="true">Свет вернулся, АКБ заряжается</button><button type="button" data-v="full" aria-pressed="false">Сеть есть, АКБ полный</button><button type="button" data-v="off" aria-pressed="false">Сети нет</button></div></div>
-              <div><label class="lbl" for="prL">Нагрузка в тревоге: <b id="prLv"></b></label>
-                <input id="prL" type="range" min="0.2" max="3" step="0.1" value="0.8"></div>
-              <div><label class="lbl" for="prC">Ток заряда АКБ: <b id="prCv"></b></label>
-                <input id="prC" type="range" min="0.3" max="1" step="0.1" value="0.7"></div>
-              <div><span class="lbl">Номинальный ток РИП</span><div class="seg" id="prN">
-                <button type="button" data-v="1" aria-pressed="false">1 А</button><button type="button" data-v="2" aria-pressed="true">2 А</button><button type="button" data-v="3" aria-pressed="false">3 А</button></div></div>
+              <div><label class="lbl" for="nmI">Сколько берут приборы: <b id="nmIv"></b></label>
+                <input id="nmI" type="range" min="0.2" max="5" step="0.1" value="0.8"></div>
+              <div><span class="lbl">Примеры</span><div class="pd-pts" id="nmEx">
+                <button type="button" class="preset" data-v="0.3">Всё спокойно: 0,3 А</button><button type="button" class="preset" data-v="0.8">Тревога: 0,8 А</button><button type="button" class="preset" data-v="3">Ровно номинал: 3 А</button><button type="button" class="preset" data-v="3.8">Много сирен: 3,8 А</button><button type="button" class="preset" data-v="4.5">Перебор: 4,5 А</button></div></div>
             </div>
             <div>
+              <div class="meter" aria-hidden="true"><div class="fill" id="nmFill"></div><span class="mk" style="left:60%"></span><span class="mk" style="left:80%;border-left-style:dashed"></span></div>
+              <div class="meter-scale" aria-hidden="true"><span style="left:0">0</span><span style="left:60%">3 А</span><span style="left:80%">4 А</span></div>
+              <div class="meter-scale" aria-hidden="true" style="margin-top:0"><span></span><span style="left:60%">номинал</span><span style="left:80%">макс.</span></div>
+              <svg class="mini" viewBox="0 0 340 160" role="img" aria-label="График: как РИП нагревается за час при выбранном токе. Пунктир — предел нагрева."><g id="nmG"></g></svg>
               <div class="readout" aria-live="polite">
-                <div><b class="txt" id="prSum"></b><span>сейчас нужно</span></div>
-                <div><b class="txt" id="prRes"></b><span>для выбора: тревога + заряд, × 1,25</span></div>
-                <div><b class="txt" id="prU"></b><span>на выходе</span></div>
+                <div><b class="txt" id="nmOut"></b><span>РИП отдаёт</span></div>
+                <div><b class="txt" id="nmT"></b><span>сколько так можно</span></div>
+                <div><b class="txt" id="nmC"></b><span>заряд АКБ</span></div>
+              </div>
+              <div class="mm-msg" id="nmMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">🎛 Приборы и заряд АКБ: вольты одни, амперы складываются</h3>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Что написано в паспорте РИП</span><div class="seg" id="prK">
+                <button type="button" data-v="load" aria-pressed="true">«Ток нагрузки»</button><button type="button" data-v="sum" aria-pressed="false">«Включая ток заряда АКБ»</button></div></div>
+              <div><span class="lbl">Номинальный ток РИП</span><div class="seg" id="prN">
+                <button type="button" data-v="1" aria-pressed="false">1 А</button><button type="button" data-v="2" aria-pressed="true">2 А</button><button type="button" data-v="3" aria-pressed="false">3 А</button></div></div>
+              <div><label class="lbl" for="prL">Приборы в тревоге берут: <b id="prLv"></b></label>
+                <input id="prL" type="range" min="0.2" max="3" step="0.1" value="0.8"></div>
+              <div><label class="lbl" for="prC">АКБ на заряде берёт: <b id="prCv"></b></label>
+                <input id="prC" type="range" min="0.3" max="1" step="0.1" value="0.7"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 162" role="img" aria-label="РИП питает приборы и заряжает аккумулятор. Напряжение у обоих одинаковое, ток у каждого свой."><g id="prG"></g></svg>
+              <div class="meter" aria-hidden="true" style="display:flex;margin-top:10px"><div class="fill" id="prF1"></div><div class="fill" id="prF2"></div><span class="mk" id="prMk"></span></div>
+              <div class="meter-scale" aria-hidden="true"><span style="left:0">0</span><span id="prMkT"></span></div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="prU"></b><span>вольты — у всех одни</span></div>
+                <div><b class="txt" id="prSum"></b><span id="prSumT"></span></div>
+                <div><b class="txt" id="prRes"></b><span>с запасом × 1,25</span></div>
               </div>
               <div class="mm-msg" id="prMsg" aria-live="polite"></div>
             </div>
           </div>
         </div>
+        <div class="panel">
+          <h3 style="margin-top:0">🎛 Подойдёт ли прибор: сколько вольт придёт и сколько он терпит</h3>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">В паспорте прибора</span><div class="seg" id="dvD">
+                <button type="button" data-v="p5" aria-pressed="true">12 В ± 5 %</button><button type="button" data-v="p10" aria-pressed="false">12 В ± 10 %</button><button type="button" data-v="wide" aria-pressed="false">10–15 В</button></div></div>
+              <div><label class="lbl" for="dvU">РИП сейчас даёт: <b id="dvUv"></b></label>
+                <input id="dvU" type="range" min="10.5" max="13.6" step="0.1" value="13.6"></div>
+              <div class="pd-pts" id="dvEx">
+                <button type="button" class="preset" data-v="13.6">Сеть есть: 13,6 В</button><button type="button" class="preset" data-v="12.7">Сети нет, АКБ полный: 12,7 В</button><button type="button" class="preset" data-v="10.5">АКБ почти сел: 10,5 В</button></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 150" role="img" aria-label="Две полосы: сколько вольт терпит прибор и сколько даёт РИП. Линия — сколько приходит сейчас."><g id="dvG"></g></svg>
+              <div class="mm-msg" id="dvMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
         <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Номинальный ток: что это и где его взять</h4></summary>
+            <p class="note" style="margin:0 0 8px">Сколько ампер источник <b>может</b> отдавать сутками и не перегреваться. Завод рассчитал, проверил
+              и написал — нам остаётся прочитать:</p>
+            <div class="tbl"><table class="pick">
+              <tr><td>Зарядка телефона</td><td>Output 5 V ⎓ <b>2 A</b></td></tr>
+              <tr><td>Розетка</td><td><b>16 A</b> 250 V</td></tr>
+              <tr><td>Автомат в щитке</td><td>C<b>16</b></td></tr>
+              <tr><td>РИП</td><td>Выход 12 В⎓ <b>3 А</b></td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Как табличка «400 кг» в лифте: сколько он <b>может</b>, а не сколько людей в нём сейчас.
+              РИП на 3 А отдаёт не 3 А, а столько, сколько <b>берут</b> приборы.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Максимальный ток: больше, но недолго</h4></summary>
+            <p class="note" style="margin:0">Ток греет. До номинального тепло успевает уходить: РИП нагрелся и держится. Больше — не успевает,
+              он всё горячее. Поэтому у РИП-12 исп. 50 в этикетке: 4 А — не дольше 10 минут и не чаще раза в час.</p>
+            <p class="note" style="margin:8px 0 0"><b>Выбираем по номинальному:</b> система работает круглые сутки, а тревогу по норме держит час.
+              Это дольше 10 минут.</p>
+          </details>
           <details class="panel fold">
             <summary><h4>Как выбрать РИП по току — 3 шага</h4></summary>
             <ol class="mistakes steps" aria-label="Шаги">
-              <li><span class="n" aria-hidden="true">1</span><div><b>Сложить худший случай</b><span>тревога 0,8 А + заряд 0,7 А = 1,5 А</span></div></li>
-              <li><span class="n" aria-hidden="true">2</span><div><b>Прибавить запас</b><span>1,5 А × 1,25 ≈ 1,9 А</span></div></li>
-              <li><span class="n" aria-hidden="true">3</span><div><b>Сравнить с номинальным током</b><span>1,9 А ≤ 2 А — подходит, но впритык</span></div></li>
+              <li><span class="n" aria-hidden="true">1</span><div><b>Сложить, сколько берут приборы в тревоге</b><span>0,3 + 0,5 (две сирены) = 0,8 А</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Прибавить запас</b><span>0,8 × 1,25 = 1 А</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Сравнить с номинальным током</b><span>1 А ≤ 3 А — подходит</span></div></li>
             </ol>
-            <p class="note" style="margin:8px 0 0">В паспорте написано «ток <b>нагрузки</b>» — заряд мог быть уже учтён заводом. Не понятно — прибавляй.</p>
+            <p class="note" style="margin:8px 0 0">В паспорте РИП «<b>включая ток заряда АКБ</b>» — в шаге 1 прибавь и заряд. Непонятно — тоже прибавь:
+              РИП будет с запасом.</p>
           </details>
           <details class="panel fold">
-            <summary><h4>Номинальный и максимальный ток</h4></summary>
-            <p class="note" style="margin:0"><b>Номинальный</b> — сколько угодно долго. <b>Максимальный</b> — недолго, время в паспорте.
-              Сумку 10 кг несёшь весь день, 20 кг — только до машины. Заряд идёт часами, поэтому сравниваем с номинальным.</p>
+            <summary><h4>Ампер не хватает — что сделает РИП</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>до 3 А</b></td><td>приборы работают, АКБ заряжается</td></tr>
+              <tr><td><b>больше 3,5 А</b></td><td>перестал заряжать АКБ, приборы питает</td></tr>
+              <tr><td><b>больше 4 А</b></td><td>отключил выход: приборы погасли</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Это РИП-12 исп. 50 (этикетка, п. 1.2.5). У других моделей числа свои.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Почему на выходе не ровно 12 В</h4></summary>
             <div class="tbl"><table class="pick">
               <tr><td><b>13,6 В⎓</b></td><td>сеть есть: чтобы АКБ заряжался, нужно больше, чем у него самого (12,7 В)</td></tr>
               <tr><td><b>12,7 → 11 В⎓</b></td><td>сети нет: держит АКБ и постепенно садится</td></tr>
-              <tr><td><b>10,5 В⎓</b></td><td>АКБ пуст: РИП отключает выход, чтобы его не испортить</td></tr>
+              <tr><td><b>10,5 В⎓</b></td><td>АКБ почти пуст: РИП отключает выход, чтобы его не испортить</td></tr>
             </table></div>
-            <p class="note" style="margin:8px 0 0">Прибору нужен диапазон питания шире: «10–15 В» подходит, «12 В ± 5 %» — нет.</p>
+            <p class="note" style="margin:8px 0 0">Прибор вольты не выбирает. «12 В ± 5 %» — это от 11,4 до 12,6 В: 5 % от 12 — 0,6 В. От сети ему много,
+              от севшего АКБ мало.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Что РИП сообщает</h4></summary>
@@ -2517,8 +2597,10 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
           <ul class="mistakes" aria-label="Ошибки">
-            <li><span class="n no" aria-hidden="true">✗</span><div><b>Считают только нагрузку</b><span>после отключения света РИП ещё и заряжает АКБ — тока не хватит как раз в тревогу.</span></div></li>
-            <li><span class="n no" aria-hidden="true">✗</span><div><b>Выбирают по максимальному току</b><span>он только на короткое время, дальше перегрев и отключение.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«РИП на 3 А отдаёт 3 А»</b><span>он отдаёт столько, сколько берут приборы. 3 А — сколько он может.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«АКБ заряжается и забирает вольты у приборов»</b><span>вольты у всех одни, 13,6. Забирает он амперы.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Выбирают по максимальному току</b><span>он только на минуты, дальше перегрев и отключение.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Не смотрят, входит ли заряд в ток РИП</b><span>написано «включая ток заряда АКБ» — прибавь его к приборам.</span></div></li>
             <li><span class="n no" aria-hidden="true">✗</span><div><b>«Прибор на 12 В — значит, подойдёт»</b><span>от РИП приходит от 10,5 до 13,6 В: смотри диапазон в паспорте прибора.</span></div></li>
           </ul>
         </details>
@@ -2539,6 +2621,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>I, А</b> — ток</td><td>сколько порций проходит за секунду (расход). 1 А = 1 000 мА</td></tr>
               <tr><td><b>R, Ом</b> — сопротивление</td><td>насколько мешает: узкая труба. 1 кОм = 1 000 Ом</td></tr>
               <tr><td><b>P, Вт</b> — мощность</td><td>сколько энергии за секунду: P = U × I</td></tr>
+              <tr><td><b>Номинальный ток</b></td><td>сколько ампер источник может отдавать сутками. Читаем на наклейке: «12 В 3 А» → 3 А. Сколько отдаёт сейчас — решают приборы</td></tr>
+              <tr><td><b>Максимальный ток</b></td><td>больше номинального, но только на минуты — сколько, сказано в паспорте. По нему не выбирают</td></tr>
               <tr><td><b>DC ⎓ / AC ~</b></td><td>постоянный (в одну сторону, плюс и минус) / переменный (туда-сюда, 50 Гц)</td></tr>
               <tr><td><b>«Умный» / «глупый»</b></td><td>умный берёт нужные ватты (в своём диапазоне); глупый — I = U ÷ R (чайник, человек)</td></tr>
               <tr><td><b>СНН</b></td><td>сверхнизкое напряжение: до 50 В ~ и 120 В ⎓ — работа слаботочника</td></tr>
@@ -2922,7 +3006,7 @@ const ZK = {
       return [zkL("1. Параллельно — токи складываются", `${qn(v.I1)} А × ${qn(v.n)} = <mark>${qn(sum)} А</mark>`),
         zkL("2. Запас 25 % — блок не должен работать на пределе (загрузка до 80 %)", `${qn(sum)} × 1,25 = <mark>${qn(need)} А</mark>`),
         zkL("3. Сравни с током блока по паспорту", `${qn(v.Ib)} А ${v.Ib >= need ? "≥" : "<"} ${qn(need)} А → ${zkOk(v.Ib >= need, "хватает", "мало — нужен блок мощнее или второй")}`)]; },
-    err:"ток на наклейке блока — максимум, который он МОЖЕТ отдать, а не то, что он «впихивает». Каждая камера берёт свой ток сама." },
+    err:"ток на наклейке блока (номинальный) — сколько он МОЖЕТ отдавать постоянно, а не то, что он «впихивает». Каждая камера берёт свой ток сама." },
   // Т1.4 раздел 4 (08.12): КЗ видно через омы проводов до места замыкания — по ним считаем метры
   kzWhere: { q:"Где КЗ на линии, м", t:"Где КЗ — по омам прозвонки", f:"L = Rизм × S ÷ (0,0175 × 2)",
     w:"прозвонил «+» и «−» — показывает омы, а не OL", ex1:"0,4 Ом, 1 мм² → ≈ 11 м",
@@ -2954,7 +3038,7 @@ const ZK = {
         zkL("5. Запас на старение × 1,25 (в конце срока остаётся ~80 %: 100 ÷ 80)", `${qn(sum)} × 1,25 = <mark>${qn(need)} А·ч</mark>`),
         zkL("6. Ближайший БОЛЬШИЙ из 7 · 12 · 17 · 26 · 40 · 65", rec ? `<mark>АКБ ${rec} А·ч</mark>${rec === 7 && need > 6 ? " — впритык: добавят сирену — уже 12" : ""}` : `<mark>больше 65 А·ч</mark> — два АКБ или выносной бокс`),
         zkU("А × ч = А·ч"),
-        `<div><span class="c"><b>Это прикидка, итог считает проектировщик:</b> в норме есть ещё поправка на разряд большим током. Проверь, что АКБ влезает в РИП (паспорт) и что ток РИП ≥ (ток тревоги + ток заряда) × 1,25.</span></div>`]; },
+        `<div><span class="c"><b>Это прикидка, итог считает проектировщик:</b> в норме есть ещё поправка на разряд большим током. Проверь, что АКБ влезает в РИП (паспорт) и что номинальный ток РИП ≥ ток тревоги × 1,25 (в паспорте «включая ток заряда АКБ» — прибавь и заряд).</span></div>`]; },
     err:"забыли час тревоги (сирены — самые прожорливые), забыли ток самого РИП или сложили мА с А без перевода. Округляют только вверх: 8,4 А·ч → 12, не 7." },
   akbH: { q:"Сколько продержится АКБ, ч", t:"Сколько часов проработает система без сети", f:"t = C ÷ I",
     w:"есть АКБ (А·ч) и ток нагрузки", ex1:"7 А·ч ÷ 0,3 А ≈ 23 ч",
@@ -3952,39 +4036,83 @@ document.querySelectorAll("#nvKey button").forEach(b => b.addEventListener("clic
 $("nvP").addEventListener("input", e => { NV.P = +e.target.value; nvRender(); });
 nvRender();
 
-// ===== Т2.1, раздел 2: паспорт РИП — нагрузка и заряд берут ток от одного РИП =====
-const PR = { st:"chg", L:0.8, C:0.7, N:2 };
-function prRender(){
-  const OK = "var(--ok)", BAD = "var(--bad)", MU = "var(--muted)", FG = "var(--fg)", WA = "var(--warn, #b7791f)";
-  const off = PR.st === "off", chg = PR.st === "chg", cNow = chg ? PR.C : 0;
-  const sum = +(PR.L + cNow).toFixed(2), need = (PR.L + PR.C) * 1.25, over = sum > PR.N + 1e-9, fits = need <= PR.N + 1e-9;
-  const box = (x, y, w, t, u, c) => `<rect class="shdev" x="${x}" y="${y}" width="${w}" height="52" rx="6"/><text class="t b" x="${x + w/2}" y="${y + 22}" text-anchor="middle">${t}</text><text class="t m" x="${x + w/2}" y="${y + 42}" text-anchor="middle" fill="${c}">${u}</text>`;
-  const ln = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="3.5"/>`;
-  const K = 150, lim = 60 + PR.N * K, wL = PR.L * K, wC = cNow * K, cB = over ? BAD : OK;
-  $("prG").innerHTML = box(10, 45, 120, "Сеть", off ? "нет" : "230 В~", off ? BAD : OK) + box(230, 45, 150, "РИП", `номинал ${PR.N} А`, FG) +
-    box(540, 10, 200, "Приборы", over ? "перегруз" : f(PR.L, 1) + " А", cB) +
-    box(540, 84, 200, "АКБ", off ? `отдаёт ${f(PR.L, 1)} А` : chg ? `заряд ${f(PR.C, 1)} А` : "полный", off || chg ? FG : MU) +
-    ln("M130 71 H230", off ? MU : OK) + ln(off ? "M380 71 H440" : "M380 71 H460 V36 H540", off ? MU : cB) + ln("M460 71 V110 H540", off || chg ? cB : MU) +
-    (off ? ln("M540 110 H460 V36 H540", cB) : "") +
-    `<rect x="60" y="165" width="${wL}" height="26" fill="${cB}"/><rect x="${60 + wL}" y="165" width="${wC}" height="26" fill="${WA}"/>
-     <line x1="${lim}" y1="161" x2="${lim}" y2="202" stroke="${FG}" stroke-width="3"/>
-     <text class="t b" x="${lim}" y="220" text-anchor="middle">номинал ${PR.N} А</text><text class="t mu" x="60" y="156">${off ? "приборы берут из АКБ" : chg ? "приборы + заряд" : "только приборы"}: ${f(sum, 1)} А</text>`;
-  setSeg("prSt", PR.st); setSeg("prN", String(PR.N));
-  $("prLv").textContent = f(PR.L, 1) + " А"; $("prCv").textContent = f(PR.C, 1) + " А";
-  $("prSum").textContent = f(sum, 1) + " А"; $("prRes").textContent = f(need, 2) + " А";
-  $("prU").textContent = over ? "проседает или 0" : off ? "12,7 → 10,5 В⎓" : "13,6 В⎓";
-  $("prMsg").className = "mm-msg " + (over || !fits ? "bad" : "ok");
-  const calc = `(${f(PR.L, 1)} + ${f(PR.C, 1)}) × 1,25 = ${f(need, 2)} А`;
-  $("prMsg").textContent = over
-    ? `Нужно ${f(sum, 1)} А, а РИП рассчитан на ${PR.N} А. Перегруз: напряжение проседает или защита отключает выход.`
-    : fits ? `Подходит: ${calc} — не больше ${PR.N} А.` + (off ? " Сейчас заряда нет: АКБ сам отдаёт ток." : "")
-    : `Сейчас работает, но такой РИП не берём: ${calc} — больше ${PR.N} А.` + (chg ? " Запаса нет." : (PR.L + PR.C > PR.N + 1e-9 ? " Подвох: когда АКБ начнёт заряжаться, тока не хватит." : " Когда АКБ начнёт заряжаться, запаса не останется."));
+// ===== Т2.1, раздел 2: номинальный и максимальный ток — числа этикетки РИП-12 исп. 50 (пп. 1.2.4, 1.2.5) =====
+const NM = { I:0.8, nom:3, chg:3.5, max:4 };
+function nmRender(){
+  const I = NM.I, out = I > NM.max + 1e-9, hot = !out && I > NM.nom + 1e-9, c = out ? "var(--bad)" : hot ? "var(--warn)" : "var(--ok)";
+  // упрощённый нагрев: до номинала — полка ниже предела (растёт как квадрат тока), выше — предел через 10 минут, как в этикетке
+  const tau = 12, top = hot ? 1 / (1 - Math.exp(-10 / tau)) : 0.97 * I * I / 9, tE = hot ? 10 : 60, X = t => 40 + t * 4.8, Y = q => 130 - q * 88;
+  let d = ""; for (let k = 0; k <= 48; k++){ const t = tE * k / 48; d += `${k ? "L" : "M"}${X(t).toFixed(1)} ${Y(top * (1 - Math.exp(-t / tau))).toFixed(1)}`; }
+  const tick = t => `<line x1="${X(t)}" y1="130" x2="${X(t)}" y2="135" stroke="var(--muted)"/><text class="mu" x="${X(t)}" y="152" text-anchor="${t === 60 ? "end" : "middle"}">${t} мин</text>`;
+  $("nmG").innerHTML = `<line x1="40" y1="130" x2="330" y2="130" stroke="var(--fg)" stroke-width="1.5"/><line x1="40" y1="14" x2="40" y2="130" stroke="var(--fg)" stroke-width="1.5"/>
+    <text class="mu" x="46" y="18">нагрев</text><line x1="40" y1="${Y(1)}" x2="330" y2="${Y(1)}" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="330" y="${Y(1) - 8}" text-anchor="end">предел</text>` +
+    tick(10) + tick(30) + tick(60) +
+    (out ? `<text class="b" x="185" y="92" text-anchor="middle">выход отключён</text>`
+         : `<path d="${d}" fill="none" stroke="${c}" stroke-width="3.5"/>` + (hot ? `<circle cx="${X(10)}" cy="${Y(1)}" r="5.5" fill="var(--bad)"/><text class="b" x="${X(10) + 10}" y="${Y(1) + 22}">стоп: предел</text>` : ""));
+  $("nmFill").style.width = I / 5 * 100 + "%"; $("nmFill").style.background = c;
+  $("nmIv").textContent = f(I, 1) + " А";
+  $("nmOut").textContent = out ? "0 А" : f(I, 1) + " А";
+  $("nmT").textContent = out ? "нельзя совсем" : hot ? "до 10 минут" : "сутками";
+  $("nmC").textContent = out ? "не идёт" : I > NM.chg + 1e-9 ? "отключён" : hot ? "скоро прекратится" : "идёт";
+  $("nmMsg").className = "mm-msg " + (out ? "bad" : hot ? "warn" : "ok");
+  $("nmMsg").textContent = out
+    ? `Приборам нужно ${f(I, 1)} А — больше максимальных 4 А. РИП отключил выход, приборы погасли. Уберёшь лишнее — включит сам.`
+    : hot ? `Больше номинальных 3 А: РИП греется быстрее, чем остывает. Так можно до 10 минут и не чаще раза в час.` + (I > NM.chg + 1e-9 ? " Заряд АКБ он уже отключил, чтобы хватило приборам." : "")
+    : Math.abs(I - NM.nom) < 0.05 ? "Ровно номинальный ток: так можно сутками. Но запаса нет — ещё один прибор, и будет перегрев."
+    : `Приборы берут ${f(I, 1)} А — столько РИП и отдаёт, не 3 А. Номинальный ток 3 А — это сколько он может.`;
 }
-document.querySelectorAll("#prSt button").forEach(b => b.addEventListener("click", () => { PR.st = b.dataset.v; prRender(); }));
+$("nmI").addEventListener("input", e => { NM.I = +e.target.value; nmRender(); });
+document.querySelectorAll("#nmEx .preset").forEach(b => b.addEventListener("click", () => { NM.I = +b.dataset.v; $("nmI").value = b.dataset.v; nmRender(); }));
+nmRender();
+
+// ===== Т2.1, раздел 2: приборы и заряд АКБ — вольты у всех одни, амперы складываются =====
+const PR = { k:"load", L:0.8, C:0.7, N:2 };
+function prRender(){
+  const all = PR.k === "sum", I = +(PR.L + (all ? PR.C : 0)).toFixed(2), need = I * 1.25, over = I > PR.N + 1e-9, fits = need <= PR.N + 1e-9;
+  const c = over ? "var(--bad)" : fits ? "var(--ok)" : "var(--warn)", W = 4, u = over ? "вольт мало" : "13,6 В";
+  const box = (x, y, w, h, t, v, k) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="var(--bg)" stroke="${k}" stroke-width="2"/><text class="b" x="${x + w/2}" y="${y + h/2 - 5}" text-anchor="middle">${t}</text><text x="${x + w/2}" y="${y + h/2 + 16}" text-anchor="middle">${v}</text>`;
+  $("prG").innerHTML = box(3, 48, 104, 62, "РИП", over ? "перегруз" : "13,6 В⎓", over ? "var(--bad)" : "var(--fg)") +
+    `<path d="M107 79 H138 V35 H168" fill="none" stroke="${c}" stroke-width="4"/><path d="M138 79 V127 H168" fill="none" stroke="${all ? c : "var(--muted)"}" stroke-width="4"/>` +
+    box(168, 6, 169, 58, "Приборы", `${u} · ${f(PR.L, 1)} А`, c) + box(168, 98, 169, 58, "АКБ, заряд", `${u} · ${f(PR.C, 1)} А`, all ? c : "var(--muted)");
+  $("prF1").style.width = PR.L / W * 100 + "%"; $("prF1").style.background = c;
+  $("prF2").style.width = (all ? PR.C / W * 100 : 0) + "%"; $("prF2").style.background = "var(--gold)";
+  $("prMk").style.left = $("prMkT").style.left = PR.N / W * 100 + "%"; $("prMkT").textContent = PR.N + " А номинал";
+  setSeg("prK", PR.k); setSeg("prN", String(PR.N));
+  $("prLv").textContent = f(PR.L, 1) + " А"; $("prCv").textContent = f(PR.C, 1) + " А";
+  $("prU").textContent = over ? "проседают" : "13,6 В⎓"; $("prSum").textContent = f(I, 1) + " А"; $("prSumT").textContent = all ? "приборы + заряд" : "берут приборы";
+  $("prRes").textContent = f(need, 2) + " А";
+  $("prMsg").className = "mm-msg " + (over ? "bad" : fits ? "ok" : "warn");
+  const calc = all ? `(${f(PR.L, 1)} + ${f(PR.C, 1)}) × 1,25 = ${f(need, 2)} А` : `${f(PR.L, 1)} × 1,25 = ${f(need, 2)} А`;
+  const why = all ? " Заряд прибавили: в паспорте «включая ток заряда АКБ»." : " Заряд не прибавляем: «ток нагрузки» — только приборы, заряд завод учёл отдельно.";
+  $("prMsg").textContent = over ? `Нужно ${f(I, 1)} А, а постоянно РИП может только ${PR.N} А. Такой не берём: он перегревается, и защита может отключить выход.`
+    : fits ? `Подходит: ${calc}, а РИП может ${PR.N} А.${why}`
+    : `Впритык: ${calc}, а РИП может ${PR.N} А. Запаса не хватает — бери мощнее.${why}`;
+}
+document.querySelectorAll("#prK button").forEach(b => b.addEventListener("click", () => { PR.k = b.dataset.v; prRender(); }));
 document.querySelectorAll("#prN button").forEach(b => b.addEventListener("click", () => { PR.N = +b.dataset.v; prRender(); }));
 $("prL").addEventListener("input", e => { PR.L = +e.target.value; prRender(); });
 $("prC").addEventListener("input", e => { PR.C = +e.target.value; prRender(); });
 prRender();
+
+// ===== Т2.1, раздел 2: подойдёт ли прибор — сколько вольт приходит и сколько он терпит =====
+const DVR = { p5:[11.4, 12.6], p10:[10.8, 13.2], wide:[10, 15] }, DV = { d:"p5", U:13.6 };
+function dvRender(){
+  const [lo, hi] = DVR[DV.d], U = DV.U, much = U > hi + 1e-9, few = U < lo - 1e-9, all = lo <= 10.5 && hi >= 13.6, good = !much && !few;
+  const X = v => 20 + (v - 9.5) * 54, c = good ? "var(--ok)" : "var(--bad)", v1 = v => f(v, v % 1 ? 1 : 0);
+  const band = (y, p, q, k, t) => `<text x="${X(p) + 6}" y="${y - 8}">${t}: ${v1(p)}–${v1(q)} В</text><rect x="${X(p)}" y="${y}" width="${X(q) - X(p)}" height="20" rx="4" fill="${k}"/>`;
+  $("dvG").innerHTML = band(26, lo, hi, all ? "var(--ok)" : "var(--muted)", "терпит") + band(80, 10.5, 13.6, "var(--gold)", "РИП даёт") +
+    `<line x1="${X(U)}" y1="26" x2="${X(U)}" y2="120" stroke="${c}" stroke-width="4"/><text class="b" x="${X(U)}" y="140" text-anchor="middle">${v1(U)} В ${much ? "— много" : few ? "— мало" : "— хорошо"}</text>`;
+  setSeg("dvD", DV.d); $("dvUv").textContent = f(U, 1) + " В";
+  $("dvMsg").className = "mm-msg " + (much || few ? "bad" : all ? "ok" : "warn");
+  $("dvMsg").textContent = much ? `Приходит ${f(U, 1)} В, а прибор терпит до ${v1(hi)} В. Вольт слишком много: может перегреться и сгореть. Взять поменьше он не может — вольты задаёт РИП.`
+    : few ? `Приходит ${f(U, 1)} В, а прибору нужно не меньше ${v1(lo)} В. Вольт мало: он выключится или будет перезагружаться.`
+    : all ? `Подходит: прибор терпит от ${v1(lo)} до ${v1(hi)} В, а от РИП приходит от 10,5 до 13,6 В.`
+    : `Сейчас вольт в самый раз. Но от сети придёт 13,6 В, а от севшего АКБ — 10,5 В. По паспорту прибор не подходит.`;
+}
+document.querySelectorAll("#dvD button").forEach(b => b.addEventListener("click", () => { DV.d = b.dataset.v; dvRender(); }));
+document.querySelectorAll("#dvEx .preset").forEach(b => b.addEventListener("click", () => { DV.U = +b.dataset.v; $("dvU").value = b.dataset.v; dvRender(); }));
+$("dvU").addEventListener("input", e => { DV.U = +e.target.value; dvRender(); });
+dvRender();
 
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
@@ -4502,7 +4630,7 @@ const MODS = [
   { id:"m4", c:"Т1.6", n:"Питание сигнализации, земля и экран", d:"Аккумулятор и резерв, щиток, УЗО, экран кабеля", s:[["pitanie","Питание АПС и резерв"],["shitok","Щиток: земля, ноль, УЗО"],["ekran","Экран: вид и проверки"]] },
   { id:"m5", c:"Т1.7", n:"Частота и помехи", d:"Полосы на видео, наводка, радио, «призрачное» напряжение", s:[["mercanie","Мерцание 100 Гц"],["navodka","Наводка: полосы, витая пара"],["radio","Радио: 433 МГц … 5 ГГц"],["prizrak","Призрак или фаза: Hz, V~"]] },
   { id:"m6", c:"Т1.8", n:"Схемы", d:"Значки, клеммы, сухой контакт, поиск обрыва", s:[["ugo","Схемы и значки (УГО)"],["shema","Клеммник РИП, поиск обрыва"]] },
-  { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, ИБП — что куда ставить", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: хватит ли тока"]] },
+  { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, ИБП — что куда ставить", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: номинальный ток и вольты"]] },
   { id:"ms", c:"Аа", n:"Словарь и план", d:"Термины, прогресс и сроки", s:[["slovar","Словарь"],["plan","План и сроки"]] },
 ];
 const MAT = window.MAT || { parts:{}, cards:{}, secs:{} };      // material.js не загрузился — тренажёры всё равно работают
