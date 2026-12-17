@@ -2657,14 +2657,15 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </table></div>
         </details>
         <details class="panel fold trn">
-          <summary><h4>🎛 Тренажёр: что покажет мультиметр на АКБ</h4></summary>
-          <p class="note" style="margin:0 0 12px">Найди, где видно разницу между новым и старым. Приборы берут 0,7 А.</p>
+          <summary><h4>🎛 Тренажёр: новый или старый АКБ — что покажет мультиметр</h4></summary>
+          <p class="note" style="margin:0 0 12px">Найди, где видно разницу между новым и старым. Приборы берут 0,7 А.
+            У ППК вольты те же, что на АКБ, а крышку РИП открывать не надо: под ней 230 В.</p>
           <div class="psu-grid">
             <div class="ctl">
               <div id="akBBox"><span class="lbl">Какой АКБ</span><div class="seg" id="akB">
                 <button type="button" data-v="new" aria-pressed="true">Новый: 7 А·ч</button><button type="button" data-v="old" aria-pressed="false">Старый: осталось 1,4 А·ч</button></div></div>
               <div><span class="lbl">Где меряем</span><div class="seg" id="akP">
-                <button type="button" data-v="net" aria-pressed="true">В РИП, сеть есть</button><button type="button" data-v="rest" aria-pressed="false">На столе, в покое</button><button type="button" data-v="work" aria-pressed="false">В РИП, сети нет</button></div></div>
+                <button type="button" data-v="net" aria-pressed="true">У ППК, сеть есть</button><button type="button" data-v="work" aria-pressed="false">У ППК, сети нет</button><button type="button" data-v="rest" aria-pressed="false">АКБ на столе, в покое</button></div></div>
               <div id="akTBox" hidden><label class="lbl" for="akT">Без сети уже: <b id="akTv"></b></label>
                 <input id="akT" type="range" min="0" max="10" step="0.5" value="0"></div>
               <div><button type="button" class="preset" id="akRnd">🎲 Угадай, какой АКБ</button></div>
@@ -2726,9 +2727,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </details>
           <details class="panel fold">
             <summary><h4>13,6 В — это РИП, а не АКБ</h4></summary>
-            <p class="note" style="margin:0">РИП и АКБ стоят на одних клеммах, а вольты задаёт РИП. Пока сеть есть, мультиметр показывает его 13,6 В —
-              и у полного АКБ, и у старого.</p>
-            <p class="note" style="margin:8px 0 0"><b>Зачем тогда мерить?</b> Видно, что РИП заряжает. Сеть включена третий день, а там 12,5 В — заряда нет.</p>
+            <p class="note" style="margin:0">Блок РИП, АКБ и ППК соединены параллельно, а вольты задаёт РИП. Пока сеть есть, мультиметр показывает
+              его 13,6 В — и при полном АКБ, и при старом.</p>
+            <p class="note" style="margin:8px 0 0"><b>Где мерить:</b> на клеммах питания ППК, если к нему не заведены 230 В. Крышку РИП при включённой сети
+              не открываем: под ней 230 В (РИП-12 исп. 50, п. 2.2).</p>
+            <p class="note" style="margin:8px 0 0"><b>Зачем мерить?</b> Видно, что РИП работает и заряжает. Сеть включена, а у ППК 12,5 В — блок РИП не работает:
+              приборы живут от АКБ, и никто его не заряжает.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Старый АКБ притворяется новым</h4></summary>
@@ -2745,10 +2749,10 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <details class="panel fold">
             <summary><h4>Проверка АКБ — 5 шагов</h4></summary>
             <ol class="mistakes steps" aria-label="Шаги">
-              <li><span class="n" aria-hidden="true">1</span><div><b>Осмотр и дата</b><span>корпус ровный и сухой, клеммы чистые, срок не вышел</span></div></li>
-              <li><span class="n" aria-hidden="true">2</span><div><b>Сеть есть: 13,6 В</b><span>РИП заряжает</span></div></li>
-              <li><span class="n" aria-hidden="true">3</span><div><b>Сеть выключили</b><span>автомат — электрик; пульт предупредили заранее. Приборы работают — АКБ подхватил</span></div></li>
-              <li><span class="n" aria-hidden="true">4</span><div><b>Не меньше 5 минут смотрим на вольты</b><span>встал около 12,7 — держит. Сразу 12,0 и едет вниз — старый</span></div></li>
+              <li><span class="n" aria-hidden="true">1</span><div><b>Сеть есть: у ППК 13,6 В</b><span>мерим на клеммах питания ППК, РИП закрыт. РИП работает и заряжает</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Сеть выключили</b><span>автомат — электрик; пульт предупредили заранее. Приборы работают — АКБ подхватил</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Не меньше 5 минут смотрим на вольты у ППК</b><span>встал около 12,7 — держит. Сразу 12,0 и едет вниз — старый</span></div></li>
+              <li><span class="n" aria-hidden="true">4</span><div><b>Пока сети нет — открыли РИП</b><span>сначала проверили прибором, что сети нет. Дата, ровный и сухой корпус, чистые клеммы</span></div></li>
               <li><span class="n" aria-hidden="true">5</span><div><b>Сеть включили</b><span>снова 13,6 В, ППК показывает «норма»</span></div></li>
             </ol>
             <p class="note" style="margin:8px 0 0">5 минут, раз в год, группа не ниже III — руководство на РИП-12 исп. 116, пп. 3.1–3.4. Осмотр — раз в 3 месяца.
@@ -2757,7 +2761,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <details class="panel fold">
             <summary><h4>Когда менять</h4></summary>
             <div class="tbl"><table class="pick">
-              <tr><td><b>Вышел срок</b>, чаще всего 5 лет</td><td>менять, даже если работает: ёмкости осталось меньше 80 %, а запас × 1,25 рассчитан на 80 % (100 ÷ 80)</td></tr>
+              <tr><td><b>Вышел срок</b>, чаще всего 5 лет</td><td>менять, даже если работает: ёмкости осталось меньше 80&nbsp;%, а запас ×&nbsp;1,25 рассчитан на 80&nbsp;% (100 ÷ 80)</td></tr>
               <tr><td><b>Вздулся, треснул, течёт</b>, клеммы в налёте</td><td>менять сразу, не заряжать: внутри кислота, возможны пожар и взрыв</td></tr>
               <tr><td><b>РИП пишет «Ошибка теста АБ»</b></td><td>менять срочно: РИП сам измерил сопротивление внутри</td></tr>
               <tr><td><b>Без сети вольты быстро падают</b></td><td>менять: на сутки не хватит</td></tr>
@@ -2765,8 +2769,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <p class="note" style="margin:8px 0 0">Этикетка РИП-12 исп. 50, п. 4.1.1; руководство на АБ «Болид», разд. 7 и 10. У долгоживущих АКБ срок больше — смотри паспорт.</p>
           </details>
           <details class="panel fold">
-            <summary><h4>Осторожно: кислота и ток</h4></summary>
+            <summary><h4>Осторожно: 230 В, кислота и ток</h4></summary>
             <ul class="mistakes" aria-label="Осторожно">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Не открывать РИП при включённой сети</b><span>под крышкой 230 В, паспорт запрещает. 13,6 В есть на клеммах питания ППК</span></div></li>
               <li><span class="n no" aria-hidden="true">✗</span><div><b>Не трогать потёкший голыми руками</b><span>перчатки и очки. На кожу — вода с мылом. В глаза — промывать водой несколько минут и к врачу</span></div></li>
               <li><span class="n no" aria-hidden="true">✗</span><div><b>Не замыкать клеммы</b><span>маленький АБ 1207К отдаёт 130 А: ключ на клеммах раскалится</span></div></li>
               <li><span class="n yes" aria-hidden="true">✓</span><div><b>Снимаем: сеть 230 В → АКБ → приборы</b><span>внутрь РИП — когда сеть отключена и это проверено прибором</span></div></li>
@@ -2789,7 +2794,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
           <ul class="mistakes" aria-label="Ошибки">
-            <li><span class="n no" aria-hidden="true">✗</span><div><b>«На клеммах 13,6 В — АКБ полный»</b><span>это вольты РИП. АКБ видно, когда сеть выключена.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Мультиметр показал 13,6 В — АКБ полный»</b><span>это вольты РИП. АКБ видно, когда сеть выключена.</span></div></li>
             <li><span class="n no" aria-hidden="true">✗</span><div><b>«В покое 12,7 В — АКБ хороший»</b><span>он полный, но бак может быть узким. Хороший — тот, что держит под нагрузкой.</span></div></li>
             <li><span class="n no" aria-hidden="true">✗</span><div><b>«Пять минут продержал — и на сутки хватит»</b><span>пять минут показывают только, что АКБ жив и подключён.</span></div></li>
             <li><span class="n no" aria-hidden="true">✗</span><div><b>«Работает — не трогай»</b><span>срок вышел — меняем. Иначе узнаем ночью, когда пропадёт свет.</span></div></li>
@@ -4336,7 +4341,7 @@ function akRender(){
   const used = f(AK_I * Math.min(AK.t, tE), 1);
   let k = "ok", t;
   if (H){ k = "warn"; t = net ? "13,6 В. Что это говорит про сам АКБ? Попробуй померить в другом месте." : !work ? "12,7 В: полный. Но хороший ли? Попробуй ещё одно место." : end ? `Без сети уже ${f(AK.t, AK.t % 1 ? 1 : 0)} ч, приборы погасли.` : "Смотри на вольты: стоят около 12,7 или сразу просели? Подвигай время."; }
-  else if (net){ k = "warn"; t = "Это вольты РИП: он и АКБ стоят на одних клеммах. Нажми «Новый» и «Старый» — число не изменится. Видно только одно: РИП заряжает."; }
+  else if (net){ k = "warn"; t = "Это вольты РИП: он, АКБ и ППК соединены параллельно. Нажми «Новый» и «Старый» — число не изменится. Видно только одно: РИП заряжает."; }
   else if (!work){ k = "warn"; t = b === "new" ? "12,7 В: полный. Но это только высота воды. Нажми «Старый» — будет столько же." : "Те же 12,7 В, хотя воды в 5 раз меньше. Ток не идёт — старый не отличить."; }
   else if (end){ k = "bad"; t = `АКБ пуст, РИП отключил выход. Хватило на ${f(tE, 0)} ч: ${f(d.C, d.C % 1 ? 1 : 0)} ÷ 0,7 = ${f(tE, 0)}.` + (b === "old" ? " Новый в это время ещё почти полный." : " Старому хватило на 2 часа."); }
   else if (AK.t === 0){ k = b === "old" ? "bad" : "ok"; t = b === "new" ? "Сеть пропала, АКБ подхватил и почти не просел: внутри у него 0,03 Ом, потерялось 0,02 В. Подвигай время." : "Сразу просел с 12,7 до 12,0 В: внутри около 1 Ома, 0,7 В потерялось там. Вот он и выдал себя."; }
