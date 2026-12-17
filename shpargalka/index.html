@@ -108,7 +108,7 @@ h1{font-size:clamp(26px,4vw,38px)} h2{font-size:clamp(22px,3vw,28px)}
 .tri-out span{color:var(--muted);font-size:13px}
 
 /* пульт */
-.top{display:grid;gap:16px}
+.top{display:grid;gap:16px} .top>*{min-width:0}
 .ctl{display:grid;gap:14px;align-content:start}
 .ctl label,.ctl .lbl{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -338,6 +338,18 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .fold>summary:hover h4{color:var(--gold-ink)}
 .fold>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 
+/* тренажёр сворачивается, как и карточки; синяя полоса — чтобы его было видно среди них (17.12) */
+.trn{border-left:4px solid var(--minus)}
+/* план темы: сколько разделов и где мы сейчас */
+.tp{list-style:none;margin:10px 0 0;padding:0;display:grid}
+.tp li{border-top:1px solid var(--line)}
+.tp :is(a,div){display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:5px 0;color:var(--fg);text-decoration:none}
+.tp a:hover{color:var(--gold-ink)} .tp a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.tp .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font:600 14px var(--f-mono);color:var(--muted)}
+.tp .done .n{background:var(--ok);border-color:var(--ok);color:var(--bg)} .tp .now .n{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.tp .now{font-weight:600} .tp .next span+span{color:var(--muted)}
+.tp small{font:400 13px var(--f-body);color:var(--muted)}
+
 /* модули (17.12): главная — плитки, открыт всегда один модуль */
 [hidden]{display:none!important}
 .side .sub{display:grid;gap:1px;margin:2px 0 8px 12px;border-left:1px solid #ffffff2b;padding-left:6px}
@@ -425,9 +437,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
       <ul id="nav"></ul>
     </nav>
     <h3>Скоро</h3>
-    <div class="soon-list">
-      <div class="soon"><span class="code">Т2.1</span>АКБ, ИБП, расчёт резерва</div>
-    </div>
+    <div class="soon-list" id="soon"></div>
   </aside>
 
   <main>
@@ -446,7 +456,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <summary><span class="acc-t"><span class="eyebrow">Выбери ситуацию — дальше по шагам</span>
           <h2>Что считаю на объекте</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
-        <div class="panel">
+        <details class="panel fold trn" open>
+          <summary><h4>🧮 Калькулятор: выбери ситуацию</h4></summary>
           <div class="zk-menu" id="zkMenu"></div>
           <div class="zk" id="zk" aria-live="polite">
             <div class="zk-head"><b id="zkT"></b><span class="zk-f" id="zkF"></span></div>
@@ -459,7 +470,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <p class="note">Как пользоваться: нажми ситуацию → впиши свои числа (или нажми пример) → читай шаги сверху вниз.
             <b>Метка у шага говорит, про кого строка</b>: камера, провод или человек. Числа разных участков в одну формулу
             не ставь.</p>
-        </div>
+        </details>
           </div>
         </details>
       </section>
@@ -583,8 +594,10 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <p class="lead">Блок питания в доме, камера на заборе, между ними провод. Меняй длину, толщину провода и время суток
           и смотри, сколько вольт дойдёт до камеры.</p>
 
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: сколько вольт дойдёт до камеры</h4></summary>
         <div class="top">
-          <div class="panel">
+          <div>
             <figure>
               <div class="tbl"><svg id="sch" class="sch" viewBox="0 60 720 250" role="img" aria-label="Цепь: блок питания, провод плюс к камере, камера, провод минус обратно к блоку питания. На каждой точке подписано напряжение.">
                 <defs>
@@ -664,7 +677,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             </figure>
           </div>
 
-          <div class="panel ctl" aria-label="Пульт">
+          <div class="ctl" role="group" aria-label="Пульт">
             <div>
               <span class="lbl">Время суток</span>
               <div class="seg" id="segMode">
@@ -707,7 +720,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div><b id="rCam"></b><span>на камере · <span class="pill" id="rPill"></span></span></div>
             </div>
           </div>
-        </div>
+        </div></details>
 
         <details class="panel fold">
           <summary><h4>Лестница напряжения: путь по кругу от «+» блока обратно к «−»</h4></summary>
@@ -748,7 +761,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <p class="lead">Прибор берёт меньше, чем может блок, — всё хорошо, лишнего блок не отдаёт. Больше — перегруз:
           напряжение проседает, блок греется, срабатывает защита. Одна дальняя камера сбоит — виноват провод.
           Сбоят все камеры на блоке разом — виноват блок.</p>
-        <div class="panel psu-grid">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: хватит ли блока на все камеры</h4></summary>
+          <div class="psu-grid">
           <div class="ctl">
             <div>
               <label for="nCam">Камер на одном блоке: <span class="val" id="nCamV">3</span></label>
@@ -779,6 +794,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <p class="note" id="psuAdvice"></p>
           </div>
         </div>
+        </details>
           </div>
         </details>
       </section>
@@ -810,7 +826,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <p class="lead"><b>Ток задаёт не станция и не блок, а тот, кто потребляет.</b> Камере нужно 9,6 Вт, посёлку — 100 кВт,
           и это число не зависит от напряжения в линии. Ватты = вольты × амперы. Нужные ватты те же — подняли вольты,
           амперов нужно меньше. А провод съедает по числу ампер.</p>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: подними вольты — посмотри на ток</h4></summary>
           <div class="ctl" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));display:grid">
             <div>
               <span class="lbl">Кто потребляет</span>
@@ -849,7 +866,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
           <p class="cmp" id="lepCmp"></p>
           <div class="calc" id="lepCalc" style="margin-top:8px"></div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Кирпичи</h4></summary>
@@ -892,7 +909,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <b>До ~50 В держит сухая кожа</b> (десятки тысяч ом), выше — нет: её пробивает, и остаётся ~1 000 Ом тела. Мокрая кожа
           не держит и на 24 В.
           Металл между плюсом и минусом — почти ноль ом: это КЗ.</p>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: какой ток пойдёт через тело</h4></summary>
           <div class="ctl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
             <div>
               <span class="lbl">Напряжение</span>
@@ -927,7 +945,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <p class="note">Шкала для переменного тока 50 Гц: до 1 мА — не почувствуешь · 1–10 — покалывание · 10–50 — руку сводит, сам
             не отпустишь · 50–100 — может остановиться дыхание · от 100 — смертельно. Постоянный ток переносится легче, но
             мокрыми руками всё равно сначала отключи.</p>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Маркировка: что нужно прибору</h4></summary>
@@ -975,7 +993,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           последовательно, в конце — оконечный резистор 4,7 кОм. Норма — ровно ~5 мА. Ток пропал — тревога (обрыв).
           Ток вырос — неисправность (КЗ). <b>Это охранный шлейф.</b> У пожарного рост тока — это тревога: дымовой извещатель
           сработал и берёт больше.</p>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: открой дверь, перережь провод — что увидит прибор</h4></summary>
           <div class="ctl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
             <div>
               <span class="lbl">Как подключены датчики</span>
@@ -1016,7 +1035,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <p class="note">Попробуй: открой дверь · перережь провод · поставь перемычку с резистором и без ·
             переключи на «Параллельно» и открой дверь. Амперы при КЗ — по закону Ома; настоящий прибор ограничит ток,
             но он всё равно намного больше нормы.</p>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Последовательно — одна дорога</h4></summary>
@@ -1065,7 +1084,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <p class="lead"><b>Напряжение — параллельно:</b> два щупа на две точки, цепь не трогаем. <b>Ток — последовательно:</b>
           открутили провод и вставили прибор в разрыв. <b>Омы и прозвонка — только без питания.</b> Прибор как UNI-T UT89X:
           предел выбираешь сам, чёрный щуп всегда в COM.</p>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: куда ставить щупы</h4></summary>
           <div class="ctl">
             <div>
               <span class="lbl">Готовые замеры — нажми и посмотри, куда встали щупы</span>
@@ -1145,7 +1165,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div><button type="button" class="preset" id="mmFuse" hidden>Заменить предохранитель mA</button></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Напряжение — параллельно, не разрывая</h4></summary>
@@ -1362,7 +1382,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <p class="lead"><b>Водопровод и бак на чердаке.</b> Основной источник — сеть 230 В по отдельной линии с помеченным
           автоматом. Резервный — аккумулятор 12 В в РИП. При пожаре здание обесточивают, а сигнализация нужна именно в эту
           минуту — поэтому резерв обязателен (первая категория надёжности).</p>
-        <details class="panel fold">
+        <details class="panel fold trn">
           <summary><h4>🎛 Тренажёр: проверь резерв — сеть и АКБ</h4></summary>
           <div class="psu-grid">
           <div class="ctl">
@@ -1415,12 +1435,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <summary><h4>Проверка резерва — 4 признака</h4></summary>
             <p class="note" style="margin:0">Автомат выключает электрик. Резерв есть, если: <b>1)</b> горит «АКБ»;
               <b>2)</b> на клеммах питания ППК ~12,5–13 В; <b>3)</b> ППК не перезагрузился; <b>4)</b> на пульт ушло «нет сети».
-              «РИП в шкафу, лампочка горит» не доказывает ничего: АКБ могли не подключить, срок жизни — 3–5 лет.</p>
+              «РИП в шкафу, лампочка горит» не доказывает ничего: АКБ могли не подключить или вышел его срок — чаще всего 5 лет.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Аккумулятор: в покое и под нагрузкой</h4></summary>
-            <p class="note" style="margin:0">В покое (постоял 3–4 ч): 12,7–12,8 — полный · 12,4 — ~75 % · 12,2 — ~50 %, подзарядить ·
-              12,0 — ~25 %, держать так вредно. <b>Вздулся или течёт — не заряжать, заменить.</b> Под нагрузкой напряжение проседает (внутреннее сопротивление,
+            <p class="note" style="margin:0">В покое (постоял 4 ч и больше): 12,7–12,9 — полный · 12,2 — половина, пора зарядить ·
+              11,6 — почти пуст. Подробно и с тренажёром — Т2.1, раздел 3. <b>Вздулся или течёт — не заряжать, заменить.</b> Под нагрузкой напряжение проседает (внутреннее сопротивление,
               ΔU = I × R); ~10,5 В под нагрузкой — конец разряда, РИП отключает выход, чтобы АКБ не умер.</p>
           </details>
           <details class="panel fold">
@@ -1457,7 +1477,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           превращает пробой в КЗ, чтобы автомат проснулся. Выбери сценарий и пощёлкай рычажками.</p>
         <div class="mm-msg warn" style="margin:0"><p><b>Схема учебная: РИП здесь питает камеры.</b> На линии пожарной сигнализации УЗО не ставят — это прямой
           запрет (СП 6.13130.2025, п. 5.13). Там защищают заземлённый корпус, автомат и отключение перед работой.</p></div>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: авария на линии — что сработает</h4></summary>
           <div class="tbl"><svg id="grSvg" class="sch" viewBox="0 0 760 372" role="img" aria-label="Щиток: ввод с проводами L, N и PE, УЗО на фазе и нуле, автомат А1 на линию чайника, автомат А2 на линию РИП камер с металлическим корпусом, шина PE к корпусу РИП. Подсвечивается путь тока в выбранном сценарии.">
             <rect class="shdev" x="10" y="30" width="80" height="295" rx="6"/>
             <text class="t b" x="50" y="22" text-anchor="middle">Ввод</text>
@@ -1518,7 +1539,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="calc" id="grCalc" style="margin-top:10px;white-space:normal;line-height:1.6"></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
           <summary><h4>Почему ток с корпуса не уходит в стену или трубу</h4></summary>
@@ -1588,7 +1609,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <p class="lead"><b>Водосточная труба вокруг сигнала.</b> Ловит чужое поле раньше жил и сливает в землю — в одном месте,
           у ППК. Перед каждым замером спроси: эти две точки должны быть <b>соединены</b> (ждём писк) или
           <b>разделены</b> (ждём OL)?</p>
-        <details class="panel fold">
+        <details class="panel fold trn">
           <summary><h4>🎛 Тренажёр: проверь экран мультиметром</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 236" role="img" aria-label="Кабель от ППК через распаечную коробку к извещателю: жилы плюс и минус, экран вокруг них, снизу металлический лоток. Показаны точки касания щупов и место неисправности.">
             <rect class="shdev" x="10" y="44" width="92" height="122" rx="6"/><text class="t b" x="56" y="36" text-anchor="middle">ППК</text>
@@ -1674,7 +1695,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <h2>Мерцание: почему камера видит полосы</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <p class="lead"><b>Ведро под краном, который открывают 100 раз в секунду.</b> Выдержка — сколько ведро стоит под краном. Поймало целые вспышки — все строки одинаковые. Кусок вспышки — одна строка светлее, другая темнее: полосы.</p>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: выдержка и полосы на видео</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 190" role="img" aria-label="График света лампы во времени: 100 вспышек в секунду. Прямоугольники — выдержка камеры для верхней строки кадра и для середины кадра.">
             <g id="flG"></g>
           </svg></div>
@@ -1701,7 +1723,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="mm-msg" id="flMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Частота и период</h4></summary>
@@ -1743,8 +1765,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <h2>Наводка: полосы на коаксиале и витая пара</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <p class="lead"><b>Тяжёлые качели раскачивают лёгкие.</b> Силовой кабель качается 50 раз в секунду — и соседний провод получает переменное 50 Гц. Вторая причина — круг через две «земли».</p>
-        <div class="panel">
-          <h3 style="margin-top:0">Полосы на коаксиале: контур заземления или силовой рядом</h3>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: полосы на коаксиале — контур заземления или силовой рядом</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="Камера на кронштейне, коаксиал до регистратора, у каждого своя земля; рядом может лежать силовой кабель; на коаксиале может стоять развязка.">
             <g id="glG"></g>
           </svg></div>
@@ -1773,9 +1795,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="mm-msg" id="glMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
-        <div class="panel">
-          <h3 style="margin-top:0">Витая пара: «лифт» или «табуретка»</h3>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: витая пара — «лифт» или «табуретка»</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 150" role="img" aria-label="Силовой кабель сверху, под ним два провода пары А и Б: лежат рядом, свиты или раскручены у разъёма.">
             <g id="tpG"></g>
           </svg></div>
@@ -1797,7 +1819,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="mm-msg" id="tpMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Откуда наводка</h4></summary>
@@ -1839,7 +1861,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <h2>Радио: 433 и 868 МГц, 2,4 и 5 ГГц</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <p class="lead"><b>Ниже частота — дальше и сквозь стены, выше — больше данных.</b> Подвигай частоту, стены и расстояние: где датчик держит связь, а где камера уже нет.</p>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: дойдёт ли сигнал</h4></summary>
           <div class="psu-grid">
             <div class="ctl">
               <div><span class="lbl">Частота</span><div class="seg" id="rdF">
@@ -1864,7 +1887,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <p class="note">Модель условная: показывает правило, а не цифры для проекта. На объекте — замер уровня сигнала с места установки.</p>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Что такое радио</h4></summary>
@@ -1907,7 +1930,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <div class="acc-b">
         <p class="lead"><b>Закрытая бутылка и водопровод.</b> «Призрак» — давление без запаса: манометр покажет, а открой кран — «пшик».
           Мультиметр (10 МОм) — манометр, видит даже «пшик». Двухполюсный указатель — открытый кран: под ним призрак сдувается, фаза — нет.</p>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: призрак или фаза</h4></summary>
           <div class="psu-grid">
             <div class="ctl">
               <div id="pzScBox"><label for="pzSc">Что на проводе</label><select class="zk-sel" id="pzSc">
@@ -1936,7 +1960,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <p class="note">Тренажёр — чтобы понять приборы. На объекте проверку отсутствия напряжения на 230 В делает допущенный работник с группой III и выше (Т1.5): указателем или проверенным вольтметром. Мультиметр для 230 В — с категорией не ниже CAT III на корпусе. У UT89X: CAT III 600 В, режима LoZ нет. Призрак для него — ошибка в безопасную сторону (считаешь провод живым); отличить — указателем электрика.</p>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>V~ на шлейфе — ищем наводку</h4></summary>
@@ -1994,7 +2018,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <div class="acc-b">
         <p class="lead"><b>Схема — язык.</b> Выучил значки один раз — читаешь любую схему. Главное правило проводов:
           <b>точка — соединены, нет точки — просто пересеклись.</b></p>
-        <div class="panel">
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: узнай значок</h4></summary>
           <div class="psu-grid">
             <div class="ctl">
               <div><span class="lbl">Что показываю</span><div class="seg" id="ugM">
@@ -2012,7 +2037,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <button type="button" class="preset" id="ugNext" style="margin-top:8px">Дальше →</button>
             </div>
           </div>
-        </div>
+        </details>
         <details class="panel fold">
           <summary><h4>Все значки: картинка, буква, где встретишь</h4></summary>
           <div class="ug-grid" id="ugAll"></div>
@@ -2099,8 +2124,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Ω, мА</b></td><td>омы (сопротивление); миллиамперы — тысячные доли ампера</td></tr>
           </table></div>
         </details>
-        <details class="panel fold">
-          <summary><h4>🎛 Тренажёр: Клеммник РИП: что это и кто подключает</h4></summary>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: клеммник РИП — что это и кто подключает</h4></summary>
           <div class="seg" id="rkM" style="margin-bottom:10px">
             <button type="button" data-v="learn" aria-pressed="true">Изучаю: нажми на клемму</button><button type="button" data-v="quiz" aria-pressed="false">🎲 Проверь себя</button></div>
           <div class="rk-row" id="rkRow"></div>
@@ -2112,8 +2137,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
           <div class="mm-msg" id="rkMsg" aria-live="polite"></div>
         </details>
-        <details class="panel fold">
-          <summary><h4>🎛 Тренажёр: Вся цепочка по шагам: от 230 В до пульта</h4></summary>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: вся цепочка по шагам — от 230 В до пульта</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 310" role="img" aria-label="Щит 230 вольт, РИП: контроль сети на входе, преобразователь в 12 вольт, АКБ на шине 12 вольт, контакт «Авария». ППК: питание, измеритель шлейфа ШС2, экран, шлейф ШС1 с извещателями. Пульт ПЦН.">
             <g id="chG"></g>
           </svg></div>
@@ -2146,8 +2171,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             </div>
           </div>
         </details>
-        <details class="panel fold">
-          <summary><h4>🎛 Тренажёр: Сухой контакт «Авария»: что видит ППК</h4></summary>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: сухой контакт «Авария» — что видит ППК</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="РИП: катушка реле К1 питается от сети 230 В, контакт К1 выведен на две клеммы «Авария». От них два провода к шлейфу ППК или, по ошибке, к выходу +12 В.">
             <g id="skG"></g>
           </svg></div>
@@ -2171,8 +2196,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             </div>
           </div>
         </details>
-        <details class="panel fold">
-          <summary><h4>🎛 Тренажёр: Найди обрыв: вольтметр и «половинное деление»</h4></summary>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: найди обрыв — вольтметр и «половинное деление»</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 200" role="img" aria-label="Шлейф: ППК, три извещателя И1–И3, оконечный резистор. Точки П0–П4: у каждой — показание вольтметра между плюсом и минусом в этой же точке.">
             <g id="pdG"></g>
           </svg></div>
@@ -2334,7 +2359,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
       <!-- ===== Т2.1, раздел 1: три коробки — БП, РИП, ИБП (16.12) ===== -->
       <section class="sec" id="korobki">
         <details class="acc" data-acc="korobki">
-          <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 1 · что на выходе и кто узнает</span>
+          <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 1 из 5 · что на выходе и кто узнает</span>
           <h2>Три коробки: блок питания, РИП, ИБП</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <p class="lead"><b>Все три делают питание из розетки. Разница — что на выходе, что будет без сети и кто об этом узнает.</b>
@@ -2351,8 +2376,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <tr><td><b>ПЦН</b></td><td>пульт централизованного наблюдения — пульт охраны</td></tr>
           </table></div>
         </details>
-        <div class="panel">
-          <h3 style="margin-top:0">🎛 Тренажёр: пропала сеть — что с нагрузкой и кто узнает</h3>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: пропала сеть — что с нагрузкой и кто узнает</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 220" role="img" aria-label="Щит 230 вольт, коробка питания (блок питания, РИП или ИБП) с тем, что у неё внутри, и нагрузка: камера, ППК или регистратор.">
             <g id="kbG"></g>
           </svg></div>
@@ -2376,9 +2401,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="mm-msg" id="kbMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
-        <div class="panel">
-          <h3 style="margin-top:0">🎛 Тренажёр: как из 12 В⎓ получается 230 В~</h3>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: как из 12 В⎓ получается 230 В~</h4></summary>
           <div class="tbl"><svg class="sch" viewBox="0 0 760 210" role="img" aria-label="Аккумулятор 12 вольт, электронные ключи, трансформатор с двумя катушками, розетка. Под каждым блоком — форма напряжения.">
             <g id="nvG"></g>
           </svg></div>
@@ -2398,7 +2423,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="mm-msg" id="nvMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Три коробки — таблица</h4></summary>
@@ -2454,7 +2479,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
       <!-- ===== Т2.1, раздел 2: паспорт РИП — номинальный ток, заряд, диапазон вольт (17.12) ===== -->
       <section class="sec" id="pasport">
         <details class="acc" data-acc="pasport">
-          <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 2 · сколько вольт и сколько ампер</span>
+          <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 2 из 5 · сколько вольт и сколько ампер</span>
           <h2>Паспорт РИП: ток, напряжение, выходы</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
         <p class="lead"><b>Вольты задаёт РИП (резервированный источник питания), амперы берут приборы.</b>
@@ -2471,8 +2496,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <tr><td><b>ППК</b></td><td>прибор приёмно-контрольный — «мозг» сигнализации, сообщает на пульт</td></tr>
           </table></div>
         </details>
-        <div class="panel">
-          <h3 style="margin-top:0">🎛 Номинальный ток: сколько РИП выдержит</h3>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: номинальный ток — сколько РИП выдержит</h4></summary>
           <p class="note" style="margin:0 0 12px">Числа — из этикетки Болид РИП-12 исп. 50: номинальный ток 3 А, максимальный 4 А — до 10 минут.</p>
           <div class="psu-grid">
             <div class="ctl">
@@ -2494,9 +2519,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="mm-msg" id="nmMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
-        <div class="panel">
-          <h3 style="margin-top:0">🎛 Приборы и заряд АКБ: вольты одни, амперы складываются</h3>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: приборы и заряд АКБ — вольты одни, амперы складываются</h4></summary>
           <div class="psu-grid">
             <div class="ctl">
               <div><span class="lbl">Что написано в паспорте РИП</span><div class="seg" id="prK">
@@ -2520,9 +2545,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="mm-msg" id="prMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
-        <div class="panel">
-          <h3 style="margin-top:0">🎛 Подойдёт ли прибор: сколько вольт придёт и сколько он терпит</h3>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: сколько вольт придёт и сколько прибор терпит</h4></summary>
           <div class="psu-grid">
             <div class="ctl">
               <div><span class="lbl">В паспорте прибора</span><div class="seg" id="dvD">
@@ -2537,7 +2562,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <div class="mm-msg" id="dvMsg" aria-live="polite"></div>
             </div>
           </div>
-        </div>
+        </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Номинальный ток: что это и где его взять</h4></summary>
@@ -2611,6 +2636,171 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </details>
       </section>
 
+      <!-- ===== Т2.1, раздел 3: аккумулятор — уровень, старение, проверка, замена, два АКБ вместе (17.12) ===== -->
+      <section class="sec" id="akb">
+        <details class="acc" data-acc="akb">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.1 · раздел 3 из 5 · проверка и замена</span>
+          <h2>Аккумулятор: сколько в нём и жив ли он</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>АКБ (аккумуляторная батарея) — это бак.</b> Вольты показывают высоту воды, ампер-часы — сколько её всего.
+          У старого АКБ высота та же, а бак зарос. Поэтому проверяют его одним способом: выключают сеть и смотрят, держит ли.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>АКБ</b></td><td>аккумуляторная батарея — «бак» с запасом энергии внутри РИП</td></tr>
+            <tr><td><b>Ёмкость, А·ч</b></td><td>величина бака. 7 А·ч — это 1 А в течение 7 часов. Написана на корпусе</td></tr>
+            <tr><td><b>В покое</b></td><td>АКБ не заряжают, от него никто не питается, после заряда прошло хотя бы 4 часа</td></tr>
+            <tr><td><b>Под нагрузкой</b></td><td>от АКБ работают приборы, ток идёт</td></tr>
+            <tr><td><b>Просел</b></td><td>включились приборы — и вольт стало меньше: часть потерялась внутри АКБ</td></tr>
+            <tr><td><b>РИП</b></td><td>резервированный источник питания: блок питания + АКБ внутри</td></tr>
+            <tr><td><b>ППК</b></td><td>прибор приёмно-контрольный — «мозг» сигнализации, сообщает на пульт</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: что покажет мультиметр на АКБ</h4></summary>
+          <p class="note" style="margin:0 0 12px">Найди, где видно разницу между новым и старым. Приборы берут 0,7 А.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div id="akBBox"><span class="lbl">Какой АКБ</span><div class="seg" id="akB">
+                <button type="button" data-v="new" aria-pressed="true">Новый: 7 А·ч</button><button type="button" data-v="old" aria-pressed="false">Старый: осталось 1,4 А·ч</button></div></div>
+              <div><span class="lbl">Где меряем</span><div class="seg" id="akP">
+                <button type="button" data-v="net" aria-pressed="true">В РИП, сеть есть</button><button type="button" data-v="rest" aria-pressed="false">На столе, в покое</button><button type="button" data-v="work" aria-pressed="false">В РИП, сети нет</button></div></div>
+              <div id="akTBox" hidden><label class="lbl" for="akT">Без сети уже: <b id="akTv"></b></label>
+                <input id="akT" type="range" min="0" max="10" step="0.5" value="0"></div>
+              <div><button type="button" class="preset" id="akRnd">🎲 Угадай, какой АКБ</button></div>
+              <div id="akGuess" hidden><span class="lbl">Померь где хочешь, потом ответь</span><div class="pd-pts">
+                <button type="button" class="preset" data-v="new">Это новый</button><button type="button" class="preset" data-v="old">Это старый</button></div></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 186" role="img" aria-label="Аккумулятор как бак с водой и мультиметр. Высота воды — это вольты, ширина бака — ампер-часы."><g id="akG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="akU"></b><span>мультиметр, V⎓</span></div>
+                <div><b class="txt" id="akW"></b><span>чьи это вольты</span></div>
+                <div><b class="txt" id="akL"></b><span>сколько осталось</span></div>
+              </div>
+              <div class="mm-msg" id="akMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: два АКБ вместе — что сложится</h4></summary>
+          <p class="note" style="margin:0 0 12px">Приборы берут 1 А. Подвигай время и посмотри, как пустеет каждый.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Как соединены</span><div class="seg" id="paK">
+                <button type="button" data-v="ser" aria-pressed="true">Друг за другом (РИП-24)</button><button type="button" data-v="par" aria-pressed="false">Рядом, плюс к плюсу</button></div></div>
+              <div><span class="lbl">Второй АКБ</span><div class="seg" id="paB">
+                <button type="button" data-v="same" aria-pressed="true">Такой же: 7 А·ч</button><button type="button" data-v="old" aria-pressed="false">Старый: 2 А·ч</button></div></div>
+              <div><label class="lbl" for="paT">Без сети уже: <b id="paTv"></b></label>
+                <input id="paT" type="range" min="0" max="14" step="0.5" value="0"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 204" role="img" aria-label="Два аккумулятора и приборы. Заливка показывает, сколько осталось в каждом."><g id="paG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="paU"></b><span>вольты вместе</span></div>
+                <div><b class="txt" id="paC"></b><span>ампер-часов вместе</span></div>
+                <div><b class="txt" id="paH"></b><span>хватит на</span></div>
+              </div>
+              <div class="mm-msg" id="paMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что написано на корпусе</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>АБ 1207К</b></td><td>12 — вольты, 07 — ампер-часы, К — служит 5 лет (у «Болида» С — 12, М — 15)</td></tr>
+              <tr><td><b>7 А·ч</b></td><td>величина бака: 1 А в течение 7 часов. Мерить не надо — читаем</td></tr>
+              <tr><td><b>Дата</b></td><td>от неё считаем возраст. Бывает кодом. АКБ стареет, даже если просто стоит</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Вольты в покое: сколько осталось</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>12,7–12,9 В</b></td><td>полный</td></tr>
+              <tr><td><b>12,2 В</b></td><td>половина</td></tr>
+              <tr><td><b>11,6 В и ниже</b></td><td>почти пуст</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">От полного до половины — всего полвольта. Смотри на десятые: V⎓, предел 60. Сразу после заряда
+              вольты завышены, как пена в стакане газировки: дай постоять 4 часа.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>13,6 В — это РИП, а не АКБ</h4></summary>
+            <p class="note" style="margin:0">РИП и АКБ стоят на одних клеммах, а вольты задаёт РИП. Пока сеть есть, мультиметр показывает его 13,6 В —
+              и у полного АКБ, и у старого.</p>
+            <p class="note" style="margin:8px 0 0"><b>Зачем тогда мерить?</b> Видно, что РИП заряжает. Сеть включена третий день, а там 12,5 В — заряда нет.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Старый АКБ притворяется новым</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>Новый</b></td><td><b>Старый</b></td></tr>
+              <tr><td>в покое</td><td>12,7 В</td><td>12,7 В</td></tr>
+              <tr><td>приборы берут 0,7 А</td><td>12,7 В</td><td><b>12,0 В</b> — сразу просел</td></tr>
+              <tr><td>сколько в нём</td><td>7 А·ч</td><td><b>1,4 А·ч</b></td></tr>
+              <tr><td>на сколько хватит</td><td>7 ÷ 0,7 = 10 ч</td><td>1,4 ÷ 0,7 = <b>2 ч</b></td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><b>Почему бак узкий:</b> свинцовые пластины внутри с годами разрушаются. <b>Почему просел:</b> внутри
+              как будто спрятан тонкий провод, ΔU = I × R (Т1.1). Нет тока — нет и потерь, поэтому в покое разницы не видно.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Проверка АКБ — 5 шагов</h4></summary>
+            <ol class="mistakes steps" aria-label="Шаги">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Осмотр и дата</b><span>корпус ровный и сухой, клеммы чистые, срок не вышел</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Сеть есть: 13,6 В</b><span>РИП заряжает</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Сеть выключили</b><span>автомат — электрик; пульт предупредили заранее. Приборы работают — АКБ подхватил</span></div></li>
+              <li><span class="n" aria-hidden="true">4</span><div><b>Не меньше 5 минут смотрим на вольты</b><span>встал около 12,7 — держит. Сразу 12,0 и едет вниз — старый</span></div></li>
+              <li><span class="n" aria-hidden="true">5</span><div><b>Сеть включили</b><span>снова 13,6 В, ППК показывает «норма»</span></div></li>
+            </ol>
+            <p class="note" style="margin:8px 0 0">5 минут, раз в год, группа не ниже III — руководство на РИП-12 исп. 116, пп. 3.1–3.4. Осмотр — раз в 3 месяца.
+              Ампер-часы так не узнать: 5 минут продержит и АКБ, в котором осталось 2 А·ч. Поэтому меняют по сроку.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Когда менять</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Вышел срок</b>, чаще всего 5 лет</td><td>менять, даже если работает: ёмкости осталось меньше 80 %, а запас × 1,25 рассчитан на 80 % (100 ÷ 80)</td></tr>
+              <tr><td><b>Вздулся, треснул, течёт</b>, клеммы в налёте</td><td>менять сразу, не заряжать: внутри кислота, возможны пожар и взрыв</td></tr>
+              <tr><td><b>РИП пишет «Ошибка теста АБ»</b></td><td>менять срочно: РИП сам измерил сопротивление внутри</td></tr>
+              <tr><td><b>Без сети вольты быстро падают</b></td><td>менять: на сутки не хватит</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Этикетка РИП-12 исп. 50, п. 4.1.1; руководство на АБ «Болид», разд. 7 и 10. У долгоживущих АКБ срок больше — смотри паспорт.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Осторожно: кислота и ток</h4></summary>
+            <ul class="mistakes" aria-label="Осторожно">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Не трогать потёкший голыми руками</b><span>перчатки и очки. На кожу — вода с мылом. В глаза — промывать водой несколько минут и к врачу</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Не замыкать клеммы</b><span>маленький АБ 1207К отдаёт 130 А: ключ на клеммах раскалится</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Снимаем: сеть 230 В → АКБ → приборы</b><span>внутрь РИП — когда сеть отключена и это проверено прибором</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Ставим: провода → АКБ, красный к «+» → сеть 230 В</b><span>порядок из руководства на РИП-12 исп. 116; у своего РИП — в его руководстве</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Старый — в переработку</b><span>клеммы заклеить изолентой. В мусор нельзя</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>РИП-24: два АКБ друг за другом</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>Вольты</b></td><td><b>А·ч</b></td></tr>
+              <tr><td><b>Друг за другом</b>: «+» первого к «−» второго</td><td>12 + 12 = <b>24 В</b></td><td><b>7</b> — ток один на двоих</td></tr>
+              <tr><td><b>Рядом</b>: плюс к плюсу</td><td><b>12 В</b></td><td>7 + 7 = <b>14</b> — ток поделился</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><b>Как два лифта:</b> первый поднял на 12 этажей, второй ещё на 12 — вышло 24. А людей столько же.</p>
+            <p class="note" style="margin:8px 0 0"><b>Умер один — меняют оба.</b> Путь один: слабый опустеет первым, и РИП отключит выход, хотя в новом ещё много.
+              Новые — одинаковые, из одной партии (этикетка РИП-24 исп. 06, п. 4.4).</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«На клеммах 13,6 В — АКБ полный»</b><span>это вольты РИП. АКБ видно, когда сеть выключена.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«В покое 12,7 В — АКБ хороший»</b><span>он полный, но бак может быть узким. Хороший — тот, что держит под нагрузкой.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Пять минут продержал — и на сутки хватит»</b><span>пять минут показывают только, что АКБ жив и подключён.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Работает — не трогай»</b><span>срок вышел — меняем. Иначе узнаем ночью, когда пропадёт свет.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Два по 7 А·ч друг за другом — 14 А·ч»</b><span>нет: 24 В 7 А·ч.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Меняют один АКБ из двух</b><span>старый опустеет первым и остановит обоих.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
       <!-- ===== Словарь ===== -->
       <section class="sec" id="slovar">
         <details class="acc" data-acc="slovar">
@@ -2641,6 +2831,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>РИП</b></td><td>резервированный источник питания: блок питания + аккумулятор, работает без света. На выходе 13,6 В — так он заряжает АКБ</td></tr>
               <tr><td><b>Основной / резервный</b></td><td>сеть 230 В по отдельной линии («водопровод») / АКБ 12 В («бак на чердаке»)</td></tr>
               <tr><td><b>А·ч</b> — ёмкость АКБ</td><td>«объём бака»: 7 А·ч = 1 А в течение 7 ч. Часов хватит = А·ч ÷ А</td></tr>
+              <tr><td><b>Вольты АКБ в покое</b></td><td>высота воды в баке: 12,7–12,9 — полный, 12,2 — половина, 11,6 — почти пуст. У старого высота та же, а ампер-часов мало</td></tr>
+              <tr><td><b>Срок службы АКБ</b></td><td>чаще всего 5 лет. Вышел — меняют, даже если работает: ёмкости осталось меньше 80 %</td></tr>
+              <tr><td><b>Два АКБ друг за другом</b></td><td>последовательно: вольты складываются, ампер-часы нет. 2 × 12 В 7 А·ч = 24 В 7 А·ч</td></tr>
               <tr><td><b>I категория надёжности</b></td><td>так питают пожарную автоматику: два ввода или сеть + АКБ — при пожаре здание обесточивают</td></tr>
               <tr><td><b>PoE</b></td><td>питание по сетевому кабелю, ~48 В ⎓</td></tr>
               <tr><td><b>COM</b></td><td>общее гнездо мультиметра: чёрный щуп всегда здесь (место у моделей разное — смотри надпись)</td></tr>
@@ -3053,7 +3246,7 @@ const ZK = {
         zkL("2. Часов = ёмкость ÷ ток (литры бака ÷ литры в час)", `${qn(v.C)} А·ч ÷ ${qn(i)} А = <mark>${f(h, 1)} ч</mark>`),
         zkL("3. Реально (старение, холод) — около 80 %", `${f(h, 1)} × 0,8 ≈ <mark>${f(h8, 1)} ч</mark> → ${zkOk(h8 >= 25, "не меньше 25 ч", "меньше 25 ч — для АПС мало")} <span class="c">(в тревоге ток больше — точный подбор: «Ёмкость АКБ»)</span>`),
         zkU("А·ч ÷ А = ч")];  },
-    err:"делят на миллиамперы: 7 ÷ 300 = 0,02 ч — бессмыслица. И считают по надписи на старом АКБ: через 3–5 лет он отдаёт заметно меньше." },
+    err:"делят на миллиамперы: 7 ÷ 300 = 0,02 ч — бессмыслица. И считают по надписи на старом АКБ: с годами он отдаёт заметно меньше." },
   // Т1.6 (11.12): характеристика автомата — хватит ли тока КЗ для мгновенного отключения
   kzA: { q:"Отключит ли автомат КЗ сразу", t:"Хватит ли тока КЗ, чтобы автомат C отключил мгновенно", f:"Iкз = U ÷ Rпетли, сравнить с 10 × Iном",
     w:"сопротивление петли и номинал автомата", ex1:"230 ÷ 0,6 ≈ 383 А ≥ 160 → C16 сразу",
@@ -3139,7 +3332,7 @@ function zkCalc(){
 }
 // кнопка ситуации или «Посчитать» в таблице формул → задача открыта, экран к ней
 document.querySelectorAll("[data-zk]").forEach(b => b.addEventListener("click", () => {
-  zkSelect(b.dataset.zk); openSec("schet");
+  zkSelect(b.dataset.zk); openSec("schet"); $("zk").closest("details.fold").open = true;
   $("zk").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"start" });
 }));
 $("zkIn").addEventListener("input", zkCalc);
@@ -4117,6 +4310,85 @@ document.querySelectorAll("#dvEx .preset").forEach(b => b.addEventListener("clic
 $("dvU").addEventListener("input", e => { DV.U = +e.target.value; dvRender(); });
 dvRender();
 
+// ===== Т2.1, раздел 3: что покажет мультиметр на АКБ — новый и старый, с сетью и без (модель упрощённая) =====
+const AKD = { new:{ C:7, r:0.03 }, old:{ C:1.4, r:1 } }, AK = { b:"new", p:"net", t:0, hid:0 }, AK_I = 0.7;
+const AK_V = [[0, 10.5], [0.1, 11.6], [0.25, 11.9], [0.5, 12.2], [0.75, 12.5], [1, 12.7]];       // уровень → вольты в покое
+function akVolt(s){ for (let i = 1; i < AK_V.length; i++){ const [a, u] = AK_V[i - 1], [b, v] = AK_V[i]; if (s <= b + 1e-9) return u + (v - u) * (s - a) / (b - a); } return 12.7; }
+function akRender(){
+  const b = AK.b, d = AKD[b], H = AK.hid, net = AK.p === "net", work = AK.p === "work", tE = d.C / AK_I;
+  const s = work ? Math.max(0, 1 - AK.t / tE) : 1, end = work && s < 1e-9, U = net ? 13.6 : work ? Math.max(10.5, akVolt(s) - AK_I * d.r) : 12.7;
+  const FG = "var(--fg)", c = end ? "var(--bad)" : s <= 0.5 ? "var(--warn)" : "var(--ok)", wy = 150 - 108 * s, x = b === "old" ? 62 : 12, w = b === "old" ? 26 : 126;
+  const box = (y, t1, t2, k) => `<rect x="196" y="${y}" width="138" height="42" rx="7" fill="var(--bg)" stroke="${k}" stroke-width="2"/><text class="b" x="265" y="${y + 18}" text-anchor="middle">${t1}</text><text x="265" y="${y + 35}" text-anchor="middle">${t2}</text>`;
+  $("akG").innerHTML = `<rect x="12" y="34" width="126" height="116" rx="4" fill="var(--bg)" stroke="${FG}" stroke-width="2"/>` +
+    (H ? `<text x="75" y="106" text-anchor="middle" style="font:600 40px var(--f-mono)">?</text>`
+       : (b === "old" ? `<rect x="13" y="35" width="49" height="114" fill="var(--line)"/><rect x="88" y="35" width="49" height="114" fill="var(--line)"/>` : "") +
+         `<rect x="${x}" y="${wy}" width="${w}" height="${150 - wy}" fill="${c}" opacity=".6"/>`) +
+    `<text x="75" y="172" text-anchor="middle">${H ? "какой АКБ?" : b === "old" ? "1,4 А·ч — зарос" : "7 А·ч"}</text>` +
+    (net ? `<path d="M196 21 H75 V32" fill="none" stroke="var(--gold)" stroke-width="5"/><path d="M265 42 V66" fill="none" stroke="var(--gold)" stroke-width="3"/>` + box(0, "РИП", "давит 13,6 В", "var(--gold)")
+         : `<path d="M139 ${H ? 60 : Math.min(wy, 148)} H166 V90 H196" fill="none" stroke="${FG}" stroke-width="2" stroke-dasharray="5 4"/>`) +
+    (work ? `<path d="M139 160 H196" fill="none" stroke="${end ? "var(--muted)" : FG}" stroke-width="4"/>` + box(138, "Приборы", end ? "погасли" : "берут 0,7 А", end ? "var(--bad)" : FG) : "") +
+    (AK.p === "rest" ? `<text class="mu" x="265" y="160" text-anchor="middle">ток не идёт</text>` : "") +
+    `<rect x="196" y="66" width="138" height="46" rx="6" fill="#cfdcc6"/><text x="265" y="98" text-anchor="middle" style="font:600 25px var(--f-mono);fill:#1d1d1d">${f(U, 2)} В</text>`;
+  setSeg("akB", b); setSeg("akP", AK.p); $("akBBox").hidden = !!H; $("akGuess").hidden = !H; $("akTBox").hidden = !work;
+  $("akTv").textContent = f(AK.t, AK.t % 1 ? 1 : 0) + " ч";
+  $("akU").textContent = f(U, 2) + " В"; $("akW").textContent = net ? "РИП" : "АКБ";
+  $("akL").textContent = H || net ? "не видно" : work ? `${f(d.C * s, s < 1e-9 ? 0 : 1)} А·ч из ${f(d.C, d.C % 1 ? 1 : 0)}` : "полный";
+  const used = f(AK_I * Math.min(AK.t, tE), 1);
+  let k = "ok", t;
+  if (H){ k = "warn"; t = net ? "13,6 В. Что это говорит про сам АКБ? Попробуй померить в другом месте." : !work ? "12,7 В: полный. Но хороший ли? Попробуй ещё одно место." : end ? `Без сети уже ${f(AK.t, AK.t % 1 ? 1 : 0)} ч, приборы погасли.` : "Смотри на вольты: стоят около 12,7 или сразу просели? Подвигай время."; }
+  else if (net){ k = "warn"; t = "Это вольты РИП: он и АКБ стоят на одних клеммах. Нажми «Новый» и «Старый» — число не изменится. Видно только одно: РИП заряжает."; }
+  else if (!work){ k = "warn"; t = b === "new" ? "12,7 В: полный. Но это только высота воды. Нажми «Старый» — будет столько же." : "Те же 12,7 В, хотя воды в 5 раз меньше. Ток не идёт — старый не отличить."; }
+  else if (end){ k = "bad"; t = `АКБ пуст, РИП отключил выход. Хватило на ${f(tE, 0)} ч: ${f(d.C, d.C % 1 ? 1 : 0)} ÷ 0,7 = ${f(tE, 0)}.` + (b === "old" ? " Новый в это время ещё почти полный." : " Старому хватило на 2 часа."); }
+  else if (AK.t === 0){ k = b === "old" ? "bad" : "ok"; t = b === "new" ? "Сеть пропала, АКБ подхватил и почти не просел: внутри у него 0,03 Ом, потерялось 0,02 В. Подвигай время." : "Сразу просел с 12,7 до 12,0 В: внутри около 1 Ома, 0,7 В потерялось там. Вот он и выдал себя."; }
+  else { k = b === "old" ? "bad" : "ok"; t = `Прошло ${f(AK.t, AK.t % 1 ? 1 : 0)} ч: ушло 0,7 × ${f(AK.t, AK.t % 1 ? 1 : 0)} = ${used} А·ч из ${f(d.C, d.C % 1 ? 1 : 0)}. ` + (b === "old" ? "Бак узкий, вода уходит быстро: вольты едут вниз." : AK.t <= 2 ? "Вольты почти стоят на месте." : "Вольты опускаются, но медленно: бак большой."); }
+  $("akMsg").className = "mm-msg " + k; $("akMsg").textContent = t;
+}
+document.querySelectorAll("#akB button").forEach(x => x.addEventListener("click", () => { AK.b = x.dataset.v; akRender(); }));
+document.querySelectorAll("#akP button").forEach(x => x.addEventListener("click", () => { AK.p = x.dataset.v; akRender(); }));
+$("akT").addEventListener("input", e => { AK.t = +e.target.value; akRender(); });
+$("akRnd").addEventListener("click", () => { AK.b = Math.random() < 0.5 ? "new" : "old"; AK.p = "net"; AK.t = 0; $("akT").value = 0; AK.hid = 1; akRender(); });
+document.querySelectorAll("#akGuess button").forEach(x => x.addEventListener("click", () => {
+  const hit = x.dataset.v === AK.b, proof = AK.p === "work", who = AK.b === "new" ? "новый" : "старый"; AK.hid = 0; akRender();
+  $("akMsg").className = "mm-msg " + (hit && proof ? "ok" : hit ? "warn" : "bad");
+  $("akMsg").textContent = (hit ? `Верно, это ${who}. ` : `Нет, это ${who}. `) + (proof
+    ? (AK.b === "new" ? "Доказательство: без сети почти не просел и держится около 12,7 В." : "Доказательство: без сети сразу просел до 12,0 В и едет вниз.")
+    : `Но доказательства не было: ${AK.p === "net" ? "13,6 В даёт РИП" : "12,7 В в покое"} — так у любого. Разницу видно только без сети.`); }));
+akRender();
+
+// ===== Т2.1, раздел 3: два АКБ вместе — друг за другом складываются вольты, рядом — ампер-часы =====
+const PA = { k:"ser", b:"same", t:0 };
+function paRender(){
+  const ser = PA.k === "ser", old = PA.b === "old", C1 = 7, C2 = old ? 2 : 7, tE = ser ? C2 : C1 + C2, T = Math.min(PA.t, tE), end = PA.t >= tE - 1e-9;
+  const s1 = ser ? 1 - T / C1 : 1 - T / tE, s2 = 1 - T / tE, FG = "var(--fg)", cw = end ? "var(--muted)" : FG, h = v => f(v, v % 1 ? 1 : 0);
+  const akb = (x, y, w, hh, n, C, s) => {                                   // ширина воды — величина бака, высота — сколько осталось
+    const ww = (w - 4) * C / 7, x0 = x + (w - ww) / 2, c = s < 1e-9 ? "var(--bad)" : s <= 0.5 ? "var(--warn)" : "var(--ok)";
+    return `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${C < 7 ? "var(--line)" : "var(--bg)"}" stroke="${s < 1e-9 ? "var(--bad)" : FG}" stroke-width="2"/>` +
+      (C < 7 ? `<rect x="${x0}" y="${y + 1}" width="${ww}" height="${hh - 2}" fill="var(--bg)"/>` : "") + `<rect x="${x0}" y="${y + hh - (hh - 2) * s}" width="${ww}" height="${(hh - 2) * s - 1 > 0 ? (hh - 2) * s - 1 : 0}" fill="${c}" opacity=".5"/>` +
+      `<text class="b" x="${x + w / 2}" y="${y + hh / 2 - 3}" text-anchor="middle">АКБ ${n}</text><text x="${x + w / 2}" y="${y + hh / 2 + 16}" text-anchor="middle">${h(+(C * s).toFixed(1))} А·ч</text>` +
+      `<text class="b" x="${x + 9}" y="${y + 16}" text-anchor="middle">−</text><text class="b" x="${x + w - 9}" y="${y + 16}" text-anchor="middle">+</text>`; };
+  const wire = d => `<path d="${d}" fill="none" stroke="${cw}" stroke-width="4"/>`, amp = (x, y, t) => end ? "" : `<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+  $("paG").innerHTML = (ser
+    ? wire("M14 60 H3 V182 H95") + wire("M326 60 H337 V182 H245") + wire("M152 60 H188") + akb(14, 24, 140, 78, 1, C1, s1) + akb(186, 24, 140, 78, 2, C2, s2) +
+      `<text class="mu" x="170" y="15" text-anchor="middle">перемычка</text>` + amp(48, 172, "1 А") + amp(292, 172, "1 А")
+    : wire("M100 34 H40 V182 H95") + wire("M100 110 H40") + wire("M240 34 H300 V182 H245") + wire("M240 110 H300") + akb(100, 4, 140, 62, 1, C1, s1) + akb(100, 80, 140, 62, 2, C2, s2) +
+      amp(70, 26, h(+(C1 / tE).toFixed(1)) + " А") + amp(70, 102, h(+(C2 / tE).toFixed(1)) + " А") + amp(66, 172, "1 А")) +
+    `<rect x="95" y="162" width="150" height="40" rx="7" fill="var(--bg)" stroke="${end ? "var(--bad)" : FG}" stroke-width="2"/><text class="b" x="170" y="187" text-anchor="middle">${end ? "Приборы погасли" : "Приборы: 1 А"}</text>`;
+  setSeg("paK", PA.k); setSeg("paB", PA.b); $("paTv").textContent = h(PA.t) + " ч";
+  $("paU").textContent = end ? "выход отключён" : ser ? f(akVolt(s1) + akVolt(s2), 1) + " В" : f(akVolt(s1), 1) + " В";
+  $("paC").textContent = `${tE} А·ч`; $("paH").textContent = `${tE} ч`;
+  let k = "ok", t;
+  if (ser && !old) t = end ? "7 часов — и оба пусты. Не 14: второй АКБ добавил вольты, а не часы." : PA.t === 0 ? "Вольты сложились: 12,7 + 12,7 = 25,4 В. А ток один: тот же 1 А идёт через оба, поэтому ампер-часов столько же, сколько у одного." : `Прошло ${h(PA.t)} ч: из каждого ушло по ${h(PA.t)} А·ч. Пустеют вместе.`;
+  else if (ser) t = end ? "Старый пуст, а путь один — РИП отключил выход. В новом ещё 5 А·ч, но достать их нельзя. Поэтому меняют оба." : "Ток один на двоих, а бак у второго маленький: он опустеет первым. Подвинь время до 2 часов.";
+  else if (!old) t = end ? "14 часов: вдвое дольше. Зато вольт вдвое меньше. Энергия та же: 24 × 7 = 168 и 12 × 14 = 168 Вт·ч." : "Вольты одни, 12,7 В — для РИП-24 мало. Зато ток поделился: каждый отдаёт по 0,5 А, и хватит на 14 часов.";
+  else t = "Ампер-часы сложились: 7 + 2 = 9. Но завод советует ставить вместе только одинаковые АКБ: одна ёмкость, одна дата.";
+  if (end) k = "bad"; else if (old || !ser) k = "warn";
+  $("paMsg").className = "mm-msg " + k; $("paMsg").textContent = t;
+}
+document.querySelectorAll("#paK button").forEach(x => x.addEventListener("click", () => { PA.k = x.dataset.v; paRender(); }));
+document.querySelectorAll("#paB button").forEach(x => x.addEventListener("click", () => { PA.b = x.dataset.v; paRender(); }));
+$("paT").addEventListener("input", e => { PA.t = +e.target.value; paRender(); });
+paRender();
+
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
   cam:{ src:"Блок питания", dst:"Камера",  P:9.6,    pTxt:"9,6 Вт",     R:2, Us:[12,24,48],              box:0.1 },
@@ -4528,7 +4800,7 @@ const PL = [
     ["Т1.5","Электробезопасность, группы допуска",1], ["Т1.6","Электроснабжение систем и заземление",1],
     ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",1], ["Т1.8","Схемы: условные обозначения",1] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
-    ["Т2.1","Блоки питания, РИП, АКБ, ИБП",0.4], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
+    ["Т2.1","Блоки питания, РИП, АКБ, ИБП",0.5], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
     ["Т2.3","Падение напряжения — расчёт",0], ["Т2.4","Защита от помех",0], ["Т2.5","Монтаж проводок: канал, гофра, лоток",0],
     ["Т2.6","Соединение жил: клеммы, НШВИ, пайка",0], ["Т2.7","Охрана труда монтажника: высота, первая помощь",0] ] },
   { k:"Т3", n:"Сети", w:1.5, l:[
@@ -4633,16 +4905,27 @@ const MODS = [
   { id:"m4", c:"Т1.6", n:"Питание сигнализации, земля и экран", d:"Аккумулятор и резерв, щиток, УЗО, экран кабеля", s:[["pitanie","Питание АПС и резерв"],["shitok","Щиток: земля, ноль, УЗО"],["ekran","Экран: вид и проверки"]] },
   { id:"m5", c:"Т1.7", n:"Частота и помехи", d:"Полосы на видео, наводка, радио, «призрачное» напряжение", s:[["mercanie","Мерцание 100 Гц"],["navodka","Наводка: полосы, витая пара"],["radio","Радио: 433 МГц … 5 ГГц"],["prizrak","Призрак или фаза: Hz, V~"]] },
   { id:"m6", c:"Т1.8", n:"Схемы", d:"Значки, клеммы, сухой контакт, поиск обрыва", s:[["ugo","Схемы и значки (УГО)"],["shema","Клеммник РИП, поиск обрыва"]] },
-  { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, ИБП — что куда ставить", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: номинальный ток и вольты"]] },
+  { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, аккумулятор, ИБП — что куда ставить и как проверять", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: номинальный ток и вольты"],["akb","Аккумулятор: жив ли он"]] },
   { id:"ms", c:"Аа", n:"Словарь и план", d:"Термины, прогресс и сроки", s:[["slovar","Словарь"],["plan","План и сроки"]] },
 ];
-const MAT = window.MAT || { parts:{}, cards:{}, secs:{} };      // material.js не загрузился — тренажёры всё равно работают
+const MAT = window.MAT || { parts:{}, cards:{}, secs:{}, plan:{} };      // material.js не загрузился — тренажёры всё равно работают
 const uniq = a => [...new Set(a)];
 const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
 const secMat = id => MAT.secs[id] || { mat:[], q:[], tf:[] };
 const modCards = m => uniq(m.s.flatMap(([id]) => secMat(id).q));
 const modTf = m => m.s.flatMap(([id]) => secMat(id).tf);
 const ALLQ = uniq(MODS.slice(1).concat(MODS[0]).flatMap(modCards));   // порядок новых вопросов: с Т1.1, расчёты — последними
+
+// --- план темы (17.12): урок и номер раздела, который проходим сейчас. Меняем вместе с PL; названия разделов — из урока
+const NOW = { les:"Т2.1", n:3 };
+const TOPIC = (MAT.plan || {})[NOW.les] || [], topicLine = `раздел ${NOW.n} из ${TOPIC.length}`, isNow = m => TOPIC.length > 0 && m.c === NOW.les;
+const topicHtml = () => `<div class="panel"><h4 style="margin:0">План темы · сейчас ${topicLine}</h4><ol class="tp">` + TOPIC.map(x => {
+  const [st, word] = x.n < NOW.n ? ["done", "пройден"] : x.n === NOW.n ? ["now", "сейчас"] : ["next", "впереди"];
+  const row = `<span class="n" aria-hidden="true">${st === "done" ? "✓" : x.n}</span><span>${x.t}</span><small>${word}</small>`;
+  return `<li class="${st}">` + (x.s ? `<a href="#${x.s}">${row}</a>` : `<div>${row}</div>`) + `</li>`;
+}).join("") + `</ol></div>`;
+$("soon").innerHTML = TOPIC.filter(x => x.n > NOW.n).map(x => [NOW.les, x.t]).concat(PL.flatMap(b => b.l).filter(l => !l[2]).slice(0, 1))
+  .map(([c, x]) => `<div class="soon"><span class="code">${c}</span>${x}</div>`).join("");
 
 // --- память карточек: k — ступень (0 — не знал, 1…4 — знал), d — день, когда спросить снова. Хранится в этом браузере
 const STEP = [1, 1, 3, 7, 30];                                  // дней до следующего повтора: после «не знал» и после 1…4-го «знал»
@@ -4746,9 +5029,10 @@ function drawHome(){
   $("vHome").innerHTML = `<h1>Шпаргалка по модулям</h1><a class="sos-btn" href="#udar">⚡ Ударило током — что делать</a>` +
     (ALLQ.length ? `<div class="panel today"><div><b>Повторение на сегодня</b><p class="note">${text}</p></div><a class="preset ${n ? "main" : ""}" href="#povtor" style="min-height:44px;padding:8px 14px;font-size:14px">${n ? `Начать · ${n}` : "Открыть"}</a></div>`
       : `<div class="mm-msg bad" style="margin:18px 0"><p>Учебный материал не загрузился. Обнови страницу. Тренажёры работают.</p></div>`) +
+    TOPIC.filter(x => x.n === NOW.n && x.s).map(x => `<div class="panel today"><div><b>Сейчас проходим: ${x.t.split(":")[0].toLowerCase()}</b><p class="note">${NOW.les} «${MODS.find(isNow).n}», ${topicLine}</p></div><a class="preset" href="#${x.s}" style="min-height:44px;padding:8px 14px">Открыть</a></div>`).join("") +
     `<div class="mods">` + MODS.map(m => {
       const q = modCards(m), k = known(q);
-      return `<a class="mod" href="#${m.id}"><span class="eyebrow">${m.c}</span><h2>${m.n}</h2><p class="note">${m.d}</p>` +
+      return `<a class="mod" href="#${m.id}"><span class="eyebrow">${m.c}${isNow(m) ? " · " + topicLine : ""}</span><h2>${m.n}</h2><p class="note">${m.d}</p>` +
         (q.length ? `<span class="pl-bar"><i style="width:${Math.round(k / q.length * 100)}%"></i></span><span class="note">знаю ${k} из ${q.length}</span>` : "") + `</a>`;
     }).join("") + `</div>`;
 }
@@ -4772,7 +5056,7 @@ function drawModule(m){
   const i = MODS.indexOf(m), q = modCards(m), a = MODS[i - 1], b = MODS[i + 1];
   $("modHead").innerHTML = `<span class="eyebrow">${m.c}</span><h1>${m.n}</h1><p class="lead">${m.d}</p><div class="mod-bar">` +
     (q.length ? `<button type="button" class="preset main" id="modRep">Проверить модуль · ${q.length}</button>` : "") +
-    `<button type="button" class="preset" id="accAll">Развернуть всё</button><button type="button" class="preset" id="accNone">Свернуть всё</button></div>`;
+    `<button type="button" class="preset" id="accAll">Развернуть всё</button><button type="button" class="preset" id="accNone">Свернуть всё</button></div>` + (isNow(m) ? topicHtml() : "");
   if (q.length) $("modRep").onclick = () => { repWant = m.id; location.hash = "povtor"; };
   const setAll = open => document.querySelectorAll("section.sec:not([hidden]) :is(details.acc, details.fold)").forEach(d => { d.open = open; });
   $("accAll").onclick = () => setAll(true); $("accNone").onclick = () => setAll(false);
