@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Шпаргалка слаботочника</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Vollkorn:wght@700&family=JetBrains+Mono:wght@500&display=swap">
+<!-- media="print" → all: шрифты грузятся в фоне. Иначе при плохой связи страница ждёт Google и не открывается -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Vollkorn:wght@700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Макет: слева чёрная колонка разделов (как в портфолио), справа лист с тренажёрами по урокам */
 :root{
@@ -30,7 +31,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* каркас */
@@ -38,13 +39,13 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body)}
 .side{position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;background:var(--side-bg);color:var(--side-fg);
   padding:28px 18px 28px max(20px,env(safe-area-inset-left,0px))}
 .brand{font:700 22px/1.15 var(--f-title);color:#fff;margin:0 0 4px}
-.brand-sub{font-size:12px;color:var(--side-muted);margin:0 0 22px}
-.side h3{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--side-muted);margin:20px 0 8px}
+.brand-sub{font-size:13px;color:var(--side-muted);margin:0 0 22px}
+.side h3{font:600 13px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--side-muted);margin:20px 0 8px}
 .side ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .side a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:6px;color:var(--side-fg);text-decoration:none;border-left:3px solid transparent}
 .side a:hover{background:#ffffff12}
 .side a[aria-current="true"]{border-left-color:var(--gold);background:#ffffff14;color:#fff}
-.side .code{font:500 11px var(--f-mono);color:var(--gold);min-width:30px}
+.side .code{font:500 13px var(--f-mono);color:var(--gold);min-width:30px}
 .side .soon{display:flex;gap:10px;padding:5px 10px 5px 13px;color:var(--side-muted);font-size:14px}
 .side .soon .code{color:var(--side-muted)}
 .side :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -52,13 +53,13 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body)}
 main{padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
 .sheet{max-width:1040px;margin:0 auto;display:grid;gap:44px}
 .sec{display:grid;gap:16px;min-width:0}
-.eyebrow{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.eyebrow{font:500 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
 h1,h2{font-family:var(--f-title);font-weight:700;margin:0;text-wrap:balance;line-height:1.15}
 h1{font-size:clamp(26px,4vw,38px)} h2{font-size:clamp(22px,3vw,28px)}
 .lead{margin:0;color:var(--muted);max-width:68ch}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 .panel h4{font:600 15px var(--f-body);margin:0 0 10px}
-.note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.note{color:var(--muted);font-size:15px;margin:8px 0 0}
 
 @media (max-width:900px){
   /* minmax(0,…) — иначе полоска разделов растягивает сетку шире экрана */
@@ -79,7 +80,7 @@ h1{font-size:clamp(26px,4vw,38px)} h2{font-size:clamp(22px,3vw,28px)}
 /* калькулятор */
 .qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:700px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.qf label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.qf label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
 .qbox{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
 .qbox:focus-within{border-color:var(--fg)}
 .qf input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--fg);font:500 20px var(--f-mono);padding:10px 0}
@@ -87,9 +88,9 @@ h1{font-size:clamp(26px,4vw,38px)} h2{font-size:clamp(22px,3vw,28px)}
 .qu{font:500 13px var(--f-mono);color:var(--muted)}
 .qf.known .qbox{border-color:var(--gold)}
 .qf.computed input{color:var(--gold-ink)}
-.qtag{font-size:11px;color:var(--muted);margin-top:4px;min-height:1.3em}
-.qout{font:500 14px/1.9 var(--f-mono);margin-top:12px;overflow-x:auto;white-space:nowrap;min-height:1.9em}
-.qout mark{background:none;color:var(--gold-ink)} .qout .c{font-family:var(--f-body);color:var(--muted);font-size:13px}
+.qtag{font-size:13px;color:var(--muted);margin-top:4px;min-height:1.3em}
+.qout{font:500 15px/1.7 var(--f-mono);margin-top:12px;overflow-wrap:anywhere;min-height:1.7em}
+.qout mark{background:none;color:var(--gold-ink)} .qout .c{font-family:var(--f-body);color:var(--muted);font-size:15px}
 
 /* формулы */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -107,10 +108,9 @@ h1{font-size:clamp(26px,4vw,38px)} h2{font-size:clamp(22px,3vw,28px)}
 .tri-out span{color:var(--muted);font-size:13px}
 
 /* пульт */
-.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
-@media (max-width:1100px){.top{grid-template-columns:1fr}}
+.top{display:grid;gap:16px}
 .ctl{display:grid;gap:14px;align-content:start}
-.ctl label,.ctl .lbl{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+.ctl label,.ctl .lbl{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button,.preset{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:7px;padding:6px 11px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:var(--gold);font-weight:600}
@@ -119,17 +119,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--fg);outline-off
 input[type=range]{width:100%;accent-color:var(--gold-ink)}
 .val{font:500 14px var(--f-mono);color:var(--fg)}
 .presets{display:flex;flex-wrap:wrap;gap:6px}
-.preset{font-size:13px;text-align:left}
+.preset{font-size:14px;text-align:left}
 .readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
 .readout div{border-top:2px solid var(--line);padding-top:6px}
 .readout b{display:block;font:500 20px var(--f-mono);font-variant-numeric:tabular-nums}
-.readout span{font-size:12px;color:var(--muted)} .readout .pill{color:var(--bg)}
+.readout span{font-size:13px;color:var(--muted)} .readout .pill{color:var(--bg)}
 .readout b.txt{font:600 14px var(--f-body)}
-.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;color:var(--bg)}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;color:var(--bg)}
 .pill.ok{background:var(--ok)} .pill.warn{background:var(--warn)} .pill.bad{background:var(--bad)}
 
 /* схемы */
-figure{margin:0} figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+figure{margin:0} figcaption{color:var(--muted);font-size:15px;margin-top:8px}
 svg{display:block;width:100%;height:auto;max-width:100%}
 .sch{color:var(--fg)}
 .box{fill:var(--panel);stroke:currentColor;stroke-width:1.5}
@@ -156,7 +156,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .wave{fill:var(--minus);opacity:.35}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin var(--spin,3s) linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.flow,.blink,.spin{animation:none}}
 .fl-frame{display:grid;grid-template-rows:repeat(24,1fr);height:150px;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
 .gl-scr{height:96px;border-radius:6px;border:1px solid var(--line);margin-bottom:10px;display:grid;place-items:center;font-size:13px;color:#fff;
   background:linear-gradient(180deg,#5d86a8,#3f6b52)}
@@ -184,15 +183,14 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .ug-grid figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
 .ug-grid svg{width:100%;height:auto;color:var(--fg)}
 .ug-grid figcaption{font-size:13px} .ug-grid figcaption b{font-family:var(--f-mono)}
-@media (prefers-reduced-motion:reduce){.gl-scr.bands{animation:none}}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0}
 .grid-l{stroke:var(--line);stroke-width:1}
 .ideal{stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1;fill:none}
 .lossP{stroke:var(--plus);stroke-width:3;fill:none} .lossN{stroke:var(--minus);stroke-width:3;fill:none}
 .drop{stroke-width:7;stroke-linecap:round}
 
-.calc{font:500 14px/1.9 var(--f-mono);font-variant-numeric:tabular-nums;overflow-x:auto;white-space:nowrap}
-.calc .c{color:var(--muted);font-family:var(--f-body);font-size:13px}
+.calc{font:500 15px/1.7 var(--f-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.calc .c{color:var(--muted);font-family:var(--f-body);font-size:15px}
 .calc mark{background:none;color:var(--gold-ink)}
 
 /* блок питания */
@@ -201,34 +199,32 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .meter{position:relative;height:24px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .meter .fill{height:100%;width:0;transition:width .25s}
 .mk{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--fg)} .m80{left:64%;border-left-style:dashed} .m100{left:80%}
-.meter-scale{position:relative;height:18px;font:11px var(--f-mono);color:var(--muted);margin-top:4px}
+.meter-scale{position:relative;height:18px;font:13px var(--f-mono);color:var(--muted);margin-top:4px}
 .meter-scale span{position:absolute;transform:translateX(-50%)} .meter-scale span:first-child{transform:none}
 .big-line{font:500 16px var(--f-mono);font-variant-numeric:tabular-nums;margin:12px 0 0}
 
 /* какая формула когда */
 .tbl{overflow-x:auto}
-.pick{width:100%;border-collapse:collapse;font-size:14px}
-.pick th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.pick{width:100%;border-collapse:collapse;font-size:15px}
+.pick th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
 .pick td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .pick td.fm{font:500 15px var(--f-mono);white-space:nowrap;color:var(--gold-ink)}
 .pick td.ex{font:13px var(--f-mono);white-space:nowrap}
 
 /* выше напряжение — меньше ток */
 .pk rect{fill:var(--gold);stroke:var(--gold-ink);stroke-width:1}
-.pk text{fill:var(--on-gold);font:600 10px var(--f-mono)}
+.pk text{fill:var(--on-gold);font:600 13px var(--f-mono)}
 .conv{animation:conv var(--d,2s) linear infinite}
 @keyframes conv{to{transform:translateX(var(--sp))}}
 .heat{stroke:var(--bad);stroke-linecap:round;fill:none}
 .cmp{font:600 15px var(--f-mono);color:var(--gold-ink);margin:10px 0 0}
-@media (prefers-reduced-motion:reduce){.conv{animation:none}}
-@media (max-width:600px){.lep-svg{min-width:560px}}
 
 /* ток через тело */
 .scale{position:relative;height:22px;border-radius:6px;overflow:hidden;display:flex;border:1px solid var(--line)}
 .scale i{flex:1} .scale .z1{background:color-mix(in srgb,var(--ok) 35%,transparent)} .scale .z2{background:color-mix(in srgb,var(--warn) 35%,transparent)}
 .scale .z3{background:color-mix(in srgb,var(--bad) 30%,transparent)} .scale .z4{background:color-mix(in srgb,var(--bad) 60%,transparent)}
 .scale-mk{position:absolute;top:-3px;bottom:-3px;width:0;border-left:3px solid var(--fg);transition:left .25s}
-.scale-txt{display:flex;justify-content:space-between;font:11px var(--f-mono);color:var(--muted);margin-top:4px}
+.scale-txt{display:flex;justify-content:space-between;font:13px var(--f-mono);color:var(--muted);margin-top:4px}
 
 /* шлейф */
 .pin{fill:var(--panel);stroke:currentColor;stroke-width:1.5}
@@ -240,7 +236,9 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .mistakes li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
 .mistakes .n{font:700 18px var(--f-title);background:var(--gold);color:var(--on-gold);border-radius:6px;width:30px;height:30px;display:grid;place-items:center}
 .mistakes b{display:block}
-.mistakes span{color:var(--muted);font-size:14px}
+.mistakes span{color:var(--muted);font-size:15px}
+.mistakes span b{display:inline;color:var(--fg)}
+.mistakes .n{color:var(--on-gold);font-size:18px} .mistakes .n.yes{background:var(--ok);color:var(--bg)} .mistakes .n.no{background:var(--bad);color:var(--bg)}
 
 /* мультиметр */
 .mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px}
@@ -251,12 +249,12 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .seg button:disabled{opacity:.4;cursor:not-allowed}
 .probe-r button[aria-pressed="true"]{background:var(--plus);border-color:var(--plus);color:#fff;font-weight:600}
 .probe-b button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:600}
-.lcd{fill:#cfdcc6} .lcd-t{fill:#1d1d1d;font:600 26px var(--f-mono)} .lcd-u{fill:#1d1d1d;font:600 12px var(--f-mono)}
+.lcd{fill:#cfdcc6} .lcd-t{fill:#1d1d1d;font:600 26px var(--f-mono)} .lcd-u{fill:#1d1d1d;font:600 13px var(--f-mono)}
 .jack{fill:var(--bg);stroke:currentColor;stroke-width:1.5} .jack.on-r{fill:var(--plus);stroke:var(--plus)}
 .jack.on-b{fill:var(--fg)} .jack.dead{stroke:var(--bad);stroke-dasharray:3 2}
 .probe{fill:none;stroke-width:3;stroke-linecap:round} .probe.r{stroke:var(--plus)} .probe.b{stroke:var(--fg)}
 .tip{stroke:var(--bg);stroke-width:2} .tip.r{fill:var(--plus)} .tip.b{fill:var(--fg)}
-.mm-msg{border-left:4px solid var(--line);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;font-size:14px}
+.mm-msg{border-left:4px solid var(--line);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;font-size:15px}
 .mm-msg.ok{border-left-color:var(--ok)} .mm-msg.warn{border-left-color:var(--warn)} .mm-msg.bad{border-left-color:var(--bad)}
 .mm-msg p{margin:0} .mm-msg p+p{margin-top:6px}
 .mm-ro b{font-size:17px;overflow-wrap:anywhere}
@@ -272,10 +270,10 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .zk-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:4px}
 .zk-btn{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:8px 11px;cursor:pointer}
 .zk-btn:hover{border-color:var(--fg)}
-.zk-btn b{display:block;font-size:14px} .zk-btn span{font-size:12px;color:var(--muted)}
+.zk-btn b{display:block;font-size:14px} .zk-btn span{font-size:13px;color:var(--muted)}
 .zk-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)} .zk-btn[aria-pressed="true"] span{color:var(--on-gold)}
-.who{display:inline-block;font:600 11px var(--f-body);text-transform:uppercase;letter-spacing:.04em;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-right:6px;color:var(--gold-ink)}
-@media (max-width:600px){.zk-btns{grid-template-columns:1fr 1fr}.zk-btn{padding:7px 9px}.zk-btn b{font-size:13px}.zk-btn span{display:none}}
+.who{display:inline-block;font:600 13px var(--f-body);text-transform:uppercase;letter-spacing:.04em;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-right:6px;color:var(--gold-ink)}
+@media (max-width:600px){.zk-btns{grid-template-columns:1fr 1fr}.zk-btn{padding:7px 9px}.zk-btn span{display:none}}
 .ftab td.fm{font:500 14px var(--f-mono);white-space:nowrap} .ftab td.ex{font:13px var(--f-mono);color:var(--muted)}
 .fl{display:grid;gap:10px} .fl-i{display:grid;gap:3px;border-top:1px solid var(--line);padding-top:8px}
 .fl-i .fm{font:600 15px var(--f-mono)} .fl-i .ex{font:13px var(--f-mono);color:var(--muted)} .fl-i .preset{justify-self:start}
@@ -284,13 +282,12 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .zk-f{font:500 17px var(--f-mono);color:var(--gold-ink)}
 .zk .qgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .zk .note,.zk .mm-msg{margin:0}
-@media (max-width:600px){.zk .calc{white-space:normal}}
 
 /* план обучения */
 .pl-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
 .pl-sum div{border-top:2px solid var(--line);padding-top:6px}
 .pl-sum b{display:block;font:500 19px var(--f-mono);font-variant-numeric:tabular-nums}
-.pl-sum span{font-size:12px;color:var(--muted)}
+.pl-sum span{font-size:13px;color:var(--muted)}
 .pl-b{border-top:1px solid var(--line)}
 .pl-b summary{display:grid;grid-template-columns:44px minmax(0,1fr) 120px 48px 136px;grid-template-areas:"k n bar c d";
   gap:10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}
@@ -304,8 +301,8 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .pl-d{grid-area:d;font:500 13px var(--f-mono);text-align:right}
 .pl-l{list-style:none;margin:0 0 12px;padding:0 0 0 54px;display:grid;gap:5px;font-size:14px}
 .pl-l li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:baseline}
-.pl-l .c{font:500 12px var(--f-mono);color:var(--muted)}
-.pl-l .s{font:500 12px var(--f-mono);white-space:nowrap;text-align:right}
+.pl-l .c{font:500 13px var(--f-mono);color:var(--muted)}
+.pl-l .s{font:500 13px var(--f-mono);white-space:nowrap;text-align:right}
 .pl-l .s.done{color:var(--ok)} .pl-l .s.part{color:var(--warn)} .pl-l .s.todo{color:var(--muted)}
 .pl-ms{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
 .pl-ms li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
@@ -339,7 +336,6 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .fold[open]>summary{margin-bottom:10px}
 .fold>summary:hover h4{color:var(--gold-ink)}
 .fold>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.acc-i{transition:none}}
 
 /* модули (17.12): главная — плитки, открыт всегда один модуль */
 [hidden]{display:none!important}
@@ -381,7 +377,6 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 .txt pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-variant-ligatures:none}
 .txt blockquote{border-left:3px solid var(--gold);padding-left:12px}
 .txt code{font:500 .92em var(--f-mono)}
-@media (max-width:600px){.txt pre{font-size:11.5px}}
 /* карточки вопросов и «Верно — неверно» */
 .run{display:grid;gap:14px;margin-top:12px}
 .run-top{display:flex;justify-content:space-between;gap:10px;font:500 13px var(--f-mono);color:var(--muted)}
@@ -389,6 +384,33 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 .run-b{display:flex;flex-wrap:wrap;gap:8px}
 .run .mm-msg{margin:0} .run .mm-msg .txt{padding:0}
 .run:focus{outline:none}
+
+/* читаемость на телефоне (17.12, по независимой проверке) */
+/* схемы — не мельче 13 px в подписях: шире экрана — листаем вбок, подсказку ставит markWide() */
+.sch{min-width:830px}
+.cards>.fold:has(svg.sch){grid-column:1/-1}
+.wide::before{content:"← листай вбок →";display:block;position:sticky;left:0;width:max-content;font:500 13px var(--f-body);color:var(--gold-ink);margin-bottom:6px}
+.wide:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+/* карточка раскрывается нажатием в любом месте, кнопки — под палец */
+.fold>summary{margin:-16px;padding:16px;min-height:44px;border-radius:12px}
+.fold[open]>summary{margin-bottom:-6px}
+.seg button,.preset,.zk-btn,.rk-btn,.zk-sel{min-height:44px}
+.readout span{hyphens:auto}
+.top>.ctl{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))} .top>.ctl>.readout{grid-column:1/-1}
+@media (max-width:900px){.side a{min-height:44px;align-items:center}}
+/* таблица формул на телефоне — списком */
+@media (max-width:700px){
+  .ftab,.ftab tbody,.ftab tr,.ftab td{display:block} .ftab thead,.ftab td:empty{display:none}
+  .ftab tr{border-bottom:1px solid var(--line);padding:12px 0} .ftab td{border:0;padding:2px 0} .ftab td.fm{font-size:16px;white-space:normal}
+  .ftab td .preset{margin-top:6px}
+}
+/* первая помощь: видна сразу */
+.sos{border:2px solid var(--bad)} .sos>summary h4{color:var(--bad);font-size:17px} .sos .mistakes a{color:inherit}
+.sos-btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin:16px 0 0;padding:10px 16px;border-radius:12px;background:var(--bad);color:var(--bg);font:600 17px var(--f-body);text-decoration:none}
+.sos-btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.t.ontrip{fill:var(--bg)}   /* подпись на красном сработавшем аппарате */
+/* «меньше движения» — неподвижно всё */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -463,7 +485,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">ΣI × 1,25 ≤ Iблока</td><td>блок на несколько приборов</td><td>параллельно — токи складываются, запас 25 %</td><td class="ex">4 × 0,8 × 1,25 = 4 А</td><td><button type="button" class="preset" data-zk="iSum">Посчитать</button></td></tr>
               <tr><td class="fm">P = U × I</td><td>блок или прибор</td><td>сколько ватт</td><td class="ex">12 В × 2 А = 24 Вт</td><td><button type="button" class="preset" data-zk="pw">Посчитать</button></td></tr>
               <tr><td class="fm">L = R × S ÷ 0,035</td><td>где КЗ на линии</td><td>прозвонка «+» и «−» показала омы, а не OL</td><td class="ex">0,4 Ом, 1 мм² → 11 м</td><td><button type="button" class="preset" data-zk="kzWhere">Посчитать</button></td></tr>
-              <tr><td class="fm">C = (Iд × 24 + Iт × 1) × 1,25</td><td>аккумулятор АПС</td><td>подбор АКБ в РИП; ближайший больший</td><td class="ex">0,3 и 0,8 А → 12 А·ч</td><td><button type="button" class="preset" data-zk="akbC">Посчитать</button></td></tr>
+              <tr><td class="fm">C = (Iд × 24 + Iт × 1) × 1,25</td><td>аккумулятор АПС</td><td>подбор АКБ в РИП; в Iд и Iт — и ток самого РИП; ближайший больший</td><td class="ex">0,385 и 0,885 А → 17 А·ч</td><td><button type="button" class="preset" data-zk="akbC">Посчитать</button></td></tr>
               <tr><td class="fm">t = C ÷ I</td><td>аккумулятор</td><td>сколько часов продержится</td><td class="ex">7 А·ч ÷ 0,3 А ≈ 23 ч</td><td><button type="button" class="preset" data-zk="akbH">Посчитать</button></td></tr>
               <tr><td class="fm">Iкз = U ÷ Rпетли ≥ 10 × Iном</td><td>автомат C при КЗ</td><td>отключит ли мгновенно</td><td class="ex">383 ≥ 160 А → C16 сразу</td><td><button type="button" class="preset" data-zk="kzA">Посчитать</button></td></tr>
               <tr><td class="fm">T = 1 ÷ f; вспышка = T ÷ 2</td><td>сеть и <b>лампы</b> (мерцание)</td><td>полосы на камере: кратна ли выдержка вспышке</td><td class="ex">50 Гц → 20 мс, вспышка 10 мс</td><td><button type="button" class="preset" data-zk="flick">Посчитать</button></td></tr>
@@ -563,7 +585,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <div class="top">
           <div class="panel">
             <figure>
-              <svg id="sch" class="sch" viewBox="0 0 720 320" role="img" aria-label="Цепь: блок питания, провод плюс к камере, камера, провод минус обратно к блоку питания. На каждой точке подписано напряжение.">
+              <div class="tbl"><svg id="sch" class="sch" viewBox="0 60 720 250" role="img" aria-label="Цепь: блок питания, провод плюс к камере, камера, провод минус обратно к блоку питания. На каждой точке подписано напряжение.">
                 <defs>
                   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                     <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -632,9 +654,10 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
                   <text class="t b" x="647" y="114" text-anchor="middle">КОЛЕСО</text>
                 </g>
                 <text class="t b" id="camStatus" x="647" y="258" text-anchor="middle"></text>
-                <text class="t m" id="camV" x="647" y="277" text-anchor="middle"></text>
+                <text class="t m" id="camV" x="647" y="276" text-anchor="middle"></text>
+                <text class="t mu" id="camN" x="647" y="293" text-anchor="middle"></text>
                 <text class="t mu" id="lblLen" x="380" y="300" text-anchor="middle"></text>
-              </svg>
+              </svg></div>
               <figcaption>Цифры у клемм — напряжение точки относительно минуса блока (чёрный щуп мультиметра на «−» блока).
                 Точки на проводах — ток: быстрее бегут, больше ампер. Ток в обоих проводах одинаковый, и мешают оба провода.</figcaption>
             </figure>
@@ -688,9 +711,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <details class="panel fold">
           <summary><h4>Лестница напряжения: путь по кругу от «+» блока обратно к «−»</h4></summary>
           <figure>
-            <svg id="ladder" viewBox="0 0 720 250" role="img" aria-label="Напряжение уменьшается по кругу: немного теряется в проводе плюс, основное забирает камера, остаток теряется в проводе минус и возвращается к нулю.">
+            <div class="tbl"><svg id="ladder" class="sch" viewBox="0 0 720 250" role="img" aria-label="Напряжение уменьшается по кругу: немного теряется в проводе плюс, основное забирает камера, остаток теряется в проводе минус и возвращается к нулю.">
               <g id="ladderGrid"></g><g id="ladderPlot"></g>
-            </svg>
+            </svg></div>
             <figcaption>Вода в отоплении возвращается в котёл вся, но уже без давления. Электроны тоже все возвращаются в «−»,
               а напряжение по дороге тратится: немного на провод туда, основное на камеру, немного на провод обратно.</figcaption>
           </figure>
@@ -765,14 +788,14 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <summary><span class="acc-t"><span class="eyebrow">Т1.1 · сводка</span>
           <h2>Ошибки новичков</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
-        <ol class="mistakes">
-          <li><span class="n">1</span><div><b>Считают провод в одну сторону</b><span>Ток идёт туда и обратно: длина ×2, потеря — на обоих проводах.</span></div></li>
-          <li><span class="n">2</span><div><b>«Блок вталкивает свои амперы»</b><span>Амперы на блоке — максимум. Прибор берёт сколько ему нужно.</span></div></li>
-          <li><span class="n">3</span><div><b>Путают вольты и амперы</b><span>Вольты — давление, амперы — сколько течёт. Напряжение есть и без тока.</span></div></li>
-          <li><span class="n">4</span><div><b>«Толстый провод — потерь нет»</b><span>Потерь меньше, но они есть всегда. Все 12 В до камеры не дойдут.</span></div></li>
-          <li><span class="n">5</span><div><b>Меняют «сломанную» камеру</b><span>Сначала мультиметр: напряжение на самой камере, днём и ночью.</span></div></li>
-          <li><span class="n">6</span><div><b>Считают блок по дневному току</b><span>Ночью подсветка добавляет ток. Считай по максимуму, плюс 20–30% запаса.</span></div></li>
-        </ol>
+        <ul class="mistakes" aria-label="Ошибки">
+          <li><span class="n no" aria-hidden="true">✗</span><div><b>Считают провод в одну сторону</b><span>Ток идёт туда и обратно: длина ×2, потеря — на обоих проводах.</span></div></li>
+          <li><span class="n no" aria-hidden="true">✗</span><div><b>«Блок вталкивает свои амперы»</b><span>Амперы на блоке — максимум. Прибор берёт сколько ему нужно.</span></div></li>
+          <li><span class="n no" aria-hidden="true">✗</span><div><b>Путают вольты и амперы</b><span>Вольты — давление, амперы — сколько течёт. Напряжение есть и без тока.</span></div></li>
+          <li><span class="n no" aria-hidden="true">✗</span><div><b>«Толстый провод — потерь нет»</b><span>Потерь меньше, но они есть всегда. Все 12 В до камеры не дойдут.</span></div></li>
+          <li><span class="n no" aria-hidden="true">✗</span><div><b>Меняют «сломанную» камеру</b><span>Сначала мультиметр: напряжение на самой камере, днём и ночью.</span></div></li>
+          <li><span class="n no" aria-hidden="true">✗</span><div><b>Считают блок по дневному току</b><span>Ночью подсветка добавляет ток. Считай по максимуму, плюс 20–30% запаса.</span></div></li>
+        </ul>
           </div>
         </details>
       </section>
@@ -861,11 +884,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
       <!-- ===== Т1.2: ток через тело и КЗ ===== -->
       <section class="sec" id="telo">
         <details class="acc" data-acc="telo">
-          <summary><span class="acc-t"><span class="eyebrow">Т1.2 · почему 12 В безопасно, а 230 В нет</span>
+          <summary><span class="acc-t"><span class="eyebrow">Т1.2 · почему 12 В не опасно сухим рукам, а 230 В убивает</span>
           <h2>Ток через тело и короткое замыкание</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
-        <p class="lead"><b>Убивает ток, а ток решает закон Ома.</b> Человек — «глупый» потребитель: сопротивление
-          постоянное, больше вольт → больше ток. Выше ~50 В кожу пробивает, и остаётся ~1 000 Ом тела.
+        <p class="lead"><b>Убивает ток, а ток решает закон Ома.</b> Человек — «глупый» потребитель: больше вольт → больше ток.
+          <b>До ~50 В держит сухая кожа</b> (десятки тысяч ом), выше — нет: её пробивает, и остаётся ~1 000 Ом тела. Мокрая кожа
+          не держит и на 24 В.
           Металл между плюсом и минусом — почти ноль ом: это КЗ.</p>
         <div class="panel">
           <div class="ctl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
@@ -885,6 +909,13 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
                 <button type="button" data-v="ring" aria-pressed="false">Кольцо, отвёртка</button>
               </div>
             </div>
+            <div id="tbHand">
+              <span class="lbl">Руки</span>
+              <div class="seg" id="segTbH">
+                <button type="button" data-v="dry" aria-pressed="true">Сухие</button>
+                <button type="button" data-v="wet" aria-pressed="false">Мокрые, подвал, улица, металл</button>
+              </div>
+            </div>
           </div>
           <div class="calc" id="tbCalc" style="margin-top:14px"></div>
           <div style="margin-top:12px" id="tbScaleWrap">
@@ -892,8 +923,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <div class="scale-txt" aria-hidden="true"><span>0,1 мА</span><span>1</span><span>10</span><span>100</span><span>1000 мА</span></div>
           </div>
           <p class="big-line" aria-live="polite"><span class="pill" id="tbPill"></span> <span id="tbOut" style="font:15px var(--f-body)"></span></p>
-          <p class="note">Ток через тело (переменный 50 Гц): ~1 мА — покалывание, 10–15 мА — руку сводит, ~50 мА —
-            может остановиться дыхание, ~100 мА — смертельно.</p>
+          <p class="note">Шкала для переменного тока 50 Гц: до 1 мА — не почувствуешь · 1–10 — покалывание · 10–50 — руку сводит, сам
+            не отпустишь · 50–100 — может остановиться дыхание · от 100 — смертельно. Постоянный ток переносится легче, но
+            мокрыми руками всё равно сначала отключи.</p>
         </div>
         <div class="cards">
           <details class="panel fold">
@@ -923,9 +955,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </details>
           <details class="panel fold">
             <summary><h4>Аккумулятор РИПа</h4></summary>
-            <p class="note" style="margin:0">Человека 12 В не ударит, но КЗ отдаёт сотни ампер. Аккумулятор
-              <b>подключать последним, отключать первым</b>, кольца и браслеты снять, на линиях — предохранители.
-              У аккумулятора своей защиты нет.</p>
+            <p class="note" style="margin:0">Сухими руками 12 В не ударит, но КЗ отдаёт сотни ампер: своей защиты у аккумулятора нет.
+              Кольца и браслеты снять, на линиях — предохранители.<br><b>Включаешь:</b> провода → АКБ → последней сеть 230 В.<br>
+              <b>Выключаешь:</b> сеть 230 В → проверили, что её нет → АКБ → провода.</p>
           </details>
         </div>
           </div>
@@ -940,7 +972,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <div class="acc-b">
         <p class="lead"><b>Прибор не «видит» датчики — он меряет ток в шлейфе.</b> Охранные контакты стоят
           последовательно, в конце — оконечный резистор 4,7 кОм. Норма — ровно ~5 мА. Ток пропал — тревога (обрыв).
-          Ток вырос — неисправность (КЗ).</p>
+          Ток вырос — неисправность (КЗ). <b>Это охранный шлейф.</b> У пожарного рост тока — это тревога: дымовой извещатель
+          сработал и берёт больше.</p>
         <div class="panel">
           <div class="ctl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
             <div>
@@ -1121,14 +1154,18 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </details>
           <details class="panel fold">
             <summary><h4>Ток — последовательно, в разрыв</h4></summary>
-            <p class="note" style="margin:0">Открути провод «+» от камеры: красный щуп — на конец провода, чёрный — на клемму
+            <p class="note" style="margin:0"><b>Выключи блок.</b> Открути провод «+» от камеры: красный щуп — на конец провода, чёрный — на клемму
               камеры. Через прибор пойдут все «монеты». Камера 0,8 А = 800 мА — гнездо <b>20A</b> (mA — только до 600 мА).
-              Мерить коротко и сразу вернуть красный в VΩ.</p>
+              Включи, прочитай, выключи — и собери обратно. Мерить коротко, красный сразу вернуть в VΩ.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Омы и прозвонка — без питания</h4></summary>
-            <p class="note" style="margin:0">Выключи блок и открути линию с двух сторон. Жила целая — пищит. OL — обрыв.
-              Между «+» и «−» пищит — КЗ. Шлейф, отключённый от ППК: ≈ 4,7 кОм — норма.</p>
+            <p class="note" style="margin:0">Выключи блок и открути линию с двух сторон.
+              <b>1)</b> Концы свободны, звонишь «+» и «−»: пищит — КЗ, OL — хорошо.
+              <b>2)</b> На дальнем конце скрути две жилы, с ближнего прозвони пару: пищит — обе целые, OL — обрыв.
+              Шлейф, отключённый от ППК: ≈ 4,7 кОм — норма.</p>
+            <p class="note" style="margin:8px 0 0"><b>Сигнализация действующая?</b> Сначала предупреди пульт и ответственного.
+              Пожаротушение и оповещение отключает тот, кому разрешено. Закончил — верни всё и сообщи.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Предел — ближайший больший</h4></summary>
@@ -1166,36 +1203,44 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <summary><span class="acc-t"><span class="eyebrow">Т1.4 · Т1.5 · безопасность</span>
           <h2>Чего нельзя: чтобы не ударило и не сгорело</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
-        <p class="lead">12–48 В человека не бьют (Т1.2). Бьют <b>230 В, которые всегда рядом</b>: в РИП, в боксе с блоком
-          питания, в розетке у камеры, в соседнем кабеле. А 12 В при КЗ жгут: кольцо на клеммах аккумулятора — ожог,
-          щупы в гнезде 20A — искры.</p>
-        <div class="cards">
+        <p class="lead">12 В сухими руками не опасно. <b>24–48 В мокрыми руками, в подвале, на улице, стоя на металле — опасно:
+          сначала отключи.</b> А убивают <b>230 В, которые всегда рядом</b>: в РИП (резервированном источнике питания), в боксе
+          с блоком питания, в розетке у камеры, в соседнем кабеле. И 12 В при КЗ (коротком замыкании) жгут: кольцо на клеммах
+          аккумулятора — ожог, щупы в гнезде 20A — искры.</p>
+        <details class="panel fold sos" id="udar">
+          <summary><h4>⚡ Ударило током — что делать</h4></summary>
+          <ol class="mistakes steps">
+            <li><span class="n">1</span><div><b>Не хватай руками</b><span>пока человек под током, ударит и тебя.</span></div></li>
+            <li><span class="n">2</span><div><b>Отключи ток: автомат, рубильник, вилка</b><span>он на стремянке — подстрахуй: мышцы отпустит, и он упадёт.</span></div></li>
+            <li><span class="n">3</span><div><b>Не отключить — сбрось провод сухой палкой или доской</b><span>сам стой на сухом.</span></div></li>
+            <li><span class="n">4</span><div><b>Звони <a href="tel:112">112</a> на громкой связи</b><span>или пусть звонит другой: руки нужны тебе.</span></div></li>
+            <li><span class="n">5</span><div><b>Проверь дыхание — не дольше 10 секунд</b><span>поднимается ли грудь, слышен ли выдох.</span></div></li>
+            <li><span class="n">6</span><div><b>Не дышит — 30 надавливаний на середину груди и 2 вдоха, до приезда скорой</b><span>глубина 5–6 см, 100–120 в минуту. Не можешь делать вдохи — дави без остановки.</span></div></li>
+            <li><span class="n">7</span><div><b>Дышит, но без сознания — поверни на бок</b><span>и следи за дыханием.</span></div></li>
+            <li><span class="n">8</span><div><b>Пришёл в себя — всё равно к врачу</b><span>сбой ритма сердца может прийти позже.</span></div></li>
+          </ol>
+          <div class="mm-msg bad"><p><b>Провод лежит на земле или это высокое напряжение — не подходи.</b> Под током сама земля вокруг. Звони 112 и жди спасателей.</p></div>
+          <p class="note">Дыхание, глубина, темп и 30 : 2 — из памяток МЧС. Это шпаргалка, а не курс: один раз отработай руками на занятии по первой помощи.</p>
+        </details>
           <details class="panel fold">
             <summary><h4>Где рядом 230 В</h4></summary>
             <p class="note" style="margin:0">Внутри РИП и блока питания: клеммы «~220 В», «L» и «N», сетевой шнур — под той же
               крышкой, что и выход 12 В. В ППК с питанием от сети. Первичная обмотка трансформатора 24 В ~. Силовые
               кабели в том же лотке или в стене, где сверлишь.</p>
           </details>
-          <details class="panel fold">
-            <summary><h4>Если ударило током</h4></summary>
-            <p class="note" style="margin:0">Человека под током голыми руками не трогать: сначала отключи питание — вилку
-              из розетки, автомат. Нельзя отключить — откинь провод сухой палкой или доской, стоя на сухом. Звони 112.
-              После удара током — к врачу, даже если всё хорошо: сбой ритма сердца может прийти позже.</p>
-          </details>
-        </div>
         <div class="panel">
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>230 В — не твоя работа.</b><span>Не меряешь, не подключаешь, щит не открываешь: это электрик с группой допуска (Т1.5). CAT III на мультиметре — защита прибора, а не разрешение.</span></div></li>
-            <li><span class="n">2</span><div><b>Открыл РИП или бокс — сначала найди глазами 230 В.</b><span>Руки и щупы — только к стороне 12 В. Работаешь внутри — вилка выдернута или автомат отключён.</span></div></li>
-            <li><span class="n">3</span><div><b>Сначала режим и гнездо, потом щупы.</b><span>Крутилку не переключай, пока щупы на цепи. Не знаешь, сколько там, — самый большой предел.</span></div></li>
-            <li><span class="n">4</span><div><b>Красный щуп в 20A или mA — только для тока.</b><span>Ток меряют только в разрыв. Померил — красный сразу в VΩ. Иначе щупы на блоке или аккумуляторе — КЗ: искры, оплавленные щупы.</span></div></li>
-            <li><span class="n">5</span><div><b>Омы и прозвонка — без питания.</b><span>Прибор сам подаёт ток; чужое напряжение — враньё на экране или сгоревший прибор.</span></div></li>
-            <li><span class="n">6</span><div><b>Щупы целые, пальцы за упорами.</b><span>Металл щупа не трогать. Трещина в изоляции — щупы в мусор. Сгорел предохранитель в приборе — ставить только такой же, не «жучок».</span></div></li>
-            <li><span class="n">7</span><div><b>Подключаешь — сначала чёрный, потом красный. Снимаешь — сначала красный.</b><span>Так в руке не болтается щуп под напряжением.</span></div></li>
-            <li><span class="n">8</span><div><b>У аккумулятора — снять кольца и браслеты.</b><span>Ключ на клеммы не класть, подключать последним, отключать первым (Т1.2).</span></div></li>
-            <li><span class="n">9</span><div><b>NCV не пищит — ещё не значит «напряжения нет».</b><span>Перед сверлением у проводки — схема и NCV; сомневаешься — зови электрика.</span></div></li>
-            <li><span class="n">10</span><div><b>На стремянке опасно даже покалывание.</b><span>Рука дёрнется — и падаешь. Сухие руки, сухой пол, устойчивая опора.</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Как правильно">
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>230 В на работе — не твоё.</b><span>Не меряешь, не подключаешь, щит не открываешь: это электрик с группой допуска (Т1.5). CAT III на мультиметре — защита прибора, а не разрешение. Про свою квартиру — карточка «Дома и у знакомых» в разделе «Группы и допуск».</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>Внутрь РИП — когда сеть отключена и это проверено прибором.</b><span>Вместе с работником с группой III. Выдернутой вилки или выключенного автомата мало: автомат мог быть не тот. Кожух с платы не снимать. Нужно 13,6 В — меряй на клеммах питания ППК (приёмно-контрольного прибора), если к нему не заведены 230 В.</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>Сначала режим и гнездо, потом щупы.</b><span>Крутилку не переключай, пока щупы на цепи. Не знаешь, сколько там, — самый большой предел.</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>Красный щуп в 20A или mA — только для тока.</b><span>Ток меряют только в разрыв. Померил — красный сразу в VΩ. Иначе щупы на блоке или аккумуляторе — КЗ: искры, оплавленные щупы.</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>Омы и прозвонка — без питания.</b><span>Прибор сам подаёт ток; чужое напряжение — враньё на экране или сгоревший прибор.</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>Щупы целые, пальцы за упорами.</b><span>Металл щупа не трогать. Трещина в изоляции — щупы в мусор. Сгорел предохранитель в приборе — ставить только такой же, не «жучок».</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>Подключаешь — сначала чёрный, потом красный. Снимаешь — сначала красный.</b><span>Так в руке не болтается щуп под напряжением.</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>У аккумулятора — снять кольца и браслеты.</b><span>Ключ на клеммы не класть. <b>Включаешь:</b> провода → АКБ → последней сеть 230 В. <b>Выключаешь:</b> сеть 230 В → проверили, что её нет → АКБ → провода.</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>NCV не пищит — ещё не значит «напряжения нет».</b><span>Обесточенный провод он не найдёт вовсе, а его включат, когда ты уже просверлил. Перед сверлением — схема проводки и детектор металла; сомневаешься — зови электрика.</span></div></li>
+            <li><span class="n yes" aria-hidden="true">✓</span><div><b>На стремянке опасно даже покалывание.</b><span>Рука дёрнется — и падаешь. Сухие руки, сухой пол, устойчивая опора.</span></div></li>
+          </ul>
         </div>
           </div>
         </details>
@@ -1228,7 +1273,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tbody>
                 <tr><td class="fm">I</td><td>инструктаж, без экзамена. Приборами пользоваться можно, <b>в установках</b> — ничего</td></tr>
                 <tr><td class="fm">II</td><td>обучение + экзамен в комиссии. Простые работы под надзором</td></tr>
-                <tr><td class="fm">III</td><td>стаж на II + экзамен, с 18 лет. Сам до 1000 В — <b>её просят в вакансиях</b></td></tr>
+                <tr><td class="fm">III</td><td>стаж на II + экзамен, с 18 лет. Работа до 1000 В <b>по наряду или распоряжению</b>. Её чаще всего просят в вакансиях</td></tr>
                 <tr><td class="fm">IV · V</td><td>руководить, отвечать за электрохозяйство (V — и выше 1000 В)</td></tr>
               </tbody>
             </table></div>
@@ -1237,19 +1282,19 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </div>
         <details class="panel fold">
           <summary><h4>Пять шагов перед работой на 230 В</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Отключить</b><span>автомат или рубильник.</span></div></li>
+          <ol class="mistakes steps">
+            <li><span class="n">1</span><div><b>Отключить со всех сторон</b><span>сеть, ИБП (источник бесперебойного питания), генератор. ИБП даёт 230 В и при выключенном автомате. В РИП остаётся 12 В от АКБ.</span></div></li>
             <li><span class="n">2</span><div><b>Не дать включить</b><span>плакат «Не включать! Работают люди», замок на автомат.</span></div></li>
             <li><span class="n">3</span><div><b>Проверить, что напряжения нет</b><span>указателем напряжения (до 1000 В — двухполюсным) или проверенным вольтметром — мультиметр в V~ подходит (ПОТЭЭ, п. 19.5). Прибор сначала — на заведомо живом. Не NCV, не индикаторной отвёрткой; контролька запрещена. Чаще всего гибнут, пропустив этот шаг: «я же выключил» — а выключил не тот.</span></div></li>
-            <li><span class="n">4</span><div><b>Заземлить</b><span>главное — <b>если по ошибке подадут напряжение</b>: КЗ (короткое замыкание) на землю, автомат тут же отключит, а не ток через человека. И остаточный заряд кабеля уйдёт в землю. Ставят переносное заземление (толстые провода с зажимами) — на линиях, кабелях, в щитах предприятий; в квартире при замене розетки его обычно не делают, поэтому про этот шаг мало слышно.</span></div></li>
+            <li><span class="n">4</span><div><b>Заземлить</b><span>главное — <b>если по ошибке подадут напряжение</b>: КЗ (короткое замыкание) на землю, автомат тут же отключит, а не ток через человека. И остаточный заряд кабеля уйдёт в землю. Ставят переносное заземление (толстые провода с зажимами) в диэлектрических перчатках — на линиях, кабелях, в щитах предприятий; в квартире при замене розетки его обычно не делают, поэтому про этот шаг мало слышно.</span></div></li>
             <li><span class="n">5</span><div><b>Оградить и обозначить</b><span>«Работать здесь»; соседние автоматы — под напряжением.</span></div></li>
           </ol>
           <p class="note">С группой I шаги делает электрик. «Обесточено» на словах ≠ обесточено: проверка — при тебе.</p>
         </details>
         <details class="panel fold">
           <summary><h4>Заземление в щитке и «свет погас — этого мало?»</h4></summary>
-          <p class="note" style="margin:0"><b>Как заземляют</b> (делает электрик с группой, для понимания): переносное заземление — толстые медные
-            провода с зажимами. <b>1)</b> Сначала зажим — на шину PE (земли). <b>2)</b> Проверить, что напряжения нет. <b>3)</b> Потом зажимы —
+          <p class="note" style="margin:0"><b>Как заземляют</b> (делает электрик с группой, в диэлектрических перчатках; тебе — для понимания): переносное заземление —
+            толстые медные провода с зажимами. <b>1)</b> Сначала зажим — на шину PE (земли). <b>2)</b> Проверить, что напряжения нет. <b>3)</b> Потом зажимы —
             на все отключённые жилы. Снимают в обратном порядке: с жил, потом с земли. Почему земля первой: если на жилах вдруг напряжение,
             ты держишь провод, уже соединённый с землёй, а не с фазой.</p>
           <p class="note" style="margin:8px 0 0"><b>Автомат и УЗО (устройство защитного отключения) — не путать.</b> Автомат считает
@@ -1261,19 +1306,22 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <p class="note" style="margin:8px 0 0"><b>«Выключил автомат — свет погас» — не доказательство.</b> Погасла лампа, а не провод:
             <b>1)</b> выключатель на стене мог разрывать ноль, а не фазу — фаза в люстре осталась; <b>2)</b> у той же линии бывает второй
             автомат или перемычка из соседней группы; <b>3)</b> подписи в щитке врут; <b>4)</b> общий ноль под нагрузкой соседей (Т1.6).
-            Дома для себя — хотя бы проверить мультиметром V~ «живое — проверяемое — живое»: L–N, L–PE, N–PE.</p>
+            <b>На работе</b> проверяет электрик. <b>Дома для себя</b> — мультиметром V~ «живое — проверяемое — живое»: L–N, L–PE, N–PE.</p>
           <p class="note" style="margin:8px 0 0"><b>Куда какой щуп.</b> Чёрный — в гнездо COM, красный — в V. В режиме <b>V~</b> полярности нет:
             какой щуп на какой провод — всё равно. «L–N» = один щуп на фазу, другой на ноль. Цвета жил: <b>L</b> (фаза) — коричневый,
-            чёрный, серый, иногда белый или красный; <b>N</b> (ноль) — синий; <b>PE</b> (земля) — жёлто-зелёный. В розетке L и N — два
+            чёрный, серый, иногда белый или красный; <b>N</b> (ноль) — синий; <b>PE</b> (земля) — жёлто-зелёный. <b>Цвет — подсказка,
+            решает прибор:</b> провода могли перепутать до тебя. В розетке L и N — два
             отверстия (где какое — заранее не знаешь, поэтому меряют все пары), PE — металлические «усики» по бокам.
             Держать щупы только за изолированные ручки, пальцы — за упорами.</p>
         </details>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Средства защиты</h4></summary>
-            <p class="note" style="margin:0"><b>Основные</b> — можно касаться частей под напряжением: диэлектрические перчатки,
-              инструмент 1000 В, указатель напряжения. <b>Дополнительные</b> — только вместе с основными: галоши, коврик.
-              Перчатки — со штампом испытания и без проколов (скрутить — воздух не выходит). Строительные и без штампа — нельзя.</p>
+            <p class="note" style="margin:0"><b>Основные</b> — изоляция выдерживает рабочее напряжение: диэлектрические перчатки,
+              инструмент 1000 В, указатель напряжения. Но работает под напряжением только допущенный.
+              <b>Дополнительные</b> — только вместе с основными: галоши, коврик.</p>
+            <p class="note" style="margin:8px 0 0"><b>Перчатки:</b> скручивай <b>от манжеты к пальцам</b>: надулась и не шипит — целая.
+              Нужен штамп испытания. Строительные и без штампа — нельзя.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Плакаты по цвету</h4></summary>
@@ -1350,9 +1398,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <div class="fl">
             <div class="fl-i"><span class="fm">мА ÷ 1 000 = А</span><span><b>перевод</b> — <b>всегда первой строкой</b>, до любой формулы</span><span class="ex">Пример: 400 мА = 0,4 А</span></div>
             <div class="fl-i"><span class="fm">Uблока &gt; Uакб → ток в АКБ</span><span><b>зарядка аккумулятора</b> — ток идёт туда, где давят слабее: нет разницы — нет тока</span><span class="ex">Пример: 13,6 &gt; 12,7 — заряжает; 12 &lt; 12,7 — нет</span></div>
-            <div class="fl-i"><span class="fm">ΣI × 1,25 ≤ Iрип</span><span><b>ток РИП (резервированного источника питания)</b> — хватит ли РИП на ППК, извещатели и сирены: токи складываются</span><span class="ex">Пример: 1,2 А × 1,25 = 1,5 А → РИП на 2 А</span></div>
-            <div class="fl-i"><span class="fm">C = (Iд × 24 + Iт × 1) × 1,25</span><span><b>аккумулятор АПС</b> — подбор АКБ: 24 ч дежурства + 1 ч тревоги, ближайший <b>больший</b></span><span class="ex">Пример: 0,4 и 1,2 А → 13,5 → 17 А·ч</span><span><button type="button" class="preset" data-zk="akbC">Посчитать</button></span></div>
-            <div class="fl-i"><span class="fm">t = C ÷ I</span><span><b>аккумулятор, который уже стоит</b> — сколько часов продержится; реально × 0,8 (старение, холод)</span><span class="ex">Пример: 17 ÷ 0,4 = 42 ч, реально 34 ч</span><span><button type="button" class="preset" data-zk="akbH">Посчитать</button></span></div>
+            <div class="fl-i"><span class="fm">(Iтрев + Iзаряд) × 1,25 ≤ Iрип</span><span><b>ток РИП (резервированного источника питания)</b> — хватит ли его на тревогу и на заряд АКБ сразу: свет вернулся после аварии, а сирены ещё воют</span><span class="ex">Пример: (0,8 + 1) × 1,25 = 2,25 А → РИП на 3 А</span></div>
+            <div class="fl-i"><span class="fm">C = (Iд × 24 + Iт × 1) × 1,25</span><span><b>аккумулятор АПС</b> — подбор АКБ: 24 ч дежурства + 1 ч тревоги, ближайший <b>больший</b>. <b>В Iд и Iт входит ток самого РИП</b> (из паспорта)</span><span class="ex">Пример: 0,3 + 0,085 и 0,8 + 0,085 А → 12,7 → 17 А·ч</span><span class="note" style="margin:0">Прикидка: итог считает проектировщик.</span><span><button type="button" class="preset" data-zk="akbC">Посчитать</button></span></div>
+            <div class="fl-i"><span class="fm">t = C ÷ I</span><span><b>аккумулятор, который уже стоит</b> — сколько часов продержится. I — нагрузка вместе с самим РИП; реально × 0,8 (старение, холод)</span><span class="ex">Пример: 17 ÷ 0,4 = 42 ч, реально 34 ч</span><span><button type="button" class="preset" data-zk="akbH">Посчитать</button></span></div>
           </div>
         </div>
         <div class="cards">
@@ -1365,31 +1413,33 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <details class="panel fold">
             <summary><h4>Проверка резерва — 4 признака</h4></summary>
             <p class="note" style="margin:0">Автомат выключает электрик. Резерв есть, если: <b>1)</b> горит «АКБ»;
-              <b>2)</b> на выходе ~12,5–13 В; <b>3)</b> ППК не перезагрузился; <b>4)</b> на пульт ушло «нет сети».
+              <b>2)</b> на клеммах питания ППК ~12,5–13 В; <b>3)</b> ППК не перезагрузился; <b>4)</b> на пульт ушло «нет сети».
               «РИП в шкафу, лампочка горит» не доказывает ничего: АКБ могли не подключить, срок жизни — 3–5 лет.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Аккумулятор: в покое и под нагрузкой</h4></summary>
-            <p class="note" style="margin:0">В покое (постоял 3–4 ч): 12,6–12,7 — полный · 12,3 — ~60–70 %, подзарядить ·
-              12,0 и ниже — наполовину пуст, держать так вредно. Под нагрузкой напряжение проседает (внутреннее сопротивление,
+            <p class="note" style="margin:0">В покое (постоял 3–4 ч): 12,7–12,8 — полный · 12,4 — ~75 % · 12,2 — ~50 %, подзарядить ·
+              12,0 — ~25 %, держать так вредно. <b>Вздулся или течёт — не заряжать, заменить.</b> Под нагрузкой напряжение проседает (внутреннее сопротивление,
               ΔU = I × R); ~10,5 В под нагрузкой — конец разряда, РИП отключает выход, чтобы АКБ не умер.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Ёмкость АКБ для АПС — по шагам</h4></summary>
             <p class="note" style="margin:0">1) дежурный ток: сложить всё (параллельно) и <b>сразу мА → А</b>;
-              2) ток тревоги: + сирены и табло; 3) дежурный × 24 ч + тревога × 1 ч; 4) × 1,25 на старение и холод;
-              5) ближайший <b>больший</b> из 7 · 12 · 17 · 26 · 40 А·ч. Считать — «Что считаю на объекте»: «Какой аккумулятор поставить».
-              Без часа тревоги ошибка всплывёт в самый плохой момент — сирены замолчат при пожаре.</p>
+              2) ток тревоги: + сирены и табло; 3) <b>к обоим добавить ток самого РИП</b> (паспорт, например 85 мА); 4) дежурный × 24 ч +
+              тревога × 1 ч; 5) × 1,25 на старение: к концу срока остаётся ~80 %, а 100 ÷ 80 = 1,25; 6) ближайший <b>больший</b> из 7 · 12 · 17 · 26 · 40 А·ч. Считать — «Что считаю на объекте»: «Какой аккумулятор поставить».
+              Это прикидка, итог считает проектировщик. Без часа тревоги ошибка всплывёт в самый плохой момент — сирены замолчат при пожаре.</p>
           </details>
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>РИП в обычную розетку</b><span>выдернут, выключат с офисом, выбьет чайник. Для АПС — выделенная линия, автомат помечен «АПС».</span></div></li>
-            <li><span class="n">2</span><div><b>«РИП есть — резерв есть»</b><span>проверяется только отключением сети.</span></div></li>
-            <li><span class="n">3</span><div><b>«13,6 вместо 12 — неисправность»</b><span>так и задумано: напряжение зарядки.</span></div></li>
-            <li><span class="n">4</span><div><b>Ёмкость без часа тревоги, мА без перевода</b><span>300 мА + 0,5 А ≠ 300,5. Округлять только вверх.</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>РИП в обычную розетку</b><span>выдернут, выключат с офисом, выбьет чайник. Для АПС — выделенная линия, автомат помечен «АПС».</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«РИП есть — резерв есть»</b><span>проверяется только отключением сети.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«13,6 вместо 12 — неисправность»</b><span>так и задумано: напряжение зарядки.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ёмкость без часа тревоги, мА без перевода</b><span>300 мА + 0,5 А ≠ 300,5. Округлять только вверх.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Забыли ток самого РИП</b><span>его плата тоже питается от АКБ: 85 мА за сутки — это 2 А·ч. Без него выберешь АКБ на размер меньше.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Поставили УЗО на линию пожарной сигнализации</b><span>случайная утечка отключит систему. Запрещено: СП 6.13130.2025, п. 5.13.</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -1404,8 +1454,10 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <p class="lead"><b>Ток всегда возвращается к трансформатору.</b> Автомат смотрит «сколько» — ловит КЗ (сотни ампер).
           УЗО смотрит «всё ли вернулось» — ловит утечку через человека (30 мА). PE даёт аварии лёгкий путь мимо тела и
           превращает пробой в КЗ, чтобы автомат проснулся. Выбери сценарий и пощёлкай рычажками.</p>
+        <div class="mm-msg warn" style="margin:0"><p><b>Схема учебная: РИП здесь питает камеры.</b> На линии пожарной сигнализации УЗО не ставят — это прямой
+          запрет (СП 6.13130.2025, п. 5.13). Там защищают заземлённый корпус, автомат и отключение перед работой.</p></div>
         <div class="panel">
-          <div class="tbl"><svg id="grSvg" class="sch" viewBox="0 0 760 372" role="img" aria-label="Щиток: ввод с проводами L, N и PE, УЗО на фазе и нуле, автомат А1 на линию чайника, автомат А2 на линию РИП с металлическим корпусом, шина PE к корпусу РИП. Подсвечивается путь тока в выбранном сценарии.">
+          <div class="tbl"><svg id="grSvg" class="sch" viewBox="0 0 760 372" role="img" aria-label="Щиток: ввод с проводами L, N и PE, УЗО на фазе и нуле, автомат А1 на линию чайника, автомат А2 на линию РИП камер с металлическим корпусом, шина PE к корпусу РИП. Подсвечивается путь тока в выбранном сценарии.">
             <rect class="shdev" x="10" y="30" width="80" height="295" rx="6"/>
             <text class="t b" x="50" y="22" text-anchor="middle">Ввод</text>
             <text class="t mu" x="50" y="190" text-anchor="middle">к трансфор-</text><text class="t mu" x="50" y="204" text-anchor="middle">матору</text>
@@ -1413,7 +1465,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <g id="sw-L0" class="shw L"><line x1="90" y1="60" x2="150" y2="60"/></g>
             <g id="sw-N0" class="shw N"><line x1="90" y1="100" x2="150" y2="100"/></g>
             <rect id="sd-uzo" class="shdev" x="150" y="38" width="56" height="84" rx="6"/>
-            <text class="t b" x="178" y="76" text-anchor="middle">УЗО</text><text class="t m mu" x="178" y="92" text-anchor="middle" id="st-uzo">вкл</text>
+            <text class="t b" x="178" y="76" text-anchor="middle" id="st-uzoN">УЗО</text><text class="t m mu" x="178" y="92" text-anchor="middle" id="st-uzo">вкл</text>
             <g id="sw-Lb" class="shw L"><polyline points="206,60 272,60"/><polyline points="246,60 246,200 272,200"/></g>
             <g id="sw-Nb" class="shw N"><polyline points="206,100 232,100 232,242"/></g>
             <text class="t mu" x="226" y="178" text-anchor="end">шина N</text>
@@ -1430,7 +1482,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <g id="sw-L2" class="shw L"><line x1="328" y1="200" x2="600" y2="200"/></g>
             <g id="sw-N2" class="shw N"><line x1="600" y1="242" x2="232" y2="242"/></g>
             <rect id="sd-r" class="shdev" x="600" y="178" width="110" height="92" rx="4" style="stroke-width:4"/>
-            <text class="t b" x="655" y="216" text-anchor="middle">РИП</text><text class="t m mu" x="655" y="234" text-anchor="middle">металл. корпус</text>
+            <text class="t b" x="655" y="216" text-anchor="middle">РИП камер</text><text class="t m mu" x="655" y="234" text-anchor="middle">металл. корпус</text>
             <text class="t m" x="655" y="254" text-anchor="middle" id="st-r"></text>
             <g id="sw-PE" class="shw PE"><polyline points="90,310 655,310 655,270"/></g>
             <g id="sw-PEk" class="shw PE"><polyline points="480,310 480,118"/></g>
@@ -1446,12 +1498,14 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
                 <button type="button" data-v="on" aria-pressed="true">30 мА</button><button type="button" data-v="300" aria-pressed="false">300 мА</button><button type="button" data-v="off" aria-pressed="false">Выкл (рычаг)</button><button type="button" data-v="none" aria-pressed="false">Нет УЗО</button></div></div>
               <div><span class="lbl">Автомат А1 — розетка, однополюсный (рвёт только фазу)</span><div class="seg" id="grA1">
                 <button type="button" data-v="1" aria-pressed="true">Вкл</button><button type="button" data-v="0" aria-pressed="false">Выкл</button></div></div>
-              <div><span class="lbl">Автомат А2 — РИП</span><div class="seg" id="grA2">
+              <div><span class="lbl">Автомат А2 — РИП камер</span><div class="seg" id="grA2">
                 <button type="button" data-v="1" aria-pressed="true">Вкл</button><button type="button" data-v="0" aria-pressed="false">Выкл</button></div></div>
               <div><span class="lbl">Чайник</span><div class="seg" id="grK">
                 <button type="button" data-v="1" aria-pressed="true">Включён</button><button type="button" data-v="0" aria-pressed="false">Выключен</button></div></div>
               <div><span class="lbl">PE к корпусу РИП</span><div class="seg" id="grPE">
-                <button type="button" data-v="1" aria-pressed="true">Подключён</button><button type="button" data-v="0" aria-pressed="false">Нет (старый дом, TN-C)</button></div></div>
+                <button type="button" data-v="1" aria-pressed="true">Подключён</button><button type="button" data-v="0" aria-pressed="false">Нет (старый дом, два провода)</button></div>
+                <p class="note">Старая проводка TN-C: ноль и защита — один общий провод. Перемычку «ноль–земля» в розетке не ставить:
+                  оборвётся ноль — корпус прибора под 230 В.</p></div>
             </div>
             <div>
               <div class="readout" aria-live="polite">
@@ -1493,8 +1547,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </details>
           <details class="panel fold">
             <summary><h4>Куда идёт PE</h4></summary>
-            <p class="note" style="margin:0">Корпус → жёлто-зелёная жила → <b>шина PE щитка</b> (не автомат!) → ВРУ, главная
-              шина → контур в грунте и PEN к трансформатору. Ток аварии идёт по меди к нейтрали трансформатора, а не «в
+            <p class="note" style="margin:0">Корпус → жёлто-зелёная жила → <b>шина PE щитка</b> (не автомат!) → ВРУ (вводно-распределительное устройство —
+              главный щит дома), главная шина → контур в грунте и PEN (общий провод «ноль + защита») к трансформатору. Ток аварии идёт по меди к нейтрали трансформатора, а не «в
               грунт». Цвета: PE — жёлто-зелёный, N — синий, фаза — коричневый/чёрный/серый. Минус 12 В — НЕ земля.</p>
           </details>
           <details class="panel fold">
@@ -1602,12 +1656,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Звонят, не отключив кабель</b><span>прибор показывает внутренности ППК, а не кабель.</span></div></li>
-            <li><span class="n">2</span><div><b>«Экран на жиле — выбьет УЗО»</b><span>УЗО следит за 230 В. Шлейф — сторона 12/24 В после блока питания: неисправность покажет ППК.</span></div></li>
-            <li><span class="n">3</span><div><b>После проверки не вернули экран на ⏚</b><span>кабель целый, а защиты нет: наводке некуда стекать.</span></div></li>
-            <li><span class="n">4</span><div><b>Прикрутили экран и к лотку «для надёжности»</b><span>две земли → ток по экрану → помеха у самых жил.</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Звонят, не отключив кабель</b><span>прибор показывает внутренности ППК, а не кабель.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Экран на жиле — выбьет УЗО»</b><span>УЗО следит за 230 В. Шлейф — сторона 12/24 В после блока питания: неисправность покажет ППК.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>После проверки не вернули экран на ⏚</b><span>кабель целый, а защиты нет: наводке некуда стекать.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Прикрутили экран и к лотку «для надёжности»</b><span>две земли → ток по экрану → помеха у самых жил.</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -1671,12 +1725,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>«Лампа мерцает 50 раз»</b><span>100: два пика за период. Вспышка — 10 мс, не 20.</span></div></li>
-            <li><span class="n">2</span><div><b>«Длиннее выдержка — лучше»</b><span>1/75 длиннее 1/100, но даёт полосы. Нужна кратность 10 мс, а не длина.</span></div></li>
-            <li><span class="n">3</span><div><b>Антимерцание стоит на 60 Гц</b><span>камера подбирает 1/120 под чужую частоту → полосы. В России — 50 Гц.</span></div></li>
-            <li><span class="n">4</span><div><b>«Поменяем лампы»</b><span>верно по сути, но свет чужой (арендатор, УК). Слаботочник лечит настройкой камеры.</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Лампа мерцает 50 раз»</b><span>100: два пика за период. Вспышка — 10 мс, не 20.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Длиннее выдержка — лучше»</b><span>1/75 длиннее 1/100, но даёт полосы. Нужна кратность 10 мс, а не длина.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Антимерцание стоит на 60 Гц</b><span>камера подбирает 1/120 под чужую частоту → полосы. В России — 50 Гц.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Поменяем лампы»</b><span>верно по сути, но свет чужой (арендатора, управляющей компании). Слаботочник лечит настройкой камеры.</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -1750,7 +1804,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </details>
           <details class="panel fold">
             <summary><h4>Как выглядит и звучит</h4></summary>
-            <p class="note" style="margin:0">Коаксиал — широкие полосы плывут. Звук (СОУЭ, домофон) — гул «ммм», 50 Гц. Трансформатор, щит — «жжж», 100 Гц: железо сжимается на каждом пике. Шлейф АПС — ложные «неисправность».</p>
+            <p class="note" style="margin:0">Коаксиал — широкие полосы плывут. Звук (домофон, СОУЭ — система оповещения и управления эвакуацией) — гул «ммм», 50 Гц. Трансформатор, щит — «жжж», 100 Гц: железо сжимается на каждом пике. Шлейф АПС — ложные «неисправность».</p>
           </details>
           <details class="panel fold">
             <summary><h4>Контур заземления</h4></summary>
@@ -1758,7 +1812,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </details>
           <details class="panel fold">
             <summary><h4>Как отличить за 2 минуты</h4></summary>
-            <p class="note" style="margin:0">Поставь развязку на коаксиал (или прокладку под кронштейн). Полосы пропали → контур заземления. Остались → силовой рядом: разнести, пересекать под 90°, экран с одной стороны, витая пара.</p>
+            <p class="note" style="margin:0">Поставь развязку на коаксиал (или прокладку под кронштейн камеры). <b>Защитную землю регистратора не отключать</b>: при пробое его корпус окажется под 230 В. Полосы пропали → контур заземления. Остались → силовой рядом: разнести, пересекать под 90°, экран с одной стороны, витая пара.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Витая пара — числа</h4></summary>
@@ -1767,12 +1821,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Шлейф или коаксиал в одном лотке с силовым</b><span>ложные тревоги, полосы. Разнос, перекрёст под 90°.</span></div></li>
-            <li><span class="n">2</span><div><b>Экран заземлён у камеры и у регистратора</b><span>контур заземления — плывущие полосы. Одна точка или развязка.</span></div></li>
-            <li><span class="n">3</span><div><b>Раскрутили пару на 5–10 см «для удобства»</b><span>там провода «просто рядом» → ошибки сети, PoE-камера отваливается.</span></div></li>
-            <li><span class="n">4</span><div><b>Развязку ставят от любых полос</b><span>от силового рядом она не поможет — разрывает только круг через землю.</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Шлейф или коаксиал в одном лотке с силовым</b><span>ложные тревоги, полосы. Разнос, перекрёст под 90°.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Экран заземлён у камеры и у регистратора</b><span>контур заземления — плывущие полосы. Одна точка или развязка.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Раскрутили пару на 5–10 см «для удобства»</b><span>там провода «просто рядом» → ошибки сети, PoE-камера отваливается.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Развязку ставят от любых полос</b><span>от силового рядом она не поможет — разрывает только круг через землю.</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -1834,12 +1888,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Проверили датчик в руках у пульта</b><span>за бетонной стеной у лифта — «потеря связи». Замер с места установки.</span></div></li>
-            <li><span class="n">2</span><div><b>«Выше частота — чётче сигнал»</b><span>не чётче, а больше данных за секунду. Расплата — хуже стены и дальность (вопрос 15.12).</span></div></li>
-            <li><span class="n">3</span><div><b>Видео по 433/868 МГц</b><span>мало данных: видео не пролезет. Камере — Wi-Fi, радиомост или кабель.</span></div></li>
-            <li><span class="n">4</span><div><b>Wi-Fi-камера у кухни с микроволновкой</b><span>2,45 ГГц — та же частота, картинка рвётся, когда греют обед.</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Проверили датчик в руках у пульта</b><span>за бетонной стеной у лифта — «потеря связи». Замер с места установки.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Выше частота — чётче сигнал»</b><span>не чётче, а больше данных за секунду. Расплата — хуже стены и дальность.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Видео по 433/868 МГц</b><span>мало данных: видео не пролезет. Камере — Wi-Fi, радиомост или кабель.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Wi-Fi-камера у кухни с микроволновкой</b><span>2,45 ГГц — та же частота, картинка рвётся, когда греют обед.</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -1910,22 +1964,23 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <details class="panel fold">
             <summary><h4>Индикаторная отвёртка: как проверить</h4></summary>
             <p class="note" style="margin:0">1) Осмотр: корпус без трещин, жало не болтается, на нём изоляция, всё сухое.
-              2) На <b>заведомо рабочей розетке</b>: фаза — горит, ноль — нет. Держать за ручку, к жалу не прикасаться.
-              3) Со светодиодом и батарейкой — самотест: палец на жало и торец — загорится. Отвечает только «где фаза»;
+              2) <b>Сначала вне розетки</b> (только у отвёртки с батарейкой): палец на жало и торец — загорелась, батарейка жива.
+              3) <b>Потом жало в рабочую розетку, палец только на торец</b>: фаза — горит, ноль — нет. Неоновая без пальца на торце
+              не загорится и на фазе. Отвечает только «где фаза»;
               «напряжения нет» — указателем или проверенным мультиметром в V~.</p>
           </details>
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Видят 70 В~ на отключённом проводе — паника</b><span>скорее призрак. До проверки (указатель или LoZ) провод считать живым.</span></div></li>
-            <li><span class="n">2</span><div><b>Мультиметр показал 0 — «можно трогать»</b><span>не тот режим (V⎓ на переменке), щуп в гнезде «A», оборван щуп. Верить «0» — только если прибор перед этим показал напряжение на живом и стоит V~.</span></div></li>
-            <li><span class="n">3</span><div><b>NCV молчит — «напряжения нет»</b><span>24 В ⎓ она не чувствует вообще, а у силового кабеля пищит и без фазы на твоём проводе.</span></div></li>
-            <li><span class="n">4</span><div><b>Меряют шлейф только на V⎓</b><span>24 В есть, а ложные тревоги идут. Переключи на V~ — увидишь наводку.</span></div></li>
-            <li><span class="n">5</span><div><b>«Указатель + NCV в помощь»</b><span>NCV не помощник в проверке: у силового кабеля она пищит и над мёртвым проводом. Достаточно указателя или мультиметра в V~, проверенных на живом до и после (15.12).</span></div></li>
-            <li><span class="n">7</span><div><b>«Мультиметром проверять отсутствие напряжения нельзя»</b><span>можно: правила разрешают предварительно проверенный вольтметр (ПОТЭЭ, п. 19.5). Нельзя — непроверенным и не в том режиме. Исправлено 16.12: раньше здесь было неверно.</span></div></li>
-            <li><span class="n">6</span><div><b>Индикаторной отвёрткой проверяют «напряжения нет»</b><span>на сухом полу или коврике она может не загореться и на фазе. Только «где фаза».</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Видят 70 В~ на отключённом проводе — паника</b><span>скорее призрак. До проверки (указатель или LoZ) провод считать живым.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Мультиметр показал 0 — «можно трогать»</b><span>не тот режим (V⎓ на переменке), щуп в гнезде «A», оборван щуп. Верить «0» — только если прибор перед этим показал напряжение на живом и стоит V~.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>NCV молчит — «напряжения нет»</b><span>24 В ⎓ она не чувствует вообще, а у силового кабеля пищит и без фазы на твоём проводе.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Меряют шлейф только на V⎓</b><span>24 В есть, а ложные тревоги идут. Переключи на V~ — увидишь наводку.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Указатель + NCV в помощь»</b><span>NCV не помощник в проверке: у силового кабеля она пищит и над мёртвым проводом. Достаточно указателя или мультиметра в V~, проверенных на живом до и после.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Мультиметром проверять отсутствие напряжения нельзя»</b><span>можно: правила разрешают предварительно проверенный вольтметр (ПОТЭЭ, п. 19.5). Нельзя — непроверенным и не в том режиме.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Индикаторной отвёрткой проверяют «напряжения нет»</b><span>на сухом полу или коврике она может не загореться и на фазе. Только «где фаза».</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -1984,19 +2039,19 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <details class="panel fold">
             <summary><h4>Контакты — в «нормальном» состоянии</h4></summary>
             <p class="note" style="margin:0">Без тока в катушках и без воздействия: кнопка не нажата, реле не сработало. Поэтому
-              <b>НЗ (нормально замкнутый) нарисован замкнутым</b>, НР (нормально разомкнутый) — разомкнутым. Замкнутый НЗ на схеме ≠ «сработал».<br><b>Как узнать НЗ на картинке</b> (подсказка 16.12): рычаг опущен вправо и упирается в «крючок» — повёрнутую влево букву Г. <b>Сработавший НЗ</b> разомкнулся — выглядел бы как НР (рычаг отогнут). Но схемы так не рисуют: сработку показывает ППК (прибор приёмно-контрольный), а не чертёж.</p>
+              <b>НЗ (нормально замкнутый) нарисован замкнутым</b>, НР (нормально разомкнутый) — разомкнутым. Замкнутый НЗ на схеме ≠ «сработал».<br><b>Как узнать НЗ на картинке:</b> рычаг опущен вправо и упирается в «крючок» — повёрнутую влево букву Г. <b>Сработавший НЗ</b> разомкнулся — выглядел бы как НР (рычаг отогнут). Но схемы так не рисуют: сработку показывает ППК (прибор приёмно-контрольный), а не чертёж.</p>
           </details>
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Пересечение без точки считают соединением</b><span>соединение — только точка.</span></div></li>
-            <li><span class="n">2</span><div><b>Читают проект без листа «Условные обозначения»</b><span>значки приборов в проектах свои — ставят не тот прибор.</span></div></li>
-            <li><span class="n">3</span><div><b>«НЗ нарисован замкнутым — значит, сработал»</b><span>на схеме нормальное состояние: НЗ в покое замкнут.</span></div></li>
-            <li><span class="n">4</span><div><b>Подключают по памяти, не по паспорту модели</b><span>клеммы у моделей разные — переплюсовка.</span></div></li>
-            <li><span class="n">5</span><div><b>Сделали не как в проекте и не отметили</b><span>исполнительная схема врёт — наладчик ищет не там.</span></div></li>
-            <li><span class="n">6</span><div><b>Называют порядок, но не «почему»</b><span>штамп — не прочитать чужой лист; условные обозначения — значки проекта свои; перечень — что под R1 и SB3. Спрашивают именно «почему».</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Пересечение без точки считают соединением</b><span>соединение — только точка.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Читают проект без листа «Условные обозначения»</b><span>значки приборов в проектах свои — ставят не тот прибор.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«НЗ нарисован замкнутым — значит, сработал»</b><span>на схеме нормальное состояние: НЗ в покое замкнут.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Подключают по памяти, не по паспорту модели</b><span>клеммы у моделей разные — переплюсовка.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Сделали не как в проекте и не отметили</b><span>исполнительная схема врёт — наладчик ищет не там.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Называют порядок, но не «почему»</b><span>штамп — не прочитать чужой лист; условные обозначения — значки проекта свои; перечень — что под R1 и SB3. Спрашивают именно «почему».</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -2161,6 +2216,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               Обрыв — тока нет — нет потерь: <b>до обрыва</b> полные 24 В, <b>после</b> — 0, в какой бы жиле ни был обрыв.
               Граница и есть обрыв. <b>Начни с середины</b>: есть напряжение — обрыв правее, нет — левее. 5 точек — 2–3 замера,
               30 извещателей — 5 (от края — до 30). Это двоичный поиск, как git bisect.</p>
+            <p class="note" style="margin:8px 0 0"><b>Сигнализация действующая — сначала предупреди</b> пульт и ответственного. Пожаротушение и
+              оповещение отключает тот, кому разрешено. Закончил — верни всё как было, проверь и сообщи.</p>
             <p class="note" style="margin:8px 0 0">«Один щуп стоит, другой ходит» — только в шкафу или на коротком куске, и ловит обрыв лишь в той жиле,
               по которой ходишь. КЗ (короткое замыкание) вольтметром не найти: везде почти 0 — снять питание и мерить омы.</p>
             <p style="margin:8px 0 0"><button type="button" class="preset" data-zk="kzWhere">Посчитать: где КЗ на линии</button></p>
@@ -2256,18 +2313,18 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Подали +12 В на клеммы «Авария»</b><span>это сухой контакт, а не вход питания: сеть есть — контакт замкнут — выход 12 В закорочен через него. Контакт сгорит, ППК аварию не увидит.</span></div></li>
-            <li><span class="n">2</span><div><b>Переплюсовали АКБ</b><span>сгорит предохранитель или РИП. АКБ подключают последним, сверив красный с «+».</span></div></li>
-            <li><span class="n">3</span><div><b>Сами подключили 230 В</b><span>граница работ: L, N, ⏚ — электрик с допуском.</span></div></li>
-            <li><span class="n">4</span><div><b>Ищут обрыв от края по порядку</b><span>начни с середины — в разы меньше замеров.</span></div></li>
-            <li><span class="n">5</span><div><b>Ищут КЗ вольтметром</b><span>при КЗ везде почти 0. Снять питание, омы, расчёт расстояния.</span></div></li>
-            <li><span class="n">6</span><div><b>Прозванивают под питанием</b><span>прозвонка и омы — только без питания (Т1.4).</span></div></li>
-            <li><span class="n">7</span><div><b>Держат чёрный щуп у ППК и идут красным по линии</b><span>провод щупа — метр, до дальнего извещателя не дотянуть. Щупы в одной точке: «+» и «−» того же извещателя.</span></div></li>
-            <li><span class="n">8</span><div><b>Путают «≈» и «~»</b><span>«примерно 24 В» читают как «переменные 24 В» и ставят V~. ≈ — примерно, ~ — переменный, ⎓ — постоянный.</span></div></li>
-            <li><span class="n">9</span><div><b>Думают, что «Аварию» тянут к каждому извещателю</b><span>«Авария» — одна пара проводов РИП → ППК. Извещатели — только в своём шлейфе.</span></div></li>
-            <li><span class="n">10</span><div><b>Думают, что аварию «видит» и передаёт РИП</b><span>РИП только отпускает контакт. Ток на «Аварию» даёт, обрыв видит и на пульт передаёт ППК.</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Подали +12 В на клеммы «Авария»</b><span>это сухой контакт, а не вход питания: сеть есть — контакт замкнут — выход 12 В закорочен через него. Контакт сгорит, ППК аварию не увидит.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Переплюсовали АКБ</b><span>сгорит предохранитель или РИП. Сверь красный с «+». Порядок: провода → АКБ → последней сеть 230 В.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Сами подключили 230 В</b><span>граница работ: L, N, ⏚ — электрик с допуском.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ищут обрыв от края по порядку</b><span>начни с середины — в разы меньше замеров.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ищут КЗ вольтметром</b><span>при КЗ везде почти 0. Снять питание, омы, расчёт расстояния.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Прозванивают под питанием</b><span>прозвонка и омы — только без питания (Т1.4).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Держат чёрный щуп у ППК и идут красным по линии</b><span>провод щупа — метр, до дальнего извещателя не дотянуть. Щупы в одной точке: «+» и «−» того же извещателя.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Путают «≈» и «~»</b><span>«примерно 24 В» читают как «переменные 24 В» и ставят V~. ≈ — примерно, ~ — переменный, ⎓ — постоянный.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Думают, что «Аварию» тянут к каждому извещателю</b><span>«Авария» — одна пара проводов РИП → ППК. Извещатели — только в своём шлейфе.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Думают, что аварию «видит» и передаёт РИП</b><span>РИП только отпускает контакт. Ток на «Аварию» даёт, обрыв видит и на пульт передаёт ППК.</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -2380,14 +2437,14 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </div>
         <details class="panel fold">
           <summary><h4>Где ошибаются</h4></summary>
-          <ol class="mistakes">
-            <li><span class="n">1</span><div><b>Обычный БП для ППК — «он же тоже 12 В»</b><span>напряжение то же, но резерва нет и сообщить некому: свет пропал — сигнализация молча выключилась.</span></div></li>
-            <li><span class="n">2</span><div><b>ИБП для пожарной сигнализации — «он же с батареей»</b><span>минуты вместо суток, ППК не узнает, нет сертификата.</span></div></li>
-            <li><span class="n">3</span><div><b>Камеры на РИП, а регистратор в обычной розетке</b><span>камеры живы, а писать некому. Резерв — всей цепочке: камера → коммутатор → регистратор.</span></div></li>
-            <li><span class="n">4</span><div><b>«РИП переключает на АКБ»</b><span>в РИП АКБ всегда на выходе, переключать нечего. Реле-переключатель — в ИБП.</span></div></li>
-            <li><span class="n">5</span><div><b>«РИП сообщил на пульт»</b><span>РИП только разомкнул контакт «Авария». Заметил и сообщил ППК.</span></div></li>
-            <li><span class="n">6</span><div><b>«Сеть выключили — в розетках ИБП безопасно»</b><span>там 230 В~ от аккумулятора, бьют так же. Не проверил — считай, что под напряжением.</span></div></li>
-          </ol>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Обычный БП для ППК — «он же тоже 12 В»</b><span>напряжение то же, но резерва нет и сообщить некому: свет пропал — сигнализация молча выключилась.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>ИБП для пожарной сигнализации — «он же с батареей»</b><span>минуты вместо суток, ППК не узнает, нет сертификата.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Камеры на РИП, а регистратор в обычной розетке</b><span>камеры живы, а писать некому. Резерв — всей цепочке: камера → коммутатор → регистратор.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«РИП переключает на АКБ»</b><span>в РИП АКБ всегда на выходе, переключать нечего. Реле-переключатель — в ИБП.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«РИП сообщил на пульт»</b><span>РИП только разомкнул контакт «Авария». Заметил и сообщил ППК.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Сеть выключили — в розетках ИБП безопасно»</b><span>там 230 В~ от аккумулятора, бьют так же. Не проверил — считай, что под напряжением.</span></div></li>
+          </ul>
         </details>
           </div>
         </details>
@@ -2427,9 +2484,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Предел</b></td><td>«потолок» позиции крутилки: 6, 60, 600 В. Ставить ближайший больший ожидаемого</td></tr>
               <tr><td><b>OL</b></td><td>перегруз: значение больше предела; в омах — бесконечность (обрыв)</td></tr>
               <tr><td><b>Прозвонка</b></td><td>пищит, если между щупами почти 0 Ом: жила целая — или КЗ. Только без питания</td></tr>
-              <tr><td><b>NCV</b></td><td>бесконтактный индикатор 230 В; 12/24 В не чувствует, «не пищит» ≠ «нет напряжения»</td></tr>
-              <tr><td><b>СБ</b></td><td>системы безопасности: ОПС, АПС, видео, СКУД, СОУЭ — «монтажник СБ»</td></tr>
-              <tr><td><b>Группа</b> (I–V)</td><td>ступень по электробезопасности: что знаешь. I — инструктаж, III — сам до 1000 В</td></tr>
+              <tr><td><b>NCV</b></td><td>бесконтактный индикатор 230 В; 12/24 В и обесточенный провод не чувствует, «не пищит» ≠ «нет напряжения»</td></tr>
+              <tr><td><b>СБ</b></td><td>системы безопасности: ОПС (охранно-пожарная сигнализация), АПС (пожарная), видео, СКУД (контроль доступа), СОУЭ (оповещение при пожаре) — «монтажник СБ»</td></tr>
+              <tr><td><b>Группа</b> (I–V)</td><td>ступень по электробезопасности: что знаешь. I — инструктаж, III — до 1000 В по наряду или распоряжению</td></tr>
               <tr><td><b>Допуск</b></td><td>наряд или распоряжение: разрешение на эту работу от хозяина установки. Группа = права, допуск = ключи</td></tr>
               <tr><td><b>Указатель напряжения</b></td><td>двухполюсный — чем проверяют, что напряжения нет. Можно и проверенным вольтметром (мультиметр V~, ПОТЭЭ п. 19.5). Прибор — на живом до и после</td></tr>
               <tr><td><b>LoZ</b></td><td>режим мультиметра с низким входным сопротивлением: «призрак» сдувается, фаза остаётся. Фаза–PE в LoZ может выбить УЗО. Инструмент электрика; на 12/24 В не нужен</td></tr>
@@ -2479,30 +2536,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </div>
         <div class="cards">
           <details class="panel fold"><summary><h4>Вехи</h4></summary><ul class="pl-ms" id="plMs"></ul></details>
-          <details class="panel fold"><summary><h4>Стенд и карьера</h4></summary><div id="plSide"></div></details>
+          <details class="panel fold"><summary><h4>Стенд</h4></summary><div id="plSide"></div></details>
         </div>
-        <details class="panel fold">
-          <summary><h4>Куда растём: зарплаты (Санкт-Петербург, на руки, в месяц)</h4></summary>
-          <div class="tbl">
-            <table class="pick">
-              <thead><tr><th>Должность</th><th>Что делает</th><th>СПб</th><th>Москва</th><th>Откуда цифра (СПб)</th></tr></thead>
-              <tbody>
-                <tr><td><b>Монтажник без опыта</b>, помощник</td><td>тянет кабель, ставит камеры и датчики по схеме</td><td class="ex">55–80 тыс.</td><td class="ex">60–90</td><td>обзоры 2026 + оценка</td></tr>
-                <tr><td><b>Монтажник слаботочных систем</b>, ОПС, 1–3 года</td><td>монтаж видео, ОПС, СКУД, СКС</td><td class="ex">70–110 тыс.</td><td class="ex">90–130</td><td>вакансии hh.ru, superjob, 2026</td></tr>
-                <tr><td><b>Электромонтажник</b>, III группа</td><td>силовая проводка, щиты до 1000 В</td><td class="ex">90–140 тыс.</td><td class="ex">75–150</td><td>вакансии hh.ru, 2026</td></tr>
-                <tr><td><b>Наладчик</b> ОПС, СКУД, видео</td><td>ПНР, настройка приборов, поиск неисправностей</td><td class="ex">80–130 тыс.</td><td class="ex">85–150</td><td>оценка</td></tr>
-                <tr><td><b>Инженер ПНР</b> слаботочных систем</td><td>сдаёт системы, акты, программирует приборы</td><td class="ex">100–160 тыс.</td><td class="ex">120–180</td><td>оценка</td></tr>
-                <tr><td><b>Инженер диспетчеризации</b> (BMS)</td><td>сводит ИТП, вентиляцию, учёт в одну систему</td><td class="ex">110–190 тыс.</td><td class="ex">120–220</td><td>оценка, не проверено</td></tr>
-                <tr><td><b>Инженер АСУ ТП</b></td><td>контроллеры (ПЛК), SCADA, шкафы автоматики</td><td class="ex">старт 60–100<br>медиана ~145<br>опытные 150–200+</td><td class="ex">65–300</td><td>hh.ru (ноябрь 2026), Роструд</td></tr>
-                <tr><td><b>КИПиА</b> ❔: слесарь → инженер</td><td>датчики, токовая петля 4–20 мА, клапаны, поверка; путь в АСУ ТП</td><td class="ex">60–100 → 90–150</td><td class="ex">—</td><td>оценка, не проверено</td></tr>
-                <tr><td><b>Умный дом</b>: монтажник → программист KNX</td><td>монтаж, затем логика и сценарии дома</td><td class="ex">60–100 → 100–170</td><td class="ex">70–200+</td><td>оценка, не проверено</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note">Это ориентир по объявлениям, а не средняя зарплата и не обещание. Петербург обычно на 10–20 % ниже Москвы. Электрика до 1000 В
-            (группа III) плюс слаботочка — частая связка в вакансиях: «электромонтажник-слаботочник» берут охотнее.
-            Срез рынка по живым вакансиям — пункт К7.</p>
-        </details>
           </div>
         </details>
       </section>
@@ -2521,6 +2556,8 @@ const P = { day:6, night:9.6 };   // мощность камеры, Вт
 const NORM = { 12:[10.8,13.2], 24:[21.6,26.4], 48:[37,57] };   // допуск питания камеры, В; PoE по стандарту 37–57 В
 const $ = id => document.getElementById(id);
 const f = (x, d=1) => x.toLocaleString("ru-RU",{minimumFractionDigits:d,maximumFractionDigits:d});
+// Ток через тело, мА (переменный 50 Гц) — одна шкала на всю страницу: тренажёр Т1.2 и «Ток глупого потребителя»
+const TB_LV = [[1,"не почувствуешь","ok"],[10,"покалывание","ok"],[50,"руку сводит — сам не отпустишь","warn"],[100,"может остановиться дыхание","bad"],[Infinity,"смертельно","bad"]];
 
 function calc(){
   const I = P[S.mode] / S.U;
@@ -2561,7 +2598,8 @@ function render(){
   const cs = $("camStatus");
   cs.textContent = stText;
   cs.setAttribute("class", "t b st-" + c.st + (c.st==="bad" ? " blink" : ""));
-  $("camV").textContent = (water ? "колесу досталось " : "на камере ") + f(c.cam) + " В · норма " + minN + "–" + maxN;
+  $("camV").textContent = (water ? "досталось " : "на камере ") + f(c.cam) + " В";
+  $("camN").textContent = "норма " + minN + "–" + maxN;
   $("lblLen").textContent = "до камеры " + S.L + " м → провод туда и обратно " + (2*S.L) + " м";
 
   $("lenV").textContent = S.L + " м";
@@ -2594,13 +2632,13 @@ function drawLadder(c){
   const lo = NORM[U][0], ticks = [0, U/2, lo, U];
   $("ladderGrid").innerHTML = ticks.map(v =>
     `<line class="grid-l" x1="${x0}" x2="${x2}" y1="${y(v)}" y2="${y(v)}" ${v===lo?'stroke-dasharray="3 5"':''}/>` +
-    `<text x="${x0-8}" y="${y(v)+4}" text-anchor="end" style="fill:var(--muted);font:11px var(--f-mono)">${f(v)} В</text>`).join("") +
-    `<text x="${x2}" y="${y(lo)-5}" text-anchor="end" style="fill:var(--muted);font:11px var(--f-body)">нижняя граница нормы камеры</text>` +
-    `<text x="${(x0+x1)/2-10}" y="230" text-anchor="middle" style="fill:var(--plus);font:600 12px var(--f-body)">+ провод (туда)</text>` +
-    `<text x="${x1}" y="230" text-anchor="middle" style="fill:var(--fg);font:600 12px var(--f-body)">камера</text>` +
-    `<text x="${(x1+x2)/2+10}" y="230" text-anchor="middle" style="fill:var(--minus);font:600 12px var(--f-body)">− провод (обратно)</text>` +
-    `<text x="${x0}" y="246" text-anchor="middle" style="fill:var(--muted);font:11px var(--f-body)">блок «+»</text>` +
-    `<text x="${x2}" y="246" text-anchor="end" style="fill:var(--muted);font:11px var(--f-body)">блок «−»</text>`;
+    `<text x="${x0-8}" y="${y(v)+4}" text-anchor="end" style="fill:var(--muted);font:13px var(--f-mono)">${f(v)} В</text>`).join("") +
+    `<text x="${x2}" y="${y(lo)-5}" text-anchor="end" style="fill:var(--muted);font:13px var(--f-body)">нижняя граница нормы камеры</text>` +
+    `<text x="${(x0+x1)/2-10}" y="230" text-anchor="middle" style="fill:var(--plus);font:600 13px var(--f-body)">+ провод (туда)</text>` +
+    `<text x="${x1}" y="230" text-anchor="middle" style="fill:var(--fg);font:600 13px var(--f-body)">камера</text>` +
+    `<text x="${(x1+x2)/2+10}" y="230" text-anchor="middle" style="fill:var(--minus);font:600 13px var(--f-body)">− провод (обратно)</text>` +
+    `<text x="${x0}" y="246" text-anchor="middle" style="fill:var(--muted);font:13px var(--f-body)">блок «+»</text>` +
+    `<text x="${x2}" y="246" text-anchor="end" style="fill:var(--muted);font:13px var(--f-body)">блок «−»</text>`;
   $("ladderPlot").innerHTML =
     `<line class="ideal" x1="${x0}" y1="${y(U)}" x2="${x1}" y2="${y(U)}"/>` +
     `<line class="ideal" x1="${x1}" y1="${y(0)}" x2="${x2}" y2="${y(0)}"/>` +
@@ -2608,8 +2646,8 @@ function drawLadder(c){
     `<line class="lossN" x1="${x1}" y1="${y(cn)}" x2="${x2}" y2="${y(0)}"/>` +
     `<line class="drop" stroke="${col}" x1="${x1}" y1="${y(cp)}" x2="${x1}" y2="${y(cn)}"/>` +
     `<text x="${x1+12}" y="${(y(cp)+y(cn))/2+4}" style="fill:${col};font:600 13px var(--f-mono)">камере ${f(c.cam)} В</text>` +
-    `<text x="${(x0+x1)/2}" y="${y(U)-6}" text-anchor="middle" style="fill:var(--plus);font:12px var(--f-mono)">−${f(half,2)} В в проводе</text>` +
-    `<text x="${(x1+x2)/2}" y="${y(0)-8}" text-anchor="middle" style="fill:var(--minus);font:12px var(--f-mono)">−${f(half,2)} В в проводе</text>`;
+    `<text x="${(x0+x1)/2}" y="${y(U)-6}" text-anchor="middle" style="fill:var(--plus);font:13px var(--f-mono)">−${f(half,2)} В в проводе</text>` +
+    `<text x="${(x1+x2)/2}" y="${y(0)+14}" text-anchor="middle" style="fill:var(--minus);font:13px var(--f-mono)">−${f(half,2)} В в проводе</text>`;
 }
 
 // Треугольники: закрыть букву пальцем
@@ -2793,11 +2831,11 @@ const ZK = {
     w:"резистор шлейфа, тело, КЗ — R постоянное", ex1:"24 В ÷ 4 700 Ом = 5 мА",
     when:"у потребителя постоянное сопротивление: оконечный резистор шлейфа, тело человека, провод при КЗ.",
     fields:[["U","Напряжение","В",24],["R","Сопротивление","Ом",4700]],
-    ex:[["Шлейф: 24 В, 4,7 кОм",{U:24,R:4700}],["Тело: 230 В, 1 000 Ом",{U:230,R:1000}],["Тело: 12 В, 20 000 Ом",{U:12,R:20000}],["КЗ аккумулятора: 12 В, 0,05 Ом",{U:12,R:0.05}]],
+    ex:[["Шлейф: 24 В, 4,7 кОм",{U:24,R:4700}],["Тело: 230 В, 1 000 Ом",{U:230,R:1000}],["Сухие руки: 12 В, 20 000 Ом",{U:12,R:20000}],["Мокрые руки: 48 В, 1 000 Ом",{U:48,R:1000}],["КЗ аккумулятора: 12 В, 0,05 Ом",{U:12,R:0.05}]],
     calc:v => { const I = v.U / v.R, mA = I * 1000;
-      const body = mA < 1 ? "не почувствуешь" : mA < 10 ? "покалывание" : mA < 50 ? "руку сводит, не отпустишь — опасно" : "смертельно";
+      const body = TB_LV.find(l => mA < l[0])[1];
       return [zkW("глупый", "Ток = напряжение ÷ сопротивление (закон Ома)", `I = ${qn(v.U)} В ÷ ${qn(v.R)} Ом = <mark>${zkA(I)}</mark>`), zkU("В ÷ Ом = А"),
-        v.R < 100 ? `<div><span class="c">Сопротивление почти ноль — это КЗ: ток огромный, провод греется, нужен предохранитель.</span></div>` : `<div><span class="c">Если это тело человека: ${body}. Шкала: до 1 мА — не чувствуешь · 1–10 — покалывание · 10–50 — не отпустишь · больше 50 — смертельно.</span></div>`]; },
+        v.R < 100 ? `<div><span class="c">Сопротивление почти ноль — это КЗ: ток огромный, провод греется, нужен предохранитель.</span></div>` : `<div><span class="c">Если это тело человека: ${body}. Шкала: до 1 мА — не почувствуешь · 1–10 — покалывание · 10–50 — руку сводит, не отпустишь · 50–100 — может остановиться дыхание · от 100 — смертельно.</span></div>`]; },
     err:"камеру так не считают — у неё R не постоянное, бери I = P ÷ U. Килоомы переводи в омы: 4,7 кОм = 4 700 Ом." },
   iSum: { q:"Хватит ли блока, А", t:"Хватит ли блока питания на все камеры", f:"ΣI = I × n, запас × 1,25",
     w:"несколько камер на одном блоке", ex1:"0,8 × 4 = 3,2 → с запасом 4 А",
@@ -2826,25 +2864,25 @@ const ZK = {
         `<div><span class="c">Это оценка: скрутки и клеммы добавляют свои десятые ома — место ищи с запасом в пару метров.</span></div>`]; },
     err:"обрыв так не найти: при обрыве прибор показывает OL — бесконечность, в метры её не пересчитать. Обрыв ищут «делим пополам» (Т1.4, раздел 6) или рефлектометром." },
   // Т1.6 раздел 3 (09.12): ёмкость АКБ для АПС — 24 ч дежурства + 1 ч тревоги, запас × 1,25, ближайший больший
-  akbC: { q:"Ёмкость АКБ, А·ч", t:"Какой аккумулятор поставить в РИП", f:"C = (Iдеж × 24 + Iтрев × 1) × 1,25",
-    w:"токи приборов из паспортов, норма часов резерва", ex1:"0,3 × 24 + 0,8 × 1 = 8 → × 1,25 = 10 → 12 А·ч",
-    when:"подбираешь АКБ в РИП/ППК. Токи — сумма по паспортам всех приборов на этом РИП (параллельно — складываются). Для АПС норма — 24 ч дежурства + 1 ч тревоги (сверять с СП).",
-    fields:[["Id","Дежурный ток (сумма)","мА",300],["It","Ток в тревоге (с сиренами)","мА",800],["Hd","Часов дежурства","ч",24],["Ht","Часов тревоги","ч",1]],
-    ex:[["Урок: 300 и 800 мА",{Id:300,It:800,Hd:24,Ht:1}],["Пачка 3: 250 и 700 мА",{Id:250,It:700,Hd:24,Ht:1}],["Маленький: 200 и 600 мА",{Id:200,It:600,Hd:24,Ht:1}]],
-    calc:v => { const id = v.Id / 1000, it = v.It / 1000, cd = id * v.Hd, ct = it * v.Ht, sum = cd + ct, need = sum * 1.25;
+  akbC: { q:"Ёмкость АКБ, А·ч", t:"Какой аккумулятор поставить в РИП", f:"C = ((Iдеж + Iрип) × 24 + (Iтрев + Iрип) × 1) × 1,25",
+    w:"токи приборов и самого РИП из паспортов", ex1:"300 и 800 мА, РИП 85 мА → 12,7 → 17 А·ч",
+    when:"подбираешь АКБ в РИП. Токи — сумма по паспортам всех приборов на этом РИП (параллельно — складываются). Сам РИП тоже ест от АКБ: в паспорте — собственный ток потребления. Не знаешь — оставь 85 мА (столько у РИП-12 исп. 116). Норма для пожарной сигнализации — 24 ч дежурства + 1 ч тревоги.",
+    fields:[["Id","Дежурный ток приборов (сумма)","мА",300],["It","Ток приборов в тревоге (с сиренами)","мА",800],["Ir","Сам РИП берёт от АКБ","мА",85],["Hd","Часов дежурства","ч",24],["Ht","Часов тревоги","ч",1]],
+    ex:[["Урок: 300 и 800 мА, РИП 85",{Id:300,It:800,Ir:85,Hd:24,Ht:1}],["Средний: 250 и 700 мА, РИП 50",{Id:250,It:700,Ir:50,Hd:24,Ht:1}],["Маленький: 200 и 600 мА, РИП 50",{Id:200,It:600,Ir:50,Hd:24,Ht:1}]],
+    calc:v => { const ir = v.Ir / 1000, id = v.Id / 1000 + ir, it = v.It / 1000 + ir, cd = id * v.Hd, ct = it * v.Ht, sum = cd + ct, need = sum * 1.25;
       const row = [7, 12, 17, 26, 40, 65], rec = row.find(r => r >= need);
-      return [zkL("1. Миллиамперы → амперы СРАЗУ (ёмкость в АМПЕР-часах)", `${qn(v.Id)} мА = <mark>${qn(id)} А</mark> · ${qn(v.It)} мА = <mark>${qn(it)} А</mark>`),
+      return [zkL("1. Добавить ток РИП и СРАЗУ в амперы (ёмкость в АМПЕР-часах)", `${qn(v.Id)} + ${qn(v.Ir)} мА = <mark>${qn(id)} А</mark> · ${qn(v.It)} + ${qn(v.Ir)} мА = <mark>${qn(it)} А</mark>`),
         zkL("2. Дежурство: ток × часы", `${qn(id)} А × ${qn(v.Hd)} ч = <mark>${qn(cd)} А·ч</mark>`),
         zkL("3. Тревога: ток × часы", `${qn(it)} А × ${qn(v.Ht)} ч = <mark>${qn(ct)} А·ч</mark>`),
         zkL("4. Сложить", `${qn(cd)} + ${qn(ct)} = <mark>${qn(sum)} А·ч</mark>`),
-        zkL("5. Запас на старение и холод × 1,25", `${qn(sum)} × 1,25 = <mark>${qn(need)} А·ч</mark>`),
+        zkL("5. Запас на старение × 1,25 (в конце срока остаётся ~80 %: 100 ÷ 80)", `${qn(sum)} × 1,25 = <mark>${qn(need)} А·ч</mark>`),
         zkL("6. Ближайший БОЛЬШИЙ из 7 · 12 · 17 · 26 · 40 · 65", rec ? `<mark>АКБ ${rec} А·ч</mark>${rec === 7 && need > 6 ? " — впритык: добавят сирену — уже 12" : ""}` : `<mark>больше 65 А·ч</mark> — два АКБ или выносной бокс`),
         zkU("А × ч = А·ч"),
-        `<div><span class="c">Проверь, что этот АКБ влезает в выбранный РИП (паспорт), и что ток блока РИП ≥ ток тревоги + зарядка ~0,5–1 А.</span></div>`]; },
-    err:"забыли час тревоги (сирены — самые прожорливые) или сложили мА с А без перевода. Округляют только вверх: 8,4 А·ч → 12, не 7." },
+        `<div><span class="c"><b>Это прикидка, итог считает проектировщик:</b> в норме есть ещё поправка на разряд большим током. Проверь, что АКБ влезает в РИП (паспорт) и что ток РИП ≥ (ток тревоги + ток заряда) × 1,25.</span></div>`]; },
+    err:"забыли час тревоги (сирены — самые прожорливые), забыли ток самого РИП или сложили мА с А без перевода. Округляют только вверх: 8,4 А·ч → 12, не 7." },
   akbH: { q:"Сколько продержится АКБ, ч", t:"Сколько часов проработает система без сети", f:"t = C ÷ I",
     w:"есть АКБ (А·ч) и ток нагрузки", ex1:"7 А·ч ÷ 0,3 А ≈ 23 ч",
-    when:"проверяешь готовый объект: какой АКБ стоит (надпись на корпусе) и какой ток берёт нагрузка (сумма по паспортам или замер).",
+    when:"проверяешь готовый объект: какой АКБ стоит (надпись на корпусе) и какой ток берёт нагрузка вместе с самим РИП (сумма по паспортам или замер).",
     fields:[["C","Ёмкость АКБ","А·ч",7],["I","Ток нагрузки","мА",300]],
     ex:[["7 А·ч, 300 мА",{C:7,I:300}],["12 А·ч, 300 мА",{C:12,I:300}],["Старый 7 А·ч (осталось ~4), 300 мА",{C:4,I:300}]],
     calc:v => { const i = v.I / 1000, h = v.C / i, h8 = h * 0.8;
@@ -2939,7 +2977,7 @@ function zkCalc(){
 // кнопка ситуации или «Посчитать» в таблице формул → задача открыта, экран к ней
 document.querySelectorAll("[data-zk]").forEach(b => b.addEventListener("click", () => {
   zkSelect(b.dataset.zk); openSec("schet");
-  $("zk").scrollIntoView({ behavior:"smooth", block:"start" });
+  $("zk").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"start" });
 }));
 $("zkIn").addEventListener("input", zkCalc);
 $("zkEx").addEventListener("click", e => {
@@ -2983,7 +3021,7 @@ const SH6 = { sc:"faultTouch", uzo:"on", a1:1, a2:1, k:1, pe:1 };
 const SH6SC = {
   norm:"Норма: всё работает", fault:"Пробой фазы на корпус РИП, никто не трогает", faultTouch:"Пробой на корпус РИП + человек трогает корпус",
   phase:"Коснулся фазы в розетке (стоит на полу)", nTouch:"Коснулся нуля в розетке (целого)", nBreak:"Ноль оборван, коснулся нуля после чайника",
-  hands:"Разорвал ноль руками — держит два конца", nPE:"Ноль коснулся земли в коробке (случай «а» из розетки)", kz:"КЗ фаза–ноль в розетке (случай «б»)"
+  hands:"Разорвал ноль руками — держит два конца", nPE:"Ноль коснулся земли в коробке", kz:"КЗ фаза–ноль в розетке"
 };
 function sh6Calc(){
   const S6 = SH6, live = S6.uzo !== "off", u300 = S6.uzo === "300", uzo = S6.uzo === "on" || u300, l1 = live && S6.a1, l2 = live && S6.a2, kon = l1 && S6.k;
@@ -3029,13 +3067,13 @@ function sh6Calc(){
           r.calc = ["Корпус под 230 В, тело 1000 Ом: I = 230 ÷ 1000 = 230 мА (> 100 мА — смертельно, Т1.2)", "Автомат 16 А: 0,23 А в 70 раз меньше номинала — не видит"];
           if (u300) lottery();
           else if (uzo){ uzoSaves(); r.txt = "Тока через PE нет, автомат не видит 230 мА. Спасло УЗО: по фазе ушло на 230 мА больше, чем вернулось по нулю (ток ушёл через тебя в пол) → отключило за ~0,03 с."; }
-          else { dead(); r.txt = "PE нет, УЗО нет. Автомат 230 мА не видит — ток идёт через тело, пока не отпустишь (а при 10–15 мА уже не отпустишь, Т1.2). Ровно для этого и PE, и УЗО."; }
+          else { dead(); r.txt = "PE нет, УЗО нет. Автомат 230 мА не видит — ток идёт через тело, пока не отпустишь (а больше 10 мА уже не отпустишь, Т1.2). Ровно для этого и PE, и УЗО."; }
         }
       }
       break; }
     case "phase":
       r.marks = `<circle cx="560" cy="60" r="7" fill="var(--warn)"/>`;
-      if (!l1){ off(`Фаза линии 1 отключена (${S6.uzo === "off" ? "УЗО" : "А1"}) — касаться безопасно. Но проверь указателем: автомат мог быть не тот (Т1.5, шаг 3).`); break; }
+      if (!l1){ off(`Фаза линии 1 отключена (${S6.uzo === "off" ? "УЗО" : "А1"}). Сначала проверь прибором: автомат мог быть не тот (Т1.5, шаг 3). И только потом касайся.`); r.st = "warn"; r.pill = "сначала проверь"; break; }
       shock(U / RB, "phase");
       r.calc = ["I = 230 ÷ 1000 = 230 мА через тело в пол", "Автомат: 0,23 А ≪ 16 А — не видит. PE тут ни при чём: корпуса в пробое нет"];
       if (u300) lottery();
@@ -3045,9 +3083,9 @@ function sh6Calc(){
     case "nTouch": {
       r.marks = `<circle cx="560" cy="112" r="7" fill="var(--warn)"/>`;
       const i1 = kon ? IK : 0, iAll = i1 + (l2 ? IR : 0), Un = i1 * 0.14 + iAll * 0.1;
-      shock(Un / RB, "n"); r.st = "ok"; r.pill = Un > 0.05 ? "чуть-чуть, не опасно" : "безопасно";
+      shock(Un / RB, "n"); r.st = "warn"; r.pill = "слабо, пока ноль цел";
       r.calc = ["Ноль от розетки до щитка: 20 м, 2,5 мм² → R = 0,0175 × 20 ÷ 2,5 = 0,14 Ом", `ΔU = ${f(i1, 1)} А × 0,14 + общий ноль ${f(iAll, 1)} А × 0,1 ≈ ${f(Un, 1)} В`, `Через тело: ≈ ${f(Un, 1)} мА`];
-      r.txt = `Целый ноль соединён с землёй на трансформаторе — на нём только ΔU = I × R самого провода. ${kon ? "Чайник работает → по нулю 8,7 А → пара вольт." : "Чайник выключен → по линии 1 тока нет."}${!kon && l2 ? " Но ноль ОБЩИЙ: ток РИП тоже идёт по шине N." : ""} Опасно при обрыве — следующий сценарий.`;
+      r.txt = `Целый ноль соединён с землёй на трансформаторе — на нём только ΔU = I × R самого провода. ${kon ? "Чайник работает → по нулю 8,7 А → пара вольт." : "Чайник выключен → по линии 1 тока нет."}${!kon && l2 ? " Но ноль ОБЩИЙ: ток РИП тоже идёт по шине N." : ""} Но ноль — опасный провод: оборвётся — на нём 230 В (следующий сценарий). Касаться нельзя, пока не отключил и не проверил.`;
       break; }
     case "nBreak":
       r.marks = `<text class="t b" x="410" y="106" fill="var(--bad)">✂</text><circle cx="560" cy="112" r="7" fill="var(--warn)"/>`;
@@ -3077,7 +3115,7 @@ function sh6Calc(){
       r.leak.add("PEk"); r.leak.add("PE");
       r.calc = [`Ток по общему нулю: ${f(iAll, 1)} А${!S6.a1 ? " (А1 выключен, но РИП работает — ноль общий!)" : ""}`, `Часть уходит в PE мимо УЗО: ≈ 30 % → ${f(leak * 1000, 0)} мА`, `УЗО: вернулось меньше, чем ушло, на ${f(leak * 1000, 0)} мА ${leak >= idn ? "≥" : "<"} ${idn * 1000} мА`];
       if (uzo && leak >= idn){ r.trip.push("uzo"); r.st = "warn"; r.pill = "выбило УЗО";
-        r.txt = `Твой случай. ${!S6.a1 ? "Автомат розетки выключен, а ноль" : "Ноль"} общий — по нему идёт ток ${!S6.a1 ? "РИП" : "работающих приборов"}. Коснулся земли — часть тока вернулась по PE мимо УЗО → «ушло больше, чем вернулось» → выбило. Вывод: однополюсный автомат ноль не обесточивает.`; }
+        r.txt = `${!S6.a1 ? "Автомат розетки выключен, а ноль" : "Ноль"} общий — по нему идёт ток ${!S6.a1 ? "РИП" : "работающих приборов"}. Коснулся земли — часть тока вернулась по PE мимо УЗО → «ушло больше, чем вернулось» → выбило. Вывод: однополюсный автомат ноль не обесточивает.`; }
       else if (!uzo){ r.st = "bad"; r.pill = "скрытая неисправность";
         r.txt = "Без УЗО никто не заметит: ток частично бежит по PE, корпуса и трубы под небольшим напряжением, помехи. Ищут такие ошибки только УЗО и замером."; }
       else { r.st = "warn"; r.pill = "пока не выбило"; r.txt = `Утечка меньше ${f(idn * 1000, 0)} мА — УЗО пока держит. Включи чайник — ток вырастет, и выбьет.`; }
@@ -3104,13 +3142,14 @@ function sh6Render(){
   const dev = (id, on, tr) => { const e = $("sd-" + id); e.classList.toggle("off", !on); e.classList.toggle("trip", tr); };
   dev("uzo", S6.uzo !== "off", r.trip.includes("uzo")); $("sd-uzo").style.display = S6.uzo === "none" ? "none" : "";
   $("st-uzo").textContent = S6.uzo === "none" ? "" : r.trip.includes("uzo") ? "откл ⚡" : S6.uzo === "on" ? "30 мА" : S6.uzo === "300" ? "300 мА" : "выкл";
+  [["uzo","uzo"],["uzoN","uzo"],["a1","a1"],["a2","a2"]].forEach(([t, id]) => $("st-" + t).classList.toggle("ontrip", r.trip.includes(id)));
   dev("a1", S6.a1, r.trip.includes("a1")); dev("a2", S6.a2, r.trip.includes("a2"));
   $("st-a1").textContent = r.trip.includes("a1") ? "А1 ⚡" : S6.a1 ? "А1" : "А1 выкл";
   $("st-a2").textContent = r.trip.includes("a2") ? "А2 ⚡" : S6.a2 ? "А2" : "А2 выкл";
   $("st-k").textContent = S6.k ? "включён" : "выключен";
   $("st-r").textContent = S6.pe ? "PE ⏚ подключён" : "PE нет";
   const B = { rip:"M712,232 L738,232 L738,350", phase:"M560,60 L560,24 L742,24 L742,350", n:"M560,112 L560,150 L742,150 L742,350", hands:"M400,112 L400,146 L440,146 L440,112" }[r.body];
-  const who = { rip:[744,226], phase:[744,20], n:[746,146], hands:[420,178] }[r.body];
+  const who = { rip:[740,226], phase:[740,20], n:[740,146], hands:[420,178] }[r.body];
   $("grMarks").innerHTML = r.marks + (B ? `<path class="shbody${r.ib < 0.005 ? " zero" : ""}" d="${B}"/><text x="${who[0]}" y="${who[1]}" font-size="30" text-anchor="middle">🧍</text>` : "");
   $("grIb").textContent = r.body ? (r.ib >= 0.001 ? f(r.ib * 1000, 0) + " мА" : "≈ 0") : "—";
   $("grTrip").textContent = r.trip.length ? r.trip.map(t => ({ uzo:"УЗО", a1:"автомат А1", a2:"автомат А2" })[t]).join(" + ") : r.maybe ? "УЗО — лотерея" : "ничего";
@@ -3279,7 +3318,7 @@ function tpRender(){
   else { const end = TP.m === "tw" ? 720 : 600;
     g += `<path d="${wave(-1, 40, end)}" fill="none" stroke="var(--plus)" stroke-width="3"/><path d="${wave(1, 40, end)}" fill="none" stroke="var(--minus)" stroke-width="3"/>`;
     if (TP.m === "unt") g += `<line x1="600" y1="67" x2="720" y2="67" stroke="var(--plus)" stroke-width="3"/><line x1="600" y1="103" x2="720" y2="103" stroke="var(--minus)" stroke-width="3"/><text class="t mu" x="660" y="130" text-anchor="middle">раскрутили</text>`; }
-  g += `<text class="t b" x="20" y="72">А</text><text class="t b" x="20" y="108">Б</text><text class="t mu" x="730" y="90">→ А − Б</text>`;
+  g += `<text class="t b" x="20" y="72">А</text><text class="t b" x="20" y="108">Б</text><text class="t mu" x="756" y="90" text-anchor="end">→ А − Б</text>`;
   $("tpG").innerHTML = g; setSeg("tpM", TP.m); $("tpNv").textContent = qn(n) + " В";
   $("tpA").textContent = qn(A); $("tpB").textContent = qn(B); $("tpD").textContent = qn(D);
   const st = err < 0.01 ? "ok" : err < 0.6 ? "warn" : "bad";
@@ -3375,7 +3414,7 @@ function pzRender(){
   const p = H ? "реши сам" : { ghost:"призрак", phase:"фаза — опасно", dead:"напряжения нет", loop:"шлейф в норме", noise:"наводка", gen:"плохой генератор" }[sc];
   $("pzPill").className = "pill " + st; $("pzPill").textContent = p;
   $("pzMsg").className = "mm-msg " + (H ? "" : st);
-  $("pzMsg").textContent = H ? "Померь всеми пятью приборами. Какой из них отличает призрак от фазы? Потом выбери вывод." : d[2];
+  $("pzMsg").textContent = H ? "Померь всеми приборами по очереди. Какой из них отличает призрак от фазы? Потом выбери вывод." : d[2];
 }
 $("pzSc").addEventListener("change", e => { PZ.sc = e.target.value; PZ.hid = 0; pzRender(); });
 document.querySelectorAll("#pzT button").forEach(b => b.addEventListener("click", () => { PZ.t = b.dataset.v; pzRender(); }));
@@ -3444,7 +3483,7 @@ const RKT = {   // ключ: [надпись, что это, кто: el — эл
   PE:["⏚","Защитная земля (PE)","el","Корпус РИП на землю (Т1.6): пробой фазы на корпус → ток уйдёт по PE, автомат отключит. Подключают вместе с 230 В."],
   "U+":["+12 В","Выход питания «+»","sl","Питание нагрузки: «+» ППК, извещателей, камер. Красный провод. Сумма токов нагрузки — не больше тока РИП (Т1.1)."],
   "U-":["−","Выход питания «−»","sl","Общий «минус» нагрузки. Синий или чёрный провод."],
-  "B+":["АКБ +","Аккумулятор «+»","sl","Красная клемма АКБ. Переплюсовка — сгорит предохранитель или РИП. АКБ подключают последним."],
+  "B+":["АКБ +","Аккумулятор «+»","sl","Красная клемма АКБ. Переплюсовка — сгорит предохранитель или РИП. Порядок: провода → АКБ → последней сеть 230 В; выключают наоборот."],
   "B-":["АКБ −","Аккумулятор «−»","sl","Чёрная клемма АКБ."],
   A1:["Авария","«Авария» — сухой контакт","sl","Пара клемм без «+» и «−»: контакт реле «замкнут / разомкнут». Сообщает ППК «нет сети» или «АКБ разряжен». Включают в шлейф контроля ППК — ток подаёт сам ППК. +12 В сюда не подавать."],
   A2:["Авария","«Авария» — сухой контакт","sl","Вторая клемма той же пары: контакт реле «замкнут / разомкнут». ППК подаёт свой ток и смотрит, есть ли проход."]
@@ -3889,20 +3928,19 @@ $("segLepU").addEventListener("click", e => {
 renderLep();
 
 // Т1.2: ток через тело и КЗ — «глупый» потребитель, I = U ÷ R
-const TB = { U:12, what:"body" };
-const TB_LV = [[1,"не почувствуешь","ok"],[10,"покалывание","ok"],[50,"руку сводит — сам не отпустишь","warn"],[100,"может остановиться дыхание","bad"],[Infinity,"смертельно","bad"]];
+const TB = { U:12, what:"body", hand:"dry" };
 function renderTelo(){
-  setSeg("segTbU", TB.U); setSeg("segTbW", TB.what);
-  const ring = TB.what === "ring";
-  const R = ring ? 0.05 : (TB.U > 50 ? 1000 : 20000);
+  setSeg("segTbU", TB.U); setSeg("segTbW", TB.what); setSeg("segTbH", TB.hand);
+  const ring = TB.what === "ring", wet = TB.hand === "wet";
+  const R = ring ? 0.05 : (TB.U > 50 || wet ? 1000 : 20000);
   const I = TB.U / R, mA = I * 1000;
   const why = ring ? "металл между + и −: почти ноль ом — это КЗ"
     : TB.U > 50 ? "выше ~50 В кожу пробивает → остаётся ~1 000 Ом тела"
-    : "сухая кожа не пробита → ~20 000 Ом";
+    : wet ? "мокрая кожа не держит → сразу ~1 000 Ом тела" : "сухая кожа держит → ~20 000 Ом";
   $("tbCalc").innerHTML = `<div><span class="c">${why}</span></div>` +
     `<div>I = U ÷ R = ${f(TB.U,0)} В ÷ ${ring ? f(R,2) : f(R,0)} Ом = <mark>${ring ? f(I,0) + " А" : f(mA, mA < 10 ? 1 : 0) + " мА"}</mark></div>`;
   const pill = $("tbPill"), out = $("tbOut");
-  $("tbScaleWrap").hidden = ring;
+  $("tbScaleWrap").hidden = $("tbHand").hidden = ring;
   if (ring){
     pill.className = "pill bad"; pill.textContent = "КЗ";
     out.textContent = TB.U > 50
@@ -3912,13 +3950,14 @@ function renderTelo(){
     const lv = TB_LV.find(l => mA < l[0]);
     pill.className = "pill " + lv[2]; pill.textContent = lv[1];
     out.textContent = mA >= 100 ? "Поэтому 230 В — только электрик с допуском."
-      : "Сверхнизкое напряжение: поэтому слаботочка — 12–48 В.";
+      : wet ? "Сначала отключи, потом берись. Постоянный ток переносится легче этой шкалы, но рассчитывать на это нельзя."
+      : "Держит только сухая кожа. Нажми «Мокрые» — и посмотри, как вырастет ток.";
     $("tbMark").style.left = Math.min(100, Math.max(0, (Math.log10(mA) + 1) / 4 * 100)) + "%";
   }
 }
-["segTbU","segTbW"].forEach(id => $(id).addEventListener("click", e => {
+["segTbU","segTbW","segTbH"].forEach(id => $(id).addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (id === "segTbU") TB.U = Number(b.dataset.v); else TB.what = b.dataset.v;
+  if (id === "segTbU") TB.U = Number(b.dataset.v); else TB[id === "segTbW" ? "what" : "hand"] = b.dataset.v;
   renderTelo();
 }));
 renderTelo();
@@ -4277,16 +4316,13 @@ const PL = [
   { k:"Т5", n:"Автоматизация", w:2, l:[
     ["Т5.1","RS-485 и Modbus",0], ["Т5.2","Диспетчеризация зданий",0], ["Т5.3","ПЛК: языки LD и ST",0] ] },
 ];
-const PL_MS = { "Т3":"основы готовы — можно идти монтажником", "Т6":"готов к экстерну «Престиж» (К6)",
+const PL_MS = { "Т3":"основы готовы — можно идти монтажником", "Т6":"документация, обслуживание и наладка — пройдены",
   "Т7":"электрика до 1000 В — теория пройдена", "Т5":"весь план: автоматизация, диспетчеризация" };
 const PL_SIDE = {
   "Стенд": [["С0","Git, Docker, первый compose",0],["С1","Home Assistant",0],["С2","Датчики-моки: MQTT + Python",0],
     ["С3","Охранная логика",0],["С4","Видео: RTSP → Frigate",0],["С5","Сеть руками (только Docker)",0],
     ["С6","Диспетчеризация: Modbus → Node-RED",0],["С7","Контроллер: OpenPLC",0],["С8","Железо: обжимка, PoE-камера",0],
     ["С9","Учебный щит 12 В",0]],
-  "Карьера": [["К1","Резюме на Авито",1],["К2","Статистика просмотров",0],["К3","Отклики «без опыта, научим»",0],
-    ["К4","Резюме для hh.ru",0],["К5","Инструмент — к первому офферу",0],["К6","Экстерн «Престиж»",0],
-    ["К7","Срез рынка (зарплаты)",0],["К8","Группа по электробезопасности",0]],
 };
 // праздники без занятий (будни); список — примерный, поправить при изменении календаря
 const PL_OFF = new Set(["2026-12-31","2027-01-01","2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08",
@@ -4340,7 +4376,7 @@ function renderPlan(){
   }).join("");
   $("plMs").innerHTML = Object.entries(PL_MS).map(([k, t]) => `<li><b>${plFmt(ends[k])}</b><span>${t}</span></li>`).join("");
   $("plSide").innerHTML = Object.entries(PL_SIDE).map(([h, xs]) => `<p class="note" style="margin:0 0 6px;color:var(--fg)"><b>${h}</b></p><ul class="pl-side">` +
-    xs.map(([c, t, st]) => `<li><span class="c" style="font:500 12px var(--f-mono);color:var(--muted)">${c}</span><span>${t}</span><span class="pill ${st ? "ok" : ""}" style="${st ? "" : "background:var(--line);color:var(--muted)"}">${st ? "готово" : "впереди"}</span></li>`).join("") + `</ul>`).join("") +
+    xs.map(([c, t, st]) => `<li><span class="c" style="font:500 13px var(--f-mono);color:var(--muted)">${c}</span><span>${t}</span><span class="pill ${st ? "ok" : ""}" style="${st ? "" : "background:var(--line);color:var(--muted)"}">${st ? "готово" : "впереди"}</span></li>`).join("") + `</ul>`).join("") +
     `<p class="note">Стенд идёт параллельно теории и добавит к срокам примерно 20–30 %.</p>`;
 }
 $("segPace").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; plPace = Number(b.dataset.v); renderPlan(); });
@@ -4466,7 +4502,7 @@ const modOf = id => MODS.find(m => m.id === id || m.s.some(([x]) => x === id));
 function drawHome(){
   const due = dueIds().length, fresh = ALLQ.filter(id => !mem[id]).length, n = todayIds().length;
   const text = due ? `Пора повторить: ${due}. ${due > PACK ? `Сначала первые ${PACK}.` : "Займёт несколько минут."}` : fresh ? `Новых вопросов: ${fresh}. Бери по ${PACK} в день.` : "На сегодня всё. Загляни завтра.";
-  $("vHome").innerHTML = `<h1>Шпаргалка по модулям</h1>` +
+  $("vHome").innerHTML = `<h1>Шпаргалка по модулям</h1><a class="sos-btn" href="#udar">⚡ Ударило током — что делать</a>` +
     (ALLQ.length ? `<div class="panel today"><div><b>Повторение на сегодня</b><p class="note">${text}</p></div><a class="preset ${n ? "main" : ""}" href="#povtor" style="min-height:44px;padding:8px 14px;font-size:14px">${n ? `Начать · ${n}` : "Открыть"}</a></div>`
       : `<div class="mm-msg bad" style="margin:18px 0"><p>Учебный материал не загрузился. Обнови страницу. Тренажёры работают.</p></div>`) +
     `<div class="mods">` + MODS.map(m => {
@@ -4503,7 +4539,7 @@ function drawModule(m){
 }
 function drawNav(view){
   const link = (h, c, t, on) => `<a href="#${h}"${on ? ' aria-current="true"' : ""}><span class="code">${c}</span>${t}</a>`;
-  $("nav").innerHTML = `<li>${link("home", "⌂", "Все модули", view === "home")}</li>` + (ALLQ.length ? `<li>${link("povtor", "↻", "Повторение", view === "povtor")}</li>` : "") +
+  $("nav").innerHTML = `<li>${link("home", "⌂", "Все модули", view === "home")}</li>` + (ALLQ.length ? `<li>${link("povtor", "↻", "Повторение", view === "povtor")}</li>` : "") + `<li>${link("udar", "⚡", "Ударило током", false)}</li>` +
     MODS.map(m => `<li>${link(m.id, m.c.replace(/–.*/, ""), m.n, view === m)}` +
       (view === m ? `<ul class="sub">${m.s.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ul>` : "") + `</li>`).join("");
   const on = $("nav").querySelector('[aria-current="true"]'), ul = $("nav");      // на телефоне меню — полоска: подвинуть к текущему
@@ -4526,6 +4562,7 @@ function openSec(id){
 const markSec = id => document.querySelectorAll("#nav .sub a").forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + id)));
 function route(){                                               // адрес → экран; старые ссылки вида #shleif работают
   const id = decodeURIComponent(location.hash.slice(1)), m = modOf(id);
+  if (id === "udar"){ openSec("nelzya"); markSec("nelzya"); $("udar").open = true; $("udar").scrollIntoView({ block:"start" }); return; }   // первая помощь — в одно нажатие
   if (m && m.id !== id){ openSec(id); markSec(id); $(id).scrollIntoView({ block:"start" }); return; }
   show(m || (id === "povtor" && ALLQ.length ? "povtor" : "home"));
   window.scrollTo({ top:0, behavior:"instant" });
@@ -4536,9 +4573,21 @@ if ("IntersectionObserver" in window){
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) markSec(e.target.id); }), { rootMargin:"-30% 0px -60% 0px" });
   document.querySelectorAll("section.sec").forEach(s => io.observe(s));
 }
+// схема или таблица шире экрана → подсказка «листай вбок» (класс wide) и прокрутка с клавиатуры
+function markWide(){
+  document.querySelectorAll(".tbl, .txt pre").forEach(e => {
+    if (!e.clientWidth) return;                                 // свёрнута — посчитаем, когда раскроют
+    const w = e.scrollWidth > e.clientWidth + 2;
+    e.classList.toggle("wide", w); if (w) e.tabIndex = 0;
+  });
+}
+document.addEventListener("toggle", markWide, true);            // toggle не всплывает — ловим на спуске
+window.addEventListener("resize", markWide);
+window.addEventListener("hashchange", markWide);
 // при открытии страницы разделы свёрнуты (решение 16.12)
 route();
 render();
+markWide();
 </script>
 </body>
 </html>
