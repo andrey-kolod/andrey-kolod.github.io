@@ -2319,6 +2319,28 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             </div>
           </div>
         </div>
+        <div class="panel">
+          <h3 style="margin-top:0">🎛 Тренажёр: как из 12 В⎓ получается 230 В~</h3>
+          <div class="tbl"><svg class="sch" viewBox="0 0 760 210" role="img" aria-label="Аккумулятор 12 вольт, электронные ключи, трансформатор с двумя катушками, розетка. Под каждым блоком — форма напряжения.">
+            <g id="nvG"></g>
+          </svg></div>
+          <div class="psu-grid" style="margin-top:12px">
+            <div class="ctl">
+              <div><span class="lbl">Электронные ключи</span><div class="seg" id="nvKey">
+                <button type="button" data-v="on" aria-pressed="true">Переворачивают 100 раз/с</button><button type="button" data-v="off" aria-pressed="false">Стоят на месте</button></div></div>
+              <div><label class="lbl" for="nvP">Нагрузка в розетке ИБП: <b id="nvPv"></b></label>
+                <input id="nvP" type="range" min="23" max="230" step="23" value="46"></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="nvU"></b><span>в розетке ИБП</span></div>
+                <div><b class="txt" id="nvI2"></b><span>ток в розетке</span></div>
+                <div><b class="txt" id="nvI1"></b><span>ток из АКБ (с потерями 20 %)</span></div>
+              </div>
+              <div class="mm-msg" id="nvMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
         <div class="cards">
           <details class="panel fold">
             <summary><h4>Три коробки — таблица</h4></summary>
@@ -2345,6 +2367,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               ППК и пульт не узнают. ИБП сел — объект молча без сигнализации.</p>
             <p class="note" style="margin:8px 0 0"><b>3. Документы.</b> Источник питания систем противопожарной защиты — с сертификатом на пожарные
               требования (ГОСТ Р 53325 — сверять редакцию). У компьютерного ИБП его нет — при сдаче не примут.</p>
+            <p class="note" style="margin:8px 0 0"><b>«230 В не подходит оповещателям» — не главная причина.</b> После ИБП можно поставить блок питания
+              12 В, и напряжение подойдёт. А три причины выше останутся.</p>
           </details>
           <details class="panel fold">
             <summary><h4>На объекте: два шкафа рядом</h4></summary>
@@ -2361,6 +2385,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <li><span class="n">2</span><div><b>ИБП для пожарной сигнализации — «он же с батареей»</b><span>минуты вместо суток, ППК не узнает, нет сертификата.</span></div></li>
             <li><span class="n">3</span><div><b>Камеры на РИП, а регистратор в обычной розетке</b><span>камеры живы, а писать некому. Резерв — всей цепочке: камера → коммутатор → регистратор.</span></div></li>
             <li><span class="n">4</span><div><b>«РИП переключает на АКБ»</b><span>в РИП АКБ всегда на выходе, переключать нечего. Реле-переключатель — в ИБП.</span></div></li>
+            <li><span class="n">5</span><div><b>«РИП сообщил на пульт»</b><span>РИП только разомкнул контакт «Авария». Заметил и сообщил ППК.</span></div></li>
+            <li><span class="n">6</span><div><b>«Сеть выключили — в розетках ИБП безопасно»</b><span>там 230 В~ от аккумулятора, бьют так же. Не проверил — считай, что под напряжением.</span></div></li>
           </ol>
         </details>
           </div>
@@ -3777,6 +3803,40 @@ document.querySelectorAll("#kbGuess button").forEach(b => b.addEventListener("cl
   $("kbMsg").textContent = (hit ? "Верно. " : "Нет. ") + st.t; }));
 kbRender();
 
+// ===== Т2.1, раздел 1а: инвертор — ключи делают переменный ток, трансформатор поднимает вольты =====
+const NV = { key:"on", P:46 };
+function nvWave(x, y, a, on, c){   // форма напряжения: меандр высотой a или ровная линия
+  const d = on ? `M${x} ${y - a} h20 v${2*a} h20 v${-2*a} h20 v${2*a} h20` : `M${x} ${y - a} h80`;
+  return `<line x1="${x}" y1="${y}" x2="${x + 80}" y2="${y}" stroke="var(--muted)" stroke-dasharray="3 3"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+}
+function nvRender(){
+  const on = NV.key === "on", OK = "var(--ok)", BAD = "var(--bad)", MU = "var(--muted)", FG = "var(--fg)";
+  const c1 = on ? OK : BAD, c2 = on ? OK : MU;
+  const coil = (x, n, c) => Array.from({ length:n }, (_, i) => `<path d="M${x} ${40 + i*60/n} a${30/n} ${30/n} 0 0 1 0 ${60/n}" fill="none" stroke="${c}" stroke-width="2.5"/>`).join("");
+  const box = (x, w, t, u, c) => `<rect class="shdev" x="${x}" y="40" width="${w}" height="60" rx="6"/><text class="t b" x="${x + w/2}" y="66" text-anchor="middle">${t}</text><text class="t m" x="${x + w/2}" y="86" text-anchor="middle" fill="${c}">${u}</text>`;
+  $("nvG").innerHTML = box(10, 110, "АКБ", "12 В⎓", FG) + box(200, 130, "Ключи", on ? "меняют + и −" : "стоят", c1) + box(630, 120, "Розетка", on ? "230 В~" : "0", c2) +
+    `<line x1="120" y1="70" x2="200" y2="70" stroke="${c1}" stroke-width="4"/><line x1="330" y1="70" x2="440" y2="70" stroke="${c1}" stroke-width="4"/>
+     <line x1="540" y1="70" x2="630" y2="70" stroke="${c2}" stroke-width="2"/>
+     <rect x="440" y="30" width="100" height="80" rx="6" fill="var(--bg)" stroke="${FG}" stroke-width="2"/>
+     <line x1="488" y1="36" x2="488" y2="104" stroke="${FG}" stroke-width="2"/><line x1="494" y1="36" x2="494" y2="104" stroke="${FG}" stroke-width="2"/>` +
+    coil(464, 3, c1) + coil(508, 9, c2) +
+    `<text class="t b" x="490" y="22" text-anchor="middle">Трансформатор</text><text class="t mu" x="490" y="128" text-anchor="middle">12 витков : 230</text>` +
+    nvWave(25, 165, 8, false, FG) + nvWave(225, 165, 8, on, c1) +
+    (on ? nvWave(650, 165, 28, true, c2) : `<line x1="650" y1="165" x2="730" y2="165" stroke="${MU}" stroke-width="2.5"/>`) +
+    `<text class="t mu" x="65" y="200" text-anchor="middle">ровно</text><text class="t mu" x="265" y="200" text-anchor="middle">${on ? "12 В туда-обратно" : "всё так же ровно"}</text>`;
+  setSeg("nvKey", NV.key);
+  $("nvPv").textContent = NV.P + " Вт";
+  const i2 = NV.P / 230, i1 = NV.P / 0.8 / 12;
+  $("nvU").textContent = on ? "230 В~" : "0"; $("nvI2").textContent = on ? f(i2, 1) + " А" : "0"; $("nvI1").textContent = on ? f(i1, 1) + " А" : "большой, без толку";
+  $("nvMsg").className = "mm-msg " + (on ? "ok" : "bad");
+  $("nvMsg").textContent = on
+    ? `Ключи меняют «+» и «−» местами — ток стал переменным, трансформатор поднял 12 до 230. Вольты не бесплатные: в розетке ${NV.P} ÷ 230 = ${f(i2, 1)} А, а из АКБ ${NV.P} ÷ 0,8 ÷ 12 = ${f(i1, 1)} А.`
+    : "Ток постоянный: магнитное поле появилось и замерло. Поле не меняется — на второй катушке 0. Первая катушка для постоянного тока — просто провод: ток большой, она греется.";
+}
+document.querySelectorAll("#nvKey button").forEach(b => b.addEventListener("click", () => { NV.key = b.dataset.v; nvRender(); }));
+$("nvP").addEventListener("input", e => { NV.P = +e.target.value; nvRender(); });
+nvRender();
+
 // Т1.2: одна и та же мощность при разном напряжении в линии
 const LEP = {
   cam:{ src:"Блок питания", dst:"Камера",  P:9.6,    pTxt:"9,6 Вт",     R:2, Us:[12,24,48],              box:0.1 },
@@ -4188,7 +4248,7 @@ const PL = [
     ["Т1.5","Электробезопасность, группы допуска",1], ["Т1.6","Электроснабжение систем и заземление",1],
     ["Т1.7","Частота: 50 и 100 Гц, радиочастоты",1], ["Т1.8","Схемы: условные обозначения",1] ] },
   { k:"Т2", n:"Питание и кабели", w:1.5, l:[
-    ["Т2.1","Блоки питания, РИП, АКБ, ИБП",0.15], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
+    ["Т2.1","Блоки питания, РИП, АКБ, ИБП",0.2], ["Т2.2","Кабели: витая пара, КСПВ, огнестойкие",0],
     ["Т2.3","Падение напряжения — расчёт",0], ["Т2.4","Защита от помех",0], ["Т2.5","Монтаж проводок: канал, гофра, лоток",0],
     ["Т2.6","Соединение жил: клеммы, НШВИ, пайка",0], ["Т2.7","Охрана труда монтажника: высота, первая помощь",0] ] },
   { k:"Т3", n:"Сети", w:1.5, l:[
