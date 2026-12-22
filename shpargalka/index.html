@@ -570,6 +570,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">суток = ГБ дисков ÷ (n × Мбит/с × 10,8)</td><td><b>архив</b>, диски уже стоят</td><td>сколько суток влезет</td><td class="ex">8 000 ÷ 345,6 ≈ 23 (с запасом ≈ 21)</td><td><button type="button" class="preset" data-zk="arhD">Посчитать</button></td></tr>
               <tr><td class="fm">px/м = точки ÷ (2 × D × tg(угол ÷ 2))</td><td><b>камера</b>: DORI</td><td>какая задача решается на расстоянии D; угол — по горизонтали из паспорта</td><td class="ex">2688, 103°, 10 м → 107 px/м</td><td><button type="button" class="preset" data-zk="doriP">Посчитать</button></td></tr>
               <tr><td class="fm">D = точки ÷ (px/м × 2 × tg(угол ÷ 2))</td><td><b>камера</b>: до какого расстояния</td><td>где ещё опознать (250), узнать (125), разглядеть (62,5), заметить (25)</td><td class="ex">2688, 103°, 250 → 4,3 м</td><td><button type="button" class="preset" data-zk="doriL">Посчитать</button></td></tr>
+              <tr><td class="fm">R = Rок × Rд ÷ (Rок + Rд)</td><td><b>пожарный шлейф</b>: сработал ИП</td><td>попадёт ли «один» и «два» в коридоры РЭ; Rд — паспорт извещателя</td><td class="ex">4,7 и 1,6 → 1,19 кОм — «один»</td><td><button type="button" class="preset" data-zk="shlD">Посчитать</button></td></tr>
+              <tr><td class="fm">N = Iм ÷ i, но ≤ 24</td><td><b>шлейф</b>: сколько извещателей</td><td>Iм — РЭ прибора, i — паспорт извещателя; 24 — СП 484, п. 6.3.5</td><td class="ex">3 ÷ 0,045 ≈ 66 → 24</td><td><button type="button" class="preset" data-zk="shlN">Посчитать</button></td></tr>
+              <tr><td class="fm">R = 0,0175 × 2L ÷ S ≤ предел</td><td><b>шлейф</b>: провода</td><td>пожарный — до 100 Ом, охранный — до 1 кОм (РЭ «Сигнал-20П»)</td><td class="ex">500 м, 0,75 мм² → 23 Ом</td><td><button type="button" class="preset" data-zk="shlR">Посчитать</button></td></tr>
               <!-- ▲ Т4 · формулы -->
               <!-- ▼ Т6 · формулы · поток Б -->
               <!-- ▲ Т6 · формулы -->
@@ -6823,6 +6826,289 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+      <section class="sec" id="opsaps">
+        <details class="acc" data-acc="opsaps">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.2 · разделы 1–2 из 5 · ОПС и АПС, прибор</span>
+          <h2>ОПС и АПС: одна схема — разные правила</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Охрану ставят и снимают кодом, пожарную — никогда.</b> Шлейф один и тот же (Т1.3), но безадресный
+          шлейф — либо только охранный, либо только пожарный (ГОСТ Р 53325-2012, п. 7.2.14). Прибор «Сигнал-20П» держит на
+          шлейфе 19…22 В с резистором 4,7 кОм и сам ограничивает ток КЗ до 26,5 мА.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ОС, АПС, ОПС</b></td><td>охранная; автоматическая пожарная; охранно-пожарная — обе на одном приборе</td></tr>
+            <tr><td><b>ППК</b></td><td>прибор приёмно-контрольный — «мозг» сигнализации (Т1.8)</td></tr>
+            <tr><td><b>НЗ, ИП, Rд</b></td><td>нормально замкнутый контакт; извещатель пожарный; добавочный резистор к нему</td></tr>
+            <tr><td><b>СОУЭ, РИП</b></td><td>оповещение и управление эвакуацией; резервированный источник питания (Т2.1)</td></tr>
+            <tr><td><b>АЦП</b></td><td>аналого-цифровой преобразователь: превращает напряжение шлейфа в число</td></tr>
+            <tr><td><b>ППКО, ППКП</b></td><td>прибор приёмно-контрольный охранный (ГОСТ Р 52436-2024) и пожарный (ГОСТ Р 53325-2012)</td></tr>
+            <tr><td><b>ШС, ОР</b></td><td>шлейф сигнализации; оконечный резистор в его конце (Т1.3)</td></tr>
+            <tr><td><b>КЗ</b></td><td>короткое замыкание: провода шлейфа соединились</td></tr>
+            <tr><td><b>РЭ</b></td><td>руководство по эксплуатации прибора: числа, пороги, схемы</td></tr>
+            <tr><td><b>RS-485</b></td><td>передача данных между приборами: «Сигнал-20П» ↔ пульт «С2000М» (Т4.0)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: охранный и пожарный шлейф рядом</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Слева охранный шлейф: прибор, последовательно контакты двери и окна, оконечный резистор 4,7 килоома; хозяин ставит на охрану кодом и снимает, тревога уходит охране. Справа пожарный шлейф: прибор, параллельно дымовые извещатели с добавочными резисторами, оконечный резистор; на охране всегда, пожар включает сирены и пожарных. Внизу: в одном безадресном шлейфе вместе нельзя, ГОСТ Р 53325, пункт 7.2.14.">
+            <text class="t b" x="10" y="22">Охранный (ОС)</text>
+            <rect class="box" x="10" y="34" width="80" height="60" rx="8"/><text class="t b" x="50" y="70" text-anchor="middle">ППК</text>
+            <line x1="90" y1="50" x2="380" y2="50" stroke="var(--fg)" stroke-width="2"/>
+            <rect class="box" x="120" y="38" width="80" height="24" rx="4"/><text class="t m" x="160" y="55" text-anchor="middle">дверь НЗ</text>
+            <rect class="box" x="220" y="38" width="80" height="24" rx="4"/><text class="t m" x="260" y="55" text-anchor="middle">окно НЗ</text>
+            <rect class="box" x="320" y="38" width="60" height="24" rx="4"/><text class="t m" x="350" y="55" text-anchor="middle">ОР 4,7k</text>
+            <line x1="380" y1="50" x2="395" y2="50" stroke="var(--fg)" stroke-width="2"/><line x1="395" y1="50" x2="395" y2="82" stroke="var(--fg)" stroke-width="2"/><line x1="90" y1="82" x2="395" y2="82" stroke="var(--fg)" stroke-width="2"/>
+            <text class="t" x="10" y="122">последовательно: открыли дверь — ток пропал</text>
+            <text class="t" x="10" y="146">ставят и снимают кодом ≥ 4 знаков (ГОСТ Р 52436, 5.1.5)</text>
+            <text class="t" x="10" y="170">«Тревога» → пульт охраны</text>
+            <text class="t b" x="430" y="22">Пожарный (АПС)</text>
+            <rect class="box" x="430" y="34" width="80" height="60" rx="8"/><text class="t b" x="470" y="70" text-anchor="middle">ППК</text>
+            <line x1="510" y1="44" x2="810" y2="44" stroke="var(--fg)" stroke-width="2"/><line x1="510" y1="88" x2="810" y2="88" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="580" y1="44" x2="580" y2="88" stroke="var(--fg)" stroke-width="2"/><rect class="box" x="550" y="54" width="60" height="24" rx="4"/><text class="t m" x="580" y="71" text-anchor="middle">ИП+Rд</text>
+            <line x1="680" y1="44" x2="680" y2="88" stroke="var(--fg)" stroke-width="2"/><rect class="box" x="650" y="54" width="60" height="24" rx="4"/><text class="t m" x="680" y="71" text-anchor="middle">ИП+Rд</text>
+            <line x1="790" y1="44" x2="790" y2="88" stroke="var(--fg)" stroke-width="2"/><rect class="box" x="760" y="54" width="60" height="24" rx="4"/><text class="t m" x="790" y="71" text-anchor="middle">ОР 4,7k</text>
+            <text class="t" x="430" y="122">параллельно: сработал ИП — ток вырос</text>
+            <text class="t" x="430" y="146">на охране всегда; зону только отключают</text>
+            <text class="t" x="430" y="170">«Пожар» → сирены, СОУЭ, пожарные</text>
+            <rect class="box" x="10" y="196" width="810" height="40" rx="8"/><text class="t b" x="415" y="221" text-anchor="middle">В одном безадресном шлейфе вместе — НЕЛЬЗЯ (ГОСТ Р 53325-2012, п. 7.2.14)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: охрана или пожар — можно или нельзя</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация на объекте — выбери, как правильно. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="aqQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="aqO"></div>
+          <div class="mm-msg" id="aqMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="aqNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Охранная и пожарная рядом</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Когда работает</b></td><td>ОС — после постановки кодом; АПС — всегда, зону можно только временно отключить</td></tr>
+              <tr><td><b>Отключили зону АПС</b></td><td>видно на приборе, запись в журнал, сигналы от неё прибор не принимает (ГОСТ Р 53325, п. 7.2.13) — решает ответственный, коротко, пульт предупреждён</td></tr>
+              <tr><td><b>Обрыв, КЗ</b></td><td>ОС — «неисправность» или «тревога» по настройке (ГОСТ Р 52436-2024, п. 5.1.3); АПС — неисправность ≤ 100 с, тревога ≤ 10 с (ГОСТ Р 53325, п. 7.3.1)</td></tr>
+              <tr><td><b>Документы</b></td><td>ОС — ГОСТ Р 52436-2024 на прибор, проект; АПС — СП 484, СП 486, ГОСТ Р 53325</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>«Сигнал-20П»: числа с клемм</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Входов ШС</b></td><td>20 (РЭ, табл. 2.1)</td></tr>
+              <tr><td><b>Без нагрузки</b></td><td>26,5…27,5 В (п. 2.1.6)</td></tr>
+              <tr><td><b>С ОР 4,7 кОм</b></td><td>19…22 В (п. 2.1.36): 20,5 ÷ 4 700 ≈ 4,4 мА — как 5 мА в Т1.3</td></tr>
+              <tr><td><b>Ток КЗ</b></td><td>не больше 26,5 мА (п. 2.1.7): остальные шлейфы работают</td></tr>
+              <tr><td><b>ОР</b></td><td>4,7 кОм ± 5 % (п. 2.1.8)</td></tr>
+              <tr><td><b>Питание</b></td><td>10,2…28 В от РИП 12 или 24 В (п. 2.1.1, Т2.1)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Прибор по току и напряжению знает сопротивление (R = U ÷ I) — РЭ пишет пороги в килоомах. Проверка: ШС с 4,7 кОм, пульт «С2000» → «ЧИТАТЬ АЦП» показывает 4,7 кОм (п. 6.1.4).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Пожарный шлейф не снять случайно</b><span>у «Болида» «Снят» = «Отключен»; параметр «Без права снятия с охраны» (РЭ, табл. 4.1) — настройка, не норма. Отключить на ремонт — решает ответственный, запись, пульт предупреждён</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Монтаж — при отключённом питании блока</b><span>РЭ «Сигнал-20П», п. 5.1.1: группа не ниже II; ТО — не ниже 3 (разд. 6.1). Снял питание — выключил все 20 шлейфов: пульт предупредить</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>230 В вентиляции через реле К1–К3</b><span>контакт до 80 В и 50 мА (п. 2.1.13) — через промежуточное реле или модуль; силовое — электрик с группой III</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Дверной контакт в пожарный шлейф</b><span>ГОСТ Р 53325, п. 7.2.14: открыли дверь — «Пожар»</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«27 В на шлейфе — прибор сломан»</b><span>без нагрузки так и есть; с резистором — 19…22 В</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="shlpr">
+        <details class="acc" data-acc="shlpr">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.2 · разделы 3–4 из 5 · шлейф на приборе</span>
+          <h2>Шлейф на приборе: норма, тревога, обрыв, КЗ</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Прибор раскладывает сопротивление шлейфа по коридорам из РЭ.</b> «Сигнал-20П», пожарный тип 1:
+          КЗ &lt; 100 Ом, два ИП 0,15…1,56 кОм, один 1,1…2,0, норма 2,4…5,4, обрыв &gt; 6,6 кОм. Охранный тип 4: норма
+          2,2…10 кОм, остальное — тревога. Добавочный резистор Rд отличает «один» от «двух».</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ОР (Rок)</b></td><td>оконечный резистор 4,7 кОм в конце шлейфа</td></tr>
+            <tr><td><b>Rд</b></td><td>добавочный резистор последовательно с пожарным извещателем; номинал — паспорт извещателя</td></tr>
+            <tr><td><b>ИП, ИПР</b></td><td>извещатель пожарный (дымовой, тепловой); ручной — кнопка</td></tr>
+            <tr><td><b>КЗ</b></td><td>короткое замыкание: провода соединились</td></tr>
+            <tr><td><b>РЭ</b></td><td>руководство по эксплуатации: таблица порогов (у «Сигнал-20П» — табл. 4.2)</td></tr>
+            <tr><td><b>ЗКСПС</b></td><td>зона контроля системы пожарной сигнализации (СП 484 с изм. № 1)</td></tr>
+            <tr><td><b>ПНР</b></td><td>пусконаладочные работы (Т6.4)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: коридоры сопротивления</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Две линейки сопротивления от нуля до бесконечности. Пожарный тип 1: меньше 100 ом — короткое замыкание; от 0,15 до 1,56 килоома — два извещателя, Пожар2; от 1,1 до 2 — один, Пожар; от 2,4 до 5,4 — норма; больше 6,6 — обрыв. Охранный тип 4: меньше 1,8 — тревога, от 2,2 до 10 — норма, больше 12 — тревога. Между коридорами — ничейные полосы.">
+            <text class="t b" x="10" y="22">Пожарный дымовой, тип 1 («Сигнал-20П», РЭ табл. 4.2), кОм</text>
+            <rect x="10" y="34" width="60" height="34" fill="var(--warn)" opacity=".45"/><text class="t m" x="40" y="56" text-anchor="middle">КЗ</text>
+            <rect x="80" y="34" width="180" height="34" fill="var(--bad)" opacity=".5"/><text class="t m" x="170" y="56" text-anchor="middle">два ИП — Пожар2</text>
+            <rect x="260" y="34" width="150" height="34" fill="var(--gold)" opacity=".55"/><text class="t m" x="335" y="56" text-anchor="middle">один ИП — Пожар</text>
+            <rect x="440" y="34" width="190" height="34" fill="var(--ok)" opacity=".5"/><text class="t m" x="535" y="56" text-anchor="middle">НОРМА</text>
+            <rect x="660" y="34" width="160" height="34" fill="var(--warn)" opacity=".45"/><text class="t m" x="740" y="56" text-anchor="middle">ОБРЫВ</text>
+            <text class="t m mu" x="70" y="88" text-anchor="middle">0,1</text><text class="t m mu" x="260" y="88" text-anchor="middle">1,1…1,56</text><text class="t m mu" x="410" y="88" text-anchor="middle">2,0</text>
+            <text class="t m mu" x="440" y="104" text-anchor="middle">2,4</text><text class="t m mu" x="630" y="88" text-anchor="middle">5,4</text><text class="t m mu" x="660" y="104" text-anchor="middle">6,6</text>
+            <text class="t b" x="10" y="138">Охранный, тип 4, кОм</text>
+            <rect x="10" y="150" width="250" height="34" fill="var(--bad)" opacity=".5"/><text class="t m" x="135" y="172" text-anchor="middle">ТРЕВОГА (КЗ, перемычка)</text>
+            <rect x="290" y="150" width="280" height="34" fill="var(--ok)" opacity=".5"/><text class="t m" x="430" y="172" text-anchor="middle">НОРМА (ОР 4,7 + провод)</text>
+            <rect x="600" y="150" width="220" height="34" fill="var(--bad)" opacity=".5"/><text class="t m" x="710" y="172" text-anchor="middle">ТРЕВОГА (дверь, обрыв)</text>
+            <text class="t m mu" x="260" y="204" text-anchor="middle">1,8</text><text class="t m mu" x="290" y="220" text-anchor="middle">2,2</text><text class="t m mu" x="570" y="204" text-anchor="middle">10</text><text class="t m mu" x="600" y="220" text-anchor="middle">12</text>
+          </svg></div>
+          <p class="note" style="margin:8px 0 0">Между коридорами — ничейные полосы: РЭ не обещает, что покажет прибор. На ПНР туда не попадать. У другого прибора коридоры свои — смотри его РЭ.</p>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: шлейф на приборе — норма, тревога, обрыв, КЗ</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери тип шлейфа, оконечный резистор и что случилось. Прибор — «Сигнал-20П», коридоры — из его РЭ (табл. 4.2). Кабель 2 × 0,5 мм².</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Тип шлейфа</span><div class="seg" id="lpT">
+                <button type="button" data-v="f" aria-pressed="true">Пожарный дымовой (тип 1)</button><button type="button" data-v="s" aria-pressed="false">Охранный (тип 4)</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Оконечный резистор</span><div class="seg" id="lpR">
+                <button type="button" data-v="4.7" aria-pressed="true">4,7 кОм (по РЭ)</button><button type="button" data-v="10" aria-pressed="false">10 кОм</button><button type="button" data-v="1.5" aria-pressed="false">1,5 кОм</button><button type="button" data-v="0" aria-pressed="false">забыли</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Что происходит (нажимай — включить и выключить)</span>
+                <div class="seg tg" id="lpF">
+                  <button type="button" data-k="d1" aria-pressed="false">Сработал ИП 1</button><button type="button" data-k="d2" aria-pressed="false">Сработал ИП 2</button>
+                  <button type="button" data-k="nord" aria-pressed="false">У ИП 1 нет Rд</button><button type="button" data-k="cut" aria-pressed="false">✂ Обрыв</button><button type="button" data-k="kz" aria-pressed="false">Скоба в кабеле (КЗ)</button></div>
+                <div class="seg tg" id="lpS" hidden>
+                  <button type="button" data-k="door" aria-pressed="false">Дверь открыта</button><button type="button" data-k="win" aria-pressed="false">Окно открыто</button>
+                  <button type="button" data-k="cut" aria-pressed="false">✂ Обрыв</button><button type="button" data-k="kz" aria-pressed="false">Перемычка вора (КЗ)</button></div></div>
+              <div style="margin-top:10px"><label class="lbl" for="lpL">Длина шлейфа: <b id="lpLv"></b></label><input id="lpL" type="range" min="10" max="3000" step="10" value="100"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 90" role="img" aria-label="Шкала сопротивления шлейфа от 0,05 до 50 килоом с коридорами прибора. Метка показывает, сколько получилось."><g id="lpG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="lpRR"></b><span>сопротивление шлейфа</span></div>
+                <div><b class="txt" id="lpI"></b><span>ток (модель)</span></div>
+                <div><b><span class="pill" id="lpP"></span></b><span>что покажет прибор</span></div>
+              </div>
+              <div class="mm-msg" id="lpMsg" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="note">Ток — оценка: прибор как 27 В через ≈ 1,5 кОм (так из РЭ выходит 27 В без нагрузки и ≈ 20,5 В на 4,7 кОм). Сработавший ИП с Rд — как Rд 1,6 кОм (ИП 212-45); без Rд — сам ИП, до 1 кОм (паспорт, п. 2.6). Настоящий даёт чуть больше, поэтому «один — два» проверяют на деле.</p>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: что покажет прибор</h4></summary>
+          <p class="note" style="margin:0 0 12px">Что сделали со шлейфом — что увидит «Сигнал-20П». Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="lfQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="lfO"></div>
+          <div class="mm-msg" id="lfMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="lfNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Как считать по шагам</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Один ИП сработал</b></td><td>ОР ∥ Rд: 4,7 × 1,6 ÷ (4,7 + 1,6) ≈ 1,19 кОм → «один» (1,1…2,0)</td></tr>
+              <tr><td><b>Два ИП</b></td><td>Rд ∥ Rд = 0,8; 4,7 × 0,8 ÷ 5,5 ≈ 0,68 кОм → «два» (0,15…1,56)</td></tr>
+              <tr><td><b>Сколько ИП в шлейф</b></td><td>по току 3 мА ÷ 0,045 мА ≈ 66 (РЭ, п. 4.1.4); по СП 484, п. 6.3.5 — не больше 24 → 24</td></tr>
+              <tr><td><b>Провода</b></td><td>R = 0,0175 × 2L ÷ S: 500 м, 0,75 мм² ≈ 23 Ом ≤ 100 Ом (пожарный, РЭ п. 2.1.40)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="shlD">Что увидит прибор</button>
+              <button type="button" class="preset" data-zk="shlN">Сколько извещателей</button> <button type="button" class="preset" data-zk="shlR">Сопротивление проводов</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Rд и перезапрос</h4></summary>
+            <p class="note" style="margin:0"><b>Rд</b> — чтобы прибор отличил «один» от «двух»: сработавший ИП 212-45 — до 1 кОм (паспорт, п. 2.6), без Rд с ОР выходит ≈ 0,82 кОм — один принят за два — «Пожар2».
+              Номинал — из паспорта извещателя под свой прибор: ИП 212-45 для «Сигнал-20П» — 1,6 кОм (паспорт, п. 1.8).
+              <b>Перезапрос</b> (тип 1): «Сработка датчика» → питание шлейфа снято на 3 с → извещатель сработал повторно за 55 с —
+              «Пожар», нет — «На охране»; два ИП за 120 с — «Пожар2». Это алгоритм B (СП 484, п. 6.4.3: ≤ 60 с, 55 укладываются);
+              какой нужен зоне — решает проектировщик (п. 6.4.5).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Охранный: тревога и скачок</h4></summary>
+            <p class="note" style="margin:0">Тип 4: норма 2,2…10 кОм; меньше 1,8 (КЗ) и больше 12 (дверь, обрыв) — «Тревога
+              проникновения». Резкое изменение больше 10 % — тоже тревога: так ловят вора, который подключает резистор «под норму».
+              Короче 50 мс нарушение не считается (дребезг, наводка), 70 мс и дольше — тревога (РЭ, п. 4.1.3). Провода — до 1 кОм,
+              изоляция — от 20 кОм (п. 2.1.39).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>После монтажа — проверка «один — два»</b><span>один ИП → «один», два → «два»; не так — подобрать Rд (РЭ «Сигнал-20М», прил. Д). Перед тестом — пульт предупредить, пусковые цепи отключить (Т6.4); под потолком от 1,8 м — работа на высоте с допуском (Т2.7)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>ИПР — по одному в безадресный шлейф</b><span>одна неисправность — не больше 1 ИПР и не ручные вместе с автоматическими (СП 484, п. 6.3.5); много кнопок — адресная линия</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>40 дымовых в шлейфе</b><span>не больше 24 автоматических на одну неисправность (СП 484, п. 6.3.5)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Пороги одного прибора — на другой</b><span>у каждого прибора и даже у редакции РЭ свои коридоры: «Сигнал-20М» в РЭ 2016 г. — норма 2,2…5,4, в РЭ 2023 г. — 2,4…5,4</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="adresn">
+        <details class="acc" data-acc="adresn">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.2 · раздел 5 из 5 · адресная линия</span>
+          <h2>Адресная линия: ДПЛС, «С2000-КДЛ», кольцо и БРИЗ</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Шлейф говорит прибору одно число, адресная линия — разговор по номерам.</b> «С2000-КДЛ» опрашивает
+          до 127 адресов по двум проводам ДПЛС: и питание, и данные, оконечного резистора нет. Кольцо переживает обрыв, БРИЗ
+          отрезает участок с КЗ.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ДПЛС</b></td><td>двухпроводная линия связи «Болида»: адресные извещатели, у каждого номер</td></tr>
+            <tr><td><b>КДЛ</b></td><td>«С2000-КДЛ» — контроллер двухпроводной линии: к нему ДПЛС</td></tr>
+            <tr><td><b>БРИЗ</b></td><td>блок разветвительно-изолирующий: при КЗ отключает свой участок</td></tr>
+            <tr><td><b>RS-485</b></td><td>между приборами: КДЛ ↔ пульт «С2000М» (Т4.0)</td></tr>
+            <tr><td><b>ЗКСПС</b></td><td>зона контроля системы пожарной сигнализации</td></tr>
+            <tr><td><b>ОР, КЗ</b></td><td>оконечный резистор шлейфа; короткое замыкание</td></tr>
+            <tr><td><b>ИП, ИПР</b></td><td>извещатель пожарный; ручной — кнопка</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: кольцо ДПЛС с БРИЗ</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Пульт С2000М по RS-485 связан с контроллером С2000-КДЛ. От выхода ДПЛС1 линия идёт через извещатели 1 и 2, блок БРИЗ, извещатели 3 и 4, второй БРИЗ, извещатели 5 и 6 и возвращается во вход ДПЛС2 — кольцо. Короткое замыкание между двумя БРИЗами отключает только этот участок, остальные извещатели слышны с двух концов.">
+            <rect class="box" x="10" y="20" width="120" height="44" rx="8"/><text class="t b" x="70" y="47" text-anchor="middle">«С2000М»</text>
+            <line x1="130" y1="42" x2="230" y2="42" stroke="var(--fg)" stroke-width="2" stroke-dasharray="6 4"/><text class="t m mu" x="180" y="34" text-anchor="middle">RS-485</text>
+            <rect class="box" x="230" y="20" width="140" height="44" rx="8"/><text class="t b" x="300" y="47" text-anchor="middle">«С2000-КДЛ»</text>
+            <line x1="260" y1="64" x2="260" y2="110" stroke="var(--fg)" stroke-width="2"/><text class="t m mu" x="226" y="92">ДПЛС1</text>
+            <line x1="340" y1="64" x2="340" y2="90" stroke="var(--fg)" stroke-width="2"/><line x1="340" y1="90" x2="810" y2="90" stroke="var(--fg)" stroke-width="2"/><line x1="810" y1="90" x2="810" y2="160" stroke="var(--fg)" stroke-width="2"/><text class="t m mu" x="350" y="82">ДПЛС2</text>
+            <line x1="260" y1="110" x2="260" y2="160" stroke="var(--fg)" stroke-width="2"/><line x1="260" y1="160" x2="810" y2="160" stroke="var(--fg)" stroke-width="2"/>
+            <circle cx="320" cy="160" r="15" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><text class="t m" x="320" y="165" text-anchor="middle">1</text>
+            <circle cx="380" cy="160" r="15" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><text class="t m" x="380" y="165" text-anchor="middle">2</text>
+            <rect class="box" x="420" y="146" width="60" height="28" rx="4"/><text class="t m" x="450" y="165" text-anchor="middle">БРИЗ</text>
+            <circle cx="530" cy="160" r="15" fill="var(--bad)" opacity=".5" stroke="var(--fg)" stroke-width="2"/><text class="t m" x="530" y="165" text-anchor="middle">3</text>
+            <text class="t b" x="565" y="150" text-anchor="middle" style="fill:var(--bad)">КЗ</text>
+            <circle cx="600" cy="160" r="15" fill="var(--bad)" opacity=".5" stroke="var(--fg)" stroke-width="2"/><text class="t m" x="600" y="165" text-anchor="middle">4</text>
+            <rect class="box" x="640" y="146" width="60" height="28" rx="4"/><text class="t m" x="670" y="165" text-anchor="middle">БРИЗ</text>
+            <circle cx="740" cy="160" r="15" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><text class="t m" x="740" y="165" text-anchor="middle">5</text>
+            <text class="t" x="10" y="206">КЗ между БРИЗами — отключены только 3 и 4; 1, 2 слышны по ДПЛС1, 5 — по ДПЛС2 (РЭ «С2000-КДЛ», п. 1.3.5)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: шлейф или адресная линия</h4></summary>
+          <p class="note" style="margin:0 0 12px">Что случилось с линией — что увидит прибор и что делать. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="laQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="laO"></div>
+          <div class="mm-msg" id="laMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="laNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Шлейф или ДПЛС</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Что знает прибор</b></td><td>шлейф — «шлейф 3: пожар»; ДПЛС — «извещатель № 14, кабинет 12»</td></tr>
+              <tr><td><b>Конец линии</b></td><td>шлейф — ОР; ДПЛС — резистора нет</td></tr>
+              <tr><td><b>Сколько</b></td><td>шлейф — до 24 автоматических (СП 484, п. 6.3.5); КДЛ — до 127 адресов (РЭ, п. 1.2.8)</td></tr>
+              <tr><td><b>Питание по линии</b></td><td>ДПЛС: «Питание» 8…11,8 В (РЭ КДЛ, табл. 19); всем устройствам — до 64 мА (п. 1.2.6)</td></tr>
+              <tr><td><b>Длина ДПЛС</b></td><td>160 м при 0,2 мм² … 1 200 м при 1,5 мм² (п. 1.2.7, Т4.0)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Кольцо — от обрыва, БРИЗ — от КЗ</b><span>РЭ «С2000-КДЛ» требует оба (п. 2.1.5.2), как работают — п. 1.3.5; сколько БРИЗ — по их документации</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Одна неисправность — не больше 24 ИП и 1 зоны</b><span>СП 484, п. 6.3.5 — участки между БРИЗ по проекту</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>ОР в конце ДПЛС «как в шлейфе»</b><span>в адресной линии его нет</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Кольцо без БРИЗ — защищены от всего»</b><span>обрыв переживёт, КЗ посадит всю линию</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т4 · разделы -->
       <!-- ▼ Т6 · разделы · поток Б: разделы уроков Т6 -->
       <section class="sec" id="ispdok">
@@ -8126,6 +8412,13 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>ONVIF</b></td><td>общий язык камер и регистраторов; на Hikvision включить и завести пользователя</td></tr>
               <tr><td><b>Угол обзора</b></td><td>по горизонтали из паспорта; 2,8 мм — шире (103°), 4 мм — уже (84°)</td></tr>
               <tr><td><b>DORI</b></td><td>заметить 25, разглядеть 62,5, узнать 125, опознать 250 px/м (IEC 62676-4:2014)</td></tr>
+              <tr><td><b>ОПС</b></td><td>охрана и пожарная на одном приборе; безадресный шлейф — только одной системы (ГОСТ Р 53325, п. 7.2.14)</td></tr>
+              <tr><td><b>Шлейф «Сигнал-20П»</b></td><td>без нагрузки 26,5…27,5 В, с ОР 4,7 кОм 19…22 В (≈ 4,4 мА), КЗ ≤ 26,5 мА</td></tr>
+              <tr><td><b>Коридоры шлейфа</b></td><td>тип 1: КЗ &lt; 0,1, два 0,15…1,56, один 1,1…2,0, норма 2,4…5,4, обрыв &gt; 6,6 кОм; тип 4: норма 2,2…10</td></tr>
+              <tr><td><b>Rд</b></td><td>добавочный резистор у дымового: «один» отличить от «двух»; без него один примут за два. Номинал — паспорт ИП</td></tr>
+              <tr><td><b>Перезапрос</b></td><td>питание шлейфа снято на 3 с, повтор за 55 с — «Пожар» (алгоритм B, СП 484, п. 6.4.3)</td></tr>
+              <tr><td><b>24 ИП</b></td><td>одна неисправность — не больше 24 автоматических, 1 ИПР, 1 зоны (СП 484, п. 6.3.5): в безадресный шлейф — один ИПР</td></tr>
+              <tr><td><b>Кольцо, БРИЗ</b></td><td>кольцо ДПЛС переживает обрыв, БРИЗ отрезает участок с КЗ («С2000-КДЛ», п. 1.3.5)</td></tr>
               <!-- ▲ Т4 · словарь -->
               <!-- ▼ Т6 · словарь · поток Б -->
               <tr><td><b>ИД</b></td><td>исполнительная документация: как сделано на самом деле. Ведут по ходу, хранят весь срок здания</td></tr>
@@ -8842,6 +9135,44 @@ const ZK = {
         zkL("4. Все четыре задачи", all),
         zkU("точки ÷ (точки/м) = м; м ÷ число = м")]; },
     err:"верят дальности из паспорта как гарантии — производитель считает по середине кадра, по всей ширине выходит меньше." },
+  // Т4.2: что увидит прибор, когда сработали n дымовых — ОР параллельно с Rд (РЭ «Сигнал-20П», табл. 4.2)
+  shlD: { q:"Что увидит прибор: один или два ИП", t:"Сопротивление пожарного шлейфа при срабатывании извещателей", f:"R = Rок × (Rд ÷ n) ÷ (Rок + Rд ÷ n)",
+    w:"собрал дымовой шлейф — понять, попадёт ли «один» и «два» в свои коридоры", ex1:"4,7 кОм и 1,6 кОм: один → 1,19 кОм, два → 0,68 кОм",
+    when:"на ПНР шлейф показывает не то («Пожар2» от одного извещателя). Rок — из РЭ прибора (4,7 кОм), Rд — из паспорта извещателя под этот прибор (ИП 212-45 для «Сигнал-20П» — 1,6 кОм). Расчёт упрощён: сработавший ИП — как перемычка, только Rд.",
+    fields:[["Rok","Оконечный резистор","кОм",4.7],["Rd","Добавочный резистор","кОм",1.6],["n","Сработало извещателей","шт",1]],
+    ex:[["ИП 212-45, один",{Rok:4.7,Rd:1.6,n:1}],["ИП 212-45, два",{Rok:4.7,Rd:1.6,n:2}],["Rд 2,2 кОм, один",{Rok:4.7,Rd:2.2,n:1}],["без Rд: ИП ≈ 1 кОм, один",{Rok:4.7,Rd:1,n:1}]],
+    calc:v => { if (!(v.Rok > 0 && v.Rd > 0 && v.n >= 1)) return [`<div><span class="c">Резисторы больше нуля, извещателей — хотя бы один.</span></div>`];
+      const b = v.Rd / v.n, R = v.Rok * b / (v.Rok + b), z = t42Zone("f", R);
+      return [zkW("извещатели", "1. Ветки Rд параллельно", `${qn(v.Rd)} ÷ ${qn(v.n)} = <mark>${qn(b)} кОм</mark>`),
+        zkW("шлейф", "2. Вместе с ОР", `${qn(v.Rok)} × ${qn(b)} ÷ (${qn(v.Rok)} + ${qn(b)}) = <mark>${qn(R)} кОм</mark>`),
+        zkL("3. Коридор «Сигнал-20П», тип 1", zkOk(z[0] === "Пожар" || z[0] === "Пожар2", z[0] + " — " + z[2], z[0] + " — " + z[2])),
+        zkU("кОм × кОм ÷ кОм = кОм")]; },
+    err:"складывают Rд с ОР (5,7 «больше нормы — обрыв?»), а ветки стоят параллельно: общее сопротивление меньше меньшего (Т1.3)." },
+  // Т4.2: сколько извещателей в безадресный шлейф — по току (РЭ «Сигнал-20П», п. 4.1.4) и по СП 484, п. 6.3.5
+  shlN: { q:"Сколько извещателей в шлейф", t:"Сколько дымовых извещателей можно в один безадресный пожарный шлейф", f:"N = Iм ÷ i; и не больше 24 (СП 484, п. 6.3.5)",
+    w:"проект или замена извещателей другой модели", ex1:"3 мА ÷ 0,045 мА ≈ 66 по току; по СП 484 — 24",
+    when:"раскладываешь извещатели по шлейфам. Iм — из РЭ прибора (у «Сигнал-20П»: 3 мА для типа 1, 1,2 мА для типа 2), i — ток дежурного режима из паспорта извещателя (ИП 212-45 — 0,045 мА).",
+    fields:[["Im","Максимальный ток шлейфа","мА",3],["i","Ток одного извещателя","мА",0.045]],
+    ex:[["ИП 212-45, тип 1",{Im:3,i:0.045}],["ИП 212-45, тип 2",{Im:1.2,i:0.045}],["извещатель 0,1 мА, тип 1",{Im:3,i:0.1}]],
+    calc:v => { if (!(v.Im > 0 && v.i > 0)) return [`<div><span class="c">Токи — больше нуля.</span></div>`];
+      const N = Math.floor(v.Im / v.i + 1e-9), M = Math.min(N, 24);
+      return [zkW("ток", "1. По току шлейфа", `${qn(v.Im)} ÷ ${qn(v.i)} = ${qn(v.Im / v.i)} → <mark>${N} шт.</mark>`),
+        zkW("норма", "2. По СП 484, п. 6.3.5", `одна неисправность — не больше <mark>24</mark> автоматических ИП`),
+        zkL("3. Ответ — меньшее", zkOk(true, `${M} шт. в шлейф; ИПР — отдельно, по одному в безадресный шлейф`, "")),
+        zkU("мА ÷ мА = штуки")]; },
+    err:"берут только число по току (66) и забывают про 24 из СП 484 — или кладут кнопки ИПР в тот же шлейф." },
+  // Т4.2: сопротивление проводов шлейфа (Т1.1) против предела РЭ — пожарный 100 Ом, охранный 1 кОм
+  shlR: { q:"Сопротивление проводов шлейфа", t:"Сопротивление проводов шлейфа туда и обратно", f:"R = 0,0175 × 2L ÷ S",
+    w:"длинный шлейф — уложится ли в РЭ прибора", ex1:"500 м, 0,75 мм² → 23 Ом ≤ 100 Ом",
+    when:"шлейф идёт по большому складу или между корпусами. Предел — из РЭ прибора («Сигнал-20П»: пожарный 100 Ом, охранный 1 кОм, пп. 2.1.39–2.1.40). Медь — 0,0175 Ом·мм²/м (Т1.1).",
+    fields:[["L","Длина шлейфа","м",500],["S","Сечение жилы","мм²",0.75],["lim","Предел по РЭ","Ом",100]],
+    ex:[["Пожарный, 500 м, 0,75",{L:500,S:0.75,lim:100}],["Пожарный, 1 500 м, 0,5",{L:1500,S:0.5,lim:100}],["Охранный, 300 м, 0,5",{L:300,S:0.5,lim:1000}]],
+    calc:v => { if (!(v.L > 0 && v.S > 0)) return [`<div><span class="c">Длина и сечение — больше нуля.</span></div>`];
+      const R = 0.0175 * 2 * v.L / v.S;
+      return [zkW("кабель", "1. Провода туда и обратно", `0,0175 × 2 × ${qn(v.L)} ÷ ${qn(v.S)} = <mark>${qn(R)} Ом</mark>`),
+        zkL("2. Сравнить с РЭ", zkOk(R <= v.lim, `${qn(R)} ≤ ${qn(v.lim)} Ом — укладывается`, `${qn(R)} > ${qn(v.lim)} Ом — толще жила или короче шлейф`)),
+        zkU("Ом·мм²/м × м ÷ мм² = Ом")]; },
+    err:"считают одну жилу (L вместо 2L) — шлейф кажется вдвое лучше." },
   // ▲ Т4 · ZK
   // ▼ Т6 · ZK · поток Б
   // ▲ Т6 · ZK
@@ -8873,6 +9204,7 @@ const ZKM = [
   // ▼ Т4 · ZKM · поток А
   ["Видео: регистратор и архив", [["nvrIn","Потянет ли регистратор потоки","сумма потоков камер"], ["arhV","Сколько дисков на архив","камеры, поток, сутки"], ["arhD","Сколько суток влезет","диски уже стоят"]]],
   ["Видео: объектив и DORI", [["doriP","Точек на метр — разгляжу ли","угол, расстояние"], ["doriL","До какого расстояния опознаю","250, 125, 62,5, 25 px/м"]]],
+  ["Сигнализация: шлейф", [["shlD","Что увидит прибор: один или два ИП","ОР и Rд"], ["shlN","Сколько извещателей в шлейф","ток и СП 484"], ["shlR","Сопротивление проводов шлейфа","длина, сечение"]]],
   // ▲ Т4 · ZKM
   // ▼ Т6 · ZKM · поток Б
   // ▲ Т6 · ZKM
@@ -11717,6 +12049,147 @@ t33Quiz("vk", [
   ["Паспорт: «Identify 6 м», расчёт по углу — 4,3 м. Что обещать заказчику?", ["4,3 м — меньшее из двух", "6 м — так в паспорте", "Среднее: 5 м"], 0,
     "Производитель считает своим способом, по середине кадра. По всей ширине выходит меньше — берут меньшее."],
 ]);
+// ===== Т4.2: коридоры сопротивления «Сигнал-20П» (РЭ АЦДР.425533.001 РЭп изм. 5, табл. 4.2) — общий для тренажёра и калькулятора =====
+// R — в кОм. Возвращает [что покажет прибор, класс pill, пояснение]
+function t42Zone(type, R){
+  if (type === "s"){                                     // тип 4 «Охранный»
+    if (R < 1.8) return ["Тревога", "bad", "меньше 1,8 кОм — «Тревога проникновения»: КЗ или перемычка (у типа 4 КЗ — тоже тревога)"];
+    if (R < 2.2) return ["ничейная", "warn", "между 1,8 и 2,2 кОм — РЭ не обещает, что покажет прибор"];
+    if (R <= 10) return ["Норма", "ok", "коридор нормы 2,2…10 кОм"];
+    if (R <= 12) return ["ничейная", "warn", "между 10 и 12 кОм — РЭ не обещает, что покажет прибор"];
+    return ["Тревога", "bad", "больше 12 кОм — «Тревога проникновения»: дверь открыта или обрыв"];
+  }
+  if (R < 0.1) return ["КЗ", "warn", "меньше 100 Ом — «Короткое замыкание» (неисправность)"];
+  if (R < 0.15) return ["ничейная", "warn", "между 100 и 150 Ом — РЭ не обещает, что покажет прибор"];
+  if (R < 1.1) return ["Пожар2", "bad", "0,15…1,56 кОм — сработали два и более ИП → «Пожар2»"];
+  if (R <= 2.0) return ["Пожар", "bad", "1,1…2,0 кОм — сработал один ИП → перезапрос, повтор за 55 с → «Пожар»" + (R <= 1.56 ? " (до 1,56 кОм коридор перекрыт с «двумя» — зависит от тока извещателей)" : "")];
+  if (R < 2.4) return ["ничейная", "warn", "между 2,0 и 2,4 кОм — РЭ не обещает, что покажет прибор"];
+  if (R <= 5.4) return ["Норма", "ok", "коридор нормы 2,4…5,4 кОм"];
+  if (R <= 6.6) return ["ничейная", "warn", "между 5,4 и 6,6 кОм — РЭ не обещает, что покажет прибор"];
+  return ["Обрыв", "warn", "больше 6,6 кОм — «Обрыв» (неисправность)"];
+}
+
+// ===== Т4.2, разделы 1–2: охрана или пожар — можно или нельзя (общий t33Quiz) =====
+t33Quiz("aq", [
+  ["На приборе свободен пожарный шлейф. Можно включить в него датчик двери склада?", ["Нельзя: безадресный шлейф — либо только пожарный, либо только охранный", "Можно, если датчик тоже «Болид»", "Можно, если поставить второй ОР"], 0,
+    "ГОСТ Р 53325-2012, п. 7.2.14. Пожарный шлейф на охране всегда — открыли дверь, прибор объявит «Пожар»."],
+  ["Ремонт в кабинете: маляры просят «снять пожарку с охраны на неделю». Как правильно?", ["Решает ответственный: отключить только эту зону и коротко, видно на приборе, запись в журнал, пульт предупреждён", "Снять весь прибор с охраны кодом", "Выкрутить извещатели и забыть"], 0,
+    "Пожарную не снимают. Зону отключают: прибор показывает отключение, пишет в журнал и сигналы от неё не принимает (ГОСТ Р 53325, п. 7.2.13). Поэтому — коротко и только эту зону."],
+  ["Хозяин магазина утром приходит и хочет, чтобы охрана не «орала». Что он делает?", ["Снимает охранные шлейфы кодом", "Отключает пожарные шлейфы", "Выключает прибор из розетки"], 0,
+    "Охрану ставят и снимают кодом не меньше 4 знаков (ГОСТ Р 52436-2024, п. 5.1.5). Пожарная при этом работает."],
+  ["Мультиметр на клеммах отсоединённого шлейфа «Сигнал-20П» показывает 27 В. Это неисправность?", ["Нет: без нагрузки 26,5…27,5 В по РЭ", "Да: должно быть 24 В", "Да: должно быть 12 В"], 0,
+    "РЭ, п. 2.1.6: напряжение на клеммах ненагруженного входа 26,5…27,5 В. С ОР 4,7 кОм — 19…22 В (п. 2.1.36)."],
+  ["Шлейф «Сигнал-20П» с ОР 4,7 кОм, на клеммах 20,5 В. Какой ток нормы?", ["≈ 4,4 мА", "≈ 44 мА", "≈ 0,44 мА"], 0,
+    "I = U ÷ R = 20,5 ÷ 4 700 ≈ 0,0044 А = 4,4 мА. В Т1.3 на условных числах было 5 мА — порядок тот же."],
+  ["Скоба степлера закоротила шлейф 5. Что с остальными шлейфами прибора?", ["Работают: ток КЗ ограничен 26,5 мА, на других входах напряжение в норме", "Все уходят в КЗ", "Прибор сгорит"], 0,
+    "РЭ «Сигнал-20П», пп. 2.1.7, 2.1.37: ток КЗ не больше 26,5 мА, остальные шлейфы держат 19…22 В (КЗ допускается до четырёх шлейфов сразу)."],
+  ["Охранный прибор: шлейф оборвали. Что он обязан выдать по ГОСТ Р 52436-2024?", ["«Неисправность» или «Тревогу» — как настроен прибор", "Только «Пожар»", "Ничего"], 0,
+    "П. 5.1.3: при обрыве или КЗ — извещение о неисправности или тревоге, «в зависимости от настроек ППКО»."],
+  ["Где взять номинал оконечного резистора для «Сигнал-20П»?", ["РЭ прибора: 4,7 кОм ± 5 %", "Любой из коробки", "Паспорт кабеля"], 0,
+    "РЭ «Сигнал-20П», п. 2.1.8. Чужой номинал сдвигает шлейф из коридора нормы."],
+  ["Проект: по «Пожару» отключить вентилятор 230 В. Подключить его прямо через реле К1 «Сигнал-20П»?", ["Нет: контакт до 80 В и 50 мА — через промежуточное реле или модуль, силовое подключает электрик", "Да, реле же есть", "Да, если поставить предохранитель"], 0,
+    "РЭ, п. 2.1.13: К1–К3 — до 24 В пост. 2 А или 80 В перем. 50 мА; они для сигналов на пульты (п. 4.2.2). 230 В — электрик с группой не ниже III (Т1.5)."],
+]);
+
+// ===== Т4.2, разделы 3–4: шлейф на приборе — норма, тревога, обрыв, КЗ =====
+const LP = { t:"f", r:4.7, L:100, f:{ d1:false, d2:false, nord:false, cut:false, kz:false }, s:{ door:false, win:false, cut:false, kz:false } };
+function lpCalc(){
+  const Rw = 0.0175 * 2 * LP.L / 0.5 / 1000;              // провода туда и обратно, кОм (Т1.1)
+  if (LP.t === "s"){
+    const s = LP.s;
+    if (s.kz) return { R: Rw / 2, Rw };                   // перемычка в середине линии
+    if (s.door || s.win || s.cut) return { R: Infinity, Rw };
+    return { R: LP.r + Rw, Rw };                          // НЗ-контакты закрыты: ток через ОР
+  }
+  const g = LP.f;
+  if (g.kz) return { R: Rw / 2, Rw };
+  if (g.cut) return { R: Infinity, Rw };
+  let G = LP.r > 0 ? 1 / LP.r : 0;                         // проводимости ветвей складываются (параллельно, Т1.3)
+  if (g.d1) G += 1 / (g.nord ? 1.0 : 1.6);               // сработавший ИП 212-45 без Rд — до 1 кОм (паспорт, п. 2.6)
+  if (g.d2) G += 1 / 1.6;
+  return { R: G > 0 ? 1 / G + Rw : Infinity, Rw };
+}
+function lpRender(){
+  const { R, Rw } = lpCalc(), z = t42Zone(LP.t, R);
+  const I = Math.min(26.5, 27 / (1.5 + (isFinite(R) ? R : 1e9)));
+  const x = v => 10 + Math.min(320, Math.max(0, Math.log10(v / 0.05) / Math.log10(1000) * 320));   // 0,05…50 кОм, логарифм
+  const zs = LP.t === "s"
+    ? [[0.05, 1.8, "var(--bad)", "тревога"], [2.2, 10, "var(--ok)", "норма"], [12, 50, "var(--bad)", "тревога"]]
+    : [[0.05, 0.1, "var(--warn)", "КЗ"], [0.15, 1.1, "var(--bad)", "два"], [1.1, 2.0, "var(--gold)", "один"], [2.4, 5.4, "var(--ok)", "норма"], [6.6, 50, "var(--warn)", "обрыв"]];
+  const ticks = LP.t === "s" ? [[1.8, "1,8"], [10, "10"]] : [[0.1, "0,1"], [1.1, "1,1"], [2.4, "2,4"], [6.6, "6,6"]];
+  const mx = isFinite(R) ? x(Math.max(R, 0.05)) : 330;
+  $("lpG").innerHTML = zs.map(([a, b, c, n]) => `<rect x="${x(a)}" y="22" width="${x(b) - x(a)}" height="22" fill="${c}" opacity=".45"/><text x="${(x(a) + x(b)) / 2}" y="16" text-anchor="middle" class="mu" style="font-size:11px">${n}</text>`).join("") +
+    ticks.map(([v, s]) => `<text x="${x(v)}" y="62" text-anchor="middle" class="mu">${s}</text>`).join("") +
+    `<line x1="${mx}" y1="12" x2="${mx}" y2="50" stroke="var(--fg)" stroke-width="3"/><text x="${Math.min(300, Math.max(30, mx))}" y="84" text-anchor="middle" class="b">${isFinite(R) ? f(R, 2) + " кОм" : "∞"}</text>`;
+  setSeg("lpT", LP.t); setSeg("lpR", String(LP.r));
+  $("lpF").hidden = LP.t !== "f"; $("lpS").hidden = LP.t !== "s";
+  document.querySelectorAll("#lpF button").forEach(b => b.setAttribute("aria-pressed", String(LP.f[b.dataset.k])));
+  document.querySelectorAll("#lpS button").forEach(b => b.setAttribute("aria-pressed", String(LP.s[b.dataset.k])));
+  $("lpL").value = LP.L; $("lpLv").textContent = LP.L + " м (провода ≈ " + f(Rw * 1000, 0) + " Ом)";
+  $("lpRR").textContent = isFinite(R) ? f(R, 2) + " кОм" : "∞ (обрыв)";
+  $("lpI").textContent = "≈ " + f(isFinite(R) ? I : 0, 1) + " мА";
+  $("lpP").className = "pill " + z[1]; $("lpP").textContent = z[0];
+  let msg = z[2] + ".";
+  if (LP.r === 0 && LP.t === "f" && !LP.f.d1 && !LP.f.d2 && !LP.f.cut && !LP.f.kz) msg += " Без ОР тока нормы нет — прибор видит обрыв, хотя провод цел.";
+  if (LP.r === 0 && LP.t === "s" && !LP.s.door && !LP.s.win && !LP.s.cut) msg += " Без ОР закрытые контакты — голый провод, сопротивление как у КЗ: тип 4 даёт тревогу, на охрану такой шлейф не возьмётся («Невзятие»), а перемычку вора от него не отличить (Т1.3).";
+  if (LP.r === 10 && LP.t === "f") msg += " ОР 10 кОм — не по РЭ (п. 2.1.8): пожарный шлейф целый, а прибор видит обрыв.";
+  if (LP.r === 1.5 && LP.t === "f") msg += " ОР 1,5 кОм — не по РЭ: прибор видит «сработал один» без дыма — ложный пожар.";
+  if (LP.r === 10 && LP.t === "s") msg += " ОР 10 кОм — на краю нормы охранного (до 10 кОм): провод и плохой контакт уведут в ничейную полосу. По РЭ — 4,7 кОм.";
+  if (LP.f.nord && LP.f.d1 && LP.t === "f" && !LP.f.cut && !LP.f.kz) msg += " ИП без Rд — до 1 кОм: один извещатель прибор принял за два — «Пожар2» вместо «Пожар».";
+  if (LP.t === "f" && Rw * 1000 > 100) msg += " Провода больше 100 Ом — для пожарного шлейфа РЭ (п. 2.1.40) не выполнен.";
+  if (LP.t === "s" && Rw * 1000 > 1000) msg += " Провода больше 1 кОм — для охранного шлейфа РЭ (п. 2.1.39) не выполнен.";
+  $("lpMsg").className = "mm-msg " + z[1]; $("lpMsg").textContent = msg;
+}
+document.querySelectorAll("#lpT button").forEach(b => b.addEventListener("click", () => { LP.t = b.dataset.v; lpRender(); }));
+document.querySelectorAll("#lpR button").forEach(b => b.addEventListener("click", () => { LP.r = +b.dataset.v; lpRender(); }));
+$("lpF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LP.f[b.dataset.k] = !LP.f[b.dataset.k]; lpRender(); });
+$("lpS").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LP.s[b.dataset.k] = !LP.s[b.dataset.k]; lpRender(); });
+$("lpL").addEventListener("input", e => { LP.L = +e.target.value; lpRender(); });
+lpRender();
+
+// ===== Т4.2, разделы 3–4: что покажет прибор (общий t33Quiz) =====
+t33Quiz("lf", [
+  ["Пожарный дымовой шлейф (тип 1), ОР 4,7 кОм, Rд 1,6 кОм. Сработал один извещатель. Сколько кОм и что дальше?", ["≈ 1,19 кОм: «один» → перезапрос → повтор за 55 с → «Пожар»", "≈ 0,68 кОм: «Пожар2» сразу", "≈ 6,3 кОм: обрыв"], 0,
+    "ОР и Rд параллельно: 4,7 × 1,6 ÷ 6,3 ≈ 1,19 кОм — коридор 1,1…2,0. Тип 1 делает перезапрос: питание снято на 3 с, ждёт повтора 55 с."],
+  ["Тот же шлейф, сработали два извещателя.", ["≈ 0,68 кОм — «Пожар2»", "≈ 1,19 кОм — «Пожар»", "≈ 3,2 кОм — норма"], 0,
+    "Два Rд параллельно — 0,8 кОм; 4,7 × 0,8 ÷ 5,5 ≈ 0,68 кОм — коридор «двух» 0,15…1,56 кОм."],
+  ["Дымовой ИП 212-45 поставили в базу без добавочного резистора. Он сработал один. Что на приборе?", ["«Пожар2»: один принят за два", "«Пожар» после перезапроса, как положено", "«Норма»"], 0,
+    "Сработавший ИП 212-45 — до 1 кОм (паспорт, п. 2.6); с ОР 4,7 кОм ≈ 0,82 кОм — коридор «двух». Поэтому Rд обязателен — номинал из паспорта извещателя (1,6 кОм)."],
+  ["Пожарный шлейф: вместо ОР 4,7 кОм поставили 10 кОм «из другой коробки». Все извещатели в покое.", ["«Обрыв»: больше 6,6 кОм", "«Норма»", "«Пожар»"], 0,
+    "Коридор нормы типа 1 — 2,4…5,4 кОм, больше 6,6 — обрыв. Номинал — из РЭ (п. 2.1.8)."],
+  ["Охранный шлейф (тип 4): вор закоротил провода у двери.", ["«Тревога проникновения»", "«Неисправность»", "Ничего: дверь же закрыта"], 0,
+    "У типа 4 меньше 1,8 кОм — тревога. Для охраны КЗ — частый приём вора (Т1.3)."],
+  ["Охранный шлейф: сопротивление резко прыгнуло с 4,7 до 4,1 кОм — в пределах нормы.", ["«Тревога»: скачок больше 10 %", "«Норма»: 4,1 — в коридоре", "«Обрыв»"], 0,
+    "Тип 4 ловит резкое изменение больше 10 % — так вор подключает резистор «под норму». Если извещатели сами дёргают шлейф — «Блокировка 10 % отклонений»."],
+  ["В один дымовой шлейф хотят 40 извещателей ИП 212-45 (0,045 мА). Можно?", ["Нет: по СП 484, п. 6.3.5 — не больше 24", "Да: по току 66 влезает", "Да, если толстый кабель"], 0,
+    "По току N = 3 ÷ 0,045 ≈ 66 (РЭ, п. 4.1.4), но одна неисправность не должна отключать больше 24 автоматических ИП (СП 484, п. 6.3.5). Берут меньшее."],
+  ["Кнопку ИПР хотят повесить в шлейф с дымовыми — «провод уже идёт мимо».", ["Нельзя: КЗ выключит и ручные, и автоматические", "Можно, если она последняя", "Можно, Rд не нужен"], 0,
+    "СП 484, п. 6.3.5: одна неисправность не должна отключить одновременно автоматические и ручные ИП. ИПР — отдельно (у «Сигнал-20П» — тип 16)."],
+  ["Пять кнопок ИПР этажа — в один безадресный шлейф типа 16?", ["Нет: одна неисправность — не больше 1 ИПР; по одному в шлейф или адресная линия", "Да, это же отдельный шлейф ИПР", "Да, если меньше 24"], 0,
+    "СП 484, п. 6.3.5 (ред. изм. № 1): потеря связи не больше чем с 1 ИПР. КЗ безадресного шлейфа отключит все пять. Много кнопок — адресная линия (решает проект)."],
+  ["Пожарный шлейф 500 м, жилы 0,75 мм². Укладываются ли провода в РЭ?", ["Да: ≈ 23 Ом ≤ 100 Ом", "Нет: больше 1 кОм", "Нет: 500 м — слишком длинно"], 0,
+    "R = 0,0175 × 2 × 500 ÷ 0,75 ≈ 23 Ом. Для пожарного шлейфа — до 100 Ом (РЭ, п. 2.1.40)."],
+]);
+
+// ===== Т4.2, раздел 5: шлейф или адресная линия (общий t33Quiz) =====
+t33Quiz("la", [
+  ["Безадресный шлейф 3 в «Пожаре». Какой извещатель сработал?", ["Прибор не знает: только «шлейф 3»", "Тот, что ближе к прибору", "Прибор покажет номер"], 0,
+    "Шлейф говорит прибору одно число — сопротивление. Номер знает только адресная линия."],
+  ["Монтажник поставил ОР 4,7 кОм в конце ДПЛС «как в шлейфе». Правильно?", ["Нет: в ДПЛС оконечного резистора нет", "Да, по РЭ КДЛ", "Да, но 10 кОм"], 0,
+    "По ДПЛС идут питание и данные, прибор опрашивает каждого по номеру — ток нормы через ОР ему не нужен."],
+  ["Кольцевая ДПЛС оборвана в одном месте. Что будет?", ["Все слышны с двух концов; КДЛ: «Нет связи ДПЛС1» или «ДПЛС2»", "Потеряны все за обрывом", "«Пожар»"], 0,
+    "Кольцо — выходы ДПЛС1 и ДПЛС2 (РЭ «С2000-КДЛ», п. 1.3.5): к каждому извещателю две дороги."],
+  ["КЗ на кольцевой ДПЛС между двумя БРИЗами. Что отключится?", ["Только участок между этими БРИЗами", "Вся линия", "Ничего"], 0,
+    "БРИЗ отключает «участок цепи между двумя БРИЗами (в кольце)» и сам подключает после ремонта (РЭ КДЛ, п. 1.3.5)."],
+  ["Кольцо ДПЛС сделали без БРИЗ. Чего оно не переживёт?", ["КЗ: посадит всю линию", "Обрыва", "Пожара"], 0,
+    "Обрыв кольцо переживёт — вторая дорога. КЗ закорачивает всю линию — нужен БРИЗ."],
+  ["Зачем нормам участки между БРИЗами?", ["Одна неисправность — не больше 24 автоматических ИП, 1 ИПР и 1 зоны (СП 484, п. 6.3.5)", "Чтобы линия была длиннее", "Чтобы не задавать адреса"], 0,
+    "На одной ДПЛС может висеть 100 извещателей разных зон. КЗ без изоляции отключило бы всех — п. 6.3.5 так не разрешает."],
+  ["Чем ДПЛС отличается от RS-485?", ["ДПЛС — к извещателям, RS-485 — между приборами", "Это одно и то же", "RS-485 — к извещателям"], 0,
+    "КДЛ слушает извещатели по ДПЛС и передаёт события пульту «С2000М» по RS-485 (Т4.0)."],
+  ["Сколько адресов на одной ДПЛС «С2000-КДЛ»?", ["До 127", "До 24", "До 1 200"], 0,
+    "РЭ «С2000-КДЛ», п. 1.2.8 — 127. Но одна неисправность — не больше 24 автоматических ИП (СП 484, п. 6.3.5), а у ДИП-34А-04 со встроенным БРИЗ — не больше 80 на линии (Т6.4)."],
+]);
 // ▲ Т4 · тренажёры
 // ▼ Т6 · тренажёры · поток Б: тренажёры уроков Т6
 // ===== Т6: тренажёр «шаги по порядку» — нажимаешь шаги, ошибёшься — скажет, какой нужен сейчас и почему =====
@@ -12159,6 +12632,7 @@ const MODS = [
   // ▼ Т4 · MODS · поток А (чаты 12–21)
   { id:"m40", c:"Т4.0", n:"Обзор систем и каналы связи", d:"Какие бывают системы, пять звеньев, провод или радио, как сигнал уходит на пульт", s:[["sistemy","Системы и звенья"],["kanalsb","Канал сбора: провод или радио"],["kanalpu","Канал на пульт и выбор"]] },
   { id:"m41", c:"Т4.1", n:"Видеонаблюдение", d:"Камера, регистратор, поток, RTSP и ONVIF, архив, объектив и DORI", s:[["svn","Камера, регистратор, поток"],["arhiv","Расчёт архива"],["dori","Объектив и DORI"]] },
+  { id:"m42", c:"Т4.2", n:"ОПС и АПС: прибор и шлейф", d:"Охрана и пожарная, прибор «Сигнал-20П», коридоры шлейфа, добавочный резистор, адресная линия", s:[["opsaps","ОПС и АПС, прибор"],["shlpr","Шлейф на приборе"],["adresn","Адресная линия"]] },
   // ▲ Т4 · MODS
   // ▼ Т6 · MODS · поток Б (чаты 22–24)
   { id:"m61", c:"Т6.1", n:"Исполнительная документация", d:"Акт скрытых работ, кабельный журнал, протоколы изоляции и СКС, сдача и где искать нормы", s:[["ispdok","ИД и скрытые работы"],["kabzhur","Журнал, схемы, таблицы"],["protokol","Протоколы замеров"],["sdacha","Сдача и нормы"]] },
