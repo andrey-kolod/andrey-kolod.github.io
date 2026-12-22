@@ -549,6 +549,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">Pнагр × 1,25 ≤ Вт ИБП</td><td><b>ИБП</b>: регистратор, коммутатор</td><td>выбор ИБП: сравнивать ватты, не ВА</td><td class="ex">60 × 1,25 = 75 ≤ 360 Вт</td><td><button type="button" class="preset" data-zk="ibpW">Посчитать</button></td></tr>
               <tr><td class="fm">I = P ÷ 0,8 ÷ U → таблица → × 0,8</td><td>аккумулятор <b>ИБП</b></td><td>сколько продержит: инвертор, ток из АКБ, таблица разряда, старение</td><td class="ex">60 Вт → 6,25 А → ~45 мин</td><td><button type="button" class="preset" data-zk="ibpT">Посчитать</button></td></tr>
               <tr><td class="fm">S = 0,785 × d²</td><td><b>жила</b>: КСПВ, КСВВ, витая пара</td><td>в марке диаметр → сечение для расчёта потерь (Т1.1)</td><td class="ex">0,5 мм → 0,2 мм²</td><td><button type="button" class="preset" data-zk="dS">Посчитать</button></td></tr>
+              <tr><td class="fm">S ≥ 0,0175 × 2L × I ÷ ΔUдоп</td><td><b>кабель</b> к камере, ППК</td><td>какое сечение нужно; ΔUдоп = Uист − Umin</td><td class="ex">50 м, 0,8 А, 1,2 В → 1,5 мм²</td><td><button type="button" class="preset" data-zk="Sneed">Посчитать</button></td></tr>
+              <tr><td class="fm">L ≤ ΔUдоп × S ÷ (0,035 × I)</td><td><b>кабель</b> уже есть</td><td>на сколько метров унести прибор</td><td class="ex">1,5 мм², 0,8 А → 64 м</td><td><button type="button" class="preset" data-zk="Lmax">Посчитать</button></td></tr>
+              <tr><td class="fm">ΔU участка = (ток всех дальше) × R</td><td><b>гирлянда</b> приборов</td><td>сколько дойдёт до последнего</td><td class="ex">4 × 0,8 А, 1,5 мм² → 8,27 В</td><td><button type="button" class="preset" data-zk="girl">Посчитать</button></td></tr>
               <!-- ▲ Т2 · формулы -->
               <!-- ▼ Т3 · формулы · поток Б -->
               <tr><td class="fm">адресов = 2^(32 − N); приборов = адресов − 2</td><td><b>подсеть</b> (улица)</td><td>влезут ли приборы; /N — длина маски</td><td class="ex">/24 → 256 → 254</td><td><button type="button" class="preset" data-zk="ipN">Посчитать</button></td></tr>
@@ -3553,6 +3556,374 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+
+      <section class="sec" id="zapas">
+        <details class="acc" data-acc="zapas">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.3 · раздел 1 из 5 · ΔUдоп = Uист − Umin</span>
+          <h2>Сколько вольт можно потерять</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Запас считают по двум паспортам:</b> самое маленькое, что даст источник, минус самое маленькое, на чём работает прибор.
+          Процентной нормы для 12–24 В нет — есть диапазон прибора из паспорта.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ΔU</b></td><td>потеря напряжения на проводах: ΔU = I × R (Т1.1)</td></tr>
+            <tr><td><b>ΔUдоп</b></td><td>сколько вольт можно отдать проводу, чтобы прибору хватило</td></tr>
+            <tr><td><b>Umin, Umax</b></td><td>самое маленькое и самое большое напряжение, на котором прибор работает, — паспорт</td></tr>
+            <tr><td><b>Худший случай</b></td><td>самое маленькое, что даст источник: у РИП — сети нет, АКБ в конце разряда (исп. 01 — до 9,6 В)</td></tr>
+            <tr><td><b>БП, РИП, АКБ</b></td><td>блок питания без аккумулятора; резервированный источник питания — БП + аккумулятор; аккумуляторная батарея (Т2.1)</td></tr>
+            <tr><td><b>ППК</b></td><td>прибор приёмно-контрольный — «мозг» сигнализации (Т2.1)</td></tr>
+            <tr><td><b>Сверхнизкое напряжение</b></td><td>так нормы называют наши 12 и 24 В⎓ (граница — 50 В~ и 120 В⎓)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: сколько можно потерять</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери источник и прибор. Полоса сверху — что даёт источник, снизу — что терпит прибор. Запас — между их нижними краями.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Источник</span><div class="seg" id="zpS">
+                <button type="button" data-v="0" aria-pressed="true">БП 12 В</button><button type="button" data-v="1" aria-pressed="false">РИП-12, сеть есть</button><button type="button" data-v="2" aria-pressed="false">РИП-12, сеть пропала</button></div></div>
+              <div><span class="lbl">Прибор</span><div class="seg" id="zpD">
+                <button type="button" data-v="0" aria-pressed="true">Камера, паспорта нет</button><button type="button" data-v="1" aria-pressed="false">Камера 12 В ± 25 %</button><button type="button" data-v="2" aria-pressed="false">ППК «Сигнал-20М»</button><button type="button" data-v="3" aria-pressed="false">Оповещатель МАЯК-12</button></div></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 150" role="img" aria-label="Две полосы напряжения: что даёт источник и что терпит прибор. Расстояние между нижними краями — сколько вольт можно потерять."><g id="zpG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="zpU"></b><span>источник, худший</span></div>
+                <div><b class="txt" id="zpM"></b><span>прибору нужно</span></div>
+                <div><b class="txt" id="zpA"></b><span>можно потерять</span></div>
+              </div>
+              <div class="mm-msg" id="zpMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: сколько можно потерять</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 200" role="img" aria-label="Блок питания даёт напряжение, провод съедает часть, прибору нужно не меньше своего минимума. Камера на блоке 12 вольт: можно потерять 1,2 вольта. Прибор сигнализации на РИП без сети: 0,8 вольта.">
+              <rect class="box" x="10" y="30" width="150" height="44" rx="4"/><text class="t b" x="85" y="58" text-anchor="middle">Источник: Uист</text>
+              <line x1="160" y1="52" x2="640" y2="52" stroke="var(--plus)" stroke-width="4"/>
+              <text class="t" x="400" y="40" text-anchor="middle">провод съедает ΔU = I × R</text>
+              <rect class="box" x="640" y="30" width="180" height="44" rx="4"/><text class="t b" x="730" y="58" text-anchor="middle">Прибор: ≥ Umin</text>
+              <text class="t m" x="10" y="112">ΔUдоп = Uист (худший случай) − Umin прибора (паспорт)</text>
+              <text class="t" x="10" y="146">Камера на БП 12 В, паспорта нет:  12 − 10,8 = <tspan class="b">1,2 В</tspan></text>
+              <text class="t" x="10" y="174">РИП-12, АКБ в конце разряда, 9,6 В: МАЯК-12 — <tspan class="b">0,6 В</tspan>; «Сигнал-20М» (от 10,2) — <tspan class="b" style="fill:var(--bad)">запаса нет</tspan></text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Два числа: откуда</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>БП 12 В</b></td><td>12 В ± 1 % (Mean Well LRS-50-12) → 11,88; считаем ≈ 12, поправка — в разделе 2</td></tr>
+              <tr><td><b>РИП-12, сеть есть</b></td><td>13,6 ± 0,6 В → худший 13,0</td></tr>
+              <tr><td><b>РИП-12, сети нет</b></td><td>паспорт: «не меньше 11,0 В», но АКБ отключает при 10,2 ± 0,6 → худший <b>9,6 В</b> (исп. 01; исп. 50 — 9,5)</td></tr>
+              <tr><td><b>Камера без паспорта</b></td><td>10,8 В (−10 %, как в Т1.1) — с запасом</td></tr>
+              <tr><td><b>Hikvision DS-2CD1043G0-I-C</b></td><td>12 В ± 25 % → 9,0 В</td></tr>
+              <tr><td><b>«Сигнал-20М»</b></td><td>10,2–28,4 В</td></tr>
+              <tr><td><b>МАЯК-12-КП</b></td><td>12 В +1,8 / −3,0 → 9,0–13,8 В</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><b>Верх тоже:</b> ближний прибор получает почти всё, что даёт источник. РИП от сети — до 14,2 В, а МАЯК-12
+              терпит до 13,8: <b>больше паспорта</b> — проверь замером (Т2.1, раздел 2д).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Нормы: процентов для 12 В нет</h4></summary>
+            <ul class="mistakes" aria-label="Нормы">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Силовая сеть — проценты</b><span>ГОСТ Р 50571.5.52-2011, прил. G (справочное), табл. G.52.1: например, 5 % — рекомендация, не обязательная норма</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Сверхнизкое напряжение — по работе прибора</b><span>там же, прим. 4: пределы не обязательны, если оборудование работает правильно</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Пожарные щиты — по диапазону прибора</b><span>СП 6.13130.2025, п. 5.7: место щита (НКУ) для удалённых приборов — по расчёту потери под диапазон оборудования. Для линий 12–24 В от РИП нормы нет — логика та же</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Считают от надписи «12 В»</b><span>РИП в конце разряда АКБ — до 9,6 В (исп. 01).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Норма 5 %»</b><span>это силовая сеть. Для 12–24 В — паспорт прибора.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Паспорт прибора не открыли</b><span>без Umin считать нечего.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="sechnuzh">
+        <details class="acc" data-acc="sechnuzh">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.3 · раздел 2 из 5 · S ≥ 0,0175 × 2L × I ÷ ΔUдоп</span>
+          <h2>Какое сечение нужно</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Формула Т1.1, переставленная.</b> Знаю ток, длину и запас — нахожу сечение и беру ближайшее большее из ряда.
+          Или знаю сечение — нахожу, на сколько метров хватит.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Ряд сечений</b></td><td>какие бывают: 0,2; 0,35; 0,5; 0,75; 1,0; 1,5; 2,5; 4; 6 мм² (ГОСТ 22483-2021, табл. 3)</td></tr>
+            <tr><td><b>Ближайшее большее</b></td><td>вышло 1,17 мм² — берём 1,5, не 1,0</td></tr>
+            <tr><td><b>Тяжёлый режим</b></td><td>камера — ночью с ИК, ППК — верх паспорта: по нему и считают</td></tr>
+            <tr><td><b>ИК</b></td><td>инфракрасная подсветка камеры: включается ночью, ток растёт (Т1.1)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: подбери сечение</h4></summary>
+          <p class="note" style="margin:0 0 12px">Подвигай длину и ток, выбери сечение. Линия на графике — напряжение вдоль кабеля, пунктир — минимум прибора.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Что питаем</span><div class="seg" id="slP">
+                <button type="button" data-v="0" aria-pressed="true">Камера на БП 12 В</button><button type="button" data-v="1" aria-pressed="false">Камера на 24 В</button><button type="button" data-v="2" aria-pressed="false">Оповещатели на РИП без сети</button></div></div>
+              <div><label class="lbl" for="slL">До прибора: <b id="slLv"></b></label>
+                <input id="slL" type="range" min="5" max="150" step="5" value="50"></div>
+              <div><label class="lbl" for="slI">Ток прибора: <b id="slIv"></b></label>
+                <input id="slI" type="range" min="0.1" max="2" step="0.05" value="0.8"></div>
+              <div><span class="lbl">Сечение жилы</span><div class="seg" id="slS">
+                <button type="button" data-v="0.5" aria-pressed="false">0,5</button><button type="button" data-v="0.75" aria-pressed="false">0,75</button><button type="button" data-v="1" aria-pressed="true">1,0</button><button type="button" data-v="1.5" aria-pressed="false">1,5</button><button type="button" data-v="2.5" aria-pressed="false">2,5 мм²</button></div></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 170" role="img" aria-label="График: напряжение вдоль кабеля от источника до прибора и минимальное напряжение прибора."><g id="slG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="slU"></b><span>дошло</span></div>
+                <div><b class="txt" id="slN"></b><span>нужно сечение</span></div>
+                <div><b class="txt" id="slX"></b><span>предел длины</span></div>
+              </div>
+              <div class="mm-msg" id="slMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: прямая и обратная задача</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 210" role="img" aria-label="Прямая задача Т1.1: знаю сечение и длину, нахожу, сколько дойдёт. Обратная задача Т2.3: знаю допустимую потерю, нахожу сечение или предел длины. Пример: камера 0,8 ампера, 50 метров, запас 1,2 вольта — нужно 1,17, берём 1,5 квадрата.">
+              <text class="t b" x="10" y="30">Т1.1, прямая:</text><text class="t" x="170" y="30">знаю S и L → R → ΔU = I × R → дойдёт ли?</text>
+              <text class="t b" x="10" y="62">Т2.3, обратная:</text><text class="t" x="170" y="62">знаю ΔUдоп → какое S?  или  на сколько L хватит?</text>
+              <rect class="box" x="10" y="84" width="390" height="44" rx="4"/><text class="t m" x="205" y="112" text-anchor="middle">S ≥ 0,0175 × 2L × I ÷ ΔUдоп</text>
+              <rect class="box" x="430" y="84" width="390" height="44" rx="4"/><text class="t m" x="625" y="112" text-anchor="middle">L ≤ ΔUдоп × S ÷ (0,035 × I)</text>
+              <text class="t" x="10" y="164">Камера 0,8 А, 50 м, ΔUдоп 1,2 В:  0,0175 × 100 × 0,8 ÷ 1,2 ≈ 1,17 мм²</text>
+              <text class="t" x="10" y="192">Ряд: 0,75 · 1,0 · <tspan class="b" style="fill:var(--ok)">1,5</tspan> · 2,5  →  ближайшее БОЛЬШЕЕ — 1,5 мм². Запас 0,27 В — впритык (см. ниже)</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему на деле хуже расчёта</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Таблица жилы</b></td><td>ГОСТ 22483-2021, табл. 3: 1,5 мм² — не больше 12,1 Ом/км (наш счёт 11,7). Гибкая (класс 5) — 13,3</td></tr>
+              <tr><td><b>Жара</b></td><td>+0,4 % на градус (прил. A: 0,004 К⁻¹): при +40 °C провод на ≈ 8 % хуже</td></tr>
+              <tr><td><b>Мало вольт — больше ток</b></td><td>камера берёт ватты: при 10,8 В — 0,89 А, не 0,8 (Т1.1). БП ± 1 % — до 11,88 В</td></tr>
+              <tr><td><b>0,0175</b></td><td>принятое число: чуть больше чистой меди (0,01724), но меньше предела ГОСТ 22483</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Камера 50 м со всеми поправками: 1,5 мм² — 1,31 Ом × 0,89 А ≈ 1,16 В → 11,88 − 1,16 ≈ <b>10,72 В — не проходит</b>; 2,5 мм² — 11,17 В. Запас меньше 0,3–0,5 В — бери сечение больше (общая практика). Предел длины на 1,5 мм² с поправками — около 46 м, не 64.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Дневной ток вместо ночного</b><span>считают по тяжёлому режиму: ИК, тревога.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Сечение округляют вниз</b><span>1,17 → 1,5, не 1,0.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Забыли × 2</b><span>ток идёт туда и обратно.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="girlyanda">
+        <details class="acc" data-acc="girlyanda">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.3 · раздел 3 из 5 · ток участка = сумма всех дальше</span>
+          <h2>Несколько приборов на одной линии</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>По первому участку гирлянды идёт ток всех приборов.</b> Поэтому больше всего вольт теряется у начала, а меньше всех получает
+          последний. Считают по участкам или прикидкой «всё в конце» — она с запасом.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Гирлянда</b></td><td>приборы друг за другом на одном кабеле</td></tr>
+            <tr><td><b>Звезда</b></td><td>у каждого прибора свой кабель от блока</td></tr>
+            <tr><td><b>Участок</b></td><td>кабель между соседними приборами</td></tr>
+            <tr><td><b>ИК</b></td><td>инфракрасная подсветка камеры: ночью ток больше (Т1.1)</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: гирлянда из 4 камер</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 190" role="img" aria-label="Гирлянда: блок питания и четыре камеры через 20 метров на кабеле 1,5 квадрата, по 0,8 ампера. Ток участков 3,2; 2,4; 1,6; 0,8 ампера. До камер доходит 10,51; 9,39; 8,64; 8,27 вольта.">
+              <rect class="box" x="10" y="40" width="90" height="40" rx="4"/><text class="t b" x="55" y="66" text-anchor="middle">БП 12 В</text>
+              <line x1="100" y1="60" x2="790" y2="60" stroke="var(--plus)" stroke-width="3"/>
+              <circle cx="250" cy="60" r="14" fill="var(--bad)"/><circle cx="430" cy="60" r="14" fill="var(--bad)"/><circle cx="610" cy="60" r="14" fill="var(--bad)"/><circle cx="790" cy="60" r="14" fill="var(--bad)"/>
+              <text class="t b" x="250" y="30" text-anchor="middle">№1</text><text class="t b" x="430" y="30" text-anchor="middle">№2</text><text class="t b" x="610" y="30" text-anchor="middle">№3</text><text class="t b" x="780" y="30" text-anchor="middle">№4</text>
+              <text class="t" x="175" y="100" text-anchor="middle">3,2 А</text><text class="t" x="340" y="100" text-anchor="middle">2,4 А</text><text class="t" x="520" y="100" text-anchor="middle">1,6 А</text><text class="t" x="700" y="100" text-anchor="middle">0,8 А</text>
+              <text class="t mu" x="175" y="120" text-anchor="middle">−1,49 В</text><text class="t mu" x="340" y="120" text-anchor="middle">−1,12 В</text><text class="t mu" x="520" y="120" text-anchor="middle">−0,75 В</text><text class="t mu" x="700" y="120" text-anchor="middle">−0,37 В</text>
+              <text class="t b" x="250" y="150" text-anchor="middle">10,51 В</text><text class="t b" x="430" y="150" text-anchor="middle">9,39 В</text><text class="t b" x="610" y="150" text-anchor="middle">8,64 В</text><text class="t b" x="780" y="150" text-anchor="middle">8,27 В</text>
+              <text class="t mu" x="10" y="180">1,5 мм², участки по 20 м (R ≈ 0,467 Ом), 0,8 А на камеру ночью. Минимум 10,8 В — не дотягивает даже №1</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Прикидка «всё в конце»</h4></summary>
+            <p class="note" style="margin:0">Весь ток 3,2 А — до дальней точки 80 м: R = 0,0175 × 160 ÷ 1,5 ≈ 1,87 Ом, ΔU ≈ 6,0 В. На деле — 3,7 В. Прикидка всегда хуже настоящего:
+              прошла она — пройдёт и точный расчёт. Не прошла — считай по участкам (общая практика).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Гирлянда или звезда</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>Гирлянда</b></td><td><b>Звезда</b></td></tr>
+              <tr><td>Кабеля</td><td>меньше</td><td>больше</td></tr>
+              <tr><td>Первый участок</td><td>ток всех — толстый</td><td>ток одного</td></tr>
+              <tr><td>Обрыв</td><td>гаснут все за ним</td><td>гаснет один</td></tr>
+              <tr><td>Годится</td><td>малые токи: оповещатели, датчики</td><td>камеры на заборе</td></tr>
+            </table></div>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Считают одну камеру и «умножают на всех»</b><span>первый участок несёт ток всех.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Днём работает — значит, всё хорошо</b><span>ночью ИК: ток больше, гирлянда «моргает» с дальнего конца.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="mestobp">
+        <details class="acc" data-acc="mestobp">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.3 · раздел 4 из 5 · середина, ближе, 24 В</span>
+          <h2>Где поставить блок питания</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Сильнее всего помогает место блока, а не толщина кабеля.</b> Блок в середине гирлянды: ток на каждую сторону вдвое меньше, а до дальней камеры
+          30 м вместо 80 (нужна розетка 230 В — электрик). 24 В вместо 12: ток вдвое меньше, а допуск вдвое больше. «Блок помощнее» не помогает.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Подстройка</b></td><td>винт «V adj» на блоке: Mean Well LRS-50-12 — от 10,2 до 13,8 В</td></tr>
+            <tr><td><b>VDC, VAC</b></td><td>постоянное и переменное: «12 VDC & 24 VAC» — два входа камеры</td></tr>
+            <tr><td><b>«Авария»</b></td><td>контакт РИП: сообщает ППК о пропаже сети (Т2.1)</td></tr>
+            <tr><td><b>ППК, РИП, АКБ</b></td><td>прибор приёмно-контрольный; резервированный источник питания; его аккумулятор (Т2.1)</td></tr>
+            <tr><td><b>ИБЭ, ППКП</b></td><td>источник бесперебойного электропитания (так нормы называют РИП); прибор приёмно-контрольный пожарный</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: где поставить блок питания</h4></summary>
+          <p class="note" style="margin:0 0 12px">Забор, 4 камеры через 20 м (9,6 Вт ночью, 6 Вт днём). Двигай блок, меняй кабель и напряжение — смотри, сколько доходит до каждой.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Где блок</span><div class="seg" id="gpP">
+                <button type="button" data-v="0" aria-pressed="true">У дома</button><button type="button" data-v="1" aria-pressed="false">В середине</button><button type="button" data-v="2" aria-pressed="false">У каждой камеры свой</button></div></div>
+              <div><span class="lbl">Напряжение</span><div class="seg" id="gpU">
+                <button type="button" data-v="12" aria-pressed="true">12 В</button><button type="button" data-v="24" aria-pressed="false">24 В</button></div></div>
+              <div><span class="lbl">Кабель</span><div class="seg" id="gpS">
+                <button type="button" data-v="0.75" aria-pressed="false">0,75</button><button type="button" data-v="1.5" aria-pressed="true">1,5</button><button type="button" data-v="2.5" aria-pressed="false">2,5 мм²</button></div></div>
+              <div><span class="lbl">Когда</span><div class="seg" id="gpT">
+                <button type="button" data-v="day" aria-pressed="false">День</button><button type="button" data-v="night" aria-pressed="true">Ночь (ИК)</button></div></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 150" role="img" aria-label="Забор с четырьмя камерами и блоком питания. Под каждой камерой — сколько вольт до неё доходит; зелёная — хватает, красная — нет."><g id="gpG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="gpW"></b><span>худшая камера</span></div>
+                <div><b class="txt" id="gpM"></b><span>нужно</span></div>
+                <div><b class="txt" id="gpI"></b><span>ток 1-го участка</span></div>
+              </div>
+              <div class="mm-msg" id="gpMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: блок в середине</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 160" role="img" aria-label="Та же гирлянда, блок питания в середине между второй и третьей камерой. Ток на каждую сторону 1,6 ампера, до крайних камер доходит 11,25 вольта, до ближних 11,63.">
+              <line x1="70" y1="60" x2="770" y2="60" stroke="var(--plus)" stroke-width="3"/>
+              <circle cx="70" cy="60" r="14" fill="var(--ok)"/><circle cx="270" cy="60" r="14" fill="var(--ok)"/><circle cx="570" cy="60" r="14" fill="var(--ok)"/><circle cx="770" cy="60" r="14" fill="var(--ok)"/>
+              <rect class="box" x="370" y="40" width="100" height="40" rx="4"/><text class="t b" x="420" y="66" text-anchor="middle">БП 12 В</text>
+              <text class="t b" x="70" y="30" text-anchor="middle">№1</text><text class="t b" x="270" y="30" text-anchor="middle">№2</text><text class="t b" x="570" y="30" text-anchor="middle">№3</text><text class="t b" x="770" y="30" text-anchor="middle">№4</text>
+              <text class="t" x="320" y="100" text-anchor="middle">1,6 А · 10 м</text><text class="t" x="520" y="100" text-anchor="middle">1,6 А · 10 м</text>
+              <text class="t" x="170" y="100" text-anchor="middle">0,8 А · 20 м</text><text class="t" x="670" y="100" text-anchor="middle">0,8 А · 20 м</text>
+              <text class="t b" x="70" y="130" text-anchor="middle">11,25 В</text><text class="t b" x="270" y="130" text-anchor="middle">11,63 В</text><text class="t b" x="570" y="130" text-anchor="middle">11,63 В</text><text class="t b" x="770" y="130" text-anchor="middle">11,25 В</text>
+              <text class="t mu" x="10" y="154">Блок у дома: худшая 8,27 В. В середине — 11,25 В: ток вдвое меньше, до дальней 30 м вместо 80</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Пять способов, по силе</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Блок в середину</b></td><td>худшая 8,27 → 11,25 В: потеря 0,75 вместо 3,7. Нужна розетка 230 В в середине — электрик</td></tr>
+              <tr><td><b>Блок у камер</b></td><td>своя розетка 230 В у забора — делает электрик (Т1.5)</td></tr>
+              <tr><td><b>24 В вместо 12</b></td><td>0,4 А на камеру: худшая 22,13 В при минимуме 21,6. Расчёт для 24 В⎓ — только если так в паспорте; 24 В~ — свой расчёт</td></tr>
+              <tr><td><b>Толще кабель</b></td><td>2,5 мм² от дома: R в 1,7 раза меньше, худшая 9,76 В — мало</td></tr>
+              <tr><td><b>Подстройка блока</b></td><td>последний способ: ближний прибор получит больше своего Umax</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>РИП для пожарной — ближе к приборам</h4></summary>
+            <ul class="mistakes" aria-label="РИП">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>ППК прямо у РИП</b><span>в конце разряда запаса нет: 9,6 − 10,2 &lt; 0</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>К дальним приборам — свой РИП рядом</b><span>общая практика; для щитов то же — СП 6.13130.2025, п. 5.7</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Там прибор или модуль ППКП</b><span>п. 5.17 того же СП: резерв питания от двух независимых ИБЭ — по проекту</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>«Авария» каждого РИП — в ППК</b><span>иначе пропажу сети у дальнего РИП никто не увидит (Т2.1)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Подстраивать выход РИП</b><span>13,6 В нужны для заряда АКБ</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Блок помощнее, на 10 А»</b><span>амперы — предел; вольты те же, потеря та же (Т1.1).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Подстройка до упора</b><span>ближний прибор получит больше своего Umax; камера «12 В ± 10 %» — до 13,2 В.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>24 В~ в камеру, которая умеет только 12 В⎓</b><span>два входа — только если так в паспорте.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="zamer">
+        <details class="acc" data-acc="zamer">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.3 · раздел 5 из 5 · ΔU = замер 1 − замер 2</span>
+          <h2>Проверка на объекте: замер под нагрузкой</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Без тока потери нет.</b> Поэтому мерят под нагрузкой — ночью или в ночном режиме — у блока и на клеммах прибора.
+          Разница — настоящая потеря. Больше расчёта — ищи тонкий кабель или плохой контакт.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Под нагрузкой</b></td><td>прибор работает и берёт свой ток</td></tr>
+            <tr><td><b>ИК, Smart IR</b></td><td>инфракрасная подсветка камеры; «умная» — сама ослабевает, когда близко светло</td></tr>
+            <tr><td><b>КСПВ, CCA</b></td><td>кабель сигнализации с жилами 0,5 мм диаметром (≈ 0,2 мм²); алюминий, покрытый медью (Т2.2)</td></tr>
+            <tr><td><b>V⎓</b></td><td>режим мультиметра «постоянное напряжение» (Т1.4)</td></tr>
+            <tr><td><b>Плохой контакт</b></td><td>скрутка, ослабший винт, окисел: маленькое сопротивление, на котором теряются вольты (Т2.6)</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: два замера</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 160" role="img" aria-label="Замер 1 на колодке 12 вольт у блока, замер 2 на клеммах камеры, оба под нагрузкой. Разница — настоящая потеря на кабеле.">
+              <rect class="box" x="10" y="40" width="120" height="44" rx="4"/><text class="t b" x="70" y="68" text-anchor="middle">колодка 12 В</text>
+              <line x1="130" y1="62" x2="680" y2="62" stroke="var(--plus)" stroke-width="3"/>
+              <rect class="box" x="680" y="40" width="140" height="44" rx="4"/><text class="t b" x="750" y="68" text-anchor="middle">камера, ночь</text>
+              <text class="t b" x="140" y="110">▲ замер 1: 12,0 В</text><text class="t b" x="600" y="110">▲ замер 2: 11,1 В</text>
+              <text class="t m" x="10" y="146">ΔU = 12,0 − 11,1 = 0,9 В → сравнить с расчётом и с Umin. Без нагрузки покажет 12 и там, и там</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Потеря больше расчёта — где искать</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>В 1,5–2 раза больше</b></td><td>кабель тоньше, чем думали: КСПВ 0,5 — это 0,2 мм² (Т2.2), CCA</td></tr>
+              <tr><td><b>Скачет, клемма тёплая</b></td><td>плохой контакт: мерить по участкам, переоконцевать (Т2.6)</td></tr>
+              <tr><td><b>По расчёту, а камера сбоит</b></td><td>замер 1 под нагрузкой: блок перегружен (Т1.1) или Umin камеры выше</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Порядок</h4></summary>
+            <ul class="mistakes" aria-label="Порядок">
+              <li><span class="n yes" aria-hidden="true">1</span><div><b>Самый большой ток</b><span>камера — ночь или ночной режим из веб-интерфейса, Smart IR выключить (общая практика); ППК — «тревога» только по согласованию, пульт предупредить</span></div></li>
+              <li><span class="n yes" aria-hidden="true">2</span><div><b>Мультиметр V⎓</b><span>замер 1 — на колодке 12 В после блока (у LRS-50 рядом клеммы 230 В — на самом блоке не мерить без допуска), у РИП — на клеммах ППК; замер 2 — на клеммах прибора, не в коробке</span></div></li>
+              <li><span class="n yes" aria-hidden="true">3</span><div><b>РИП — и без сети</b><span>как — Т2.1, раздел 3д. Крышку РИП не открывать: под ней 230 В</span></div></li>
+              <li><span class="n no" aria-hidden="true">!</span><div><b>Высота</b><span>от 1,8 м — только после обучения и с допуском (приказ Минтруда № 782н, Т2.7); одному не лезть</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Меряют без нагрузки</b><span>ΔU = I × R = 0 — увидишь 12 В и решишь, что всё хорошо.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Меряют днём</b><span>ИК выключена, ток меньше.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Меряют в коробке</b><span>плохой контакт на последнем метре не виден.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т2 · разделы -->
       <!-- ▼ Т3 · разделы · поток Б: разделы уроков Т3 -->
       <section class="sec" id="ipadr">
@@ -4834,6 +5205,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>CCA</b></td><td>алюминий, покрытый медью: «витая пара» дешевле, сопротивление ≈ в 1,6 раза больше — плохо для PoE</td></tr>
               <tr><td><b>AWG</b></td><td>номер толщины жилы: больше — тоньше. 24 AWG ≈ 0,51 мм ≈ 0,2 мм²</td></tr>
               <tr><td><b>КВК</b></td><td>коаксиал 75 Ом + 2 жилы питания для аналоговых камер. КВК-П — улица, КВК-В — помещение</td></tr>
+              <tr><td><b>ΔUдоп</b></td><td>сколько вольт можно отдать проводу: Uист (худший случай) − Umin прибора (паспорт). Камера на БП 12 В — 1,2 В</td></tr>
+              <tr><td><b>Худший случай РИП</b></td><td>сети нет, АКБ в конце разряда: РИП-12 исп. 01 отключает АКБ при 10,2 ± 0,6 В — до этого бывает и 9,6 В. По нему считают пожарную сигнализацию</td></tr>
+              <tr><td><b>Ряд сечений</b></td><td>0,35; 0,5; 0,75; 1,0; 1,5; 2,5; 4 мм² (ГОСТ 22483). Из расчёта берут ближайшее большее</td></tr>
+              <tr><td><b>Гирлянда и звезда</b></td><td>приборы друг за другом на одном кабеле / у каждого свой кабель. В гирлянде первый участок несёт ток всех</td></tr>
+              <tr><td><b>Прикидка «всё в конце»</b></td><td>весь ток до дальней точки: хуже настоящего, то есть с запасом</td></tr>
+              <tr><td><b>Замер под нагрузкой</b></td><td>напряжение мерят, когда прибор берёт ток (ночью, ИК). Без тока потери нет</td></tr>
               <!-- ▲ Т2 · словарь -->
               <!-- ▼ Т3 · словарь · поток Б -->
               <tr><td><b>IP-адрес</b></td><td>номер прибора в сети: 4 числа от 0 до 255. Регистратор находит камеру только по нему</td></tr>
@@ -5346,6 +5723,47 @@ const ZK = {
         zkU("мм × мм = мм² · Ом·мм²/м × м ÷ мм² = Ом"),
         `<div><span class="c">Жила вдвое толще — сечение вчетверо. Хватит ли вольт камере — умножь R на ток (Т1.1), подробно — Т2.3.</span></div>`]; },
     err:"считают «0,5» у КСПВ как 0,5 мм² — ошибка в 2,5 раза. Или делят диаметр пополам вместо квадрата." },
+  // Т2.3: обратная задача — сечение, предел длины, гирлянда
+  Sneed: { q:"Какое сечение нужно, мм²", t:"Какое сечение кабеля нужно прибору", f:"S ≥ 0,0175 × 2L × I ÷ (Uист − Umin)",
+    w:"ток прибора, длина, два паспорта", ex1:"50 м, 0,8 А, 12 → 10,8 В: 1,5 впритык → 2,5 мм²",
+    when:"до монтажа: прибор, длина и источник известны, кабель ещё не куплен. Ток — в самом тяжёлом режиме (камера ночью с ИК, ППК — верх паспорта). Uист — худший случай источника (РИП-12 исп. 01 в конце разряда АКБ — 9,6 В), Umin — из паспорта прибора.",
+    fields:[["I","Ток прибора (тяжёлый режим)","А",0.8],["L","Длина до прибора (в одну сторону)","м",50],["U","Источник, худший случай","В",12],["Um","Прибору нужно не меньше","В",10.8]],
+    ex:[["Камера на заборе: 0,8 А, 50 м",{I:0.8,L:50,U:12,Um:10.8}],["Пять оповещателей МАЯК-12 (0,25 А) на РИП без сети, 50 м",{I:0.25,L:50,U:9.6,Um:9}],["Та же камера на 24 В",{I:0.4,L:50,U:24,Um:21.6}]],
+    calc:v => { const dop = v.U - v.Um, S = 0.0175 * 2 * v.L * v.I / dop, row = [0.2, 0.35, 0.5, 0.75, 1, 1.5, 2.5, 4, 6], pk = row.find(x => x >= S - 1e-9);
+      if (dop <= 0) return [zkL("1. Сколько можно потерять", `${qn(v.U)} − ${qn(v.Um)} = <mark>${qn(dop)} В</mark> → ${zkOk(false, "", "источник сам даёт меньше, чем нужно прибору")}`)];
+      const out = [zkL("1. Сколько можно потерять: источник − минимум прибора", `ΔUдоп = ${qn(v.U)} − ${qn(v.Um)} = <mark>${qn(dop)} В</mark>`),
+        zkL("2. Сечение: 0,0175 × 2L × I ÷ ΔUдоп", `0,0175 × ${qn(2 * v.L)} × ${qn(v.I)} ÷ ${qn(dop)} = <mark>${qn(S)} мм²</mark>`),
+        zkL("3. Из ряда — ближайшее БОЛЬШЕЕ", pk ? `<mark>${qn(pk)} мм²</mark>` : `${zkOk(false, "", "толще 6 мм² — блок ставят ближе")}`)];
+      if (pk){ const d = v.I * 0.0175 * 2 * v.L / pk; out.push(zkL("4. Проверка прямым счётом (Т1.1)", `ΔU = ${qn(v.I)} × ${qn(0.0175 * 2 * v.L / pk)} Ом = ${qn(d)} В → дойдёт <mark>${qn(v.U - d)} В</mark> ${zkOk(v.U - d >= v.Um, "≥ минимума", "")}`)); }
+      if (pk){ const m = v.U - v.I * 0.0175 * 2 * v.L / pk - v.Um, nx = row[row.indexOf(pk) + 1];
+        if (m < 0.3 && nx) out.push(zkL("5. Запас " + qn(m) + " В — впритык", `жара, таблица жилы и ток при низком напряжении его съедят — бери следующее: <mark>${qn(nx)} мм²</mark>`)); }
+      out.push(zkU("Ом·мм²/м × м × А ÷ В = мм²"));
+      out.push(`<div><span class="c">Запас меньше 0,3–0,5 В — бери сечение больше: в жару провод на ≈ 8 % хуже (ГОСТ 22483, прил. A), а камера при низком напряжении берёт ток больше (Т1.1).</span></div>`);
+      return out; },
+    err:"ставят дневной ток вместо ночного; округляют сечение вниз («1,17 ≈ 1»); считают от «12 В», когда РИП в конце разряда даёт до 9,6." },
+  Lmax: { q:"На сколько метров хватит, м", t:"Предел длины кабеля до прибора", f:"L ≤ (Uист − Umin) × S ÷ (0,035 × I)",
+    w:"кабель уже есть — далеко ли можно унести прибор", ex1:"1,5 мм², 0,8 А, 1,2 В → 64 м (с поправками ≈ 46)",
+    when:"кабель известен (остался на объекте, заложен в проекте), нужно понять, где поставить прибор или блок. 0,035 — это 0,0175 × 2: туда и обратно.",
+    fields:[["S","Сечение жилы","мм²",1.5],["I","Ток прибора (тяжёлый режим)","А",0.8],["U","Источник, худший случай","В",12],["Um","Прибору нужно не меньше","В",10.8]],
+    ex:[["Камера 0,8 А на 1,5 мм²",{S:1.5,I:0.8,U:12,Um:10.8}],["Пять МАЯК-12 (0,25 А) на 0,75 мм², РИП без сети",{S:0.75,I:0.25,U:9.6,Um:9}],["Камера на 24 В, 0,4 А, 1,5 мм²",{S:1.5,I:0.4,U:24,Um:21.6}]],
+    calc:v => { const dop = v.U - v.Um, L = dop * v.S / (0.035 * v.I);
+      return [zkL("1. Сколько можно потерять", `ΔUдоп = ${qn(v.U)} − ${qn(v.Um)} = <mark>${qn(dop)} В</mark>`),
+        zkL("2. Предел длины: ΔUдоп × S ÷ (0,035 × I)", `${qn(dop)} × ${qn(v.S)} ÷ (0,035 × ${qn(v.I)}) = <mark>${qn(Math.max(0, L))} м</mark>`),
+        zkU("В × мм² ÷ (Ом·мм²/м × А) = м"),
+        `<div><span class="c">Дальше — толще кабель, блок ближе или 24 В. С поправками (жара, таблица жилы, ток при низком напряжении) предел меньше — для камеры 1,5 мм² около 46 м вместо 64.</span></div>`]; },
+    err:"забывают, что 0,035 — это уже «туда и обратно», и делят ещё на 2." },
+  girl: { q:"Гирлянда: дойдёт до последнего, В", t:"Гирлянда приборов на одном кабеле", f:"ΔU участка = (ток всех дальше) × R участка",
+    w:"несколько одинаковых приборов друг за другом", ex1:"4 × 0,8 А через 20 м, 1,5 мм² → 8,27 В",
+    when:"приборы висят на одном кабеле друг за другом (камеры вдоль забора, оповещатели в коридоре), блок — в начале.",
+    fields:[["N","Сколько приборов","шт",4],["I","Ток одного (тяжёлый режим)","А",0.8],["D","Расстояние между ними (и до первого)","м",20],["S","Сечение жилы","мм²",1.5],["U","Источник","В",12],["Um","Прибору нужно не меньше","В",10.8]],
+    ex:[["4 камеры ночью, 1,5 мм²",{N:4,I:0.8,D:20,S:1.5,U:12,Um:10.8}],["Те же на 24 В",{N:4,I:0.4,D:20,S:1.5,U:24,Um:21.6}],["6 оповещателей по 0,05 А через 10 м, 0,75 мм², РИП без сети",{N:6,I:0.05,D:10,S:0.75,U:9.6,Um:9}]],
+    calc:v => { const n = Math.max(1, Math.min(12, Math.round(v.N))), r = 0.0175 * 2 * v.D / v.S; let u = v.U; const rows = [];
+      for (let k = 0; k < n; k++){ const i = (n - k) * v.I, d = i * r; u -= d; rows.push(`${k + 1}: ${qn(i)} А × ${qn(r)} Ом = ${qn(d)} В → <b>${qn(u)} В</b>`); }
+      return [zkL("1. Омы одного участка (туда и обратно)", `R = 0,0175 × ${qn(2 * v.D)} ÷ ${qn(v.S)} = <mark>${qn(r)} Ом</mark>`),
+        zkL("2. По участкам: ток = все приборы дальше", rows.join("<br>")),
+        zkL("3. Последний прибор", `<mark>${qn(u)} В</mark> ${u >= v.Um ? "≥" : "<"} ${qn(v.Um)} → ${zkOk(u >= v.Um, "хватает всем", "не хватает: блок в середину, 24 В, звезда")}`),
+        zkU("А × Ом = В")]; },
+    err:"считают одну камеру и «умножают на всех»; для первого участка берут ток одного прибора." },
   // ▲ Т2 · ZK
   // ▼ Т3 · ZK · поток Б
   // Т3.1: сколько адресов и приборов в подсети по длине маски /N
@@ -5455,6 +5873,7 @@ const ZKM = [
   // ▼ Т2 · ZKM · поток А
   ["ИБП для видео", [["ibpW","Хватит ли ИБП по ваттам","сначала ватты, не ВА"], ["ibpT","Сколько продержит ИБП","ватты, АКБ, таблица разряда"]]],
   ["Кабели", [["dS","Сечение по диаметру","в марке КСПВ — диаметр"]]],
+  ["Потеря напряжения", [["Sneed","Какое сечение нужно","ток, длина, два паспорта"], ["Lmax","На сколько метров хватит","кабель уже есть"], ["girl","Гирлянда приборов","ток участка — сумма дальше"]]],
   // ▲ Т2 · ZKM
   // ▼ Т3 · ZKM · поток Б
   ["Сеть: IP-адреса", [["ipN","Сколько приборов влезет в подсеть","маска /24, /25…"], ["ipBlk","В какой подсети адрес","маска не 255.255.255.0"]]],
@@ -7202,6 +7621,96 @@ $("kkO").addEventListener("click", e => { const c = e.target.closest("button"); 
 $("kkRnd").addEventListener("click", () => { let n; do { n = Math.floor(Math.random() * KK.length); } while (n === KKS.s); KKS.s = n; KKS.a = -1; kkRender(); });
 kkRender();
 
+// ===== Т2.3: тренажёры «Сколько можно потерять», «Подбери сечение», «Где поставить блок питания» =====
+// Источники и приборы — паспорта из урока Т2.3, раздел 1: [имя, нижний край, верхний край, коротко]
+const ZPS = [["БП 12 В", 12, 12, "≈ 12 В (± 1 %: 11,88–12,12)"], ["РИП-12, сеть есть", 13.0, 14.2, "13,6 ± 0,6 В"], ["РИП-12, сеть пропала", 9.6, 14.2, "от АКБ: АКБ отключается при 10,2 ± 0,6 В — до этого бывает и 9,6"]];
+const ZPD = [["Камера, паспорта нет", 10.8, 13.2, "12 В ± 10 % — считаем строго, как в Т1.1"], ["Камера 12 В ± 25 %", 9.0, 15.0, "Hikvision DS-2CD1043G0-I-C"],
+  ["ППК «Сигнал-20М»", 10.2, 28.4, "от 10,2 до 28,4 В"], ["Оповещатель МАЯК-12", 9.0, 13.8, "12 В +1,8 / −3,0"]];
+const ZP = { s:0, d:0 };
+function zpRender(){
+  const s = ZPS[ZP.s], d = ZPD[ZP.d], a = s[1] - d[1], hi = s[2] > d[2];
+  setSeg("zpS", ZP.s); setSeg("zpD", ZP.d);
+  const x0 = 20, w = 300, lo = 8, top = 16, xv = v => x0 + w * (Math.min(v, top) - lo) / (top - lo);
+  const bar = (y, a1, b1, col, t) => `<rect x="${xv(a1).toFixed(1)}" y="${y}" width="${Math.max(3, xv(b1) - xv(a1)).toFixed(1)}" height="22" rx="4" fill="${col}" opacity=".75"/><text class="mu" x="${x0}" y="${y - 6}">${t}</text>`;
+  let g = bar(26, s[1], s[2], "var(--gold)", "источник даёт") + bar(84, d[1], d[2], "var(--ok)", "прибор терпит" + (d[2] > top ? " (до " + f(d[2], 1) + " В)" : ""));
+  g += `<line x1="${xv(s[1]).toFixed(1)}" y1="20" x2="${xv(s[1]).toFixed(1)}" y2="112" stroke="currentColor" stroke-dasharray="4 3"/><line x1="${xv(d[1]).toFixed(1)}" y1="20" x2="${xv(d[1]).toFixed(1)}" y2="112" stroke="currentColor" stroke-dasharray="4 3"/>`;
+  for (let v = 8; v <= 16; v += 2) g += `<text class="mu" x="${xv(v).toFixed(1)}" y="140" text-anchor="middle">${v}</text>`;
+  $("zpG").innerHTML = g;
+  $("zpU").textContent = f(s[1], 1) + " В"; $("zpM").textContent = f(d[1], 1) + " В"; $("zpA").textContent = a > 0 ? f(a, 1) + " В" : "0";
+  const m = $("zpMsg");
+  m.className = "mm-msg " + (a <= 0 ? "bad" : hi || a < 1 ? "warn" : "ok");
+  m.textContent = `${s[0]}: ${s[3]}. ${d[0]}: ${d[3]}. ` + (a <= 0 ? "Источник в худшем случае даёт меньше, чем нужно прибору, — даже без провода." + (ZP.s === 2 ? " Так бывает в конце разряда АКБ: прибор — прямо у РИП, ёмкость АКБ — по Т2.1." : "") :
+    `Проводу можно отдать ${f(a, 1)} В.` + (a < 1 ? " Это мало: прибор ставят рядом с источником." : "")) +
+    (hi ? ` Верх: источник даёт до ${f(s[2], 1)} В, а прибор терпит до ${f(d[2], 1)} — у самого источника впритык или больше, смотри замер.` : "");
+}
+document.querySelectorAll("#zpS button").forEach(b => b.addEventListener("click", () => { ZP.s = +b.dataset.v; zpRender(); }));
+document.querySelectorAll("#zpD button").forEach(b => b.addEventListener("click", () => { ZP.d = +b.dataset.v; zpRender(); }));
+zpRender();
+
+// Т2.3, раздел 2: подбери сечение. Пресеты: [имя, Uист, Umin, ток по умолчанию]
+const SLP = [["камера на БП 12 В", 12, 10.8, 0.8], ["камера на 24 В", 24, 21.6, 0.4], ["оповещатели МАЯК-12 на РИП без сети", 9.6, 9.0, 0.25]];
+const SL_ROW = [0.2, 0.35, 0.5, 0.75, 1, 1.5, 2.5, 4, 6];
+const SL = { p:0, L:50, I:0.8, S:1 };
+function slRender(){
+  const p = SLP[SL.p], R = 0.0175 * 2 * SL.L / SL.S, d = SL.I * R, u = p[1] - d, dop = p[1] - p[2], ok = u >= p[2];
+  const need = 0.0175 * 2 * SL.L * SL.I / dop, pick = SL_ROW.find(x => x >= need - 1e-9), Lmax = dop * SL.S / (0.035 * SL.I);
+  setSeg("slP", SL.p); setSeg("slS", SL.S); $("slL").value = SL.L; $("slI").value = SL.I;
+  $("slLv").textContent = SL.L + " м"; $("slIv").textContent = f(SL.I, 2) + " А";
+  $("slU").textContent = f(u, 2) + " В"; $("slN").textContent = "≥ " + f(need, 2) + " → " + (pick ? f(pick, pick < 1 ? 2 : 1) : "больше 6") + " мм²"; $("slX").textContent = Math.floor(Lmax) + " м";
+  // график: x — метры от источника, y — вольты; ось от Umin − 3 до Uист + 0,5
+  const x0 = 34, w = 290, y0 = 130, h = 106, vmin = Math.max(0, p[2] - 3), vmax = p[1] + 0.5, X = m => x0 + w * m / SL.L, Y = v => y0 - h * (Math.max(vmin, v) - vmin) / (vmax - vmin);
+  let g = `<line x1="${x0}" y1="${y0}" x2="${x0 + w}" y2="${y0}" stroke="var(--line)"/><line x1="${x0}" y1="${Y(p[2]).toFixed(1)}" x2="${x0 + w}" y2="${Y(p[2]).toFixed(1)}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
+  g += `<text class="mu" x="${x0 + w}" y="${(Y(p[2]) - 6).toFixed(1)}" text-anchor="end">минимум ${f(p[2], 1)} В</text>`;
+  g += `<line x1="${x0}" y1="${Y(p[1]).toFixed(1)}" x2="${X(SL.L).toFixed(1)}" y2="${Y(u).toFixed(1)}" stroke="${ok ? "var(--ok)" : "var(--bad)"}" stroke-width="4"/>`;
+  g += `<text class="b" x="${x0}" y="${(Y(p[1]) - 8).toFixed(1)}">${f(p[1], 1)} В</text><text class="b" x="${x0 + w}" y="${Math.min(y0 - 4, Y(u) + 20).toFixed(1)}" text-anchor="end">${f(u, 2)} В</text>`;
+  g += `<text class="mu" x="${x0}" y="${y0 + 22}">источник</text><text class="mu" x="${x0 + w}" y="${y0 + 22}" text-anchor="end">${SL.L} м — прибор</text>`;
+  $("slG").innerHTML = g;
+  const m = $("slMsg"); m.className = "mm-msg " + (ok ? (u - p[2] < 0.3 ? "warn" : "ok") : "bad");
+  m.textContent = `${p[0]}: можно потерять ${f(dop, 1)} В. На ${f(SL.S, SL.S < 1 ? 2 : 1)} мм² теряем ${f(SL.I, 2)} × ${f(R, 2)} ≈ ${f(d, 2)} В → ${ok ? (u - p[2] < 0.3 ? "впритык: жара, таблица жилы и ток при низком напряжении съедят запас — бери следующее из ряда" : "хватает") : "не хватает"}. ` +
+    `Нужно сечение ≥ ${f(need, 2)} мм²${pick ? " — из ряда ближайшее большее " + f(pick, pick < 1 ? 2 : 1) + " мм²" : " — толще 6 мм²: лучше блок ближе"}. На выбранном кабеле — не дальше ${Math.floor(Lmax)} м.`;
+}
+document.querySelectorAll("#slP button").forEach(b => b.addEventListener("click", () => { SL.p = +b.dataset.v; SL.I = SLP[SL.p][3]; slRender(); }));
+document.querySelectorAll("#slS button").forEach(b => b.addEventListener("click", () => { SL.S = +b.dataset.v; slRender(); }));
+$("slL").addEventListener("input", e => { SL.L = +e.target.value; slRender(); });
+$("slI").addEventListener("input", e => { SL.I = +e.target.value; slRender(); });
+slRender();
+
+// Т2.3, разделы 3–4: где поставить блок. Камеры на 20, 40, 60, 80 м от дома; блок у дома (0 м), в середине (50 м) или у каждой
+const GP_X = [20, 40, 60, 80], GP = { p:0, U:12, S:1.5, t:"night" };
+function gpVolts(){
+  const I = (GP.t === "night" ? 9.6 : 6) / GP.U, r = m => 0.0175 * 2 * m / GP.S;   // ток камеры по её ваттам; r — омы участка m метров
+  if (GP.p === 2) return { v: GP_X.map(() => GP.U), I1: I };
+  const at = GP.p === 0 ? 0 : 50, v = [];
+  // каждая сторона от блока: идём наружу, ток участка = камеры дальше
+  [GP_X.filter(x => x < at).reverse(), GP_X.filter(x => x > at)].forEach(side => {
+    let u = GP.U, prev = at;
+    side.forEach((x, k) => { u -= (side.length - k) * I * r(Math.abs(x - prev)); prev = x; v[GP_X.indexOf(x)] = u; });
+  });
+  return { v, I1: (GP.p === 0 ? 4 : 2) * I };
+}
+function gpRender(){
+  const { v, I1 } = gpVolts(), mn = GP.U * 0.9, worst = Math.min(...v), ok = worst >= mn;
+  setSeg("gpP", GP.p); setSeg("gpU", GP.U); setSeg("gpS", GP.S); setSeg("gpT", GP.t);
+  const X = m => 24 + m * 3.6;
+  let g = `<line x1="${X(0)}" y1="62" x2="${X(80)}" y2="62" stroke="var(--plus)" stroke-width="3"/><text class="mu" x="${X(0)}" y="22">дом</text><rect x="${X(0) - 10}" y="48" width="20" height="28" fill="none" stroke="currentColor"/>`;
+  GP_X.forEach((x, i) => { const c = v[i] >= mn;
+    g += `<circle cx="${X(x)}" cy="62" r="11" fill="${c ? "var(--ok)" : "var(--bad)"}"/><text class="b" x="${X(x)}" y="36" text-anchor="middle">№${i + 1}</text><text class="b" x="${X(x)}" y="100" text-anchor="middle">${f(v[i], 1)}</text>`;
+    if (GP.p === 2) g += `<rect x="${X(x) - 9}" y="112" width="18" height="12" fill="var(--gold)"/>`; });
+  if (GP.p !== 2){ const bx = X(GP.p === 0 ? 0 : 50); g += `<rect x="${bx - 16}" y="112" width="32" height="18" rx="3" fill="var(--gold)"/><text class="b" x="${bx}" y="146" text-anchor="middle">БП</text>`; }
+  else g += `<text class="mu" x="${X(50)}" y="146" text-anchor="middle">у каждой камеры свой БП</text>`;
+  $("gpG").innerHTML = g;
+  $("gpW").textContent = f(worst, 2) + " В"; $("gpM").textContent = "≥ " + f(mn, 1) + " В"; $("gpI").textContent = GP.p === 2 ? "—" : f(I1, 2) + " А";
+  const m = $("gpMsg"); m.className = "mm-msg " + (ok ? (worst - mn < 0.3 ? "warn" : "ok") : "bad");
+  m.textContent = (ok ? `Всем хватает: худшая камера ${f(worst, 2)} В при минимуме ${f(mn, 1)}.` : `Не хватает: худшая камера ${f(worst, 2)} В при минимуме ${f(mn, 1)}.`) +
+    (GP.p === 0 ? ` По первому участку идёт ток всех четырёх — ${f(I1, 2)} А.` : GP.p === 1 ? " Блок в середине: на каждую сторону ток двух камер, до дальней 30 м вместо 80. Но там нужна розетка 230 В — её ставит электрик." : " Кабель 12 В — метры, потерь нет; но у каждой камеры нужна розетка 230 В — её ставит электрик.") +
+    (GP.U === 24 ? " 24 В — только если камера это умеет (паспорт)." : "") + (GP.t === "day" && ok ? " Проверь и ночью: ИК — ток больше." : "");
+}
+document.querySelectorAll("#gpP button").forEach(b => b.addEventListener("click", () => { GP.p = +b.dataset.v; gpRender(); }));
+document.querySelectorAll("#gpU button").forEach(b => b.addEventListener("click", () => { GP.U = +b.dataset.v; gpRender(); }));
+document.querySelectorAll("#gpS button").forEach(b => b.addEventListener("click", () => { GP.S = +b.dataset.v; gpRender(); }));
+document.querySelectorAll("#gpT button").forEach(b => b.addEventListener("click", () => { GP.t = b.dataset.v; gpRender(); }));
+gpRender();
+
 // ▲ Т2 · тренажёры
 // ▼ Т3 · тренажёры · поток Б: тренажёры уроков Т3
 // ===== Т3.1, разделы 1–2: калькулятор подсети — одна ли улица =====
@@ -7816,6 +8325,7 @@ const MODS = [
   // ▼ Т2 · MODS · поток А (чаты 1–7): Т2.1 — модуль m7, разделы 4–5 дописать в его s; Т2.2–Т2.7 — новые строки над ▲
   { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, аккумулятор, ИБП — что куда ставить и как проверять", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: номинальный ток и вольты"],["akb","Аккумулятор: жив ли он"],["ibp","ИБП: какой и на сколько"],["rezerv","Расчёт резерва: РИП и ИБП"]] },
   { id:"m22", c:"Т2.2", n:"Кабели", d:"Марка, диаметр и сечение, витая пара, огнестойкие — какой кабель куда", s:[["marka","Марка кабеля: как читать"],["sechenie","Диаметр или сечение"],["vitaya","Витая пара: медь, улица"],["pozhkab","Кабель и пожар: нг, LS, FR"],["kuda","Какой кабель куда"]] },
+  { id:"m23", c:"Т2.3", n:"Падение напряжения", d:"Сколько можно потерять, какое сечение, гирлянда, где поставить блок, замер", s:[["zapas","Сколько вольт можно потерять"],["sechnuzh","Какое сечение нужно"],["girlyanda","Гирлянда и звезда"],["mestobp","Где поставить блок питания"],["zamer","Замер под нагрузкой"]] },
   // ▲ Т2 · MODS
   // ▼ Т3 · MODS · поток Б (чаты 8–11)
   { id:"m31", c:"Т3.1", n:"IP-адрес, маска, шлюз", d:"Почему регистратор не видит камеру: адрес, подсеть, шлюз, DHCP", s:[["ipadr","IP-адрес и маска"],["shluz","Шлюз, DHCP, статика"],["nevid","Камера не видна: по шагам"]] },
