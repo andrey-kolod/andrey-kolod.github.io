@@ -4264,7 +4264,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <summary><h4>Ложная тревога — не всегда помеха</h4></summary>
             <div class="tbl"><table class="pick">
               <tr><td><b>В одно время с оборудованием</b></td><td>наводка — этот урок</td></tr>
-              <tr><td><b>При вибрации, клемма тёплая</b></td><td>плохой контакт (Т2.6)</td></tr>
+              <tr><td><b>При вибрации, винт ослаб</b></td><td>плохой контакт (Т2.6)</td></tr>
               <tr><td><b>Один извещатель, пыль</b></td><td>грязный извещатель — техобслуживание</td></tr>
               <tr><td><b>Все линии вместе с пропажей сети</b></td><td>питание, РИП (Т2.1)</td></tr>
             </table></div>
@@ -4678,6 +4678,383 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <li><span class="n no" aria-hidden="true">✗</span><div><b>«По месту» без проекта</b><span>пожарную линию потом не примут.</span></div></li>
             <li><span class="n no" aria-hidden="true">✗</span><div><b>Сверлят, не проверив стену</b><span>скрытая проводка — удар током (Т2.7).</span></div></li>
             <li><span class="n no" aria-hidden="true">✗</span><div><b>Кабель «в размер»</b><span>запаса нет — не переоконцевать (0,3–0,5 м, общая практика).</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="soedin">
+        <details class="acc" data-acc="soedin">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.6 · раздел 1 из 5 · контакт, ПУЭ, винт и пружина</span>
+          <h2>Контакт и способы соединения</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Сбои чаще всего — в контактах.</b> ПУЭ, п. 2.1.21: опрессовка, сварка, пайка или сжимы — скрутки в перечне нет. Соединять только
+          в коробке или корпусе, доступно для осмотра, с запасом длины, без натяжения (пп. 2.1.22–2.1.26).</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Жила</b></td><td>металл провода: одна проволока (однопроволочная) или пучок тонких (многопроволочная)</td></tr>
+            <tr><td><b>Оконцевание</b></td><td>как подготовлен конец жилы: голый, в гильзе, в наконечнике, облуженный</td></tr>
+            <tr><td><b>Клемма, клеммник</b></td><td>зажим для жилы — винтовой или пружинный; ряд клемм на приборе или DIN-рейке (стандартная рейка в шкафу)</td></tr>
+            <tr><td><b>НШВИ(2)</b></td><td>гильза на два провода одного сечения (раздел 2)</td></tr>
+            <tr><td><b>Опрессовка</b></td><td>соединение сжатием гильзы кримпером</td></tr>
+            <tr><td><b>ШС, ППК</b></td><td>шлейф сигнализации; прибор приёмно-контрольный (Т1.3)</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: где теряется сигнал</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 210" role="img" aria-label="Жила, контакт, жила. Хороший контакт по сопротивлению как кусок жилы. Плохой — скрутка, ослабший винт, окисел — работает как лишний резистор, который меняется от вибрации.">
+              <line x1="20" y1="60" x2="330" y2="60" stroke="var(--copper)" stroke-width="6"/><line x1="500" y1="60" x2="810" y2="60" stroke="var(--copper)" stroke-width="6"/>
+              <rect class="box" x="330" y="34" width="170" height="52" rx="4"/><text class="t b" x="415" y="56" text-anchor="middle">контакт</text><text class="t" x="415" y="76" text-anchor="middle">здесь всё решается</text>
+              <text class="t" x="20" y="40">жила: сопротивление мало и стабильно</text>
+              <text class="t" x="20" y="118" style="fill:var(--ok)">✓ хорошо: винт затянут по паспорту, гильза, пружинная клемма — как кусок жилы (ГОСТ 10434)</text>
+              <text class="t" x="20" y="146" style="fill:var(--bad)">✗ плохо: скрутка, ослабший винт, окисел, жила перерезана, олово под винтом</text>
+              <text class="t m" x="20" y="182">лишний «резистор», который меняется от вибрации и тепла → ложные тревоги, теряются вольты (Т2.3)</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Что требует ПУЭ</h4></summary>
+            <ul class="mistakes" aria-label="ПУЭ">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Способы</b><span>опрессовка, сварка, пайка, сжимы — винтовые, болтовые (п. 2.1.21). Скрутки нет</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Запас длины</b><span>чтобы соединить заново (п. 2.1.22)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Доступно</b><span>для осмотра и ремонта (п. 2.1.23); провода не натянуты (п. 2.1.24)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Изоляция</b><span>не хуже изоляции жил (п. 2.1.25)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Где</b><span>только в коробке, корпусе сжима или прибора, нише строительной конструкции (п. 2.1.26)</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Винтовая и пружинная</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>Винтовая</b></td><td><b>Пружинная (WAGO 221)</b></td></tr>
+              <tr><td><b>Держит</b></td><td>винт прижимает жилу</td><td>пружина, сила задана заводом</td></tr>
+              <tr><td><b>Важно</b></td><td>момент из паспорта, тарированной отвёрткой</td><td>зачистка ровно по паспорту (11 мм), до упора</td></tr>
+              <tr><td><b>Жилы</b></td><td>однопроволочная — прямо, многопроволочная — в гильзе</td><td>0,2–4 мм², тонкопроволочные 0,14–4; только медь</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Под винтом</h4></summary>
+            <ul class="mistakes" aria-label="Под винтом">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Рекомендуется не больше двух</b><span>ГОСТ 10434-82, п. 2.1.12 — если паспорт клеммы не говорит иное</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Два разных сечения</b><span>тонкий зажмётся слабо — НШВИ(2) одного сечения или клеммник (общая практика)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Сечение клемм прибора — из паспорта</b><span>клеммы RS-485 «С2000-КДЛ» — до 1,5 мм² (инструкция по монтажу, п. 4.1.1)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Момент — из паспорта</b><span>нет в паспорте — ГОСТ 10434-82, прил. 4: М3 (винт 3 мм) — 0,5 Н·м, М4 — 1,2 Н·м</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Скрутка под изолентой</b><span>«на время» остаётся навсегда и «плавает».</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Соединение посреди трассы</b><span>без коробки — нельзя (п. 2.1.26).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Винт «от руки»</b><span>недотянул — греется, перетянул — перерезал жилу.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="gilza">
+        <details class="acc" data-acc="gilza">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.6 · раздел 2 из 5 · НШВИ, кримпер</span>
+          <h2>Гильзы НШВИ и обжимка</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Многопроволочная жила под винт — в гильзе</b>, однопроволочная — без. Гильзу берут по сечению, а не по цвету: цвета у стандартов
+          и фирм разные. Обжимают кримпером, не пассатижами.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>НШВИ</b></td><td>наконечник штыревой втулочный изолированный: гильза с пластиковым воротником</td></tr>
+            <tr><td><b>НШВИ(2)</b></td><td>гильза на два провода одного сечения в одну клемму</td></tr>
+            <tr><td><b>Кримпер</b></td><td>клещи с матрицей: сжимают гильзу со всех сторон на заданную величину</td></tr>
+            <tr><td><b>КСПВ, КПСнг</b></td><td>марки кабелей: охранный (жилы однопроволочные); пожарный — жилы бывают одно- и многопроволочные (Т2.2)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: гильза под провод</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери жилу, сколько проводов и куда. Скажу, нужна ли гильза, какая и что проверить.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Жила</span><div class="seg" id="gzS">
+                <button type="button" data-v="0" aria-pressed="false">КСПВ 0,5 мм (0,2 мм²)</button><button type="button" data-v="1" aria-pressed="false">0,5 мм²</button><button type="button" data-v="2" aria-pressed="true">0,75 мм²</button><button type="button" data-v="3" aria-pressed="false">1 мм²</button><button type="button" data-v="4" aria-pressed="false">1,5 мм²</button><button type="button" data-v="5" aria-pressed="false">2,5 мм²</button></div></div>
+              <div><span class="lbl">Какая жила</span><div class="seg" id="gzT">
+                <button type="button" data-v="0" aria-pressed="false">Однопроволочная</button><button type="button" data-v="1" aria-pressed="true">Многопроволочная</button></div></div>
+              <div><span class="lbl">Проводов в клемму</span><div class="seg" id="gzN">
+                <button type="button" data-v="1" aria-pressed="true">Один</button><button type="button" data-v="2" aria-pressed="false">Два одного сечения</button></div></div>
+              <div><span class="lbl">Куда</span><div class="seg" id="gzC">
+                <button type="button" data-v="0" aria-pressed="true">Винтовая клемма</button><button type="button" data-v="1" aria-pressed="false">Пружинная WAGO 221</button><button type="button" data-v="2" aria-pressed="false">Клемма RS-485 «С2000-КДЛ»</button></div></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 120" role="img" aria-label="Конец жилы: голый, в гильзе или в двойной гильзе."><g id="gzG"></g></svg>
+              <div class="mm-msg" id="gzMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: с гильзой и без</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 200" role="img" aria-label="Сверху многопроволочная жила под винтом без гильзы — проволочки расползаются. В середине — в гильзе: одна палочка. Снизу однопроволочная — гильза не нужна.">
+              <g stroke="var(--copper)" stroke-width="2" fill="none"><path d="M20 40 L300 40"/><path d="M20 44 L300 44"/><path d="M20 48 L300 48"/><path d="M300 40 L330 30"/><path d="M300 44 L335 44"/><path d="M300 48 L330 58"/></g>
+              <rect x="300" y="14" width="24" height="10" fill="currentColor"/><line x1="312" y1="24" x2="312" y2="36" stroke="currentColor" stroke-width="3"/><text class="t" x="330" y="20">винт</text><text class="t" x="360" y="40" style="fill:var(--bad)">✗ без гильзы: проволочки расползаются, часть режется винтом</text>
+              <line x1="20" y1="100" x2="230" y2="100" stroke="var(--copper)" stroke-width="6"/><rect x="230" y="90" width="30" height="20" rx="3" fill="var(--minus)"/>
+              <rect x="260" y="93" width="70" height="14" fill="var(--line)" stroke="currentColor"/><rect x="290" y="74" width="24" height="10" fill="currentColor"/><line x1="302" y1="84" x2="302" y2="91" stroke="currentColor" stroke-width="3"/>
+              <text class="t" x="360" y="104" style="fill:var(--ok)">✓ в гильзе: одна «палочка», винт давит на металл</text>
+              <line x1="20" y1="160" x2="330" y2="160" stroke="var(--copper)" stroke-width="3"/><rect x="300" y="138" width="24" height="10" fill="currentColor"/><line x1="312" y1="148" x2="312" y2="157" stroke="currentColor" stroke-width="3"/>
+              <text class="t" x="360" y="164">однопроволочная (КСПВ) — гильза не нужна</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Цвет — не правило</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>мм²</b></td><td><b>DIN 46228-4</b></td><td><b>Французский код</b></td></tr>
+              <tr><td>0,5</td><td>белый</td><td>белый</td></tr>
+              <tr><td>0,75</td><td>серый</td><td>синий</td></tr>
+              <tr><td>1</td><td>красный</td><td>красный</td></tr>
+              <tr><td>1,5</td><td>чёрный</td><td>чёрный</td></tr>
+              <tr><td>2,5</td><td>синий</td><td>серый</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Есть и другие схемы. Своего ГОСТ на НШВИ не нашли — выпускают по ТУ (техническим условиям завода). Читай сечение на упаковке (каталог Phoenix Contact).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как обжать</h4></summary>
+            <ul class="mistakes" aria-label="Обжимка">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Зачистить по упаковке</b><span>жила до конца металла, выступает ~0,5 мм (Phoenix Contact)</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Чуть скрутить и вставить до упора</b><span>чтобы зашли все проволочки (общая практика)</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Кримпер под гильзы</b><span>квадрат или трапеция; пассатижи сплющивают в ленточку с пустотами</span></div></li>
+              <li><span class="n" aria-hidden="true">4</span><div><b>Потянуть</b><span>гильза не слезает (общая практика)</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему гильза</h4></summary>
+            <p class="note" style="margin:0">Против распушения — подходящий зажим или обработка концов (ГОСТ Р 50571.5.52-2011, п. 526.8.1). Скрученные пальцами
+              проволочки — «неподготовленный» проводник, с гильзой — «подготовленный» (ГОСТ IEC 60947-1-2017, пп. 2.3.27–2.3.28). ГОСТ 10434-82,
+              п. 2.1.11: многопроволочная до 10 мм² — наконечник или кольцо с защитой от выдавливания.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Гильза больше сечения</b><span>жила болтается внутри.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Обжали пассатижами</b><span>гильза выскакивает.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>По цвету воротника</b><span>у разных фирм цвета разные.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="paika">
+        <details class="acc" data-acc="paika">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.6 · раздел 3 из 5 · пайка, термоусадка, изолента</span>
+          <h2>Пайка и термоусадка</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Пайка — в коробке и под термоусадкой, но не под винтом и не там, где провод двигается.</b> Облуженная гибкая жила в обычном винтовом
+          зажиме: олово «течёт», контакт слабеет (ГОСТ Р 50030.7.1-2009, п. 7.1.1; теперь ГОСТ IEC 60947-7-1-2016). На улице — термоусадка с клеем.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Лужение</b></td><td>покрыть жилу оловом</td></tr>
+            <tr><td><b>Холодная текучесть</b></td><td>олово под постоянным давлением медленно расплывается — как пластилин</td></tr>
+            <tr><td><b>Термоусадка 2:1, 3:1</b></td><td>трубка сжимается от нагрева вдвое или втрое; с клеем — герметизирует</td></tr>
+            <tr><td><b>Флюс</b></td><td>вещество для пайки: очищает металл, при нагреве дымит</td></tr>
+            <tr><td><b>КВТ, ТУТнг, ТТК</b></td><td>производитель и названия его трубок; ПВХ — поливинилхлорид, пластик изоленты</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: где паять</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 200" role="img" aria-label="Три случая. Две жилы спаяны в коробке под термоусадкой — можно. Облуженная гибкая жила под винтом — нельзя, олово течёт. Пайка на проводе, который двигается, — нельзя, ломается на границе олова.">
+              <line x1="20" y1="40" x2="150" y2="40" stroke="var(--copper)" stroke-width="5"/><line x1="190" y1="40" x2="320" y2="40" stroke="var(--copper)" stroke-width="5"/>
+              <rect x="130" y="30" width="80" height="20" rx="8" fill="none" stroke="var(--minus)" stroke-width="3"/>
+              <text class="t" x="360" y="44" style="fill:var(--ok)">✓ две жилы в коробке: пайка + термоусадка</text>
+              <line x1="20" y1="100" x2="260" y2="100" stroke="var(--copper)" stroke-width="5"/><rect x="230" y="94" width="60" height="12" fill="var(--gold)"/><rect x="262" y="76" width="24" height="10" fill="currentColor"/><line x1="274" y1="86" x2="274" y2="93" stroke="currentColor" stroke-width="3"/>
+              <text class="t" x="360" y="104" style="fill:var(--bad)">✗ облуженная гибкая жила в обычный винт: олово течёт</text>
+              <path d="M20 160 L170 160 Q220 160 250 140 L320 120" fill="none" stroke="var(--copper)" stroke-width="5"/><rect x="150" y="153" width="30" height="14" fill="var(--gold)"/>
+              <text class="t" x="360" y="164" style="fill:var(--bad)">✗ провод на двери, у поворотной камеры: ломается</text>
+              <text class="t" x="360" y="184">на границе олова (ГОСТ Р 50571.5.52, п. 526.8.3)</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Что говорят нормы</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>СП 76, п. 6.3.1.12</b></td><td>пайки рекомендуется избегать, кроме коммуникационных схем</td></tr>
+              <tr><td><b>ГОСТ 10434-82, п. 2.1.5</b></td><td>пайка — неразборное соединение, как опрессовка и сварка</td></tr>
+              <tr><td><b>ГОСТ Р 50030.7.1, п. 7.1.1</b></td><td>резьбовые зажимы не для гибких жил с пропаянными концами</td></tr>
+              <tr><td><b>ГОСТ Р 50571.5.52, п. 526.8.2</b></td><td>пропаянные концы — только в зажим, который это допускает</td></tr>
+              <tr><td><b>ГОСТ Р 50571.5.52, п. 526.8.3</b></td><td>не паять тонкопроволочные там, где есть перемещение</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Термоусадка и изолента</h4></summary>
+            <ul class="mistakes" aria-label="Изоляция">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>2:1 — в сухом</b><span>ТУТнг (КВТ): усадка 90–120 °C, работа −55…+125 °C</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>3:1 с клеем — улица, сырость</b><span>клей плавится и герметизирует (КВТ, ТТК)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Надеть до пайки</b><span>после не наденешь; заходит на изоляцию с обеих сторон</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Изолента надолго, на улице</b><span>на опрессовку лента допустима (СП 76, п. 6.3.1.12); на улице и надолго — термоусадка (общая практика)</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасно</h4></summary>
+            <ul class="mistakes" aria-label="Безопасность">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Паять без питания линии</b><span>230 В снимает электрик с допуском (Т1.5); ты по согласованию отсоединяешь линию 12/24 В (Т2.1)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Паяльник и фен — 200–400 °C</b><span>подставка, не класть на кабели; дым флюса — проветривать</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Греть зажигалкой</b><span>пережигает изоляцию и коптит; открытый огонь на объекте — огневые работы, только с разрешением — фен</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Лудят «чтобы не распушалась»</b><span>и зажимают обычным винтом — нужна гильза.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Обычная трубка на улице</b><span>вода зайдёт — нужна с клеем.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Забыли надеть трубку</b><span>до пайки — переделывать.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="markirovka">
+        <details class="acc" data-acc="markirovka">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.6 · раздел 4 из 5 · бирки, кембрики, цвета</span>
+          <h2>Маркировка</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Проводники в коробах и на лотках маркируют в начале и в конце трассы, у оборудования; кабели — ещё на поворотах и ответвлениях</b> (СП 76, п. 6.3.2.11).
+          Пишут то же, что на схеме и в кабельном журнале.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Бирка</b></td><td>табличка на кабеле со стяжкой</td></tr>
+            <tr><td><b>Кембрик</b></td><td>трубочка или колечко с надписью на жиле</td></tr>
+            <tr><td><b>Кабельный журнал</b></td><td>список всех кабелей объекта: откуда, куда, марка, длина (Т6.1)</td></tr>
+            <tr><td><b>PE, N</b></td><td>защитный и нулевой проводники в цепях 230 В (Т1.6)</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: где маркировать</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 190" role="img" aria-label="ППК, коробка, извещатель. Бирка с номером 12 в начале и в конце трассы и в коробке на повороте, кембрики ШС3 плюс и минус на жилах у клемм.">
+              <rect class="box" x="10" y="40" width="110" height="70" rx="4"/><text class="t b" x="65" y="70" text-anchor="middle">ППК</text><text class="t" x="65" y="92" text-anchor="middle">ШС3</text>
+              <rect class="box" x="370" y="40" width="90" height="70" rx="4"/><text class="t" x="415" y="128" text-anchor="middle">коробка</text>
+              <rect class="box" x="710" y="40" width="110" height="70" rx="4"/><text class="t b" x="765" y="80" text-anchor="middle">извещатель</text>
+              <line x1="120" y1="64" x2="710" y2="64" stroke="var(--plus)" stroke-width="3"/><line x1="120" y1="86" x2="710" y2="86" stroke="var(--minus)" stroke-width="3"/>
+              <g fill="var(--gold)"><rect x="128" y="58" width="22" height="12"/><rect x="128" y="80" width="22" height="12"/><rect x="680" y="58" width="22" height="12"/><rect x="680" y="80" width="22" height="12"/></g>
+              <text class="t" x="128" y="38">ШС3+ / ШС3−</text>
+              <rect x="190" y="96" width="60" height="22" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><text class="t" x="196" y="112">№ 12</text>
+              <rect x="580" y="96" width="60" height="22" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><text class="t" x="586" y="112">№ 12</text>
+              <text class="t m" x="10" y="160">начало трассы · поворот, ответвление · конец трассы — одно имя, как в проекте и журнале (Т6.1)</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Нормы</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Где</b></td><td>начало и конец трассы, у оборудования; кабели — на поворотах и ответвлениях (СП 76, п. 6.3.2.11)</td></tr>
+              <tr><td><b>Что</b></td><td>обозначение цепи со схемы (ГОСТ 2.709-89) — то же на жилах; номер кабеля — из журнала (Т6.1)</td></tr>
+              <tr><td><b>Цвета 230 В</b></td><td>PE — жёлто-зелёный, N — голубой (ГОСТ Р 50462-2009; СП 76, п. 6.1.6)</td></tr>
+              <tr><td><b>Слаботочка</b></td><td>«+» красный, «−» синий или чёрный — общая практика; записать в исполнительную (Т6.1)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Чем маркировать</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Бирка со стяжкой</b></td><td>кабель: концы, коробки, повороты</td></tr>
+              <tr><td><b>Кембрик, кольцевой маркер</b></td><td>каждая жила у клеммы</td></tr>
+              <tr><td><b>Термоусадочный маркер</b></td><td>надолго: не стирается, не слезает</td></tr>
+              <tr><td><b>Наклейка</b></td><td>клеммник, коробка: что за линии внутри</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Писать несмываемым маркером или печатью; ручка по бумаге стирается (общая практика).</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Только у ППК</b><span>в коробке потом не разобраться.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Камера у двери»</b><span>дверей много — имя из журнала.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Цвета вразнобой</b><span>красный — «минус» на одном этаже, «плюс» на другом.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="plavayu">
+        <details class="acc" data-acc="plavayu">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.6 · раздел 5 из 5 · когда → замер → покачать → переоконцевать</span>
+          <h2>Плавающая неисправность</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>«То есть, то нет» — сначала «когда»:</b> ветер и вибрация — контакт, погода — влага, работа оборудования — наводка (Т2.4).
+          Потом замер по паспорту ППК, по участкам, «покачать» соединения. Чинят переоконцеванием, а не подтяжкой.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Плавающая неисправность</b></td><td>сбой появляется и пропадает: в момент проверки всё работает</td></tr>
+            <tr><td><b>Изоляция шлейфа</b></td><td>сопротивление между проводами и на «землю»: чем больше, тем лучше</td></tr>
+            <tr><td><b>ШС, ППК, ОР</b></td><td>шлейф сигнализации; прибор приёмно-контрольный; оконечный резистор в конце шлейфа (Т1.3)</td></tr>
+            <tr><td><b>ТО</b></td><td>техническое обслуживание (Т6.3)</td></tr>
+            <tr><td><b>Переоконцевать</b></td><td>отрезать испорченный конец и сделать заново</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: плавающая неисправность</h4></summary>
+          <p class="note" style="margin:0 0 12px">Симптом с объекта — выбери причину. Объясню, почему и как проверить.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Ситуация</span><div class="seg" id="pvS"></div></div>
+              <div><button type="button" class="preset" id="pvRnd">🎲 Случайная ситуация</button></div>
+              <div class="readout">
+                <div><b id="pvScore"></b><span>верно сразу</span></div>
+              </div>
+            </div>
+            <div>
+              <p class="note" id="pvTxt" style="margin:0 0 10px" aria-live="polite"></p>
+              <div class="ug-opts" id="pvO"></div>
+              <div class="mm-msg" id="pvMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: как искать</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 130" role="img" aria-label="Пять шагов: когда, замер по паспорту, по участкам, покачать соединения, переоконцевать.">
+              <rect class="box" x="10" y="30" width="150" height="52" rx="4"/><text class="t b" x="85" y="52" text-anchor="middle">1. Когда?</text><text class="t" x="85" y="72" text-anchor="middle">журнал, погода</text>
+              <rect class="box" x="175" y="30" width="150" height="52" rx="4"/><text class="t b" x="250" y="52" text-anchor="middle">2. Замер</text><text class="t" x="250" y="72" text-anchor="middle">сопротивление</text>
+              <rect class="box" x="340" y="30" width="150" height="52" rx="4"/><text class="t b" x="415" y="52" text-anchor="middle">3. По участкам</text><text class="t" x="415" y="72" text-anchor="middle">Т1.4, Т2.3</text>
+              <rect class="box" x="505" y="30" width="150" height="52" rx="4"/><text class="t b" x="580" y="52" text-anchor="middle">4. Покачать</text><text class="t" x="580" y="72" text-anchor="middle">скакнуло → нашёл</text>
+              <rect class="box" x="670" y="30" width="150" height="52" rx="4"/><text class="t b" x="745" y="52" text-anchor="middle">5. Заново</text><text class="t" x="745" y="72" text-anchor="middle">переоконцевать</text>
+              <text class="t m" x="10" y="114">ветер, дверь → контакт · дождь, ночь зимой → влага · насос, сварка → наводка (Т2.4)</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Норма шлейфа «Сигнал-20М»</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>Провода без ОР</b></td><td><b>Изоляция</b></td></tr>
+              <tr><td><b>Пожарный ШС</b></td><td>≤ 100 Ом</td><td>≥ 50 кОм</td></tr>
+              <tr><td><b>Охранный ШС</b></td><td>≤ 1 кОм</td><td>≥ 20 кОм</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Руководство «Сигнал-20М» («Болид»), пп. 1.4.2.8–1.4.2.9; ОР — 4,7 кОм. Провода без ОР — перемычка вместо ОР на дальнем конце. Изоляция — при отключённых извещателях, мультиметром, не мегаомметром. У другого ППК — свой паспорт. Шлейф отключают от ППК по согласованию: пульт предупредить (Т2.1).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Падение на контакте</h4></summary>
+            <p class="note" style="margin:0">Под током (питание камеры) щупы мультиметра — на жилу до и после клеммы. Хороший контакт — почти 0 В, плохой — десятые доли
+              вольта, клемма тёплая: P = I²R (общая практика). В шлейфе миллиамперы — там клемма не нагреется. Хороший контакт по сопротивлению — как кусок жилы (ГОСТ 10434-82, п. 2.2.1).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасно</h4></summary>
+            <ul class="mistakes" aria-label="Безопасность">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Только 12/24 В</b><span>«покачать» в щите 230 В — нет (Т1.5)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Шлейф отключать по согласованию</b><span>пульт и ответственный предупреждены (Т2.1)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Коробка выше 1,8 м</b><span>работа на высоте — обучение и допуск (782н; Т2.7)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Осмотр контактов — на ТО</b><span>«Сигнал-20М», п. 3.3.1; группа по электробезопасности не ниже II (п. 3.2)</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Меняют ППК</b><span>не посмотрев журнал по времени.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Подтягивают винт</b><span>окисел и надрезанная жила остались — сбой вернётся.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ищут глазами</b><span>по всей трассе — быстрее замер по участкам.</span></div></li>
           </ul>
         </details>
           </div>
@@ -7539,6 +7916,15 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Кабельная проходка</b></td><td>заделанный проход кабеля через стену; держит огонь не хуже стены (123-ФЗ, ст. 137), испытание — ГОСТ Р 53310</td></tr>
               <tr><td><b>ОКЛ</b></td><td>огнестойкая кабельная линия: FR-кабель с крепежом и коробом, испытанные вместе по ГОСТ Р 53316</td></tr>
               <tr><td><b>Время работы линии</b></td><td>сколько линия СПЗ работает в огне по сертификату ОКЛ; не путать с классом ПО кабеля</td></tr>
+              <tr><td><b>Оконцевание</b></td><td>как подготовлен конец жилы для клеммы: голый, в гильзе, в наконечнике, облуженный</td></tr>
+              <tr><td><b>НШВИ</b></td><td>наконечник штыревой втулочный изолированный — гильза на многопроволочную жилу; выбирают по сечению, не по цвету</td></tr>
+              <tr><td><b>НШВИ(2)</b></td><td>гильза на два провода одного сечения в одну клемму</td></tr>
+              <tr><td><b>Кримпер</b></td><td>клещи с матрицей для обжимки гильз и наконечников: сжимают со всех сторон на заданную величину</td></tr>
+              <tr><td><b>Опрессовка</b></td><td>соединение сжатием гильзы или наконечника; один из способов по ПУЭ, п. 2.1.21</td></tr>
+              <tr><td><b>Холодная текучесть</b></td><td>олово под постоянным давлением медленно расплывается: облуженная жила под винтом ослабевает</td></tr>
+              <tr><td><b>Термоусадка с клеем</b></td><td>трубка 3:1 с клеевым слоем: при нагреве клей плавится и герметизирует соединение — для улицы</td></tr>
+              <tr><td><b>Кембрик</b></td><td>трубочка или колечко с надписью на жиле для маркировки</td></tr>
+              <tr><td><b>Плавающая неисправность</b></td><td>сбой, который появляется и пропадает; чаще всего — плохой контакт или влага</td></tr>
               <!-- ▲ Т2 · словарь -->
               <!-- ▼ Т3 · словарь · поток Б -->
               <tr><td><b>IP-адрес</b></td><td>номер прибора в сети: 4 числа от 0 до 255. Регистратор находит камеру только по нему</td></tr>
@@ -10254,11 +10640,11 @@ const PM = [
        ["Плохой контакт",0,"Контакт трещит от вибрации, а не строго при сварке."],
        ["Не помеха: лампы",0,"Это звук, а не картинка."],
        ["Сломан усилитель",0,"Без сварки гула нет — усилитель исправен."]] },
-  { n:"Тревога при двери", t:"Тревога на одном шлейфе, когда хлопает входная дверь. Клемма в коробке рядом с дверью тёплая.",
-    o:[["Плохой контакт",2,"Вибрация и тёплая клемма — признаки плохого контакта. Переоконцевать, перезатянуть (Т2.6)."],
+  { n:"Тревога при двери", t:"Тревога на одном шлейфе, когда хлопает входная дверь. В коробке рядом с дверью винт клеммы проворачивается от руки.",
+    o:[["Плохой контакт",2,"Вибрация и ослабший винт — признаки плохого контакта. Переоконцевать и затянуть по паспорту (Т2.6)."],
        ["Наводка от силового рядом",0,"Наводка совпадает с работой оборудования, а не с хлопком двери."],
        ["Экран заземлён с двух сторон",0,"Контур шумит постоянно, не от двери."],
-       ["Грязный извещатель",0,"Дверь и тёплая клемма — это контакт."]] },
+       ["Грязный извещатель",0,"Дверь и ослабший винт — это контакт."]] },
   { n:"Сетчатый лоток", t:"Шлейф лежит на сетчатом лотке в 15 см от силового кабеля насосной. Тревоги — когда работают насосы.",
     o:[["Наводка: нарушен разнос",2,"Сетчатый лоток — параллельная прокладка, 15 см меньше 300 мм (п. 6.4). Время совпадает с насосами. Лечение — разнос или металлический короб."],
        ["Поставить экранированный кабель",1,"Может помочь, но норма нарушена всё равно: п. 6.4 требует 300 мм или защиту. Сначала разнос."],
@@ -10402,6 +10788,115 @@ $("kfW").addEventListener("input", e => { KF.W = +e.target.value; kfRender(); })
 $("kfH").addEventListener("input", e => { KF.H = +e.target.value; kfRender(); });
 $("kfN").addEventListener("input", e => { KF.N = +e.target.value; kfRender(); });
 kfRender();
+
+// ===== Т2.6: тренажёры «Гильза под провод» и «Плавающая неисправность» =====
+// Т2.6, раздел 2: S — жила (0 — КСПВ 0,2 мм², дальше сечения), T — 0 однопроволочная / 1 многопроволочная,
+// N — проводов в клемму (1 или 2), C — клемма (0 винтовая, 1 WAGO 221, 2 «С2000-КДЛ»)
+const GZ = { S:2, T:1, N:1, C:0 };
+const GZ_S = [0.2, 0.5, 0.75, 1, 1.5, 2.5];
+const GZ_DIN = ["", "белый", "серый", "красный", "чёрный", "синий"], GZ_FR = ["", "белый", "синий", "красный", "чёрный", "серый"];
+function gzEval(){
+  const { S, N, C } = GZ, T = S === 0 ? 0 : GZ.T, s = GZ_S[S], sq = String(s).replace(".", ",");
+  if (C === 2 && s > 1.5) return ["bad", `${sq} мм² не для клеммы RS-485 «С2000-КДЛ»: там провода до 1,5 мм² (инструкция по монтажу, п. 4.1.1). Переход через клеммник рядом.`];
+  if (C === 2 && N === 2) return ["warn", `Два провода в одну клемму «С2000-КДЛ» — инструкция об этом молчит. Надёжнее объединить рядом клеммником или WAGO и завести в прибор один провод (общая практика). ${T ? `Если всё же вдвоём — НШВИ(2) 2 × ${sq}.` : ""}`];
+  if (C === 1){
+    if (N === 2) return ["ok", `WAGO 221: каждый провод — в своё гнездо, гильза(2) не нужна. Зачистка 11 мм, до упора. ${T ? "Многопроволочная" : "Однопроволочная"} ${sq} мм² — в диапазоне 0,2–4 мм² (даташит WAGO; тонкопроволочная — от 0,14).`];
+    return ["ok", `WAGO 221: ${T ? "многопроволочная" : "однопроволочная"} ${sq} мм² — прямо, без гильзы (диапазон 0,2–4 мм², тонкопроволочная — от 0,14; даташит). Зачистка ровно 11 мм, вставить до упора, потянуть. Только медь.`];
+  }
+  const where = C === 2 ? "клемму RS-485 «С2000-КДЛ»" : "винтовую клемму";
+  if (!T) return ["ok", `${S === 0 ? "Жила КСПВ однопроволочная" : "Однопроволочная жила"} — в ${where} без гильзы: гильзы на однопроволочную не обжимают (Phoenix Contact). ${N === 2 ? "Два провода под один винт — можно, если разрешает паспорт клеммы (рекомендуется не больше двух, ГОСТ 10434-82, п. 2.1.12)." : "Затянуть по паспорту, потянуть."}`];
+  const g = N === 2 ? `НШВИ(2) 2 × ${sq}` : `НШВИ ${sq}`;
+  return ["ok", `Многопроволочная под винт — в гильзе: <b>${g}</b>${N === 2 ? " — одна гильза на два провода одного сечения" : ""}. Цвет воротника: по DIN 46228-4 — ${GZ_DIN[S]}, по французскому коду — ${GZ_FR[S]}: читай сечение на упаковке. Зачистить по упаковке, обжать кримпером (квадрат или трапеция), потянуть. Без гильзы проволочки расползутся под винтом.`];
+}
+function gzRender(){
+  if (GZ.S === 0) GZ.T = 0;
+  setSeg("gzS", GZ.S); setSeg("gzT", GZ.T); setSeg("gzN", GZ.N); setSeg("gzC", GZ.C);
+  const T = GZ.T, two = GZ.N === 2, w = 3 + GZ.S * 1.2;
+  const sleeve = T && GZ.C !== 1;
+  let g = "";
+  [0, 1].slice(0, two ? 2 : 1).forEach(k => {
+    const y = two ? 42 + k * 16 : 50;
+    if (T) for (let j = -1; j <= 1; j++) g += `<line x1="10" y1="${y + j * w / 3}" x2="${sleeve ? 190 : 250}" y2="${y + j * w / 3}" stroke="var(--copper)" stroke-width="${(w / 3).toFixed(1)}"/>`;
+    else g += `<line x1="10" y1="${y}" x2="${sleeve ? 190 : 250}" y2="${y}" stroke="var(--copper)" stroke-width="${w.toFixed(1)}"/>`;
+  });
+  if (sleeve){
+    const y0 = two ? 30 : 38, h = two ? 40 : 24;
+    g += `<rect x="190" y="${y0}" width="26" height="${h}" rx="3" fill="var(--minus)"/><rect x="216" y="${y0 + 4}" width="60" height="${h - 8}" fill="var(--line)" stroke="currentColor"/>`;
+  }
+  g += `<rect x="200" y="22" width="110" height="58" rx="4" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>`;
+  if (GZ.C === 1) g += `<rect x="226" y="8" width="60" height="12" rx="3" fill="var(--gold)"/><text class="mu" x="292" y="18">рычаг</text>`;
+  else g += `<rect x="250" y="6" width="28" height="12" fill="currentColor"/><line x1="264" y1="18" x2="264" y2="${GZ.N === 2 ? 28 : 36}" stroke="currentColor" stroke-width="3"/><text class="mu" x="284" y="16">винт</text>`;
+  g += `<text class="mu" x="10" y="108">${["винтовая клемма", "пружинная WAGO 221", "клемма RS-485 «С2000-КДЛ»"][GZ.C]}</text>`;
+  $("gzG").innerHTML = g;
+  const [c, t] = gzEval(), m = $("gzMsg"); m.className = "mm-msg " + c; m.innerHTML = t;
+}
+["gzS", "gzT", "gzN", "gzC"].forEach(id => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => { GZ[id.slice(2)] = +b.dataset.v; gzRender(); })));
+gzRender();
+
+// Т2.6, раздел 5: плавающая неисправность. o: [вариант, 2 — верно / 1 — можно, но / 0 — нет, объяснение]
+const PV = [
+  { n:"Ветер", t:"Охранный шлейф на улице, вдоль забора. «Неисправность» появляется в ветреную погоду, в тихую — нет. Коробки на столбах.",
+    o:[["Плохой контакт в коробке",2,"Совпадает с вибрацией: ветер качает столбы и коробки. По согласованию отключить шлейф, мультиметр на линию и «покачать» соединения по коробкам: скакнуло — нашёл. Переоконцевать. Коробка выше 1,8 м — работа на высоте, только с допуском (782н; Т2.7)."],
+       ["Влага в коробке",1,"Тоже бывает на улице, но признак влаги — дождь, туман, ночь, а не ветер. Проверь коробки на воду заодно."],
+       ["Наводка от силового кабеля",0,"Наводка совпадает с работой оборудования (Т2.4), а не с ветром."],
+       ["Сломан ППК",0,"Прибор не знает про ветер. Сначала линия."]] },
+  { n:"После ТО", t:"После ТО техник «для надёжности» облудил многопроволочные жилы и зажал их винтами. Через месяц на двух шлейфах — «неисправность» то есть, то нет.",
+    o:[["Олово под винтом «потекло»",2,"Обычные резьбовые зажимы не для гибких жил с пропаянными концами (ГОСТ Р 50030.7.1-2009, п. 7.1.1; теперь ГОСТ IEC 60947-7-1-2016): олово под давлением течёт, винт перестаёт давить. Отрезать облуженное, НШВИ, кримпер."],
+       ["Надо подтянуть винты",1,"Поможет на время: олово продолжит течь. Правильно — убрать олово и поставить гильзы."],
+       ["Наводка",0,"Совпало с ТО, а не с оборудованием."],
+       ["Сели аккумуляторы РИП",0,"Питание даёт сбой на всех линиях сразу, а тут — именно перелуженные шлейфы."]] },
+  { n:"Дождь", t:"Пожарный шлейф уходит в «неисправность» по ночам после дождя, днём сам возвращается в норму. Есть коробка на улице у входа.",
+    o:[["Влага: падает изоляция",2,"Совпадает с погодой. По паспорту «Сигнал-20М» изоляция пожарного ШС — не меньше 50 кОм; во влажной коробке она падает. Высушить, коробку с уплотнением, соединения — под термоусадку с клеем."],
+       ["Плохой контакт",1,"Возможно и вместе с влагой (окисел), но признак здесь — погода, а не вибрация."],
+       ["Наводка от силового",0,"Наводка — по работе оборудования, а не по дождю."],
+       ["Неверный оконечный резистор",0,"Тогда «неисправность» была бы всегда, а не после дождя."]] },
+  { n:"Камера гаснет", t:"Камера 12 В вечером перезагружается. На блоке питания ровно 12,0 В, на клеммах камеры скачет 11,2–10,1 В. Кабель посчитан правильно.",
+    o:[["Плохой контакт — мерить падение на клеммах",2,"Под током: щупы до и после каждой клеммы. На хорошей — почти 0 В, на плохой — десятые доли вольта и она тёплая. Вечером включается ИК-подсветка (инфракрасная) — ток растёт, плохой контакт съедает больше (Т2.3)."],
+       ["Кабель тонкий",0,"Сечение посчитано, а напряжение скачет — это не постоянная потеря в кабеле, а «плавающий» контакт."],
+       ["Сломана камера",0,"Сначала проверь, что ей доходит. 10,1 В — камере может не хватать."],
+       ["Наводка",0,"Наводка не «съедает» вольты питания."]] },
+  { n:"Дверь", t:"Тревога по одному шлейфу, когда сильно хлопает входная дверь. В коробке над дверью винт клеммы шлейфа проворачивается от руки.",
+    o:[["Плохой контакт",2,"Вибрация и ослабший винт — признаки плохого контакта (Т2.6, раздел 5). Переоконцевать и затянуть по паспорту."],
+       ["Пайка на проводе двери",1,"Если провод на двери пропаян — он ломается на границе олова (ГОСТ Р 50571.5.52, п. 526.8.3). Посмотреть и это, но ослабший винт указывает на контакт."],
+       ["Наводка",0,"Не совпадает с работой оборудования."],
+       ["Влага",0,"Хлопок двери, а не погода."]] },
+  { n:"Гильза", t:"Новый объект: шлейф сбоит с первого дня. Монтажник показывает, как обжимал гильзы — пассатижами, «кримпер забыл».",
+    o:[["Гильзы держат плохо",2,"Пассатижи сплющивают гильзу в ленточку с пустотами, проволочки внутри болтаются. Переобжать кримпером под гильзы, потянуть каждую."],
+       ["Надо облудить жилы",0,"Облуженная гибкая жила в обычном винтовом зажиме — тоже плохо (ГОСТ Р 50030.7.1, п. 7.1.1)."],
+       ["Наводка",0,"Сбой связан с монтажом, а не с оборудованием рядом."],
+       ["Неисправен ППК",0,"Новый ППК исправен; сначала — контакты, которые сделали плохо."]] },
+  { n:"Насос", t:"Шлейф сбоит ровно тогда, когда в соседнем помещении включаются насосы. Коробки сухие, винты затянуты.",
+    o:[["Наводка (Т2.4)",2,"Совпадает с работой оборудования — это наводка, не контакт. Разнос 300 мм, металлический короб (Т2.4)."],
+       ["Плохой контакт",0,"Контакт сбоит от вибрации, но винты затянуты и сбой точно по насосам. Проверь разнос."],
+       ["Влага",0,"Коробки сухие, сбой — по насосам."],
+       ["Переоконцевать всё",0,"Долго и мимо: сначала «когда» — а «когда» указывает на насосы."]] },
+  { n:"Окисел", t:"В старой коробке зелёный налёт на медных жилах и винтах. Шлейф иногда «плавает». Техник предлагает просто подтянуть винты.",
+    o:[["Отрезать и переоконцевать",2,"Окисел — лишнее сопротивление. Отрезать испорченный конец (запас — ПУЭ, п. 2.1.22), переоконцевать, затянуть; коробку с уплотнением, чтобы влага не вернулась."],
+       ["Подтянуть винты",1,"На время поможет, но окисел останется — сбой вернётся."],
+       ["Зачистить и замотать изолентой",0,"Изолента не защищает от влаги надолго, а окисел и под ней вырастет."],
+       ["Наводка",0,"Зелёный налёт — это окисел, влага и плохой контакт."]] },
+];
+PV.forEach((x, i) => { const k = (i * 3 + 2) % x.o.length; x.o = x.o.slice(k).concat(x.o.slice(0, k)); });
+const PVS = { s:0, a:-1, ok:0, all:0, done:{} };
+$("pvS").innerHTML = PV.map((x, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 0}">${x.n}</button>`).join("");
+function pvRender(){
+  const x = PV[PVS.s], a = PVS.a;
+  setSeg("pvS", PVS.s); $("pvTxt").textContent = x.t;
+  $("pvO").innerHTML = x.o.map((o, i) => `<button type="button" class="preset${a < 0 ? "" : o[1] === 2 ? " ok" : i === a ? " bad" : ""}" data-i="${i}">${o[0]}</button>`).join("");
+  $("pvScore").textContent = PVS.all ? `${PVS.ok} из ${PVS.all}` : "—";
+  const m = $("pvMsg");
+  if (a < 0){ m.className = "mm-msg"; m.textContent = "Выбери причину."; return; }
+  const o = x.o[a];
+  m.className = "mm-msg " + ["bad", "warn", "ok"][o[1]];
+  m.textContent = (o[1] === 2 ? "Верно. " : o[1] === 1 ? "Можно, но… " : "Нет. ") + o[2];
+}
+document.querySelectorAll("#pvS button").forEach(b => b.addEventListener("click", () => { PVS.s = +b.dataset.v; PVS.a = -1; pvRender(); }));
+$("pvO").addEventListener("click", e => { const c = e.target.closest("button"); if (!c) return;
+  PVS.a = +c.dataset.i;
+  if (!PVS.done[PVS.s]){ PVS.done[PVS.s] = 1; PVS.all++; if (PV[PVS.s].o[PVS.a][1] === 2) PVS.ok++; }   // считаем только первую попытку
+  pvRender(); });
+$("pvRnd").addEventListener("click", () => { let n; do { n = Math.floor(Math.random() * PV.length); } while (n === PVS.s); PVS.s = n; PVS.a = -1; pvRender(); });
+pvRender();
 
 // ▲ Т2 · тренажёры
 // ▼ Т3 · тренажёры · поток Б: тренажёры уроков Т3
@@ -11456,6 +11951,7 @@ const MODS = [
   { id:"m23", c:"Т2.3", n:"Падение напряжения", d:"Сколько можно потерять, какое сечение, гирлянда, где поставить блок, замер", s:[["zapas","Сколько вольт можно потерять"],["sechnuzh","Какое сечение нужно"],["girlyanda","Гирлянда и звезда"],["mestobp","Где поставить блок питания"],["zamer","Замер под нагрузкой"]] },
   { id:"m24", c:"Т2.4", n:"Защита от помех", d:"Источник и путь, разнос 300 мм, витая пара и экран, полосы на видео, поиск помехи", s:[["pomeha","Откуда помеха"],["raznos","Разнос и пересечения"],["paraekran","Витая пара и экран"],["polosy","Полосы на видео"],["poisk","Поиск помехи на объекте"]] },
   { id:"m25", c:"Т2.5", n:"Монтаж проводок", d:"Короб, лоток, гофра; заполнение 40 %, шаг и радиус; проходы через стены; огнестойкая линия; инструмент и порядок", s:[["chemvesti","Чем вести кабель"],["krepezh","Заполнение и крепёж"],["prohody","Проходы через стены"],["okl","Огнестойкая кабельная линия"],["instrument","Инструмент и порядок работ"]] },
+  { id:"m26", c:"Т2.6", n:"Соединение и оконцевание", d:"Контакт и способы по ПУЭ, винтовые и пружинные клеммы, гильзы НШВИ, пайка и термоусадка, маркировка, плавающая неисправность", s:[["soedin","Контакт и способы соединения"],["gilza","Гильзы НШВИ и обжимка"],["paika","Пайка и термоусадка"],["markirovka","Маркировка"],["plavayu","Плавающая неисправность"]] },
   // ▲ Т2 · MODS
   // ▼ Т3 · MODS · поток Б (чаты 8–11)
   { id:"m31", c:"Т3.1", n:"IP-адрес, маска, шлюз", d:"Почему регистратор не видит камеру: адрес, подсеть, шлюз, DHCP", s:[["ipadr","IP-адрес и маска"],["shluz","Шлюз, DHCP, статика"],["nevid","Камера не видна: по шагам"]] },
