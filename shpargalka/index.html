@@ -372,6 +372,17 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 .mod h2{font-size:20px}
 .mod .note{margin:0}
 .mod .pl-bar{display:block;grid-area:auto;align-self:end}
+/* главная по блокам и «впереди» (22.12, чат 0): блок — та же гармошка, что раздел; модуль впереди — приглушён */
+.mod-g{border-top:1px solid var(--line)} .mod-g:last-child{border-bottom:1px solid var(--line)}
+.mods+.mod-g{margin-top:22px}
+.mod-g>summary .note{margin:0}
+.mod-g>.mods{padding:2px 0 20px}
+.mod.ahead{opacity:.72;border-style:dashed;background:transparent} .mod.ahead:hover,.mod.ahead:focus-visible{opacity:1}
+.ahd{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--line);border-radius:99px;font:500 12px/20px var(--f-body);
+  letter-spacing:0;text-transform:none;color:var(--muted);vertical-align:1px;white-space:nowrap}
+.side .ahd{border-color:#ffffff2b;color:var(--side-muted);margin-left:6px}
+.side .in-blk>a{padding-left:22px}
+@media (max-width:900px){.side .in-blk>a{padding-left:10px}}
 /* учебный материал: текст урока внутри свёрнутой карточки */
 .mat>summary h4 small,.chkp>summary h4 small{display:block;font:400 13px var(--f-body);color:var(--muted);margin-top:2px}
 .mat{border-left:4px solid var(--gold)}
@@ -424,6 +435,17 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 .t.ontrip{fill:var(--bg)}   /* подпись на красном сработавшем аппарате */
 /* «меньше движения» — неподвижно всё */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Места блоков: стили новых тренажёров — над строкой «▲» своего блока. Строки ▼ и ▲ не править (docs/content-plan.md). */
+/* ▼ Т2 · стили · поток А */
+/* ▲ Т2 · стили */
+/* ▼ Т3 · стили · поток Б */
+/* ▲ Т3 · стили */
+/* ▼ Т4 · стили · поток А */
+/* ▲ Т4 · стили */
+/* ▼ Т6 · стили · поток Б */
+/* ▲ Т6 · стили */
+/* ▼ Т7 · стили · поток Б */
+/* ▲ Т7 · стили */
 </style>
 </head>
 <body>
@@ -502,6 +524,17 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">Iкз = U ÷ Rпетли ≥ 10 × Iном</td><td>автомат C при КЗ</td><td>отключит ли мгновенно</td><td class="ex">383 ≥ 160 А → C16 сразу</td><td><button type="button" class="preset" data-zk="kzA">Посчитать</button></td></tr>
               <tr><td class="fm">T = 1 ÷ f; вспышка = T ÷ 2</td><td>сеть и <b>лампы</b> (мерцание)</td><td>полосы на камере: кратна ли выдержка вспышке</td><td class="ex">50 Гц → 20 мс, вспышка 10 мс</td><td><button type="button" class="preset" data-zk="flick">Посчитать</button></td></tr>
               <tr><td class="fm">λ = 300 ÷ f (МГц)</td><td><b>радио</b>: датчик, Wi-Fi</td><td>прикинуть волну и антенну (λ ÷ 4)</td><td class="ex">868 МГц → 35 см</td><td><button type="button" class="preset" data-zk="lam">Посчитать</button></td></tr>
+              <!-- Места блоков: строка формулы — над «▲» своего блока. ▼ и ▲ не править -->
+              <!-- ▼ Т2 · формулы · поток А -->
+              <!-- ▲ Т2 · формулы -->
+              <!-- ▼ Т3 · формулы · поток Б -->
+              <!-- ▲ Т3 · формулы -->
+              <!-- ▼ Т4 · формулы · поток А -->
+              <!-- ▲ Т4 · формулы -->
+              <!-- ▼ Т6 · формулы · поток Б -->
+              <!-- ▲ Т6 · формулы -->
+              <!-- ▼ Т7 · формулы · поток Б -->
+              <!-- ▲ Т7 · формулы -->
             </tbody>
           </table>
         </div>
@@ -2356,6 +2389,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </details>
       </section>
 
+      <!-- ▼ Т2 · разделы · поток А: разделы уроков Т2 — над «▲ Т2 · разделы». Места блоков (▼ и ▲) не править: docs/content-plan.md, чат 0 -->
+
       <!-- ===== Т2.1, раздел 1: три коробки — БП, РИП, ИБП (16.12) ===== -->
       <section class="sec" id="korobki">
         <details class="acc" data-acc="korobki">
@@ -2806,6 +2841,16 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </details>
       </section>
 
+      <!-- ▲ Т2 · разделы -->
+      <!-- ▼ Т3 · разделы · поток Б: разделы уроков Т3 -->
+      <!-- ▲ Т3 · разделы -->
+      <!-- ▼ Т4 · разделы · поток А: разделы уроков Т4 -->
+      <!-- ▲ Т4 · разделы -->
+      <!-- ▼ Т6 · разделы · поток Б: разделы уроков Т6 -->
+      <!-- ▲ Т6 · разделы -->
+      <!-- ▼ Т7 · разделы · поток Б: разделы уроков Т7 -->
+      <!-- ▲ Т7 · разделы -->
+
       <!-- ===== Словарь ===== -->
       <section class="sec" id="slovar">
         <details class="acc" data-acc="slovar">
@@ -2866,6 +2911,17 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Половинное деление</b></td><td>поиск неисправности с середины: есть напряжение — правее, нет — левее. 30 точек — 5 замеров</td></tr>
               <tr><td><b>Исполнительная схема</b></td><td>то, что реально смонтировано; отличия от проекта — отметить</td></tr>
               <tr><td><b>Длина волны λ</b></td><td>λ (м) = 300 ÷ f (МГц). Ниже частота — дальше и сквозь стены, выше — больше данных</td></tr>
+              <!-- Места блоков: новые слова — над «▲» своего блока (то же — в docs/glossary.md). ▼ и ▲ не править -->
+              <!-- ▼ Т2 · словарь · поток А -->
+              <!-- ▲ Т2 · словарь -->
+              <!-- ▼ Т3 · словарь · поток Б -->
+              <!-- ▲ Т3 · словарь -->
+              <!-- ▼ Т4 · словарь · поток А -->
+              <!-- ▲ Т4 · словарь -->
+              <!-- ▼ Т6 · словарь · поток Б -->
+              <!-- ▲ Т6 · словарь -->
+              <!-- ▼ Т7 · словарь · поток Б -->
+              <!-- ▲ Т7 · словарь -->
             </tbody>
           </table>
         </div>
@@ -3298,6 +3354,17 @@ const ZK = {
         zkL("Четвертьволновая антенна", `λ ÷ 4 = ${qn(l * 100 / 4)} см`),
         `<div><span class="c">${v.f < 1000 ? "Ниже 1 ГГц: далеко и сквозь стены, но мало данных — для датчиков." : "Выше 1 ГГц: много данных (видео), но стены и расстояние хуже."}</span></div>`]; },
     err:"ГГц переведи в МГц: 2,4 ГГц = 2 400 МГц. 300 — это скорость света, сокращённая до удобного числа." },
+  // Места блоков: задача калькулятора — над «▲» своего блока; ключ уникальный (check.cjs ловит повтор). ▼ и ▲ не править
+  // ▼ Т2 · ZK · поток А
+  // ▲ Т2 · ZK
+  // ▼ Т3 · ZK · поток Б
+  // ▲ Т3 · ZK
+  // ▼ Т4 · ZK · поток А
+  // ▲ Т4 · ZK
+  // ▼ Т6 · ZK · поток Б
+  // ▲ Т6 · ZK
+  // ▼ Т7 · ZK · поток Б
+  // ▲ Т7 · ZK
 };
 const ZKM = [
   ["Камеры и блок питания", [["camW","Хватит ли камере вольт","кабель длинный · камера перезагружается"], ["iP","Какой ток берёт камера","есть ватты из паспорта"],
@@ -3307,7 +3374,18 @@ const ZKM = [
     ["iDrop","Ток без амперметра","померил вольты на блоке и на камере"], ["kzWhere","Где КЗ на линии","прозвонка показала омы"]]],
   ["Пожарная сигнализация и щиток", [["akbC","Какой аккумулятор поставить в РИП","24 ч дежурства + 1 ч тревоги"],
     ["akbH","Сколько продержится аккумулятор","АКБ уже стоит"], ["kzA","Отключит ли автомат КЗ сразу","петля и номинал"]]],
-  ["Частота и радио", [["flick","Будут ли полосы от ламп","выдержка и сеть 50 Гц"], ["lam","Длина волны радио","433 МГц, 2,4 ГГц…"]]]
+  ["Частота и радио", [["flick","Будут ли полосы от ламп","выдержка и сеть 50 Гц"], ["lam","Длина волны радио","433 МГц, 2,4 ГГц…"]]],
+  // Места блоков: кнопка задачи — новая группа ["Название", [[ключ ZK, кнопка, подсказка], …]], над «▲» своего блока. ▼ и ▲ не править
+  // ▼ Т2 · ZKM · поток А
+  // ▲ Т2 · ZKM
+  // ▼ Т3 · ZKM · поток Б
+  // ▲ Т3 · ZKM
+  // ▼ Т4 · ZKM · поток А
+  // ▲ Т4 · ZKM
+  // ▼ Т6 · ZKM · поток Б
+  // ▲ Т6 · ZKM
+  // ▼ Т7 · ZKM · поток Б
+  // ▲ Т7 · ZKM
 ];
 let zkCur = "camW";
 const zkVals = {};                                   // числа, введённые в каждой задаче, — не теряются при переключении
@@ -4796,6 +4874,18 @@ mmBtn("mmPresets", b => { Object.assign(MM, MM_PRE[b.dataset.p]); });
 $("mmFuse").addEventListener("click", () => { MM.fuse = true; MM.jack = "V"; mmRender(); });   // заменил и сразу переставил щуп в VΩ
 mmRender();
 
+// ===== Места блоков: код тренажёров уроков — над «▲» своего блока. Строки ▼ и ▲ не править (docs/content-plan.md, чат 0) =====
+// ▼ Т2 · тренажёры · поток А: тренажёры уроков Т2
+// ▲ Т2 · тренажёры
+// ▼ Т3 · тренажёры · поток Б: тренажёры уроков Т3
+// ▲ Т3 · тренажёры
+// ▼ Т4 · тренажёры · поток А: тренажёры уроков Т4
+// ▲ Т4 · тренажёры
+// ▼ Т6 · тренажёры · поток Б: тренажёры уроков Т6
+// ▲ Т6 · тренажёры
+// ▼ Т7 · тренажёры · поток Б: тренажёры уроков Т7
+// ▲ Т7 · тренажёры
+
 // План обучения: статусы уроков (синхронизировать с docs/plan.md) и прогноз сроков только по будням
 // f — сколько урока пройдено: 1 — пройден (идут повторы), 0 < f < 1 — идёт, 0 — впереди
 const PL = [
@@ -4901,28 +4991,68 @@ $("segPace").addEventListener("click", e => { const b = e.target.closest("button
 renderPlan();
 
 // ===== Модули, учебный материал и повторение (17.12) =====
-// [код, название, о чём, разделы]. Новый раздел страницы — сюда (и в material-map.js, если это урок)
+// [код, название, о чём, разделы]. Новый раздел страницы — сюда (и в material-map.js, если это урок).
+// c — код урока «Т2.2» (по нему модуль попадает в блок Т2 на главной и в меню); модуль урока — в МЕСТЕ своего блока,
+// над строкой «▲». Строки ▼ и ▲ не править: по ним git сам сливает правки двух потоков (docs/content-plan.md, чат 0).
 const MODS = [
   { id:"m0", c:"=",    n:"Расчёты и формулы", d:"Выбрать ситуацию и посчитать по шагам", s:[["schet","Что считаю"],["formuly","Формулы: про кого, когда"]] },
+  // ▼ Т1 · MODS — пройден, новых модулей не будет
   { id:"m1", c:"Т1.1–1.2", n:"Ток и питание камеры", d:"Вольты, амперы, потери на проводе, безопасное напряжение", s:[["kamera","Камера на заборе"],["blok","Блок питания"],["oshibki","Ошибки новичков"],["lep","Выше вольты — меньше ток"],["telo","Ток через тело и КЗ"]] },
   { id:"m2", c:"Т1.3–1.4", n:"Шлейф и мультиметр", d:"Норма, обрыв, короткое замыкание и как их измерить", s:[["shleif","Шлейф: норма, обрыв, КЗ"],["multimetr","Мультиметр: щупы"]] },
   { id:"m3", c:"Т1.4–1.5", n:"Безопасность", d:"Чего нельзя, группы и допуск к 230 В", s:[["nelzya","Чего нельзя"],["dopusk","Группы и допуск"]] },
   { id:"m4", c:"Т1.6", n:"Питание сигнализации, земля и экран", d:"Аккумулятор и резерв, щиток, УЗО, экран кабеля", s:[["pitanie","Питание АПС и резерв"],["shitok","Щиток: земля, ноль, УЗО"],["ekran","Экран: вид и проверки"]] },
   { id:"m5", c:"Т1.7", n:"Частота и помехи", d:"Полосы на видео, наводка, радио, «призрачное» напряжение", s:[["mercanie","Мерцание 100 Гц"],["navodka","Наводка: полосы, витая пара"],["radio","Радио: 433 МГц … 5 ГГц"],["prizrak","Призрак или фаза: Hz, V~"]] },
   { id:"m6", c:"Т1.8", n:"Схемы", d:"Значки, клеммы, сухой контакт, поиск обрыва", s:[["ugo","Схемы и значки (УГО)"],["shema","Клеммник РИП, поиск обрыва"]] },
+  // ▲ Т1 · MODS
+  // ▼ Т2 · MODS · поток А (чаты 1–7): Т2.1 — модуль m7, разделы 4–5 дописать в его s; Т2.2–Т2.7 — новые строки над ▲
   { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, аккумулятор, ИБП — что куда ставить и как проверять", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: номинальный ток и вольты"],["akb","Аккумулятор: жив ли он"]] },
+  // ▲ Т2 · MODS
+  // ▼ Т3 · MODS · поток Б (чаты 8–11)
+  // ▲ Т3 · MODS
+  // ▼ Т4 · MODS · поток А (чаты 12–21)
+  // ▲ Т4 · MODS
+  // ▼ Т6 · MODS · поток Б (чаты 22–24)
+  // ▲ Т6 · MODS
+  // ▼ Т7 · MODS · поток Б (чаты 25–33)
+  // ▲ Т7 · MODS
   { id:"ms", c:"Аа", n:"Словарь и план", d:"Термины, прогресс и сроки", s:[["slovar","Словарь"],["plan","План и сроки"]] },
 ];
 const MAT = window.MAT || { parts:{}, cards:{}, secs:{}, plan:{} };      // material.js не загрузился — тренажёры всё равно работают
 const uniq = a => [...new Set(a)];
 const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
 const secMat = id => MAT.secs[id] || { mat:[], q:[], tf:[] };
-const modCards = m => uniq(m.s.flatMap(([id]) => secMat(id).q));
-const modTf = m => m.s.flatMap(([id]) => secMat(id).tf);
-const ALLQ = uniq(MODS.slice(1).concat(MODS[0]).flatMap(modCards));   // порядок новых вопросов: с Т1.1, расчёты — последними
+const modOf = id => MODS.find(m => m.id === id || m.s.some(([x]) => x === id));
 
 // --- план темы (17.12): урок и номер раздела, который проходим сейчас. Меняем вместе с PL; названия разделов — из урока
 const NOW = { les:"Т2.1", n:3 };
+
+// --- «впереди» (22.12, чат 0): материал готовят заранее, а «Повторение» спрашивает только пройденное.
+// Кусок урока «Т2.1/4» пройден, если урок раньше NOW.les по порядку PL или это NOW.les и номер ≤ NOW.n.
+// Раздел шпаргалки впереди, если хоть один его кусок (mat в material-map.js) не пройден. Руками ничего не отмечаем.
+//   PL: Т1.1 … Т1.8, Т2.1 (NOW, n = 3), Т2.2 …      "Т1.8/2" → пройден   "Т2.1/3" → пройден
+//                         ↑ сейчас                  "Т2.1/4" → впереди  "Т3.1/1" → впереди
+const LES = PL.flatMap(b => b.l.map(l => l[0])), NOWI = LES.indexOf(NOW.les);
+const lesDone = (les, n) => { const i = LES.indexOf(les); return i >= 0 && (i < NOWI || (i === NOWI && n <= NOW.n)); };
+const keyDone = k => { const [les, n] = k.split("/"); return lesDone(les, Number(n)); };
+function secAhead(id){
+  const s = MAT.secs[id];
+  if (s && s.mat.length) return !s.mat.every(keyDone);
+  const m = modOf(id), c = m && m.c.match(/^Т\d+\.\d+/);      // раздел без материала — по коду модуля
+  return !!c && !lesDone(c[0], 1);
+}
+const passedSecs = m => m.s.map(([id]) => id).filter(id => !secAhead(id));
+const modAhead = m => m.s.length > 0 && m.s.every(([id]) => secAhead(id));
+const modCards = m => uniq(passedSecs(m).flatMap(id => secMat(id).q));     // только пройденное: плитка, «Проверить модуль», «Повторение»
+const modTf = m => passedSecs(m).flatMap(id => secMat(id).tf);
+const ALLQ = uniq(MODS.slice(1).concat(MODS[0]).flatMap(modCards));   // порядок новых вопросов: с Т1.1, расчёты — последними
+// блок плана (Т1, Т2 …) модуля: по коду урока; «Расчёты» и «Словарь» — вне блоков
+const blkOf = m => { const c = m.c.match(/^Т\d+/); return c ? c[0] : null; };
+const BLKS = PL.filter(b => MODS.some(m => blkOf(m) === b.k));            // блоки, где уже есть модули
+const blkId = k => "blk" + k.slice(1);                                    // «Т2» → #blk2
+const NOWBLK = NOW.les.split(".")[0];
+const AHD = `<span class="ahd">впереди</span>`;
+// метка «впереди» в шапке раздела; «Проверь себя» внутри раздела работает как обычно
+document.querySelectorAll("section.sec").forEach(s => { const e = s.querySelector("summary .eyebrow"); if (e && secAhead(s.id)) e.insertAdjacentHTML("beforeend", AHD); });
 const TOPIC = (MAT.plan || {})[NOW.les] || [], topicLine = `раздел ${NOW.n} из ${TOPIC.length}`, isNow = m => TOPIC.length > 0 && m.c === NOW.les;
 const topicHtml = () => `<div class="panel"><h4 style="margin:0">План темы · сейчас ${topicLine}</h4><ol class="tp">` + TOPIC.map(x => {
   const [st, word] = x.n < NOW.n ? ["done", "пройден"] : x.n === NOW.n ? ["now", "сейчас"] : ["next", "впереди"];
@@ -5027,23 +5157,34 @@ for (const [id, s] of Object.entries(MAT.secs)){
 }
 
 // --- экраны: главная, повторение, модуль
-const modOf = id => MODS.find(m => m.id === id || m.s.some(([x]) => x === id));
+// плитка модуля; модуль «впереди» — приглушён и без полоски «знаю» (решение 22.12)
+function tile(m){
+  const q = modCards(m), k = known(q), ah = modAhead(m);
+  return `<a class="mod${ah ? " ahead" : ""}" href="#${m.id}"><span class="eyebrow">${m.c}${isNow(m) ? " · " + topicLine : ""}${ah ? AHD : ""}</span><h2>${m.n}</h2><p class="note">${m.d}</p>` +
+    (q.length ? `<span class="pl-bar"><i style="width:${Math.round(k / q.length * 100)}%"></i></span><span class="note">знаю ${k} из ${q.length}</span>` : "") + `</a>`;
+}
+// главная (22.12): «Расчёты» и «Словарь» — рядом сверху, ниже блоки Т1, Т2 … свёрнуты; открыт блок, который проходим,
+// блок модуля, из которого вернулись, и блок из меню (#blk2)
 function drawHome(){
+  const openB = new Set([NOWBLK, homeBlk, curMod && typeof curMod === "object" && blkOf(curMod)]);
   const due = dueIds().length, fresh = ALLQ.filter(id => !mem[id]).length, n = todayIds().length;
   const text = due ? `Пора повторить: ${due}. ${due > PACK ? `Сначала первые ${PACK}.` : "Займёт несколько минут."}` : fresh ? `Новых вопросов: ${fresh}. Бери по ${PACK} в день.` : "На сегодня всё. Загляни завтра.";
   $("vHome").innerHTML = `<h1>Шпаргалка по модулям</h1><a class="sos-btn" href="#udar">⚡ Ударило током — что делать</a>` +
     (ALLQ.length ? `<div class="panel today"><div><b>Повторение на сегодня</b><p class="note">${text}</p></div><a class="preset ${n ? "main" : ""}" href="#povtor" style="min-height:44px;padding:8px 14px;font-size:14px">${n ? `Начать · ${n}` : "Открыть"}</a></div>`
       : `<div class="mm-msg bad" style="margin:18px 0"><p>Учебный материал не загрузился. Обнови страницу. Тренажёры работают.</p></div>`) +
     TOPIC.filter(x => x.n === NOW.n && x.s).map(x => `<div class="panel today"><div><b>Сейчас проходим: ${x.t.split(":")[0].toLowerCase()}</b><p class="note">${NOW.les} «${MODS.find(isNow).n}», ${topicLine}</p></div><a class="preset" href="#${x.s}" style="min-height:44px;padding:8px 14px">Открыть</a></div>`).join("") +
-    `<div class="mods">` + MODS.map(m => {
-      const q = modCards(m), k = known(q);
-      return `<a class="mod" href="#${m.id}"><span class="eyebrow">${m.c}${isNow(m) ? " · " + topicLine : ""}</span><h2>${m.n}</h2><p class="note">${m.d}</p>` +
-        (q.length ? `<span class="pl-bar"><i style="width:${Math.round(k / q.length * 100)}%"></i></span><span class="note">знаю ${k} из ${q.length}</span>` : "") + `</a>`;
-    }).join("") + `</div>`;
+    `<div class="mods">` + MODS.filter(m => !blkOf(m)).map(tile).join("") + `</div>` +
+    BLKS.map(b => {
+      const ms = MODS.filter(m => blkOf(m) === b.k), q = uniq(ms.flatMap(modCards)), k = known(q), ah = ms.every(modAhead);
+      return `<details class="acc mod-g" id="${blkId(b.k)}"${openB.has(b.k) ? " open" : ""}><summary><span class="acc-t"><span class="eyebrow">${b.k} · ${ms.length} ${plural(ms.length, "модуль", "модуля", "модулей")}` +
+        `${b.k === NOWBLK ? " · сейчас" : ""}${ah ? AHD : ""}</span><h2>${b.n}</h2>${q.length ? `<span class="note">знаю ${k} из ${q.length}</span>` : ""}</span>` +
+        `<span class="acc-i" aria-hidden="true"></span></summary><div class="mods">${ms.map(tile).join("")}</div></details>`;
+    }).join("");
 }
 function drawRep(){
   const R = { set: todayIds().length ? "today" : "all" };
   $("vRep").innerHTML = `<div class="mod-head"><h1>Повторение</h1><p class="lead">Знал — вопрос вернётся через 1, 3, 7, потом 30 дней. Не знал — завтра. Отметки хранятся в этом браузере: на телефоне и компьютере они свои.</p>` +
+    `<p class="note" style="margin:0">Здесь только пройденное. Разделы с меткой «впереди» проверяй в самом разделе — «Проверь себя».</p>` +
     `<label class="zk-lbl" for="repSel" style="margin:6px 0 0">Что повторяем</label><select class="zk-sel" id="repSel"><option value="today">На сегодня</option><option value="all">Вперемешку из всех модулей</option>` +
     MODS.filter(m => modCards(m).length).map(m => `<option value="${m.id}">${m.n}</option>`).join("") + `</select></div><div class="panel" id="repBox"></div>`;
   const start = v => {
@@ -5056,10 +5197,13 @@ function drawRep(){
   $("repSel").onchange = e => start(e.target.value);
   start(repWant || R.set); repWant = null;
 }
-let repWant = null, curMod = null;
+let repWant = null, curMod = null, homeBlk = null;
 function drawModule(m){
   const i = MODS.indexOf(m), q = modCards(m), a = MODS[i - 1], b = MODS[i + 1];
-  $("modHead").innerHTML = `<span class="eyebrow">${m.c}</span><h1>${m.n}</h1><p class="lead">${m.d}</p><div class="mod-bar">` +
+  const ah = modAhead(m), some = !ah && m.s.some(([id]) => secAhead(id));
+  $("modHead").innerHTML = `<span class="eyebrow">${m.c}${ah ? AHD : ""}</span><h1>${m.n}</h1><p class="lead">${m.d}</p>` +
+    (ah ? `<p class="note" style="margin:0">Учёба сюда ещё не дошла. Читать и тренироваться можно, а в «Повторение» вопросы попадут, когда пройдём.</p>`
+      : some ? `<p class="note" style="margin:0">Разделы с меткой «впереди» в «Повторение» пока не попадают.</p>` : "") + `<div class="mod-bar">` +
     (q.length ? `<button type="button" class="preset main" id="modRep">Проверить модуль · ${q.length}</button>` : "") +
     `<button type="button" class="preset" id="accAll">Развернуть всё</button><button type="button" class="preset" id="accNone">Свернуть всё</button></div>` + (isNow(m) ? topicHtml() : "");
   if (q.length) $("modRep").onclick = () => { repWant = m.id; location.hash = "povtor"; };
@@ -5069,9 +5213,14 @@ function drawModule(m){
 }
 function drawNav(view){
   const link = (h, c, t, on) => `<a href="#${h}"${on ? ' aria-current="true"' : ""}><span class="code">${c}</span>${t}</a>`;
-  $("nav").innerHTML = `<li>${link("home", "⌂", "Все модули", view === "home")}</li>` + (ALLQ.length ? `<li>${link("povtor", "↻", "Повторение", view === "povtor")}</li>` : "") + `<li>${link("udar", "⚡", "Ударило током", false)}</li>` +
-    MODS.map(m => `<li>${link(m.id, m.c.replace(/–.*/, ""), m.n, view === m)}` +
-      (view === m ? `<ul class="sub">${m.s.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ul>` : "") + `</li>`).join("");
+  // меню по блокам (22.12): модули видны только у блока, в котором ты сейчас; другой блок — главная с ним открытым
+  const curB = typeof view === "object" ? blkOf(view) : homeBlk || NOWBLK, free = MODS.filter(m => !blkOf(m));
+  const modLi = m => `<li${blkOf(m) ? ' class="in-blk"' : ""}>${link(m.id, m.c.replace(/–.*/, ""), m.n + (modAhead(m) ? AHD : ""), view === m)}` +
+    (view === m ? `<ul class="sub">${m.s.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ul>` : "") + `</li>`;
+  $("nav").innerHTML = `<li>${link("home", "⌂", "Все модули", view === "home" && !homeBlk)}</li>` + (ALLQ.length ? `<li>${link("povtor", "↻", "Повторение", view === "povtor")}</li>` : "") + `<li>${link("udar", "⚡", "Ударило током", false)}</li>` +
+    free.slice(0, 1).map(modLi).join("") +
+    BLKS.map(b => `<li>${link(blkId(b.k), b.k, b.n, view === "home" && homeBlk === b.k)}</li>` + (b.k === curB ? MODS.filter(m => blkOf(m) === b.k).map(modLi).join("") : "")).join("") +
+    free.slice(1).map(modLi).join("");
   const on = $("nav").querySelector('[aria-current="true"]'), ul = $("nav");      // на телефоне меню — полоска: подвинуть к текущему
   if (on) ul.scrollLeft = on.offsetLeft - ul.offsetLeft - 16;
 }
@@ -5092,6 +5241,9 @@ function openSec(id){
 const markSec = id => document.querySelectorAll("#nav .sub a").forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + id)));
 function route(){                                               // адрес → экран; старые ссылки вида #shleif работают
   const id = decodeURIComponent(location.hash.slice(1)), m = modOf(id);
+  const blk = /^blk\d+$/.test(id) && BLKS.find(b => blkId(b.k) === id);
+  homeBlk = blk ? blk.k : null;
+  if (blk){ show("home"); $(id).scrollIntoView({ block:"start" }); return; }   // блок из меню: главная, этот блок открыт
   if (id === "udar"){ openSec("nelzya"); markSec("nelzya"); $("udar").open = true; $("udar").scrollIntoView({ block:"start" }); return; }   // первая помощь — в одно нажатие
   if (m && m.id !== id){ openSec(id); markSec(id); $(id).scrollIntoView({ block:"start" }); return; }
   show(m || (id === "povtor" && ALLQ.length ? "povtor" : "home"));
