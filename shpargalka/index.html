@@ -437,6 +437,10 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Места блоков: стили новых тренажёров — над строкой «▲» своего блока. Строки ▼ и ▲ не править (docs/content-plan.md). */
 /* ▼ Т2 · стили · поток А */
+/* Т2.2: части марки кабеля — кнопки-«фишки» */
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mk-chip{font:600 17px var(--f-mono);min-height:44px;min-width:44px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);cursor:pointer}
+.mk-chip:hover{border-color:var(--fg)} .mk-chip.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)} .mk-chip:disabled{cursor:default}
 /* ▲ Т2 · стили */
 /* ▼ Т3 · стили · поток Б */
 .nf-log{margin:12px 0 0;padding-left:22px;font-size:15px} .nf-log li+li{margin-top:4px}
@@ -544,6 +548,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <!-- ▼ Т2 · формулы · поток А -->
               <tr><td class="fm">Pнагр × 1,25 ≤ Вт ИБП</td><td><b>ИБП</b>: регистратор, коммутатор</td><td>выбор ИБП: сравнивать ватты, не ВА</td><td class="ex">60 × 1,25 = 75 ≤ 360 Вт</td><td><button type="button" class="preset" data-zk="ibpW">Посчитать</button></td></tr>
               <tr><td class="fm">I = P ÷ 0,8 ÷ U → таблица → × 0,8</td><td>аккумулятор <b>ИБП</b></td><td>сколько продержит: инвертор, ток из АКБ, таблица разряда, старение</td><td class="ex">60 Вт → 6,25 А → ~45 мин</td><td><button type="button" class="preset" data-zk="ibpT">Посчитать</button></td></tr>
+              <tr><td class="fm">S = 0,785 × d²</td><td><b>жила</b>: КСПВ, КСВВ, витая пара</td><td>в марке диаметр → сечение для расчёта потерь (Т1.1)</td><td class="ex">0,5 мм → 0,2 мм²</td><td><button type="button" class="preset" data-zk="dS">Посчитать</button></td></tr>
               <!-- ▲ Т2 · формулы -->
               <!-- ▼ Т3 · формулы · поток Б -->
               <tr><td class="fm">адресов = 2^(32 − N); приборов = адресов − 2</td><td><b>подсеть</b> (улица)</td><td>влезут ли приборы; /N — длина маски</td><td class="ex">/24 → 256 → 254</td><td><button type="button" class="preset" data-zk="ipN">Посчитать</button></td></tr>
@@ -3160,6 +3165,393 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+
+      <section class="sec" id="marka">
+        <details class="acc" data-acc="marka">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.2 · раздел 1 из 5 · буквы и цифры</span>
+          <h2>Марка кабеля: как читать</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Имя кабеля — его паспорт.</b> Порядок почти всегда один: что это → из чего жила, изоляция и оболочка →
+          как ведёт себя в огне → сколько жил × какие. Читай марку на оболочке: бирку на бухте могли перепутать.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Жила</b></td><td>один провод внутри кабеля: металл + своя изоляция</td></tr>
+            <tr><td><b>Оболочка</b></td><td>общий «чулок» поверх всех жил: от трения, воды, солнца</td></tr>
+            <tr><td><b>В, П</b></td><td>В — ПВХ (поливинилхлорид), П — полиэтилен: из чего изоляция и оболочка</td></tr>
+            <tr><td><b>Г</b></td><td>в КСПВГ, КСВВГ — многопроволочная жила, в марке сечение. В ВВГ — «без брони»</td></tr>
+            <tr><td><b>Э</b></td><td>экран: фольга + голая дренажная жила (Т1.6)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: расшифруй марку</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери марку и нажми на любую её часть. Потом «Угадай часть»: часть подсвечена — выбери, что она значит.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Что делаем</span><div class="seg" id="mkM">
+                <button type="button" data-v="read" aria-pressed="true">Разобрать марку</button><button type="button" data-v="quiz" aria-pressed="false">🎲 Угадай часть</button></div></div>
+              <div id="mkBBox"><span class="lbl">Марка</span><div class="seg" id="mkB"></div></div>
+              <div class="readout" id="mkSc" hidden>
+                <div><b id="mkScore"></b><span>верно</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="mk-chips" id="mkChips" role="group" aria-label="Части марки"></div>
+              <div class="ug-opts" id="mkOpts" style="margin-top:10px"></div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="mkZh"></b><span>последнее число</span></div>
+                <div><b class="txt" id="mkF"></b><span>в огне</span></div>
+                <div><b class="txt" id="mkK"></b><span>куда</span></div>
+              </div>
+              <div class="mm-msg" id="mkMsg" aria-live="polite"></div>
+              <button type="button" class="preset" id="mkNext" style="margin-top:8px" hidden>Дальше →</button>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: как читается марка</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 258" role="img" aria-label="Две марки по частям. КСПВ 4×0,5: кабель, сигнализация, изоляция полиэтилен, оболочка ПВХ, 4 жилы, диаметр 0,5 мм. КПСнг(А)-FRLS 1×2×0,75: кабель пожарной сигнализации, не распространяет горение, работает в огне, мало дыма, 1 пара по 2 жилы, сечение 0,75 мм².">
+              <rect class="box" x="10" y="14" width="124" height="40" rx="4"/><text class="t b" x="72" y="40" text-anchor="middle">К</text><text class="t" x="72" y="76" text-anchor="middle">кабель</text><rect class="box" x="146" y="14" width="124" height="40" rx="4"/><text class="t b" x="208" y="40" text-anchor="middle">С</text><text class="t" x="208" y="76" text-anchor="middle">сигнализация</text><rect class="box" x="282" y="14" width="124" height="40" rx="4"/><text class="t b" x="344" y="40" text-anchor="middle">П</text><text class="t" x="344" y="76" text-anchor="middle">изоляция жил:</text><text class="t mu" x="344" y="94" text-anchor="middle">полиэтилен</text><rect class="box" x="418" y="14" width="124" height="40" rx="4"/><text class="t b" x="480" y="40" text-anchor="middle">В</text><text class="t" x="480" y="76" text-anchor="middle">оболочка:</text><text class="t mu" x="480" y="94" text-anchor="middle">ПВХ</text><rect class="box" x="554" y="14" width="124" height="40" rx="4"/><text class="t b" x="616" y="40" text-anchor="middle">4 ×</text><text class="t" x="616" y="76" text-anchor="middle">4 жилы</text><rect class="box" x="690" y="14" width="124" height="40" rx="4"/><text class="t b" x="752" y="40" text-anchor="middle">0,5</text><text class="t b" x="752" y="76" text-anchor="middle">ДИАМЕТР</text><text class="t mu" x="752" y="94" text-anchor="middle">0,5 мм</text><rect class="box" x="10" y="124" width="124" height="40" rx="4"/><text class="t b" x="72" y="150" text-anchor="middle">КПС</text><text class="t" x="72" y="186" text-anchor="middle">кабель пожарной</text><text class="t mu" x="72" y="204" text-anchor="middle">сигнализации</text><rect class="box" x="146" y="124" width="124" height="40" rx="4"/><text class="t b" x="208" y="150" text-anchor="middle">нг(А)</text><text class="t" x="208" y="186" text-anchor="middle">пучок не</text><text class="t mu" x="208" y="204" text-anchor="middle">распространяет горение</text><rect class="box" x="282" y="124" width="124" height="40" rx="4"/><text class="t b" x="344" y="150" text-anchor="middle">FR</text><text class="t" x="344" y="186" text-anchor="middle">работает</text><text class="t mu" x="344" y="204" text-anchor="middle">в огне</text><rect class="box" x="418" y="124" width="124" height="40" rx="4"/><text class="t b" x="480" y="150" text-anchor="middle">LS</text><text class="t" x="480" y="186" text-anchor="middle">мало дыма</text><text class="t mu" x="480" y="204" text-anchor="middle">и газа</text><rect class="box" x="554" y="124" width="124" height="40" rx="4"/><text class="t b" x="616" y="150" text-anchor="middle">1 × 2 ×</text><text class="t" x="616" y="186" text-anchor="middle">1 пара</text><text class="t mu" x="616" y="204" text-anchor="middle">по 2 жилы</text><rect class="box" x="690" y="124" width="124" height="40" rx="4"/><text class="t b" x="752" y="150" text-anchor="middle">0,75</text><text class="t b" x="752" y="186" text-anchor="middle">СЕЧЕНИЕ</text><text class="t mu" x="752" y="204" text-anchor="middle">0,75 мм²</text><text class="t m" x="10" y="246">что это → из чего → как в огне → жил × толщина. Читай с оболочки и по паспорту.</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>КСПВ 4×0,5 — по буквам</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>К</b></td><td>кабель</td></tr>
+              <tr><td><b>С</b></td><td>для сигнализации и передачи данных; до 250 В</td></tr>
+              <tr><td><b>П</b></td><td>изоляция жил — полиэтилен (он горит, раздел 4)</td></tr>
+              <tr><td><b>В</b></td><td>оболочка — ПВХ, белая</td></tr>
+              <tr><td><b>4×0,5</b></td><td>4 жилы, <b>диаметр</b> каждой 0,5 мм ≈ 0,2 мм²</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Паспорт: медные однопроволочные жилы, только <b>внутренняя неподвижная</b> прокладка, монтаж не ниже 0 °C.
+              На улицу и на изгибы (двери, ворота) — нет: так написано в паспорте.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Цифры: жил × пар × толщина</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>КСПВ 4×0,5</b></td><td>4 жилы, диаметр 0,5 мм</td></tr>
+              <tr><td><b>КПСнг(А)-FRLS 1×2×0,75</b></td><td>1 пара, 2 жилы в паре скручены, сечение 0,75 мм²</td></tr>
+              <tr><td><b>U/UTP 4×2×24 AWG</b></td><td>4 пары, жила 24 AWG ≈ 0,51 мм</td></tr>
+              <tr><td><b>ВВГнг(А)-LS 3×1,5</b></td><td>3 жилы по 1,5 мм² — силовой, работа электрика</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><b>«2» в середине</b> — жилы скручены попарно: помеха садится на обе одинаково, прибор смотрит на разницу (Т1.7).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Одна буква — разный смысл</h4></summary>
+            <ul class="mistakes" aria-label="Буква Г">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>ВВГ: Г — «голый», без брони</b><span>ГОСТ 31996-2012, п. 4.1. Нет буквы А в начале — жила медная</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>КСПВГ, КСВВГ: Г — многопроволочная жила</b><span>терпит изгибы, и в марке уже сечение, мм² (каталог «Паритета»)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Угадывать букву по другому кабелю</b><span>марку читают целиком, по паспорту</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Читают бирку, а не оболочку</b><span>марка на самом кабеле правдивее: бирку могли перепутать.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«0,5» у КСПВ — это 0,5 мм²</b><span>это диаметр: ≈ 0,2 мм². Раздел 2.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>КСПВ на улицу</b><span>паспорт: только внутренняя неподвижная прокладка.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="sechenie">
+        <details class="acc" data-acc="sechenie">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.2 · раздел 2 из 5 · S = 0,785 × d²</span>
+          <h2>Диаметр или сечение: одна цифра 0,5 — два кабеля</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Ток пропускает площадь жилы, а не её ширина.</b> У КСПВ в марке диаметр (мм), у КПС — сечение (мм²).
+          КСПВ 0,5 — это 0,2 мм², в 2,5 раза тоньше КПС 0,5. Шлейфу хватит, питанию камеры — нет.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Диаметр, мм</b></td><td>толщина жилы поперёк. Так пишут у КСПВ, КСВВ</td></tr>
+            <tr><td><b>Сечение, мм²</b></td><td>площадь среза жилы. Так пишут у КПС, КСПВГ, КСВВГ, ВВГ. По нему считают R (Т1.1)</td></tr>
+            <tr><td><b>ΔU</b></td><td>потеря вольт на проводе: ток × сопротивление (Т1.1)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: одна цифра — два кабеля</h4></summary>
+          <p class="note" style="margin:0 0 12px">Камера на 12 В. Выбери кабель питания, ток и расстояние. Камере нужно от 10,8 В (Т1.1).</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Кабель</span><div class="seg" id="dsK">
+                <button type="button" data-v="0" aria-pressed="true">КСПВ 2×0,5</button><button type="button" data-v="1" aria-pressed="false">КСПВ 2×0,8</button><button type="button" data-v="2" aria-pressed="false">КПС 1×2×0,5</button><button type="button" data-v="3" aria-pressed="false">КСВВГ 2×0,75</button><button type="button" data-v="4" aria-pressed="false">2 × 1,5 мм²</button></div></div>
+              <div><span class="lbl">Ток камеры</span><div class="seg" id="dsI">
+                <button type="button" data-v="0.3" aria-pressed="false">0,3 А</button><button type="button" data-v="0.5" aria-pressed="true">0,5 А</button><button type="button" data-v="0.8" aria-pressed="false">0,8 А ночью</button></div></div>
+              <div><label class="lbl" for="dsL">До камеры: <b id="dsLv"></b></label>
+                <input id="dsL" type="range" min="5" max="100" step="5" value="25"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 170" role="img" aria-label="Срез жилы в масштабе и полоса вольт у камеры: сколько дошло и где граница 10,8 В."><g id="dsG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="dsS"></b><span>сечение</span></div>
+                <div><b class="txt" id="dsR"></b><span>R провода</span></div>
+                <div><b class="txt" id="dsU"></b><span>у камеры</span></div>
+              </div>
+              <div class="mm-msg" id="dsMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: одна цифра 0,5 — два кабеля</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 200" role="img" aria-label="Срез жилы в масштабе. КСПВ 0,5 — диаметр 0,5 мм, сечение 0,2 мм². КПС 0,5 — сечение 0,5 мм², в 2,5 раза больше. Камера 0,5 ампера в 25 метрах получит 9,8 вольта по КСПВ и 11,1 вольта по КПС.">
+              <circle cx="110" cy="96" r="37.6" fill="var(--gold)" stroke="currentColor"/><line x1="72.4" y1="96" x2="147.6" y2="96" stroke="currentColor" stroke-width="2"/><text class="t b" x="110" y="28" text-anchor="middle">КСПВ 2×0,5</text><text class="t" x="110" y="180" text-anchor="middle">⌀ 0,5 мм → 0,785 × 0,5² ≈ 0,2 мм²</text><circle cx="340" cy="96" r="60" fill="var(--gold)" stroke="currentColor"/><text class="t b" x="340" y="28" text-anchor="middle">КПС 1×2×0,5</text><text class="t" x="340" y="180" text-anchor="middle">в марке сечение: 0,5 мм² (⌀ 0,8 мм)</text><text class="t b" x="480" y="60">Камера 0,5 А в 25 м — провод 50 м:</text><text class="t" x="480" y="92">КСПВ: 0,0175 × 50 ÷ 0,2 ≈ 4,5 Ом → −2,2 В</text><text class="t" x="480" y="116">→ у камеры <tspan style="fill:var(--bad);font-weight:600">9,8 В — мало</tspan></text><text class="t" x="480" y="148">КПС: 0,0175 × 50 ÷ 0,5 = 1,75 Ом → −0,9 В</text><text class="t" x="480" y="172">→ у камеры <tspan style="fill:var(--ok);font-weight:600">11,1 В — норма</tspan></text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Диаметр → сечение: S = 0,785 × d²</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Диаметр</b></td><td><b>Считаем</b></td><td><b>Сечение</b></td></tr>
+              <tr><td>0,4 мм</td><td>0,785 × 0,16</td><td>0,13 мм²</td></tr>
+              <tr><td>0,5 мм</td><td>0,785 × 0,25</td><td><b>0,2 мм²</b> — как в паспорте КСПВ</td></tr>
+              <tr><td>0,64 мм</td><td>0,785 × 0,41</td><td>0,32 мм²</td></tr>
+              <tr><td>0,8 мм</td><td>0,785 × 0,64</td><td><b>0,5 мм²</b></td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Площадь круга: π × d² ÷ 4 (геометрия; в ПУЭ и ГОСТ формулы нет — общая практика). Жила вдвое толще — площадь вчетверо.
+              Проверка единицами: мм × мм = мм². Калькулятор — «Что считаю на объекте», «Сечение по диаметру».</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Камера в 25 м: КСПВ 0,5 и КПС 0,5</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>КСПВ 2×0,5</b></td><td><b>КПС 1×2×0,5</b></td></tr>
+              <tr><td>Сечение</td><td>≈ 0,2 мм²</td><td>0,5 мм²</td></tr>
+              <tr><td>R, 50 м туда-обратно</td><td>0,0175 × 50 ÷ 0,2 ≈ 4,5 Ом</td><td>1,75 Ом</td></tr>
+              <tr><td>Потеря ΔU при 0,5 А</td><td>≈ 2,2 В</td><td>≈ 0,9 В</td></tr>
+              <tr><td>У камеры</td><td><b>9,8 В</b> — мало</td><td><b>11,1 В</b> — норма</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">0,0175 — медь (Т1.1). Паспорт КСПВ: жила 0,5 мм — не больше 94 Ом на км, на 50 м ≈ 4,7 Ом. Как подобрать сечение — Т2.3.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Диаметр считают сечением</b><span>ошибка в 2,5 раза у КСПВ 0,5.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Диаметр делят пополам</b><span>площадь растёт как квадрат: 0,785 × d².</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Питание камеры «тем, что осталось от шлейфов»</b><span>шлейф берёт миллиамперы, камера — сотни миллиампер: потеря в сотни раз больше.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="vitaya">
+        <details class="acc" data-acc="vitaya">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.2 · раздел 3 из 5 · UTP, медь, улица</span>
+          <h2>Витая пара: из чего и как отличить плохую</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Четыре скрученные пары, жила 24 AWG ≈ 0,5 мм.</b> Скрутка гасит помеху. Хорошую от плохой отличают три вещи:
+          медь, а не CCA; оболочка по месту (PE на улицу); экран — только с землёй.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>U/UTP, F/UTP</b></td><td>до «/» — экран кабеля, после — экран пар. U — нет, F — фольга, S — оплётка</td></tr>
+            <tr><td><b>AWG</b></td><td>номер толщины жилы: больше номер — тоньше. 24 AWG ≈ 0,51 мм ≈ 0,2 мм²</td></tr>
+            <tr><td><b>CCA</b></td><td>алюминий, покрытый медью. Похож на медь, сопротивление ≈ в 1,6 раза больше</td></tr>
+            <tr><td><b>PE, PVC</b></td><td>оболочка: полиэтилен — улица, ПВХ — помещение. Офисная ПВХ испытана одиночно — открыто в здании нужна нг(А) по зданию</td></tr>
+            <tr><td><b>Тракт</b></td><td>вся линия от коммутатора до прибора со шнурами: не больше 100 м</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: срез витой пары — есть ли экран</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 200" role="img" aria-label="Три среза кабеля по 4 пары. U/UTP без экранов. F/UTP с общей фольгой. S/FTP с общей оплёткой и фольгой на каждой паре.">
+              <circle cx="120" cy="90" r="52" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="94" cy="70" r="6" fill="var(--plus)"/><circle cx="106" cy="70" r="6" fill="var(--minus)"/><circle cx="134" cy="70" r="6" fill="var(--plus)"/><circle cx="146" cy="70" r="6" fill="var(--minus)"/><circle cx="94" cy="110" r="6" fill="var(--plus)"/><circle cx="106" cy="110" r="6" fill="var(--minus)"/><circle cx="134" cy="110" r="6" fill="var(--plus)"/><circle cx="146" cy="110" r="6" fill="var(--minus)"/><text class="t b" x="120" y="24" text-anchor="middle">U/UTP</text><text class="t" x="120" y="166" text-anchor="middle">экранов нет</text><text class="t mu" x="120" y="186" text-anchor="middle">офис, склад — чаще всего</text><circle cx="400" cy="90" r="52" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="400" cy="90" r="46" fill="none" stroke="var(--warn)" stroke-width="3" stroke-dasharray="6 3"/><circle cx="374" cy="70" r="6" fill="var(--plus)"/><circle cx="386" cy="70" r="6" fill="var(--minus)"/><circle cx="414" cy="70" r="6" fill="var(--plus)"/><circle cx="426" cy="70" r="6" fill="var(--minus)"/><circle cx="374" cy="110" r="6" fill="var(--plus)"/><circle cx="386" cy="110" r="6" fill="var(--minus)"/><circle cx="414" cy="110" r="6" fill="var(--plus)"/><circle cx="426" cy="110" r="6" fill="var(--minus)"/><text class="t b" x="400" y="24" text-anchor="middle">F/UTP</text><text class="t" x="400" y="166" text-anchor="middle">общая фольга, пары без экрана</text><text class="t mu" x="400" y="186" text-anchor="middle">работает только с землёй</text><circle cx="680" cy="90" r="54" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="680" cy="90" r="49" fill="none" stroke="var(--warn)" stroke-width="4" stroke-dasharray="1 3"/><circle cx="660" cy="70" r="15" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/><circle cx="654" cy="70" r="6" fill="var(--plus)"/><circle cx="666" cy="70" r="6" fill="var(--minus)"/><circle cx="700" cy="70" r="15" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/><circle cx="694" cy="70" r="6" fill="var(--plus)"/><circle cx="706" cy="70" r="6" fill="var(--minus)"/><circle cx="660" cy="110" r="15" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/><circle cx="654" cy="110" r="6" fill="var(--plus)"/><circle cx="666" cy="110" r="6" fill="var(--minus)"/><circle cx="700" cy="110" r="15" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/><circle cx="694" cy="110" r="6" fill="var(--plus)"/><circle cx="706" cy="110" r="6" fill="var(--minus)"/><text class="t b" x="680" y="24" text-anchor="middle">S/FTP</text><text class="t" x="680" y="166" text-anchor="middle">оплётка + фольга на каждой паре</text><text class="t mu" x="680" y="186" text-anchor="middle">до «/» — кабель, после — пары</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Медь или CCA</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>Медь</b></td><td><b>CCA</b></td></tr>
+              <tr><td>Сопротивление</td><td>0,0175 Ом·мм²/м</td><td>≈ в 1,6 раза больше (0,028 ÷ 0,0175; Fluke: на 55 %)</td></tr>
+              <tr><td>PoE</td><td>расчёт сходится</td><td>больше потеря вольт, жила греется</td></tr>
+              <tr><td>Стандарт</td><td>кабель СКС — медь</td><td>Fluke: «нельзя называть категорийным»</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><b>Как отличить</b> (общая практика): поскоблить жилу на обрезке, не на подключённой линии, — под медью белый металл; бухта легче; в марке «CCA», нет «copper»;
+              цена ниже рынка. В договоре пишут «медь».</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Улица или помещение</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>IN-PVC</b></td><td>ПВХ, «для внутренней прокладки», от −20 до +75 °C</td></tr>
+              <tr><td><b>OUT-PE</b></td><td>полиэтилен, чёрный, стойкий к солнцу, «для внешней прокладки», от −40 до +60 °C</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Паспорта Hyperline Cat5e. На фасад — только уличный: офисная оболочка трескается от солнца и мороза (общая практика).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Цифры из ГОСТ Р 53246-2025</h4></summary>
+            <ul class="mistakes" aria-label="Цифры">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Тракт — не больше 100 м</b><span>со шнурами. Как делят на кабель и шнуры, категории 5e и 6 — Т4.8</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Жила 0,4–0,8 мм</b><span>тоньше 0,5 и толще 0,65 мм может не встать в разъёмы (табл. 69)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Экран работает с землёй</b><span>F/UTP без заземления — просто фольга (Т1.6, Т2.4)</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Дешёвая «витая пара» с CCA под PoE</b><span>дальние камеры перезагружаются: потеря вольт больше.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Экранированная без земли</b><span>экран не работает.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>100 м — только кабель в стене</b><span>100 м — весь тракт, со шнурами.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="pozhkab">
+        <details class="acc" data-acc="pozhkab">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.2 · раздел 4 из 5 · нг(А), LS, HF, FR</span>
+          <h2>Кабель и пожар</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Три задачи в огне:</b> не стать фитилём (нг), не задымить коридор (LS, HF, LTx), продолжать работать (FR).
+          Пожарной сигнализации и оповещению нужны все три: они работают, когда горит.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>нг(А)</b></td><td>пучок не распространяет горение, категория А: обгорает у огня не выше 2,5 м и дальше не бежит. Это не «негорючий»</td></tr>
+            <tr><td><b>LS</b></td><td>мало дыма и газа</td></tr>
+            <tr><td><b>HF</b></td><td>при горении нет едких (коррозионных) газов</td></tr>
+            <tr><td><b>LTx</b></td><td>мало ядовитых газов: детские сады, больницы</td></tr>
+            <tr><td><b>FR</b></td><td>огнестойкий: работает в огне. ПО1 — не менее 180 минут</td></tr>
+            <tr><td><b>ГОСТ Р 53316</b></td><td>огнестойкие кабельные линии: кабель вместе с крепежом и коробом</td></tr>
+            <tr><td><b>СПЗ</b></td><td>системы противопожарной защиты: сигнализация, оповещение, дымоудаление…</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: код класса П1б.1.2.2.2</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 240" role="img" aria-label="Код класса пожарной опасности кабеля по местам: горение в пучке, огнестойкость, едкость газов, токсичность, дым. Ниже — пределы огнестойкости от ПО1, 180 минут, до ПО8 — без требований.">
+              <rect class="box" x="10" y="14" width="130" height="44" rx="4"/><text class="t b" x="75" y="42" text-anchor="middle">П1б</text><text class="t" x="75" y="82" text-anchor="middle">горение в пучке:</text><text class="t mu" x="75" y="100" text-anchor="middle">категория А = нг(А)</text><text class="t b" x="158" y="44" text-anchor="middle">.</text><rect class="box" x="176" y="14" width="130" height="44" rx="4"/><text class="t b" x="241" y="42" text-anchor="middle">1</text><text class="t" x="241" y="82" text-anchor="middle">огнестойкость:</text><text class="t mu" x="241" y="100" text-anchor="middle">ПО1 — 180 мин</text><text class="t b" x="324" y="44" text-anchor="middle">.</text><rect class="box" x="342" y="14" width="130" height="44" rx="4"/><text class="t b" x="407" y="42" text-anchor="middle">2</text><text class="t" x="407" y="82" text-anchor="middle">едкость газов</text><text class="t mu" x="407" y="100" text-anchor="middle">(коррозия)</text><text class="t b" x="490" y="44" text-anchor="middle">.</text><rect class="box" x="508" y="14" width="130" height="44" rx="4"/><text class="t b" x="573" y="42" text-anchor="middle">2</text><text class="t" x="573" y="82" text-anchor="middle">токсичность</text><text class="t mu" x="573" y="100" text-anchor="middle">дыма</text><text class="t b" x="656" y="44" text-anchor="middle">.</text><rect class="box" x="674" y="14" width="130" height="44" rx="4"/><text class="t b" x="739" y="42" text-anchor="middle">2</text><text class="t" x="739" y="82" text-anchor="middle">дымо-</text><text class="t mu" x="739" y="100" text-anchor="middle">образование</text><text class="t" x="10" y="146">Огнестойкость, минут (ГОСТ 31565, табл. 1):</text><rect class="box" x="10" y="160" width="92" height="36" rx="4"/><text class="t" x="56" y="184" text-anchor="middle">ПО1 · 180</text><rect class="box" x="112" y="160" width="92" height="36" rx="4"/><text class="t" x="158" y="184" text-anchor="middle">ПО2 · 150</text><rect class="box" x="214" y="160" width="92" height="36" rx="4"/><text class="t" x="260" y="184" text-anchor="middle">ПО3 · 120</text><rect class="box" x="316" y="160" width="92" height="36" rx="4"/><text class="t" x="362" y="184" text-anchor="middle">ПО4 · 90</text><rect class="box" x="418" y="160" width="92" height="36" rx="4"/><text class="t" x="464" y="184" text-anchor="middle">ПО5 · 60</text><rect class="box" x="520" y="160" width="92" height="36" rx="4"/><text class="t" x="566" y="184" text-anchor="middle">ПО6 · 45</text><rect class="box" x="622" y="160" width="92" height="36" rx="4"/><text class="t" x="668" y="184" text-anchor="middle">ПО7 · 30</text><rect class="box" x="724" y="160" width="92" height="36" rx="4"/><text class="t" x="770" y="184" text-anchor="middle">ПО8 · —</text><text class="t mu" x="10" y="226">ПО8 — без требований: кабель не огнестойкий. Меньше цифра — строже. Код — в паспорте и сертификате.</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Код класса: П1б.1.2.2.2</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>П1б</b></td><td>горение в пучке: групповая прокладка, категория А — то же, что нг(А)</td></tr>
+              <tr><td><b>1</b></td><td>огнестойкость ПО1 — не менее 180 минут</td></tr>
+              <tr><td><b>2</b></td><td>едкость газов (коррозия)</td></tr>
+              <tr><td><b>2</b></td><td>токсичность дыма</td></tr>
+              <tr><td><b>2</b></td><td>дымообразование</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">ГОСТ 31565-2012, п. 4.2, табл. 1: ПО1 — 180, ПО2 — 150, ПО3 — 120, ПО4 — 90, ПО5 — 60, ПО6 — 45, ПО7 — 30 мин, <b>ПО8 — без
+              требований</b> (не огнестойкий). Меньше цифра — строже. Код — в паспорте и сертификате: так проверяют, тот ли кабель привезли.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Что требует закон</h4></summary>
+            <ul class="mistakes" aria-label="Нормы">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Открыто — только не распространяющий горение</b><span>123-ФЗ, ст. 82, ч. 8. Открыто — в т. ч. в трубах, коробах, на лотках (ПУЭ, п. 2.1.4)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Тип — по зданию, для любого открытого кабеля</b><span>СП 6.13130.2025, п. 7.2, табл. Г.1: жилые до 75 м, склады — LS; школы, офисы, ТЦ, театры — HF; детсады, больницы — LTx. Лучше нужного можно, хуже — нет</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Линии СПЗ — с FR, медь</b><span>123-ФЗ, ст. 82, ч. 2; СП 6.13130.2025, п. 6.2. Сколько работать — п. 6.17, табл. 6.2: оповещение 1,0 ч (меньше — не меньше времени эвакуации)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Огнестойкая — вся линия</b><span>кабель + крепёж + короб, по ГОСТ Р 53316. FR на пластиковых дюбелях в огне упадёт (Т2.5)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Без FR можно — по п. 6.3</b><span>а) безадресный шлейф; б) кольцо с изоляторами КЗ; г) клапаны; ж) питание с резервом от АКБ. Тип по зданию — всё равно</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему КПС работает в огне</h4></summary>
+            <p class="note" style="margin:0">Изоляция жил — кремнийорганическая резина (паспорт КПСнг(А)-FRLS): в огне она становится твёрдой коркой, жилы остаются
+              изолированы (общая практика объяснения; паспорт — «работоспособность 180 минут»). Обычная изоляция плавится → жилы касаются → короткое замыкание → сирены молчат.
+              А нг проверяют <b>пучком</b>: один кабель может погаснуть сам, в лотке пищи для огня много. Кабель без «нг» проверен только одиночно (ГОСТ 31565, п. 5.11).</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>нг(А) = огнестойкий</b><span>нг — пучок не горит. FR — кабель работает в огне.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>LS или FRLS в офис, школу, ТЦ</b><span>там HF и FRHF (СП 6.13130.2025, п. 7.2, табл. Г.1). Лучше нужного — можно, хуже — нет.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>FR-кабель на пластиковом крепеже</b><span>огнестойкая — вся линия с крепежом (ГОСТ Р 53316).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Марка на оболочке = документ</b><span>документ — сертификат с классом.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="kuda">
+        <details class="acc" data-acc="kuda">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.2 · раздел 5 из 5 · шлейф, пожарная, камера</span>
+          <h2>Какой кабель куда</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Решают три вопроса:</b> что за линия (охранка, пожарная, видео, питание), как ведём (открыто или скрыто) и где
+          (помещение, улица, какое здание). На каждый — документ.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Открыто</b></td><td>по стене, потолку, в коробе, трубе, на лотке (ПУЭ, п. 2.1.4)</td></tr>
+            <tr><td><b>Скрыто</b></td><td>внутри стен, полов, перекрытий, под штукатуркой. Труба по стене — уже открыто</td></tr>
+            <tr><td><b>ИКЗ</b></td><td>изолятор короткого замыкания на кольцевой адресной линии</td></tr>
+            <tr><td><b>СОУЭ</b></td><td>оповещение: сирены, табло «Выход», речь</td></tr>
+            <tr><td><b>КВК</b></td><td>коаксиал 75 Ом + 2 жилы питания: аналоговые камеры. П — для наружной прокладки, В — помещение</td></tr>
+            <tr><td><b>ПВС, ШВВП</b></td><td>шнуры для вилки: прибор → розетка (ГОСТ 7399-97)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: какой кабель куда</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери ситуацию и кабель. Правильных может быть два — тогда скажу, какой берут чаще.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Ситуация</span><div class="seg" id="kkS"></div></div>
+              <div><button type="button" class="preset" id="kkRnd">🎲 Случайная ситуация</button></div>
+              <div class="readout">
+                <div><b id="kkScore"></b><span>верно сразу</span></div>
+              </div>
+            </div>
+            <div>
+              <p class="note" id="kkTxt" style="margin:0 0 10px" aria-live="polite"></p>
+              <div class="ug-opts" id="kkO"></div>
+              <div class="mm-msg" id="kkMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: какой кабель куда</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 262" role="img" aria-label="Здание: охранка открыто — кабель нг(А) по зданию, скрыто — КСПВ; пожарная линия — КПСнг(А)-FRLS или FRHF в своём коробе; IP-камера внутри — витая пара медь; прибор к розетке — шнур ПВС или ШВВП. Улица: фасад — витая пара в оболочке PE, забор — КВК-П.">
+              <rect x="8" y="14" width="590" height="236" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text class="t b" x="22" y="40">Здание (тип кабеля — по зданию, СП 6.13130.2025, табл. Г.1)</text><text class="t" x="22" y="74">охранка открыто</text><line x1="180" y1="69" x2="250" y2="69" stroke="var(--ok)" stroke-width="4"/><text class="t b" x="260" y="74">нг(А)-LS / HF по зданию</text><text class="t" x="22" y="110">охранка скрыто</text><line x1="180" y1="105" x2="250" y2="105" stroke="var(--ok)" stroke-width="4"/><text class="t b" x="260" y="110">КСПВ, если разрешает проект</text><text class="t" x="22" y="146">пожарная, СОУЭ</text><line x1="180" y1="141" x2="250" y2="141" stroke="var(--bad)" stroke-width="4"/><text class="t b" x="260" y="146">КПСнг(А)-FRLS / FRHF — свой короб</text><text class="t" x="22" y="182">IP-камера внутри</text><line x1="180" y1="177" x2="250" y2="177" stroke="var(--minus)" stroke-width="4"/><text class="t b" x="260" y="182">U/UTP, медь, нг(А) по зданию</text><text class="t" x="22" y="218">прибор → розетка</text><line x1="180" y1="213" x2="250" y2="213" stroke="var(--muted)" stroke-width="4"/><text class="t b" x="260" y="218">ПВС, ШВВП</text><line x1="598" y1="70" x2="660" y2="70" stroke="var(--minus)" stroke-width="4"/><text class="t b" x="668" y="66">фасад: U/UTP,</text><text class="t" x="668" y="86">медь, оболочка PE</text><line x1="598" y1="160" x2="660" y2="160" stroke="var(--warn)" stroke-width="4"/><text class="t b" x="668" y="156">забор: КВК-П</text><text class="t" x="668" y="176">видео + питание</text><text class="t mu" x="610" y="230">улица</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Таблица «куда»</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Задача</b></td><td><b>Кабель</b></td><td><b>Документ</b></td></tr>
+              <tr><td>Охранка открыто: жилой дом, склад</td><td>КСВВнг(А)-LS 4×0,5</td><td>123-ФЗ, ст. 82, ч. 8; СП 6.13130.2025, п. 7.2, табл. Г.1</td></tr>
+              <tr><td>Охранка открыто: офис, школа, ТЦ</td><td>кабель сигнализации нг(А)-HF</td><td>СП 6.13130.2025, табл. Г.1</td></tr>
+              <tr><td>Охранка скрыто</td><td>КСПВ 4×0,5 — где разрешает проект</td><td>паспорт КСПВ</td></tr>
+              <tr><td>Пожарная сигнализация, оповещение</td><td>КПСнг(А)-FRLS; офис, школа, ТЦ — FRHF</td><td>СП 6.13130.2025, пп. 6.2, 6.17, табл. Г.1</td></tr>
+              <tr><td>Безадресный шлейф, кольцо с ИКЗ</td><td>можно без FR, тип по зданию; решает проект</td><td>СП 6.13130.2025, п. 6.3, а, б</td></tr>
+              <tr><td>IP-камера внутри, открыто</td><td>U/UTP, медь, оболочка нг(А) по зданию</td><td>СП 6.13130.2025, п. 7.2</td></tr>
+              <tr><td>IP-камера на фасаде</td><td>U/UTP cat.5e, медь, PE</td><td>паспорт кабеля</td></tr>
+              <tr><td>Аналоговая камера на улице</td><td>КВК-П</td><td>паспорт КВК</td></tr>
+              <tr><td>Прибор → розетка</td><td>ПВС, ШВВП</td><td>ГОСТ 7399-97</td></tr>
+              <tr><td>230 В к щиту</td><td>ВВГнг(А)-LS — работа электрика</td><td>ГОСТ 31996-2012</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Пожарная линия: с кем рядом нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Разнос">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>В одном жгуте, трубе, неметаллическом коробе с чужой проводкой</b><span>СП 6.13130.2025, п. 6.6</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>В одном коробе или лотке, на лотках с общим креплением</b><span>п. 6.7 (кроме эстакад и кабельных сооружений)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Параллельно проводке выше 50 В~ / 75 В⎓ — не ближе 300 мм</b><span>п. 6.4, иначе защита от помех. Кроме участков до 1 м и пересечений. Подробно — Т2.4</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>КСПВ открыто в коробе с другими кабелями</b><span>открыто — нг(А), тип по зданию: жилой дом — КСВВнг(А)-LS, офис — нг(А)-HF.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>LS в офисе</b><span>офисы, школы, ТЦ — HF (табл. Г.1).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Пожарная линия в коробе с розетками</b><span>СП 6.13130.2025, пп. 6.6–6.7.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Офисная витая пара на фасаде</b><span>на улицу — оболочка PE.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>ШВВП в стену под питание камер</b><span>это шнур для вилки, не кабель проводки (ГОСТ 7399-97).</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т2 · разделы -->
       <!-- ▼ Т3 · разделы · поток Б: разделы уроков Т3 -->
       <section class="sec" id="ipadr">
@@ -4171,6 +4563,16 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Таблица разряда АКБ</b></td><td>в паспорте АКБ: при каком токе сколько продержит. 7 А·ч при 5 А — час, ~70 % надписи</td></tr>
               <tr><td><b>«Ток наклейки»</b></td><td>А·ч ÷ 20: таким током меряют ёмкость. Ток меньше — АКБ отдаёт всё (РИП), больше в разы — меньше (ИБП)</td></tr>
               <tr><td><b>Самое короткое звено</b></td><td>запись идёт столько, сколько живёт первый погасший прибор цепочки: камера, коммутатор, регистратор</td></tr>
+              <tr><td><b>КСПВ и КСВВнг(А)-LS</b></td><td>кабели сигнализации: П — изоляция полиэтилен, В — ПВХ. Открыто — нг(А), тип по зданию (жилой дом — LS, офис — HF). Число в конце — диаметр жилы, мм</td></tr>
+              <tr><td><b>Диаметр и сечение</b></td><td>диаметр — толщина жилы, мм; сечение — площадь среза, мм². S = 0,785 × d²: КСПВ 0,5 мм ≈ 0,2 мм²</td></tr>
+              <tr><td><b>Г в марке</b></td><td>КСПВГ, КСВВГ — многопроволочная жила, в марке сечение. В ВВГ — «без брони»</td></tr>
+              <tr><td><b>нг(А), LS, HF, LTx</b></td><td>пучок не распространяет горение; мало дыма; нет едких газов; мало ядовитых газов (ГОСТ 31565). Какой нужен — по зданию (СП 6.13130.2025, табл. Г.1)</td></tr>
+              <tr><td><b>FR, ПО1</b></td><td>огнестойкий: работает в огне. ПО1 — не менее 180 минут, ПО8 — без требований</td></tr>
+              <tr><td><b>П1б.1.2.2.2</b></td><td>класс КПСнг(А)-FRLS: горение в пучке · огнестойкость · коррозия · токсичность · дым. Меньше цифра — строже</td></tr>
+              <tr><td><b>U/UTP, F/UTP</b></td><td>витая пара: до «/» — экран кабеля, после — экран пар. U — нет, F — фольга</td></tr>
+              <tr><td><b>CCA</b></td><td>алюминий, покрытый медью: «витая пара» дешевле, сопротивление ≈ в 1,6 раза больше — плохо для PoE</td></tr>
+              <tr><td><b>AWG</b></td><td>номер толщины жилы: больше — тоньше. 24 AWG ≈ 0,51 мм ≈ 0,2 мм²</td></tr>
+              <tr><td><b>КВК</b></td><td>коаксиал 75 Ом + 2 жилы питания для аналоговых камер. КВК-П — улица, КВК-В — помещение</td></tr>
               <!-- ▲ Т2 · словарь -->
               <!-- ▼ Т3 · словарь · поток Б -->
               <tr><td><b>IP-адрес</b></td><td>номер прибора в сети: 4 числа от 0 до 255. Регистратор находит камеру только по нему</td></tr>
@@ -4665,6 +5067,19 @@ const ZK = {
         zkU("Вт ÷ В = А · А·ч ÷ А = ч"),
         `<div><span class="c">Ток ${i * 20 <= v.C ? "не больше «тока наклейки» (А·ч ÷ 20) — АКБ отдаёт почти всё." : "больше «тока наклейки» (А·ч ÷ 20 = " + f(v.C / 20, 2) + " А) — АКБ отдаёт меньше надписи."} Есть таблица времени в паспорте ИБП — верь ей. Вышло больше 2 часов — шаги, скорее всего, завышают: ИБП сам тратит ватты.</span></div>`]; },
     err:"делят ампер-часы на ток из розетки (60 Вт ÷ 230 В = 0,26 А) — выходит «27 часов». Из АКБ уходит 6,25 А. И останавливаются на наклейке, без таблицы разряда." },
+  // Т2.2, раздел 2: диаметр жилы → сечение (КСПВ, КСВВ, витая пара)
+  dS: { q:"Сечение по диаметру, мм²", t:"Сечение жилы по диаметру", f:"S = 0,785 × d²",
+    w:"диаметр жилы из марки или паспорта", ex1:"0,5 мм → 0,2 мм²",
+    when:"в марке диаметр (КСПВ, КСВВ: 0,4 / 0,5 / 0,64 / 0,8 мм), а для расчёта потерь (Т1.1, Т2.3) нужно сечение в мм². Диаметр или сечение — смотри в паспорте: у КПС, КСПВГ, КСВВГ в марке уже сечение.",
+    fields:[["d","Диаметр жилы","мм",0.5],["L","Провод туда-обратно (для R)","м",50]],
+    ex:[["КСПВ 4×0,5, камера в 25 м",{d:0.5,L:50}],["КСПВ 4×0,8",{d:0.8,L:50}],["Витая пара 24 AWG, 50 м",{d:0.51,L:100}]],
+    calc:v => { const d2 = v.d * v.d, S = 0.785 * d2, R = 0.0175 * v.L / S;
+      return [zkL("1. Диаметр в квадрате", `${qn(v.d)} × ${qn(v.d)} = <mark>${qn(d2)}</mark>`),
+        zkL("2. × 0,785 (это π ÷ 4: площадь круга)", `0,785 × ${qn(d2)} = <mark>${qn(S)} мм²</mark>`),
+        zkL("3. Сопротивление провода (Т1.1): R = 0,0175 × L ÷ S", `0,0175 × ${qn(v.L)} ÷ ${qn(S)} = <mark>${qn(R)} Ом</mark>`),
+        zkU("мм × мм = мм² · Ом·мм²/м × м ÷ мм² = Ом"),
+        `<div><span class="c">Жила вдвое толще — сечение вчетверо. Хватит ли вольт камере — умножь R на ток (Т1.1), подробно — Т2.3.</span></div>`]; },
+    err:"считают «0,5» у КСПВ как 0,5 мм² — ошибка в 2,5 раза. Или делят диаметр пополам вместо квадрата." },
   // ▲ Т2 · ZK
   // ▼ Т3 · ZK · поток Б
   // Т3.1: сколько адресов и приборов в подсети по длине маски /N
@@ -4760,6 +5175,7 @@ const ZKM = [
   // Места блоков: кнопка задачи — новая группа ["Название", [[ключ ZK, кнопка, подсказка], …]], над «▲» своего блока. ▼ и ▲ не править
   // ▼ Т2 · ZKM · поток А
   ["ИБП для видео", [["ibpW","Хватит ли ИБП по ваттам","сначала ватты, не ВА"], ["ibpT","Сколько продержит ИБП","ватты, АКБ, таблица разряда"]]],
+  ["Кабели", [["dS","Сечение по диаметру","в марке КСПВ — диаметр"]]],
   // ▲ Т2 · ZKM
   // ▼ Т3 · ZKM · поток Б
   ["Сеть: IP-адреса", [["ipN","Сколько приборов влезет в подсеть","маска /24, /25…"], ["ipBlk","В какой подсети адрес","маска не 255.255.255.0"]]],
@@ -6351,6 +6767,161 @@ function rzRender(){
 document.querySelectorAll("#rzA button").forEach(x => x.addEventListener("click", () => { RZ.old = +x.dataset.v; rzRender(); }));
 $("rzT").addEventListener("input", e => { RZ.i = +e.target.value; rzRender(); });
 rzRender();
+// ===== Т2.2: тренажёры «Расшифруй марку», «Одна цифра — два кабеля», «Какой кабель куда» =====
+// Марки: части по порядку [что написано, что значит]; z — что значит последнее число, f — в огне, k — куда. Расшифровки — урок Т2.2, раздел 1
+const MK = [
+  { n:"КСПВ", p:[["К","кабель"],["С","для сигнализации и передачи данных"],["П","изоляция жил — полиэтилен"],["В","оболочка — ПВХ"],["4×","4 жилы"],["0,5","диаметр жилы 0,5 мм ≈ 0,2 мм²"]],
+    z:"диаметр, мм", f:"нг нет: только одиночно", k:"охранка скрыто" },
+  { n:"КСВВнг(А)-LS", p:[["К","кабель"],["С","для сигнализации и передачи данных"],["В","изоляция жил — ПВХ"],["В","оболочка — ПВХ"],["нг(А)","пучок не распространяет горение, категория А"],["-LS","мало дыма и газа"],["4×","4 жилы"],["0,5","диаметр жилы 0,5 мм ≈ 0,2 мм²"]],
+    z:"диаметр, мм", f:"пучок не горит дальше", k:"охранка: жилой дом" },
+  { n:"КСВВГнг(А)-LS", p:[["К","кабель"],["С","для сигнализации и передачи данных"],["В","изоляция жил — ПВХ"],["В","оболочка — ПВХ"],["Г","жила многопроволочная: терпит изгибы, в марке — сечение"],["нг(А)","пучок не распространяет горение, категория А"],["-LS","мало дыма и газа"],["2×","2 жилы"],["0,75","сечение жилы 0,75 мм²"]],
+    z:"сечение, мм²", f:"пучок не горит дальше", k:"питание 12 В" },
+  { n:"КПСнг(А)-FRLS", p:[["КПС","кабель пожарной сигнализации (общая практика)"],["нг(А)","пучок не распространяет горение, категория А"],["-FR","огнестойкий: работает в огне не менее 180 мин"],["LS","мало дыма и газа"],["1×","1 пара"],["2×","2 жилы в паре, скручены"],["0,75","сечение жилы 0,75 мм²"]],
+    z:"сечение, мм²", f:"работает в огне", k:"АПС, оповещение" },
+  { n:"КПСЭнг(А)-FRHF", p:[["КПС","кабель пожарной сигнализации (общая практика)"],["Э","экран: фольга + дренажная жила"],["нг(А)","пучок не распространяет горение, категория А"],["-FR","огнестойкий: работает в огне не менее 180 мин"],["HF","при горении нет едких газов"],["2×","2 пары"],["2×","2 жилы в паре, скручены"],["0,5","сечение жилы 0,5 мм²"]],
+    z:"сечение, мм²", f:"работает в огне", k:"пожарная в школе, ТЦ" },
+  { n:"U/UTP", p:[["U/","общего экрана нет"],["UTP","витые пары без экрана"],["4×","4 пары"],["2×","2 жилы в паре, скручены"],["24 AWG","жила ≈ 0,51 мм ≈ 0,2 мм²"],["cat.5e","категория 5e (Т4.8)"]],
+    z:"номер AWG", f:"по паспорту", k:"сеть, IP-камеры" },
+  { n:"ВВГнг(А)-LS", p:[["В","изоляция ПВХ; нет «А» — жила медная"],["В","оболочка — ПВХ"],["Г","без брони («голый»)"],["нг(А)","пучок не распространяет горение, категория А"],["-LS","мало дыма и газа"],["3×","3 жилы"],["1,5","сечение жилы 1,5 мм²"]],
+    z:"сечение, мм²", f:"пучок не горит дальше", k:"230 В — электрик" },
+  { n:"КВК-П", p:[["КВК","для видео: коаксиал 75 Ом + жилы питания"],["-П","для наружной прокладки: оболочка стойкая к солнцу"],["2×","2 жилы питания"],["0,75","сечение жил питания 0,75 мм²"]],
+    z:"сечение, мм²", f:"по паспорту", k:"аналоговая камера, улица" },
+  { n:"ШВВП", p:[["Ш","шнур — для вилки"],["В","изоляция — ПВХ"],["В","оболочка — ПВХ"],["П","жилы параллельно: плоский"],["2×","2 жилы"],["0,75","сечение жилы 0,75 мм²"]],
+    z:"сечение, мм²", f:"по паспорту", k:"прибор → розетка" },
+  { n:"П1б.1.2.2.2", p:[["П1б","горение в пучке: групповая, категория А — как нг(А)"],["1","огнестойкость ПО1 — 180 минут"],["2","едкость газов (коррозия)"],["2","токсичность дыма"],["2","дымообразование"]],
+    z:"класс из паспорта", f:"ПО1: 180 мин", k:"код КПСнг(А)-FRLS" },
+];
+const MKS = { m:"read", b:0, part:-1, q:null, ok:0, all:0 };
+$("mkB").innerHTML = MK.map((x, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 0}">${x.n}</button>`).join("");
+function mkRender(){
+  const x = MK[MKS.b], quiz = MKS.m === "quiz";
+  setSeg("mkM", MKS.m); setSeg("mkB", MKS.b);
+  $("mkBBox").hidden = quiz; $("mkSc").hidden = !quiz; $("mkNext").hidden = !quiz;
+  $("mkChips").innerHTML = x.p.map((p, i) => `<button type="button" class="mk-chip${i === MKS.part ? " on" : ""}" data-i="${i}" aria-pressed="${i === MKS.part}"${quiz ? " disabled" : ""}>${p[0]}</button>`).join("");
+  $("mkZh").textContent = x.z; $("mkF").textContent = x.f; $("mkK").textContent = x.k;
+  $("mkScore").textContent = MKS.all ? `${MKS.ok} из ${MKS.all}` : "—";
+  const msg = $("mkMsg");
+  if (!quiz){
+    $("mkOpts").innerHTML = "";
+    if (MKS.part < 0){ msg.className = "mm-msg"; msg.textContent = "Нажми на любую часть марки — скажу, что она значит."; }
+    else { msg.className = "mm-msg ok"; msg.textContent = `«${x.p[MKS.part][0]}» — ${x.p[MKS.part][1]}.`; }
+    return;
+  }
+  const q = MKS.q;
+  $("mkOpts").innerHTML = q.o.map((t, i) => `<button type="button" class="preset${q.a < 0 ? "" : i === q.r ? " ok" : i === q.a ? " bad" : ""}" data-i="${i}"${q.a < 0 ? "" : " disabled"}>${t}</button>`).join("");
+  if (q.a < 0){ msg.className = "mm-msg"; msg.textContent = `Что значит подсвеченная часть «${x.p[MKS.part][0]}» в марке ${x.n}?`; }
+  else if (q.a === q.r){ msg.className = "mm-msg ok"; msg.textContent = `Верно: ${x.p[MKS.part][1]}.`; }
+  else { msg.className = "mm-msg bad"; msg.textContent = `Нет. «${x.p[MKS.part][0]}» — ${x.p[MKS.part][1]}. Помни: одна буква в разных марках может значить разное — читай по паспорту.`; }
+}
+// новый вопрос: случайная марка и часть; неверные ответы — значения других частей, без повторов
+function mkNew(){
+  MKS.b = Math.floor(Math.random() * MK.length);
+  const x = MK[MKS.b]; MKS.part = Math.floor(Math.random() * x.p.length);
+  const right = x.p[MKS.part][1], pool = [...new Set(MK.flatMap(m => m.p.map(p => p[1])))].filter(t => t !== right);
+  const o = [right];
+  while (o.length < 4){ const t = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; o.push(t); }
+  o.sort(() => Math.random() - 0.5);
+  MKS.q = { o, r:o.indexOf(right), a:-1 };
+}
+document.querySelectorAll("#mkM button").forEach(b => b.addEventListener("click", () => { MKS.m = b.dataset.v; MKS.part = -1; if (MKS.m === "quiz") mkNew(); mkRender(); }));
+document.querySelectorAll("#mkB button").forEach(b => b.addEventListener("click", () => { MKS.b = +b.dataset.v; MKS.part = -1; mkRender(); }));
+$("mkChips").addEventListener("click", e => { const c = e.target.closest(".mk-chip"); if (!c || MKS.m === "quiz") return; MKS.part = +c.dataset.i; mkRender(); });
+$("mkOpts").addEventListener("click", e => { const c = e.target.closest("button"); if (!c || !MKS.q || MKS.q.a >= 0) return;
+  MKS.q.a = +c.dataset.i; MKS.all++; if (MKS.q.a === MKS.q.r) MKS.ok++; mkRender(); });
+$("mkNext").addEventListener("click", () => { mkNew(); mkRender(); });
+mkRender();
+
+// Т2.2, раздел 2: одна цифра — два кабеля. Камера 12 В, провод туда-обратно 2 × L, R = 0,0175 × 2L ÷ S (Т1.1)
+const DSK = [ { n:"КСПВ 2×0,5", d:0.5 }, { n:"КСПВ 2×0,8", d:0.8 }, { n:"КПСнг(А)-FRLS 1×2×0,5", s:0.5 }, { n:"КСВВГнг(А)-LS 2×0,75", s:0.75 }, { n:"кабель 2 × 1,5 мм²", s:1.5 } ];
+const DS = { k:0, i:0.5, L:25 };
+function dsRender(){
+  const c = DSK[DS.k], S = c.d ? 0.785 * c.d * c.d : c.s, R = 0.0175 * 2 * DS.L / S, dU = DS.i * R, Uk = Math.max(0, 12 - dU), ok = Uk >= 10.8;
+  setSeg("dsK", DS.k); setSeg("dsI", DS.i); $("dsL").value = DS.L; $("dsLv").textContent = DS.L + " м";
+  $("dsS").textContent = f(S, 2) + " мм²"; $("dsR").textContent = f(R, 2) + " Ом"; $("dsU").textContent = f(Uk, 1) + " В";
+  // срез жилы в масштабе: 1,5 мм² — радиус 30
+  const r = 30 * Math.sqrt(S / 1.5), x0 = 14, w = 312, xv = v => x0 + w * v / 13.2;
+  $("dsG").innerHTML = `<circle cx="50" cy="50" r="${r.toFixed(1)}" fill="var(--gold)" stroke="var(--fg)" stroke-width="1"/>` +
+    `<text class="b" x="100" y="30">${c.n}</text>` +
+    `<text x="100" y="54">${c.d ? `⌀ ${f(c.d, 1)} мм → ${f(S, 2)} мм²` : `в марке сечение: ${f(S, 2)} мм²`}</text>` +
+    `<text class="mu" x="100" y="78">R = 0,0175 × ${DS.L * 2} ÷ ${f(S, 2)} ≈ ${f(R, 2)} Ом</text>` +
+    `<rect x="${x0}" y="112" width="${w}" height="22" rx="5" fill="var(--line)" opacity=".5"/>` +
+    `<rect x="${xv(10.8)}" y="112" width="${xv(13.2) - xv(10.8)}" height="22" fill="var(--ok)" opacity=".35"/>` +
+    `<rect x="${x0}" y="116" width="${(xv(Uk) - x0).toFixed(1)}" height="14" rx="4" fill="${ok ? "var(--ok)" : "var(--bad)"}"/>` +
+    `<text class="mu" x="${x0}" y="156">0 В</text><text class="mu" x="${x0 + w}" y="156" text-anchor="end">норма 10,8–13,2 В</text>`;
+  const m = $("dsMsg"); m.className = "mm-msg " + (ok ? (Uk < 11.2 ? "warn" : "ok") : "bad");
+  m.textContent = `Потеря ${f(DS.i, 1)} А × ${f(R, 2)} Ом ≈ ${f(dU, 1)} В → у камеры ${f(Uk, 1)} В. ` +
+    (ok ? (Uk < 11.2 ? "Впритык: ночью ток вырастет — проверь с 0,8 А." : "Хватит.") : "Мало: камера будет перезагружаться. Толще кабель или блок питания ближе (Т2.3).") +
+    (c.d ? ` У КСПВ «${f(c.d, 1)}» — это диаметр, а не мм².` : "");
+}
+document.querySelectorAll("#dsK button").forEach(b => b.addEventListener("click", () => { DS.k = +b.dataset.v; dsRender(); }));
+document.querySelectorAll("#dsI button").forEach(b => b.addEventListener("click", () => { DS.i = +b.dataset.v; dsRender(); }));
+$("dsL").addEventListener("input", e => { DS.L = +e.target.value; dsRender(); });
+dsRender();
+
+// Т2.2, раздел 5: какой кабель куда. o — варианты [кабель, оценка: 2 — верно, 1 — можно, но, 0 — нельзя, почему]
+const KK = [
+  { n:"Охранка, жилой дом", t:"Жилой дом. Шлейф охранной сигнализации к кладовым ведём по стене в пластиковом коробе вместе с другими слаботочными кабелями.",
+    o:[["КСПВ 4×0,5",0,"Короб — открытая прокладка (ПУЭ, п. 2.1.4), а открыто — только не распространяющий горение (123-ФЗ, ст. 82, ч. 8). У КСПВ нг нет: он проверен только одиночно."],
+       ["КСВВнг(А)-LS 4×0,5",2,"Да: пучок не распространяет горение, мало дыма. Жилой дом — тип LS (СП 6.13130.2025, п. 7.2, табл. Г.1). FR охранке не нужен — это не СПЗ."],
+       ["ШВВП 2×0,75",0,"Это шнур для вилки (ГОСТ 7399-97), не кабель для шлейфа."]] },
+  { n:"Охранка, офис", t:"Офис. Шлейф охранки по стене в коробе.",
+    o:[["КСВВнг(А)-LS 4×0,5",0,"Для офиса мало: офисы — класс Ф4, табл. Г.1 СП 6.13130.2025 требует для открытых кабелей нг(А)-HF (п. 7.2)."],
+       ["Кабель сигнализации нг(А)-HF 4×0,5",2,"Да: офис — HF, при горении без едких газов. Тип по зданию — для любого открытого кабеля, не только пожарного."],
+       ["КСПВ 4×0,5",0,"Нет нг: открыто в коробе нельзя (123-ФЗ, ст. 82, ч. 8)."]] },
+  { n:"Охранка в стене", t:"Шлейф охранки уходит в стену под штукатурку, проект разрешает КСПВ.",
+    o:[["КСПВ 4×0,5",2,"Да: скрыто, внутри помещения, токи маленькие. Паспорт: внутренняя неподвижная прокладка."],
+       ["КПСнг(А)-FRLS 2×2×0,5",1,"Можно, но дороже: охранка — не СПЗ, огнестойкость ей не нужна."],
+       ["ВВГнг(А)-LS 3×1,5",0,"Силовой кабель 230 В: толстые жилы не для клемм датчиков, и это работа электрика."]] },
+  { n:"Оповещение", t:"Жилой многоквартирный дом до 75 м. Линия к сиренам и табло «Выход» (СОУЭ).",
+    o:[["КПСнг(А)-FRLS 1×2×0,75",2,"Да: оповещение должно работать в огне (123-ФЗ, ст. 82, ч. 2; СП 6.13130.2025, п. 6.17, табл. 6.2 — 1,0 ч). Жилой дом до 75 м — FRLS (табл. Г.1). И крепёж — огнестойкий (ГОСТ Р 53316)."],
+       ["КСВВнг(А)-LS 2×0,5",0,"Не распространяет горение — ещё не работает в огне: нет FR. Изоляция расплавится, жилы замкнут, сирены замолчат."],
+       ["КСПВ 2×0,5",0,"Нет ни нг, ни FR."]] },
+  { n:"Школа", t:"Пожарная сигнализация и оповещение в школе.",
+    o:[["КПСнг(А)-FRHF 1×2×0,75",2,"Да: школы — класс Ф4, СП 6.13130.2025, табл. Г.1 — FRHF: без едких газов при горении."],
+       ["КПСнг(А)-FRLS 1×2×0,75",0,"Для школы мало: нужен FRHF. Лучше нужного — можно, хуже — нет (табл. Г.1, прим. 3)."],
+       ["КСВВнг(А)-LS 2×0,5",0,"Нет FR, и тип не тот: линия не проработает в огне."]] },
+  { n:"Безадресный шлейф", t:"Жилой дом до 75 м. Безадресный шлейф пожарной сигнализации с безадресными дымовыми извещателями.",
+    o:[["КПСнг(А)-FRLS 1×2×0,5",2,"Да. Так чаще и делают: один кабель на всю пожарную."],
+       ["КСВВнг(А)-LS 2×0,5",2,"Тоже можно: СП 6.13130.2025, п. 6.3, а — безадресный шлейф без FR (решает проект). Но тип по зданию — LS — обязателен (п. 7.2, прим. 4 к табл. Г.1)."],
+       ["КСПВ 2×0,5",0,"Нет нг: открыто нельзя (123-ФЗ, ст. 82, ч. 8), тип по зданию тоже не тот."]] },
+  { n:"IP-камера на фасаде", t:"IP-камера на фасаде, 60 м до коммутатора, питание по PoE.",
+    o:[["U/UTP cat.5e, медь, оболочка PE",2,"Да: медь — PoE доходит, PE — для улицы (паспорт OUT-PE: стойкая к солнцу, от −40 °C)."],
+       ["U/UTP cat.5e, медь, ПВХ",0,"Это кабель для помещений (паспорт IN-PVC: от −20 °C, «для внутренней прокладки»)."],
+       ["U/UTP cat.5e, CCA, оболочка PE",0,"CCA: сопротивление ≈ в 1,6 раза больше — потеря вольт PoE и нагрев (Fluke)."]] },
+  { n:"Аналоговая камера", t:"Аналоговая камера на заборе: видео и питание 12 В одним кабелем.",
+    o:[["КВК-П 2×0,75",2,"Да: коаксиал + 2 жилы питания, П — для наружной прокладки, оболочка стойкая к солнцу."],
+       ["КВК-В 2×0,75",0,"В — для помещений: белая оболочка не для солнца."],
+       ["КСПВ 4×0,5",0,"Для видео нужен коаксиал 75 Ом, а жилы 0,2 мм² для питания тонкие."]] },
+  { n:"Питание камеры", t:"Питание 12 В к камере в коридоре, кабель скрыто в стене: 25 м, камера берёт 0,5 А. Нужно от 10,8 В.",
+    o:[["КСПВ 2×0,5",0,"0,2 мм²: R = 0,0175 × 50 ÷ 0,2 ≈ 4,5 Ом, потеря 2,2 В → 9,8 В. Мало."],
+       ["КСВВГнг(А)-LS 2×0,75",2,"0,75 мм²: R ≈ 1,17 Ом, потеря ≈ 0,6 В → 11,4 В. Хватит."],
+       ["КСПВ 4×0,5, по две жилы на плюс и на минус",1,"Две жилы вместе ≈ 0,4 мм²: R ≈ 2,2 Ом, потеря ≈ 1,1 В → 10,9 В. Впритык: ночью не хватит."]] },
+  { n:"Рядом с силовой", t:"Линия оповещения и проводка розеток 230 В идут по одному коридору, параллельно.",
+    o:[["В одном пластиковом коробе",0,"Нельзя: СП 6.13130.2025, пп. 6.6 и 6.7 — линии СПЗ не в одном коробе с проводкой иного назначения."],
+       ["В одной гофре",0,"Нельзя: п. 6.6 — не в одном жгуте и трубе."],
+       ["Свой короб, не ближе 300 мм от силовых",2,"Да: п. 6.4 — параллельно проводке выше 50 В~ / 75 В⎓ не ближе 300 мм без защиты от помех; кроме участков до 1 м и пересечений (Т2.4)."]] },
+];
+const KKS = { s:0, a:-1, ok:0, all:0, done:{} };
+$("kkS").innerHTML = KK.map((x, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 0}">${x.n}</button>`).join("");
+function kkRender(){
+  const x = KK[KKS.s], a = KKS.a;
+  setSeg("kkS", KKS.s); $("kkTxt").textContent = x.t;
+  $("kkO").innerHTML = x.o.map((o, i) => `<button type="button" class="preset${a < 0 ? "" : o[1] === 2 ? " ok" : i === a ? " bad" : ""}" data-i="${i}">${o[0]}</button>`).join("");
+  $("kkScore").textContent = KKS.all ? `${KKS.ok} из ${KKS.all}` : "—";
+  const m = $("kkMsg");
+  if (a < 0){ m.className = "mm-msg"; m.textContent = "Выбери кабель."; return; }
+  const o = x.o[a], two = x.o.filter(y => y[1] === 2).length > 1;
+  m.className = "mm-msg " + ["bad", "warn", "ok"][o[1]];
+  m.textContent = (o[1] === 2 ? "Верно. " : o[1] === 1 ? "Можно, но… " : "Нет. ") + o[2] + (two && o[1] === 2 ? " Здесь правильных два." : "");
+}
+document.querySelectorAll("#kkS button").forEach(b => b.addEventListener("click", () => { KKS.s = +b.dataset.v; KKS.a = -1; kkRender(); }));
+$("kkO").addEventListener("click", e => { const c = e.target.closest("button"); if (!c) return;
+  KKS.a = +c.dataset.i;
+  if (!KKS.done[KKS.s]){ KKS.done[KKS.s] = 1; KKS.all++; if (KK[KKS.s].o[KKS.a][1] === 2) KKS.ok++; }   // считаем только первую попытку
+  kkRender(); });
+$("kkRnd").addEventListener("click", () => { let n; do { n = Math.floor(Math.random() * KK.length); } while (n === KKS.s); KKS.s = n; KKS.a = -1; kkRender(); });
+kkRender();
+
 // ▲ Т2 · тренажёры
 // ▼ Т3 · тренажёры · поток Б: тренажёры уроков Т3
 // ===== Т3.1, разделы 1–2: калькулятор подсети — одна ли улица =====
@@ -6858,6 +7429,7 @@ const MODS = [
   // ▲ Т1 · MODS
   // ▼ Т2 · MODS · поток А (чаты 1–7): Т2.1 — модуль m7, разделы 4–5 дописать в его s; Т2.2–Т2.7 — новые строки над ▲
   { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, аккумулятор, ИБП — что куда ставить и как проверять", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: номинальный ток и вольты"],["akb","Аккумулятор: жив ли он"],["ibp","ИБП: какой и на сколько"],["rezerv","Расчёт резерва: РИП и ИБП"]] },
+  { id:"m22", c:"Т2.2", n:"Кабели", d:"Марка, диаметр и сечение, витая пара, огнестойкие — какой кабель куда", s:[["marka","Марка кабеля: как читать"],["sechenie","Диаметр или сечение"],["vitaya","Витая пара: медь, улица"],["pozhkab","Кабель и пожар: нг, LS, FR"],["kuda","Какой кабель куда"]] },
   // ▲ Т2 · MODS
   // ▼ Т3 · MODS · поток Б (чаты 8–11)
   { id:"m31", c:"Т3.1", n:"IP-адрес, маска, шлюз", d:"Почему регистратор не видит камеру: адрес, подсеть, шлюз, DHCP", s:[["ipadr","IP-адрес и маска"],["shluz","Шлюз, DHCP, статика"],["nevid","Камера не видна: по шагам"]] },
