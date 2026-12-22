@@ -564,6 +564,11 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">L × α + коннекторы × 0,75 + сварки × 0,3 + 3 ≤ бюджет</td><td><b>оптическая линия</b> и пара модулей</td><td>α — затухание кабеля: одномод 0,5 (внутри 1,0), многомод 850 — 3,5 дБ/км; бюджет = передатчик мин. − чувствительность</td><td class="ex">2 × 0,5 + 1,5 + 0,9 + 3 = 6,4 ≤ 10,5</td><td><button type="button" class="preset" data-zk="optL">Посчитать</button></td></tr>
               <!-- ▲ Т3 · формулы -->
               <!-- ▼ Т4 · формулы · поток А -->
+              <tr><td class="fm">n × поток ≤ входящий поток</td><td><b>регистратор</b> на несколько камер</td><td>потянет ли вход все потоки; число — из паспорта регистратора</td><td class="ex">8 × 4 = 32 ≤ 80 Мбит/с</td><td><button type="button" class="preset" data-zk="nvrIn">Посчитать</button></td></tr>
+              <tr><td class="fm">ГБ = n × Мбит/с × 10,8 × суток</td><td><b>архив</b> видео</td><td>сколько дисков нужно; 10,8 ГБ в сутки на 1 Мбит/с; + запас 10 %</td><td class="ex">8 × 4 × 10,8 × 30 ≈ 10,4 ТБ</td><td><button type="button" class="preset" data-zk="arhV">Посчитать</button></td></tr>
+              <tr><td class="fm">суток = ГБ дисков ÷ (n × Мбит/с × 10,8)</td><td><b>архив</b>, диски уже стоят</td><td>сколько суток влезет</td><td class="ex">8 000 ÷ 345,6 ≈ 23 (с запасом ≈ 21)</td><td><button type="button" class="preset" data-zk="arhD">Посчитать</button></td></tr>
+              <tr><td class="fm">px/м = точки ÷ (2 × D × tg(угол ÷ 2))</td><td><b>камера</b>: DORI</td><td>какая задача решается на расстоянии D; угол — по горизонтали из паспорта</td><td class="ex">2688, 103°, 10 м → 107 px/м</td><td><button type="button" class="preset" data-zk="doriP">Посчитать</button></td></tr>
+              <tr><td class="fm">D = точки ÷ (px/м × 2 × tg(угол ÷ 2))</td><td><b>камера</b>: до какого расстояния</td><td>где ещё опознать (250), узнать (125), разглядеть (62,5), заметить (25)</td><td class="ex">2688, 103°, 250 → 4,3 м</td><td><button type="button" class="preset" data-zk="doriL">Посчитать</button></td></tr>
               <!-- ▲ Т4 · формулы -->
               <!-- ▼ Т6 · формулы · поток Б -->
               <!-- ▲ Т6 · формулы -->
@@ -5730,6 +5735,323 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+
+      <section class="sec" id="svn">
+        <details class="acc" data-acc="svn">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.1 · разделы 1–2 из 5 · камера, регистратор, поток</span>
+          <h2>Видеонаблюдение: камера, регистратор, RTSP, ONVIF</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Камера — фотоаппарат, который всё время шлёт снимки по сети.</b> Регистратор принимает потоки всех
+          камер и пишет на диски <b>по кругу</b>: место кончилось — стирает самое старое. Сумма потоков камер — не больше
+          входящего потока регистратора, ватты камер — не больше бюджета PoE (Т3.2).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>СВН, СОТ</b></td><td>система видеонаблюдения; в ГОСТ Р 51558-2014 — система охранная телевизионная</td></tr>
+            <tr><td><b>NVR, DVR</b></td><td>сетевой видеорегистратор (IP-камеры); регистратор для аналоговых камер по коаксиалу</td></tr>
+            <tr><td><b>PoE</b></td><td>питание по сетевому кабелю от коммутатора или регистратора (Т3.2)</td></tr>
+            <tr><td><b>HDD</b></td><td>жёсткий диск: на нём архив</td></tr>
+            <tr><td><b>Мбит/с, к/с</b></td><td>мегабит в секунду — поток камеры; кадров в секунду</td></tr>
+            <tr><td><b>H.264, H.265</b></td><td>способы сжатия видео: H.265 новее, поток при той же картинке меньше</td></tr>
+            <tr><td><b>CBR, VBR</b></td><td>постоянный поток; переменный — до заданного предела</td></tr>
+            <tr><td><b>RTSP</b></td><td>протокол потокового видео: «адрес видео», порт 554</td></tr>
+            <tr><td><b>ONVIF</b></td><td>общий язык камер и регистраторов разных фирм</td></tr>
+            <tr><td><b>NTP</b></td><td>сервер точного времени: от него часы всех приборов</td></tr>
+            <tr><td><b>HDMI, ИБП</b></td><td>разъём для монитора; источник бесперебойного питания (Т2.1)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: от камеры до телефона</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 270" role="img" aria-label="Слева три камеры, от каждой витая пара — и данные, и питание PoE — к регистратору NVR с гнёздами PoE. От регистратора: два жёстких диска с архивом по кругу, монитор по HDMI, роутер и через интернет телефон. Основной поток камеры идёт в архив, дополнительный — на телефон и в сетку камер. Внизу: регистратор и коммутатор на ИБП, камеры питаются по PoE от них.">
+            <rect class="box" x="6" y="14" width="130" height="44" rx="8"/><text class="t b" x="71" y="41" text-anchor="middle">Камера 1</text>
+            <rect class="box" x="6" y="74" width="130" height="44" rx="8"/><text class="t b" x="71" y="101" text-anchor="middle">Камера 2</text>
+            <text class="t mu" x="71" y="140" text-anchor="middle">…</text>
+            <rect class="box" x="6" y="150" width="130" height="44" rx="8"/><text class="t b" x="71" y="177" text-anchor="middle">Камера 8</text>
+            <line x1="136" y1="36" x2="250" y2="80" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="136" y1="96" x2="250" y2="104" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="136" y1="172" x2="250" y2="128" stroke="var(--fg)" stroke-width="2"/>
+            <text class="t mu" x="193" y="206" text-anchor="middle">витая пара:</text><text class="t mu" x="193" y="222" text-anchor="middle">данные + PoE</text>
+            <rect class="box" x="250" y="56" width="200" height="96" rx="8"/><text class="t b" x="350" y="84" text-anchor="middle">NVR — регистратор</text>
+            <text class="t" x="350" y="106" text-anchor="middle">8 гнёзд PoE, 80 Вт</text><text class="t" x="350" y="126" text-anchor="middle">вход до 80 Мбит/с</text>
+            <line x1="450" y1="80" x2="560" y2="36" stroke="var(--fg)" stroke-width="2"/><text class="t mu" x="505" y="48" text-anchor="middle">основной</text>
+            <line x1="450" y1="104" x2="560" y2="96" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="450" y1="128" x2="560" y2="172" stroke="var(--fg)" stroke-width="2"/><text class="t mu" x="500" y="172" text-anchor="middle">доп. поток</text>
+            <rect class="box" x="560" y="14" width="264" height="44" rx="8"/><text class="t b" x="692" y="41" text-anchor="middle">HDD × 2 — архив по кругу</text>
+            <rect class="box" x="560" y="74" width="264" height="44" rx="8"/><text class="t b" x="692" y="101" text-anchor="middle">Монитор (HDMI) — на месте</text>
+            <rect class="box" x="560" y="150" width="264" height="44" rx="8"/><text class="t b" x="692" y="177" text-anchor="middle">Роутер → интернет → телефон</text>
+            <rect class="box" x="6" y="230" width="818" height="34" rx="8"/><text class="t b" x="415" y="252" text-anchor="middle">ПИТАНИЕ: регистратор и коммутатор — на ИБП, камеры — по PoE от них (Т2.1)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: камера, поток, RTSP, ONVIF</h4></summary>
+          <p class="note" style="margin:0 0 12px">Случай с объекта — выбери, что делать или что верно. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="vtQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="vtO"></div>
+          <div class="mm-msg" id="vtMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="vtNext">🎲 Следующая задача</button></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: камера чужой фирмы — в регистратор по ONVIF</h4></summary>
+          <p class="note" style="margin:0 0 12px">Нажимай шаги по порядку — от новой камеры до записи в архиве.</p>
+          <ol class="ord-done" id="voD"></ol>
+          <div class="pd-pts" id="voO"></div>
+          <div class="mm-msg" id="voMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="voNext">↺ Заново</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Паспорт регистратора: что читать</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Каналы</b></td><td>сколько камер вообще: 8</td></tr>
+              <tr><td><b>Входящий поток</b></td><td>сумма потоков камер ≤ 80 Мбит/с</td></tr>
+              <tr><td><b>PoE</b></td><td>8 гнёзд, бюджет 80 Вт: n × P × 1,25 ≤ 80 (Т3.2)</td></tr>
+              <tr><td><b>Диски</b></td><td>2 диска до 16 ТБ каждый — сколько архива влезет</td></tr>
+              <tr><td><b>Кодеки</b></td><td>H.265, H.264 — понимает ли поток камеры</td></tr>
+              <tr><td><b>Потребление</b></td><td>15 Вт без дисков + диски + PoE камер (до 52 Вт) — всё это из ИБП (Т2.1)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Пример — Hikvision DS-7608NXI-K2/8P/VPro, паспорт. У своего регистратора — свои числа.
+              8 камер × 4 Мбит/с = 32 ≤ 80. <button type="button" class="preset" data-zk="nvrIn">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Поток, кодек, два потока</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Поток</b></td><td>из настроек камеры; 4 Мп обычно 2–6 Мбит/с, у DS-2CD2143G2-I до 8</td></tr>
+              <tr><td><b>VBR</b></td><td>для расчёта — предел: ночью и в дождь поток растёт</td></tr>
+              <tr><td><b>H.265</b></td><td>при той же картинке поток примерно вдвое меньше H.264 (ориентир)</td></tr>
+              <tr><td><b>Основной</b></td><td>полное разрешение — в архив</td></tr>
+              <tr><td><b>Дополнительный</b></td><td>маленький (до 1280 × 720; телефону обычно 640 × 360) — телефон и сетка камер</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>RTSP и ONVIF</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>RTSP Hikvision</b></td><td>rtsp://&lt;логин&gt;:&lt;пароль&gt;@IP:554/Streaming/Channels/101 (102 — доп. поток)</td></tr>
+              <tr><td><b>Проверка</b></td><td>VLC → «Открыть URL»: картинка есть — камера жива</td></tr>
+              <tr><td><b>ONVIF S</b></td><td>найти камеру, взять поток</td></tr>
+              <tr><td><b>ONVIF T</b></td><td>поток и в H.265, больше настроек</td></tr>
+              <tr><td><b>ONVIF G, M</b></td><td>запись на камере; аналитика и события</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">На новой Hikvision ONVIF выключен: включить и завести отдельного пользователя ONVIF.
+              Часы камеры и регистратора — от одного NTP.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Запись по кругу</b><span>место кончилось — стёрлось самое старое (ГОСТ Р 51558-2014, п. 5.2.1)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Телефону — дополнительный поток</b><span>основной по мобильному интернету не протолкнуть</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Отдельный пользователь ONVIF</b><span>регистратору — не учётку администратора</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Адрес RTSP с паролем — в чат</b><span>пароль в нём открытым текстом; после проверки почистить историю</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«На 8 камер» — значит, любые 8</b><span>ещё входящий поток и бюджет PoE из паспорта</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="arhiv">
+        <details class="acc" data-acc="arhiv">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.1 · раздел 3 из 5 · архив</span>
+          <h2>Расчёт архива: сколько дисков нужно</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Каждый мегабит в секунду — 10,8 ГБ в сутки.</b> Архив = камер × поток × 10,8 × суток. Поток —
+          предел из настроек камеры (худший случай), запись — всё время, на диски — запас около 10 %.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Мбит, МБ</b></td><td>мегабит и мегабайт: в байте 8 бит</td></tr>
+            <tr><td><b>ГБ, ТБ</b></td><td>гигабайт, терабайт: 1 ТБ = 1 000 ГБ, как на коробке диска</td></tr>
+            <tr><td><b>HDD</b></td><td>жёсткий диск: на нём архив</td></tr>
+            <tr><td><b>VBR</b></td><td>переменный поток: в расчёт — его предел</td></tr>
+            <tr><td><b>NVR</b></td><td>сетевой видеорегистратор</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: кран и бочка</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Цепочка расчёта: 8 камер по 4 мегабита в секунду дают 32 мегабита в секунду; умножить на 10,8 — 345,6 гигабайта в сутки; умножить на 30 суток — 10,4 терабайта; диски 2 по 6 терабайт, 12 терабайт, хватит. Ниже: откуда 10,8 — 1 мегабит в секунду умножить на 86 400 секунд, разделить на 8 бит и на 1000.">
+            <rect class="box" x="6" y="20" width="180" height="64" rx="8"/><text class="t b" x="96" y="46" text-anchor="middle">8 камер × 4 Мбит/с</text><text class="t mu" x="96" y="70" text-anchor="middle">= 32 Мбит/с (кран)</text>
+            <line x1="186" y1="52" x2="216" y2="52" stroke="var(--fg)" stroke-width="2"/><text class="t" x="208" y="57">►</text>
+            <rect class="box" x="220" y="20" width="190" height="64" rx="8"/><text class="t b" x="315" y="46" text-anchor="middle">× 10,8</text><text class="t mu" x="315" y="70" text-anchor="middle">= 345,6 ГБ в сутки</text>
+            <line x1="410" y1="52" x2="440" y2="52" stroke="var(--fg)" stroke-width="2"/><text class="t" x="432" y="57">►</text>
+            <rect class="box" x="444" y="20" width="180" height="64" rx="8"/><text class="t b" x="534" y="46" text-anchor="middle">× 30 суток</text><text class="t mu" x="534" y="70" text-anchor="middle">= 10 368 ГБ ≈ 10,4 ТБ</text>
+            <line x1="624" y1="52" x2="654" y2="52" stroke="var(--fg)" stroke-width="2"/><text class="t" x="646" y="57">►</text>
+            <rect class="box" x="658" y="20" width="166" height="64" rx="8"/><text class="t b" x="741" y="46" text-anchor="middle">диски 2 × 6 ТБ</text><text class="t mu" x="741" y="70" text-anchor="middle">12 ТБ — хватит ✓</text>
+            <rect class="box" x="6" y="120" width="818" height="40" rx="8"/><text class="t b" x="415" y="145" text-anchor="middle">Откуда 10,8: 1 Мбит/с × 86 400 с = 86 400 Мбит ÷ 8 = 10 800 МБ ÷ 1 000 = 10,8 ГБ в сутки</text>
+            <text class="t mu" x="415" y="196" text-anchor="middle">Запись по кругу: бочка полна — выливают самое старое (ГОСТ Р 51558-2014, п. 5.2.1)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: хватит ли дисков на архив</h4></summary>
+          <p class="note" style="margin:0 0 12px">Двигай камеры, поток, сутки и долю записи, выбери диски. Регистратор — на 8 камер, вход до 80 Мбит/с.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><label class="lbl" for="vaN">Камер: <b id="vaNv"></b></label><input id="vaN" type="range" min="1" max="16" step="1" value="8"></div>
+              <div style="margin-top:10px"><label class="lbl" for="vaB">Поток одной камеры: <b id="vaBv"></b></label><input id="vaB" type="range" min="0.5" max="8" step="0.5" value="4"></div>
+              <div style="margin-top:10px"><label class="lbl" for="vaD">Хранить суток: <b id="vaDv"></b></label><input id="vaD" type="range" min="1" max="60" step="1" value="30"></div>
+              <div style="margin-top:10px"><label class="lbl" for="vaP">Пишем, % времени: <b id="vaPv"></b></label><input id="vaP" type="range" min="10" max="100" step="10" value="100"></div>
+              <div style="margin-top:10px"><label for="vaDk">Диски в регистраторе</label><select class="zk-sel" id="vaDk">
+                <option value="0">1 × 2 ТБ</option><option value="1">1 × 4 ТБ</option><option value="2">2 × 4 ТБ</option>
+                <option value="3" selected>2 × 6 ТБ</option><option value="4">2 × 8 ТБ</option><option value="5">2 × 16 ТБ</option></select></div>
+              <div style="margin-top:10px"><span class="lbl">Примеры</span><div class="pd-pts" id="vaEx">
+                <button type="button" class="preset" data-i="0">Магазин: 8 × 4, 30 суток</button><button type="button" class="preset" data-i="1">Диски уже 2 × 4 ТБ</button>
+                <button type="button" class="preset" data-i="2">16 камер по 6</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="vaG"></b><span>в сутки</span></div>
+                <div><b class="txt" id="vaT"></b><span>нужно с запасом</span></div>
+                <div><b><span class="pill" id="vaS"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="vaMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Как считать по шагам</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>1. Поток всех</b></td><td>камер × Мбит/с: 8 × 4 = 32 (≤ входящего потока регистратора)</td></tr>
+              <tr><td><b>2. За сутки</b></td><td>× 10,8: 32 × 10,8 = 345,6 ГБ</td></tr>
+              <tr><td><b>3. За срок</b></td><td>× суток: 345,6 × 30 = 10 368 ГБ ≈ 10,4 ТБ</td></tr>
+              <tr><td><b>4. Диски</b></td><td>+ запас около 10 %: 11,4 ≤ 12 ТБ (2 × 6) ✓</td></tr>
+              <tr><td><b>Обратно</b></td><td>суток = ГБ дисков ÷ ГБ в сутки: 8 000 ÷ 345,6 ≈ 23, с запасом 10 % ≈ 21</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="arhV">Сколько нужно</button>
+              <button type="button" class="preset" data-zk="arhD">Сколько суток влезет</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Поток — по пределу</b><span>VBR ночью и в дождь растёт до заданного предела</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Считать запись всё время</b><span>доля движения «на глаз» — ориентир; ошибся — архив короче обещанного</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Объём диска — по паспорту регистратора</b><span>DS-7608NXI-K2/8P — до 16 ТБ на диск</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Забыть ÷ 8</b><span>биты в байты: иначе архив в 8 раз больше</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«4 ТБ, а показывает 3,64 — брак»</b><span>коробка считает по 1 000, Windows — по 1 024</span></div></li>
+            </ul>
+            <p class="note" style="margin:8px 0 0">Сколько суток хранить — заказчик и проект; в ГОСТ Р 51558-2014 числа суток нет.</p>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="dori">
+        <details class="acc" data-acc="dori">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.1 · разделы 4–5 из 5 · объектив и DORI</span>
+          <h2>Объектив, угол и DORI: разглядишь ли лицо</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Пиксели на метр = точки по ширине кадра ÷ ширина сцены.</b> Ширина сцены = 2 × расстояние ×
+          tg(угол ÷ 2), угол — по горизонтали из паспорта. Заметить — 25 px/м, разглядеть — 62,5, узнать — 125, опознать — 250
+          (IEC 62676-4:2014).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>DORI</b></td><td>Detection, Observation, Recognition, Identification — заметить, разглядеть, узнать, опознать</td></tr>
+            <tr><td><b>px/м</b></td><td>пикселей (точек кадра) на метр того, что снимаем</td></tr>
+            <tr><td><b>мм</b></td><td>фокусное расстояние объектива: меньше — шире угол</td></tr>
+            <tr><td><b>tg</b></td><td>тангенс — кнопка tan на калькуляторе телефона в градусах (DEG): tg 45° = 1</td></tr>
+            <tr><td><b>ИК</b></td><td>инфракрасная подсветка: ночью светит на столько метров, сколько в паспорте</td></tr>
+            <tr><td><b>IEC 62676-4</b></td><td>международный стандарт видеонаблюдения, часть 4 — как применять</td></tr>
+            <tr><td><b>Мп</b></td><td>мегапиксель — миллион точек кадра: 4 Мп — 2688 точек по ширине</td></tr>
+            <tr><td><b>ГОСТ Р, ТЗ</b></td><td>национальный стандарт России; техническое задание заказчика</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: угол, ширина сцены, пиксели на метр</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 270" role="img" aria-label="Камера слева, от неё расходятся два луча — угол 103 градуса. На расстоянии 10 метров ширина сцены около 25 метров. 2688 точек по ширине делим на 25 метров — около 107 пикселей на метр. Ниже шкала: 25 — заметить, 62,5 — разглядеть, 125 — узнать, 250 — опознать; метка 107 стоит в зоне «разглядеть».">
+            <rect class="box" x="6" y="62" width="80" height="44" rx="8"/><text class="t b" x="46" y="89" text-anchor="middle">Камера</text>
+            <line x1="86" y1="84" x2="420" y2="10" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="86" y1="84" x2="420" y2="158" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="420" y1="10" x2="420" y2="158" stroke="var(--fg)" stroke-width="3" stroke-dasharray="6 5"/>
+            <text class="t" x="150" y="89">угол 103° (2,8 мм)</text>
+            <line x1="86" y1="170" x2="420" y2="170" stroke="var(--muted)" stroke-width="1"/><text class="t mu" x="253" y="186" text-anchor="middle">расстояние 10 м</text>
+            <text class="t b" x="432" y="70">ширина сцены</text><text class="t" x="432" y="88">2 × 10 × tg 51,5° ≈ 25,1 м</text>
+            <text class="t b" x="432" y="114">2688 точек ÷ 25,1 м ≈ 107 px/м</text><text class="t mu" x="432" y="132">→ разглядеть ✓, узнать ✗</text>
+            <rect x="6" y="206" width="90" height="26" fill="var(--muted)" opacity=".25"/><rect x="96" y="206" width="160" height="26" fill="var(--warn)" opacity=".35"/>
+            <rect x="256" y="206" width="210" height="26" fill="var(--gold)" opacity=".45"/><rect x="466" y="206" width="210" height="26" fill="var(--ok)" opacity=".45"/>
+            <rect x="676" y="206" width="148" height="26" fill="var(--ok)" opacity=".8"/>
+            <text class="t" x="51" y="224" text-anchor="middle">&lt; 25</text><text class="t" x="176" y="224" text-anchor="middle">25 заметить</text>
+            <text class="t" x="316" y="224" text-anchor="middle">62,5 разглядеть</text><text class="t" x="571" y="224" text-anchor="middle">125 узнать</text>
+            <text class="t b" x="750" y="224" text-anchor="middle">250 опознать</text>
+            <line x1="403" y1="196" x2="403" y2="242" stroke="var(--fg)" stroke-width="3"/><text class="t b" x="403" y="260" text-anchor="middle">107</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: разглядишь ли лицо</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери разрешение и объектив, двигай расстояние. Внизу — сколько точек на метр и какая задача решается.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Камера: точек по ширине</span><div class="seg" id="vdR">
+                <button type="button" data-v="1920" aria-pressed="false">2 Мп — 1920</button><button type="button" data-v="2688" aria-pressed="true">4 Мп — 2688</button><button type="button" data-v="3840" aria-pressed="false">8 Мп — 3840</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Объектив (углы — из паспорта 4 Мп DS-2CD2143G2-I; у своей камеры — из её паспорта, ползунок ниже)</span><div class="seg" id="vdA">
+                <button type="button" data-v="103" aria-pressed="true">2,8 мм — 103°</button><button type="button" data-v="84" aria-pressed="false">4 мм — 84°</button></div></div>
+              <div style="margin-top:10px"><label class="lbl" for="vdAs">Свой угол: <b id="vdAv"></b></label><input id="vdAs" type="range" min="20" max="110" step="1" value="103"></div>
+              <div style="margin-top:10px"><label class="lbl" for="vdD">Расстояние до человека: <b id="vdDv"></b></label><input id="vdD" type="range" min="1" max="60" step="1" value="10"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 90" role="img" aria-label="Шкала пикселей на метр: заметить 25, разглядеть 62,5, узнать 125, опознать 250. Метка показывает, сколько получилось."><g id="vdG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="vdW"></b><span>ширина сцены</span></div>
+                <div><b class="txt" id="vdP"></b><span>точек на метр</span></div>
+                <div><b><span class="pill" id="vdS"></span></b><span>задача</span></div>
+              </div>
+              <div class="mm-msg" id="vdMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: какая задача у камеры</h4></summary>
+          <p class="note" style="margin:0 0 12px">Что хочет заказчик — выбери уровень DORI. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="vkQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="vkO"></div>
+          <div class="mm-msg" id="vkMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="vkNext">🎲 Следующая задача</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Уровни DORI (IEC 62676-4:2014)</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Заметить — 25 px/м</b></td><td>«там кто-то есть»: периметр, забор</td></tr>
+              <tr><td><b>Разглядеть — 62,5</b></td><td>что делает, во что одет: зал магазина (округляют до 63)</td></tr>
+              <tr><td><b>Узнать — 125</b></td><td>знакомого: «это наш сотрудник»</td></tr>
+              <tr><td><b>Опознать — 250</b></td><td>незнакомого: касса, вход. Это минимум, не запас</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">От ширины лица 16 см: 250 × 0,16 = 40 точек на лицо. По этим уровням паспорта пишут дальности DORI.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Угол и расстояние: формулы</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Ширина сцены</b></td><td>W = 2 × D × tg(угол ÷ 2): 2,8 мм, 10 м → 25,1 м</td></tr>
+              <tr><td><b>Точек на метр</b></td><td>точки ÷ W: 2688 ÷ 25,1 ≈ 107</td></tr>
+              <tr><td><b>До какого расстояния</b></td><td>D = точки ÷ (px/м × 2 × tg(угол ÷ 2)): опознать с 2,8 мм ≈ 4,3 м, с 4 мм ≈ 6,0 м</td></tr>
+              <tr><td><b>Паспорт DS-2CD2143G2-I</b></td><td>2,8 мм: I 6, R 13, O 26, D 67 м; 4 мм: I 8, R 16, O 31, D 80 м</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Паспорт считает своим способом, по середине кадра — выходит больше. Берут меньшее.
+              <button type="button" class="preset" data-zk="doriP">Точек на метр</button> <button type="button" class="preset" data-zk="doriL">До какого расстояния</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>ГОСТ и новая редакция IEC</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>ГОСТ Р 51558-2014, п. 5.2.1</b></td><td>не менее 5 % высоты или ≤ 80 мм на пиксель → 12,5 px/м</td></tr>
+              <tr><td><b>Табл. 1, п. 2.2.1</b></td><td>отслеживание, по выбору: 25 % или ≤ 16 мм на пиксель → 62,5 px/м</td></tr>
+              <tr><td><b>IEC 62676-4:2025</b></td><td>семь уровней 20–1 500 px/м: 250 — тип человека, поведение; 500 — подтвердить знакомого; установить личность уверенно — 1 500</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Какая задача на каждой камере — пишет проект или ТЗ заказчика.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Угол — из паспорта, по горизонтали</b><span>не по диагонали и не из фокуса: у широких объективов искажения</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Ночью — дальность ИК</b><span>у DS-2CD2143G2-I до 30 м: дальше темно</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«8 Мп — увидим всё»</b><span>растянешь на 40 м — меньше 100 px/м, лицо не опознать</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Дальность из паспорта — как гарантия</b><span>свой способ счёта; бери меньшее из паспорта и расчёта</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Подстроить камеру на столбе без допуска</b><span>риск упасть с 1,8 м и более — работа на высоте: обученным и с допуском (приказ № 782н, п. 3, Т2.7)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т4 · разделы -->
       <!-- ▼ Т6 · разделы · поток Б: разделы уроков Т6 -->
       <section class="sec" id="ispdok">
@@ -6656,6 +6978,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>RS-485</b></td><td>данные между приборами по витой паре (пульт ↔ блоки)</td></tr>
               <tr><td><b>«Я на связи»</b></td><td>регулярное сообщение на пульт; не пришло — «потеря связи с объектом»</td></tr>
               <tr><td><b>Контроль линии</b></td><td>провод — обрыв и КЗ за 100 с, радио — пропадание за 300 с (ГОСТ Р 53325-2012, п. 7.3.1)</td></tr>
+              <tr><td><b>Поток (битрейт)</b></td><td>Мбит/с из настроек камеры; сумма всех ≤ входящего потока регистратора</td></tr>
+              <tr><td><b>Архив</b></td><td>1 Мбит/с = 10,8 ГБ в сутки; пишется по кругу (ГОСТ Р 51558-2014, п. 5.2.1)</td></tr>
+              <tr><td><b>RTSP</b></td><td>«адрес видео» камеры, порт 554; пароль в адресе — открытым текстом</td></tr>
+              <tr><td><b>ONVIF</b></td><td>общий язык камер и регистраторов; на Hikvision включить и завести пользователя</td></tr>
+              <tr><td><b>Угол обзора</b></td><td>по горизонтали из паспорта; 2,8 мм — шире (103°), 4 мм — уже (84°)</td></tr>
+              <tr><td><b>DORI</b></td><td>заметить 25, разглядеть 62,5, узнать 125, опознать 250 px/м (IEC 62676-4:2014)</td></tr>
               <!-- ▲ Т4 · словарь -->
               <!-- ▼ Т6 · словарь · поток Б -->
               <tr><td><b>ИД</b></td><td>исполнительная документация: как сделано на самом деле. Ведут по ходу, хранят весь срок здания</td></tr>
@@ -7280,6 +7608,74 @@ const ZK = {
     err:"считают только километры и забывают коннекторы и сварки — два кросса уже 1,5 дБ. И не оставляют запас на старение и ремонт." },
   // ▲ Т3 · ZK
   // ▼ Т4 · ZK · поток А
+  // Т4.1: потянет ли регистратор потоки всех камер — входящий поток из паспорта регистратора
+  nvrIn: { q:"Потянет ли регистратор потоки, Мбит/с", t:"Сумма потоков камер против входящего потока регистратора", f:"n × поток ≤ входящий поток",
+    w:"несколько камер на один регистратор", ex1:"8 × 4 = 32 ≤ 80 Мбит/с — хватит",
+    when:"подбираешь регистратор или добавляешь камеры. Поток камеры — из её настроек (для VBR — предел), входящий поток — строка Incoming Bandwidth в паспорте регистратора (у DS-7608NXI-K2/8P — 80 Мбит/с).",
+    fields:[["n","Камер","шт",8],["b","Поток одной камеры","Мбит/с",4],["In","Входящий поток регистратора","Мбит/с",80]],
+    ex:[["Магазин: 8 × 4",{n:8,b:4,In:80}],["8 камер по 8 Мбит/с",{n:8,b:8,In:80}],["16 камер по 6 — регистратор на 16 каналов",{n:16,b:6,In:80}]],
+    calc:v => { const s = v.n * v.b, k = s / v.In * 100;
+      return [zkW("камеры", "1. Поток всех камер", `${qn(v.n)} × ${qn(v.b)} = <mark>${qn(s)} Мбит/с</mark>`),
+        zkW("регистратор", "2. Занято от входа регистратора", `${qn(s)} ÷ ${qn(v.In)} × 100 = <mark>${qn(k)} %</mark>`),
+        zkL("3. Хватит ли", s <= v.In ? zkOk(true, `${qn(s)} ≤ ${qn(v.In)} — потянет` + (k >= 80 ? ", но запаса мало" : ""), "") : zkOk(false, "", `${qn(s)} > ${qn(v.In)} — все потоки не примет: меньше поток (H.265), меньше камер или регистратор мощнее`)),
+        zkU("шт × Мбит/с = Мбит/с")]; },
+    err:"смотрят только на число каналов («на 8 камер») и забывают входящий поток; для VBR берут дневной поток вместо предела." },
+  // Т4.1: сколько дисков на архив — 10,8 ГБ в сутки на 1 Мбит/с (86 400 с ÷ 8 ÷ 1 000)
+  arhV: { q:"Сколько дисков на архив, ТБ", t:"Объём архива видео", f:"ГБ = n × Мбит/с × 10,8 × суток × доля; + запас 10 %",
+    w:"камеры, поток и сколько суток хранить", ex1:"8 × 4 × 10,8 × 30 = 10 368 ГБ ≈ 10,4 ТБ; с запасом 11,4",
+    when:"подбираешь диски в регистратор. Поток — из настроек камер (для VBR — предел), суток — сколько просит заказчик или проект. Доля записи — 100 %, если пишем всё время: это худший случай.",
+    fields:[["n","Камер","шт",8],["b","Поток одной камеры","Мбит/с",4],["d","Хранить","суток",30],["p","Пишем","% времени",100]],
+    ex:[["Магазин: 8 × 4, 30 суток",{n:8,b:4,d:30,p:100}],["4 камеры по 2, 14 суток",{n:4,b:2,d:14,p:100}],["Склад по движению «30 %» — ориентир",{n:8,b:4,d:30,p:30}]],
+    calc:v => { const s = v.n * v.b, day = s * 10.8, all = day * v.d * v.p / 100, res = all * 1.1;
+      const out = [zkW("камеры", "1. Поток всех камер", `${qn(v.n)} × ${qn(v.b)} = <mark>${qn(s)} Мбит/с</mark>`),
+        zkW("сутки", "2. За сутки: × 10,8 (1 Мбит/с × 86 400 с ÷ 8 ÷ 1 000)", `${qn(s)} × 10,8 = <mark>${qn(day)} ГБ</mark>`),
+        zkW("архив", "3. За срок" + (v.p < 100 ? " и долю записи" : ""), `${qn(day)} × ${qn(v.d)}${v.p < 100 ? " × " + qn(v.p / 100) : ""} = <mark>${qn(all)} ГБ ≈ ${qn(all / 1000)} ТБ</mark>`),
+        zkW("диски", "4. С запасом около 10 % на разметку", `${qn(all)} × 1,1 = <mark>${qn(res / 1000)} ТБ</mark> — диски не меньше`),
+        zkU("Мбит/с × ГБ в сутки на 1 Мбит/с × сутки = ГБ")];
+      if (v.p < 100) out.push(`<div><span class="c">Доля записи меньше 100 % — ориентир: листва, дождь, ночной шум — и пишется почти всё время. По худшему случаю — 100 %.</span></div>`);
+      return out; },
+    err:"забывают делить биты на 8 (архив в 8 раз больше) и считают по дневному потоку VBR, а не по пределу." },
+  // Т4.1: сколько суток влезет на диски, которые уже стоят
+  arhD: { q:"Сколько суток влезет", t:"Сколько суток архива на этих дисках", f:"суток = ГБ дисков ÷ (n × Мбит/с × 10,8 × доля)",
+    w:"диски уже стоят, камеры известны", ex1:"8 000 ГБ ÷ 345,6 ≈ 23 суток, с запасом 10 % ≈ 21",
+    when:"заказчик спрашивает «сколько хранится запись» или жалуется, что старой записи нет. Объём — сумма дисков в ТБ с коробки (1 ТБ = 1 000 ГБ).",
+    fields:[["T","Диски всего","ТБ",8],["n","Камер","шт",8],["b","Поток одной камеры","Мбит/с",4],["p","Пишем","% времени",100]],
+    ex:[["2 × 4 ТБ, 8 × 4",{T:8,n:8,b:4,p:100}],["2 × 6 ТБ, 8 × 4",{T:12,n:8,b:4,p:100}],["1 × 2 ТБ, 4 × 2",{T:2,n:4,b:2,p:100}]],
+    calc:v => { const s = v.n * v.b, day = s * 10.8 * v.p / 100, dd = v.T * 1000 / day;
+      return [zkW("камеры", "1. В сутки: n × поток × 10,8" + (v.p < 100 ? " × доля" : ""), `${qn(v.n)} × ${qn(v.b)} × 10,8${v.p < 100 ? " × " + qn(v.p / 100) : ""} = <mark>${qn(day)} ГБ</mark>`),
+        zkW("диски", "2. Диски в ГБ", `${qn(v.T)} ТБ × 1 000 = <mark>${qn(v.T * 1000)} ГБ</mark>`),
+        zkW("архив", "3. Суток", `${qn(v.T * 1000)} ÷ ${qn(day)} = <mark>${qn(dd)}</mark>; с запасом 10 % на разметку ≈ ${qn(dd / 1.1)}`),
+        zkU("ГБ ÷ ГБ в сутки = сутки")]; },
+    err:"делят терабайты на гигабайты без перевода (×1 000) и удивляются «0,02 суток»." },
+  // Т4.1: пиксели на метр на расстоянии D — DORI по IEC 62676-4:2014 (25 / 62,5 / 125 / 250)
+  doriP: { q:"Точек на метр — разгляжу ли", t:"Пиксели на метр на расстоянии: какая задача DORI решается", f:"W = 2 × D × tg(угол ÷ 2); px/м = точки ÷ W",
+    w:"камера и объектив выбраны — что будет видно на нужном расстоянии", ex1:"2688 точек, 103°, 10 м → 25,1 м → 107 px/м",
+    when:"заказчик спрашивает «разглядим ли лицо у ворот». Точки по ширине кадра (2 Мп — 1920, 4 Мп — 2688, 8 Мп — 3840) и угол по горизонтали — из паспорта камеры.",
+    fields:[["px","Точек по ширине кадра","шт",2688],["a","Угол по горизонтали","°",103],["D","Расстояние","м",10]],
+    ex:[["4 Мп, 2,8 мм, ворота 10 м",{px:2688,a:103,D:10}],["4 Мп, 4 мм, касса 4 м",{px:2688,a:84,D:4}],["8 Мп, 2,8 мм, двор 40 м",{px:3840,a:103,D:40}],["2 Мп, 2,8 мм, вход 3 м",{px:1920,a:103,D:3}]],
+    calc:v => { if (!(v.a > 5 && v.a < 175)) return [`<div><span class="c">Угол по горизонтали — от 5 до 175°, из паспорта камеры.</span></div>`];
+      const t = Math.tan(v.a / 2 * Math.PI / 180), W = 2 * v.D * t, p = v.px / W, L = t41Lv(p);
+      return [zkW("угол", "1. Тангенс половины угла", `tg(${qn(v.a)} ÷ 2) = tg ${qn(v.a / 2)}° = <mark>${qn(t)}</mark>`),
+        zkW("сцена", "2. Ширина сцены", `2 × ${qn(v.D)} × ${qn(t)} = <mark>${qn(W)} м</mark>`),
+        zkW("кадр", "3. Точек на метр", `${qn(v.px)} ÷ ${qn(W)} = <mark>${qn(p)} px/м</mark>`),
+        zkL("4. Задача (IEC 62676-4:2014)", zkOk(p >= 25, L[0] + " — " + L[1], "меньше 25 px/м — даже заметить человека трудно")),
+        zkU("м × число = м; точки ÷ м = px/м")]; },
+    err:"берут угол по диагонали вместо горизонтального и считают 250 px/м запасом — это минимум для опознания." },
+  // Т4.1: до какого расстояния решается задача DORI
+  doriL: { q:"До какого расстояния опознаю, м", t:"Предел расстояния для задачи DORI", f:"D = точки ÷ (px/м × 2 × tg(угол ÷ 2))",
+    w:"знаешь задачу — найти, где должен стоять человек", ex1:"2688, 103°, 250 px/м → 4,3 м",
+    when:"выбираешь место камеры над кассой или у входа. px/м — по задаче: опознать 250, узнать 125, разглядеть 62,5, заметить 25 (IEC 62676-4:2014). Паспорт пишет свои дальности DORI — бери меньшее из двух.",
+    fields:[["px","Точек по ширине кадра","шт",2688],["a","Угол по горизонтали","°",103],["n","Нужно","px/м",250]],
+    ex:[["Касса: 4 Мп, 2,8 мм, опознать",{px:2688,a:103,n:250}],["Тот же, 4 мм",{px:2688,a:84,n:250}],["Зал: 4 Мп, 2,8 мм, разглядеть",{px:2688,a:103,n:62.5}],["Забор: 8 Мп, 4 мм, заметить",{px:3840,a:84,n:25}]],
+    calc:v => { if (!(v.a > 5 && v.a < 175) || v.n <= 0) return [`<div><span class="c">Угол — от 5 до 175°, пикселей на метр — больше нуля.</span></div>`];
+      const t = Math.tan(v.a / 2 * Math.PI / 180), W = v.px / v.n, D = W / (2 * t);
+      const all = [[250, "опознать"], [125, "узнать"], [62.5, "разглядеть"], [25, "заметить"]].map(([k, n]) => `${n} — ${qn(v.px / k / (2 * t))} м`).join(" · ");
+      return [zkW("кадр", "1. Какая ширина сцены нужна", `${qn(v.px)} ÷ ${qn(v.n)} = <mark>${qn(W)} м</mark>`),
+        zkW("угол", "2. 2 × tg половины угла", `2 × tg ${qn(v.a / 2)}° = <mark>${qn(2 * t)}</mark>`),
+        zkW("ответ", "3. Расстояние", `${qn(W)} ÷ ${qn(2 * t)} = <mark>${qn(D)} м</mark> — дальше задача не решается`),
+        zkL("4. Все четыре задачи", all),
+        zkU("точки ÷ (точки/м) = м; м ÷ число = м")]; },
+    err:"верят дальности из паспорта как гарантии — производитель считает по середине кадра, по всей ширине выходит меньше." },
   // ▲ Т4 · ZK
   // ▼ Т6 · ZK · поток Б
   // ▲ Т6 · ZK
@@ -7308,6 +7704,8 @@ const ZKM = [
   ["Сеть: оптика", [["optL","Потери линии и запас, дБ","дойдёт ли свет"]]],
   // ▲ Т3 · ZKM
   // ▼ Т4 · ZKM · поток А
+  ["Видео: регистратор и архив", [["nvrIn","Потянет ли регистратор потоки","сумма потоков камер"], ["arhV","Сколько дисков на архив","камеры, поток, сутки"], ["arhD","Сколько суток влезет","диски уже стоят"]]],
+  ["Видео: объектив и DORI", [["doriP","Точек на метр — разгляжу ли","угол, расстояние"], ["doriL","До какого расстояния опознаю","250, 125, 62,5, 25 px/м"]]],
   // ▲ Т4 · ZKM
   // ▼ Т6 · ZKM · поток Б
   // ▲ Т6 · ZKM
@@ -9822,6 +10220,112 @@ t33Quiz("kv", [
   ["Где поставить GSM-передатчик: в металлическом шкафу в подвале или в шкафу у окна первого этажа?", ["Там, где уровень сигнала проверен с места установки", "В подвале — там надёжнее", "Не важно"], 0,
     "Металл и бетон глушат радио (Т1.7). Уровень сигнала смотрят с места установки до монтажа; в подвале — выносная антенна или другое место (общая практика)."],
 ]);
+
+// ===== Т4.1: уровень DORI по пикселям на метр (IEC 62676-4:2014) — общий для тренажёра и калькуляторов =====
+function t41Lv(p){
+  if (p >= 250) return ["опознать", "незнакомого — кто это (Identification, 250 px/м)", "ok"];
+  if (p >= 125) return ["узнать", "знакомого — «это наш сотрудник» (Recognition, 125 px/м)", "ok"];
+  if (p >= 62.5) return ["разглядеть", "что делает, во что одет (Observation, 62,5 px/м)", "warn"];
+  if (p >= 25) return ["заметить", "«там кто-то есть» (Detection, 25 px/м)", "warn"];
+  return ["мало", "меньше 25 px/м — человека трудно даже заметить", "bad"];
+}
+
+// ===== Т4.1, разделы 1–2: камера, поток, RTSP, ONVIF (общий t33Quiz из блока Т3) =====
+t33Quiz("vt", [
+  ["Регистратор «на 8 камер», входящий поток 80 Мбит/с. Ставим 8 камер по 8 Мбит/с. Потянет?", ["Да: 64 ≤ 80, но запаса мало", "Нет: 8 × 8 — больше 80", "Да, раз 8 каналов — можно любые"], 0,
+    "Сумма потоков 8 × 8 = 64 Мбит/с — меньше 80 из паспорта. Потянет, но запас небольшой. Каналов мало — и сумма потоков тоже должна влезть."],
+  ["Заказчик: «записи за прошлый месяц нет — регистратор сломан?»", ["Скорее нет: запись по кругу, старое стёрлось", "Да, менять регистратор", "Камеры не писали"], 0,
+    "Диски кончились — регистратор стирает самое старое (ГОСТ Р 51558-2014, п. 5.2.1). Значит, архива меньше месяца: пересчитать диски."],
+  ["На телефоне видео с камер тормозит, на мониторе в шкафу — нормально. Что сделать первым?", ["Переключить телефон на дополнительный поток", "Менять камеры", "Поднять поток камер до 8 Мбит/с"], 0,
+    "Основной поток по мобильному интернету не протолкнуть. Телефону — дополнительный, маленький поток (обычно 640 × 360)."],
+  ["Как без регистратора проверить, отдаёт ли камера видео?", ["VLC → «Открыть URL» с адресом RTSP", "Посмотреть на огонёк PoE", "Позвонить производителю"], 0,
+    "RTSP — «адрес видео» камеры, порт 554. Картинка в VLC есть — камера и поток живы, ищи беду в регистраторе."],
+  ["Коллега просит: «скинь в общий чат адрес RTSP, по которому у тебя открылось»", ["Нельзя: в адресе пароль открытым текстом", "Можно: это просто ссылка", "Можно, если порт 554"], 0,
+    "rtsp://логин:пароль@… — пароль в адресе виден всем. Не пересылать, не выкладывать на скриншоте, историю программы почистить."],
+  ["Регистратор Dahua не находит новую камеру Hikvision по ONVIF. Адрес на той же улице. Что проверить?", ["Включён ли ONVIF на камере и заведён ли пользователь ONVIF", "Купить регистратор Hikvision", "Поменять кабель на оптику"], 0,
+    "На новой Hikvision ONVIF выключен: включают в веб-странице камеры и заводят отдельного пользователя ONVIF."],
+  ["Пользователь ONVIF заведён, а регистратор пишет «неверный пароль». Пароль точно верный.", ["Сверить часы камеры и регистратора (NTP)", "Сменить порт 554", "Выключить H.265"], 0,
+    "ONVIF проверяет время в запросе: часы сильно расходятся — отказ. Часы всех приборов — от одного сервера времени (общая практика)."],
+  ["Камера пишет в H.265, старая программа на ПК охраны показывает чёрный экран.", ["Программа не понимает H.265: обновить её или переключить камеру на H.264", "Камера сломана", "Нужен поток больше"], 0,
+    "Кодек должен понимать и тот, кто показывает. Строку кодеков смотрят в паспорте регистратора и программы."],
+]);
+
+// ===== Т4.1, раздел 2: камера чужой фирмы — в регистратор по ONVIF (общий t6Order из блока Т6) =====
+t6Order("vo", [
+  ["Камера по PoE в гнездо регистратора, огонёк горит", "сначала физика: питание и линия (Т3.2, Т3.3). Нет огонька — дальше не идём."],
+  ["Активировать камеру: свой сложный пароль", "новая камера без пароля не работает, а заводской или пустой оставлять нельзя (Т3.1, Т3.2)."],
+  ["Адрес камеры — на улицу регистратора", "регистратор ищет камеры только на своей улице (Т3.1): адрес вписывают руками, вне пула DHCP."],
+  ["Включить ONVIF и завести пользователя ONVIF", "на новой Hikvision ONVIF выключен; регистратору — отдельная учётка, не администратор."],
+  ["Часы камеры — от того же сервера времени, что у регистратора", "ONVIF проверяет время в запросе: часы расходятся — «неверный пароль»."],
+  ["В регистраторе «Добавить» → ONVIF → пользователь ONVIF", "регистратор сам находит камеру и узнаёт адреса её потоков (RTSP)."],
+  ["Проверить: оба потока идут и запись в архив пишется", "основной — в архив, дополнительный — на телефон. Посмотреть запись за последние минуты."],
+], "Питание → пароль → адрес → ONVIF → часы → добавить → проверить запись. Не нашлась камера — иди назад по шагам.");
+
+// ===== Т4.1, раздел 3: хватит ли дисков на архив =====
+const VA = { n:8, b:4, d:30, p:100, k:3 };
+const VA_DK = [[1, 2], [1, 4], [2, 4], [2, 6], [2, 8], [2, 16]];       // [дисков, ТБ каждый] — регистратор берёт 2 диска до 16 ТБ
+const VA_EX = [{ n:8, b:4, d:30, p:100, k:3 }, { n:8, b:4, d:30, p:100, k:2 }, { n:16, b:6, d:30, p:100, k:5 }];
+function vaRender(){
+  const s = VA.n * VA.b, day = s * 10.8, all = day * VA.d * VA.p / 100, need = all * 1.1 / 1000;
+  const [dn, dt] = VA_DK[VA.k], have = dn * dt, days = have * 1000 / (day * VA.p / 100) / 1.1;
+  let k, st, msg = `Поток ${VA.n} × ${f(VA.b, 1)} = ${f(s, 1)} Мбит/с; в сутки ${f(s, 1)} × 10,8 = ${f(day, 1)} ГБ; за ${VA.d} сут. — ${f(all / 1000, 1)} ТБ, с запасом 10 % — ${f(need, 1)} ТБ. Диски ${dn} × ${dt} = ${have} ТБ — хватит примерно на ${f(days, 0)} сут.`;
+  if (VA.n > 8){ k = "bad"; st = "мало каналов"; msg = `Регистратор на 8 камер, а их ${VA.n}: нужен на 16 каналов (и его входящий поток — по паспорту). ` + msg; }
+  else if (s > 80){ k = "bad"; st = "не примет"; msg = `Поток всех камер ${f(s, 1)} Мбит/с больше входящих 80 — регистратор все потоки не примет. ` + msg; }
+  else if (need > have){ k = "bad"; st = "не хватит"; msg += " Меньше, чем просили: диски больше, поток меньше (H.265) или меньше суток."; }
+  else { k = "ok"; st = "хватит"; }
+  if (VA.p < 100) msg += " Доля записи меньше 100 % — ориентир: листва и дождь пишутся. По худшему случаю — 100 %.";
+  $("vaNv").textContent = VA.n + " шт"; $("vaBv").textContent = f(VA.b, 1) + " Мбит/с"; $("vaDv").textContent = VA.d + " сут."; $("vaPv").textContent = VA.p + " %";
+  $("vaN").value = VA.n; $("vaB").value = VA.b; $("vaD").value = VA.d; $("vaP").value = VA.p; $("vaDk").value = String(VA.k);
+  $("vaG").textContent = f(day * VA.p / 100, 1) + " ГБ"; $("vaT").textContent = f(need, 1) + " ТБ";
+  $("vaS").className = "pill " + k; $("vaS").textContent = st;
+  $("vaMsg").className = "mm-msg " + k; $("vaMsg").textContent = msg;
+}
+[["vaN", "n"], ["vaB", "b"], ["vaD", "d"], ["vaP", "p"]].forEach(([id, key]) => $(id).addEventListener("input", e => { VA[key] = +e.target.value; vaRender(); }));
+$("vaDk").addEventListener("change", e => { VA.k = +e.target.value; vaRender(); });
+$("vaEx").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; Object.assign(VA, VA_EX[+b.dataset.i]); vaRender(); });
+vaRender();
+
+// ===== Т4.1, разделы 4–5: разглядишь ли лицо — точки, угол, расстояние =====
+const VD = { px:2688, a:103, D:10 };
+function vdRender(){
+  const t = Math.tan(VD.a / 2 * Math.PI / 180), W = 2 * VD.D * t, p = VD.px / W, L = t41Lv(p);
+  const x = v => 10 + Math.min(320, Math.log10(Math.max(v, 10) / 10) / Math.log10(50) * 320);   // шкала 10–500 px/м, логарифм
+  const z = [[10, 25, "var(--muted)"], [25, 62.5, "var(--warn)"], [62.5, 125, "var(--gold)"], [125, 250, "var(--ok)"], [250, 500, "var(--ok)"]];
+  $("vdG").innerHTML = z.map(([a, b, c], i) => `<rect x="${x(a)}" y="22" width="${x(b) - x(a)}" height="22" fill="${c}" opacity="${i === 4 ? .8 : .4}"/>`).join("") +
+    [[25, "25"], [62.5, "62,5"], [125, "125"], [250, "250"]].map(([v, s]) => `<text x="${x(v)}" y="62" text-anchor="middle" class="mu">${s}</text>`).join("") +
+    `<line x1="${x(p)}" y1="12" x2="${x(p)}" y2="50" stroke="var(--fg)" stroke-width="3"/><text x="${Math.min(300, Math.max(30, x(p)))}" y="84" text-anchor="middle" class="b">${f(p, 0)} px/м</text>`;
+  setSeg("vdR", VD.px); setSeg("vdA", VD.a);
+  $("vdAs").value = VD.a; $("vdAv").textContent = VD.a + "°"; $("vdD").value = VD.D; $("vdDv").textContent = VD.D + " м";
+  $("vdW").textContent = f(W, 1) + " м"; $("vdP").textContent = f(p, 0) + " px/м";
+  $("vdS").className = "pill " + L[2]; $("vdS").textContent = L[0];
+  const id = VD.px / (250 * 2 * t);
+  let msg = `Сцена 2 × ${VD.D} × tg ${f(VD.a / 2, 1)}° ≈ ${f(W, 1)} м; ${VD.px} ÷ ${f(W, 1)} ≈ ${f(p, 0)} px/м — ${L[1]}. Опознать незнакомого (250) эта камера может не дальше ≈ ${f(id, 1)} м.`;
+  if (VD.D > 30) msg += " Ночью дальше 30 м ИК этой камеры не светит (паспорт DS-2CD2143G2-I) — темно.";
+  $("vdMsg").className = "mm-msg " + L[2]; $("vdMsg").textContent = msg;
+}
+document.querySelectorAll("#vdR button").forEach(b => b.addEventListener("click", () => { VD.px = +b.dataset.v; vdRender(); }));
+document.querySelectorAll("#vdA button").forEach(b => b.addEventListener("click", () => { VD.a = +b.dataset.v; vdRender(); }));
+$("vdAs").addEventListener("input", e => { VD.a = +e.target.value; vdRender(); });
+$("vdD").addEventListener("input", e => { VD.D = +e.target.value; vdRender(); });
+vdRender();
+
+// ===== Т4.1, раздел 5: какая задача у камеры (общий t33Quiz) =====
+t33Quiz("vk", [
+  ["Касса: «надо понять, кто из покупателей взял товар, даже если он у нас впервые».", ["Опознать — 250 px/м", "Заметить — 25 px/м", "Разглядеть — 62,5 px/м"], 0,
+    "Незнакомого человека — это опознание (Identification): не меньше 250 px/м, и это минимум, не запас."],
+  ["Забор склада: «ночью знать, что кто-то перелез».", ["Заметить — 25 px/м", "Опознать — 250 px/м", "Узнать — 125 px/м"], 0,
+    "Достаточно понять, что там кто-то есть, — Detection, 25 px/м. Ночью ещё проверить дальность ИК."],
+  ["Торговый зал: «видеть, что делал человек и во что одет».", ["Разглядеть — 62,5 px/м", "Опознать — 250 px/м", "Заметить — 25 px/м"], 0,
+    "Что делает, во что одет — Observation, 62,5 px/м (округляют до 63)."],
+  ["Служебный вход: «понимать, кто из наших сотрудников прошёл».", ["Узнать — 125 px/м", "Заметить — 25 px/м", "Разглядеть — 62,5 px/м"], 0,
+    "Знакомых узнают уже при 125 px/м — Recognition. Незнакомого — 250."],
+  ["4 Мп, 2,8 мм (103°), человек в 10 м. Сколько точек на метр?", ["≈ 107 — разглядеть", "≈ 269 — опознать", "≈ 25 — заметить"], 0,
+    "Ширина сцены 2 × 10 × tg 51,5° ≈ 25,1 м; 2688 ÷ 25,1 ≈ 107 px/м — разглядеть да, узнать нет."],
+  ["Не хватает точек на метр для кассы. Что НЕ поможет?", ["Объектив шире: 2,8 мм вместо 4 мм", "Объектив длиннее: уже угол", "Камера ближе к кассе"], 0,
+    "Шире угол — шире сцена — меньше точек на каждый метр. Помогают: уже угол, больше разрешение, ближе к месту."],
+  ["Паспорт: «Identify 6 м», расчёт по углу — 4,3 м. Что обещать заказчику?", ["4,3 м — меньшее из двух", "6 м — так в паспорте", "Среднее: 5 м"], 0,
+    "Производитель считает своим способом, по середине кадра. По всей ширине выходит меньше — берут меньшее."],
+]);
 // ▲ Т4 · тренажёры
 // ▼ Т6 · тренажёры · поток Б: тренажёры уроков Т6
 // ===== Т6: тренажёр «шаги по порядку» — нажимаешь шаги, ошибёшься — скажет, какой нужен сейчас и почему =====
@@ -10191,6 +10695,7 @@ const MODS = [
   // ▲ Т3 · MODS
   // ▼ Т4 · MODS · поток А (чаты 12–21)
   { id:"m40", c:"Т4.0", n:"Обзор систем и каналы связи", d:"Какие бывают системы, пять звеньев, провод или радио, как сигнал уходит на пульт", s:[["sistemy","Системы и звенья"],["kanalsb","Канал сбора: провод или радио"],["kanalpu","Канал на пульт и выбор"]] },
+  { id:"m41", c:"Т4.1", n:"Видеонаблюдение", d:"Камера, регистратор, поток, RTSP и ONVIF, архив, объектив и DORI", s:[["svn","Камера, регистратор, поток"],["arhiv","Расчёт архива"],["dori","Объектив и DORI"]] },
   // ▲ Т4 · MODS
   // ▼ Т6 · MODS · поток Б (чаты 22–24)
   { id:"m61", c:"Т6.1", n:"Исполнительная документация", d:"Акт скрытых работ, кабельный журнал, протоколы изоляции и СКС, сдача и где искать нормы", s:[["ispdok","ИД и скрытые работы"],["kabzhur","Журнал, схемы, таблицы"],["protokol","Протоколы замеров"],["sdacha","Сдача и нормы"]] },
