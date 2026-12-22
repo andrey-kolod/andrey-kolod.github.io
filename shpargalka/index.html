@@ -444,6 +444,17 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 .pb-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .pb-ctl{display:flex;align-items:center;gap:8px;flex:none} .pb-ctl b{min-width:24px;text-align:center;font:600 17px var(--f-mono)}
 .pb-ctl .preset{min-width:44px;text-align:center;font-size:18px;padding:4px 10px}
+#obzhim .trn .lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.rj-plug{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:440px;margin:0 0 12px}
+.rj-slot{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:6px 0;cursor:pointer;min-height:84px;font:inherit;font-size:14px}
+.rj-slot:disabled{cursor:default}
+.rj-sw{display:inline-block;width:14px;height:52px;border-radius:3px;border:1px solid #888;flex:none}
+.rj-empty{border-style:dashed;background:transparent}
+.rj-wires{display:flex;flex-wrap:wrap;gap:6px} .rj-w{display:inline-flex;align-items:center;gap:8px;min-height:44px} .rj-w .rj-sw{height:26px} .rj-w:disabled{opacity:.35;cursor:default}
+.ts-row{display:grid;grid-template-columns:74px repeat(8,minmax(0,1fr));gap:3px;align-items:center;margin:3px 0}
+.ts-l{font-size:13px;color:var(--muted)} .ts-c{text-align:center;font:600 14px var(--f-mono);padding:5px 0;border-radius:5px;border:1px solid var(--line)}
+.ts-c.on{background:var(--ok);color:#fff;border-color:var(--ok)} .ts-c.hl{background:var(--warn);color:#000;border-color:var(--warn)} .ts-c.off{color:var(--muted)}
+.pg-out{font:500 13px/1.55 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
 /* ▲ Т3 · стили */
 /* ▼ Т4 · стили · поток А */
 /* ▲ Т4 · стили */
@@ -539,6 +550,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">длина улицы = 256 − число маски</td><td><b>адрес</b> при маске не .0</td><td>одна ли подсеть у двух адресов</td><td class="ex">128 → .0–.127 и .128–.255</td><td><button type="button" class="preset" data-zk="ipBlk">Посчитать</button></td></tr>
               <tr><td class="fm">n × P × 1,25 ≤ бюджет PoE</td><td><b>коммутатор PoE</b> на несколько камер</td><td>P — макс. с ИК из паспорта; каждая ≤ 12,95 (af) или 25,5 Вт (at)</td><td class="ex">8 × 9,6 × 1,25 = 96 > 65 Вт</td><td><button type="button" class="preset" data-zk="poeB">Посчитать</button></td></tr>
               <tr><td class="fm">R = 0,0175 × 2L ÷ 0,4; ΔU = (P ÷ U) × R</td><td>сетевой <b>кабель PoE</b></td><td>две жилы по 0,2 мм² в каждую сторону</td><td class="ex">6 Вт, 100 м: 48 В → 1,1 В</td><td><button type="button" class="preset" data-zk="poeL">Посчитать</button></td></tr>
+              <tr><td class="fm">потери = (отправлено − получено) ÷ отправлено × 100</td><td><b>ping</b> до прибора</td><td>в своей проводной сети — 0 %; проверять сотней запросов</td><td class="ex">(100 − 88) ÷ 100 × 100 = 12 %</td><td><button type="button" class="preset" data-zk="pingL">Посчитать</button></td></tr>
               <!-- ▲ Т3 · формулы -->
               <!-- ▼ Т4 · формулы · поток А -->
               <!-- ▲ Т4 · формулы -->
@@ -1883,7 +1895,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </details>
           <details class="panel fold">
             <summary><h4>Витая пара — числа</h4></summary>
-            <p class="note" style="margin:0">Сообщение — разница: 5 − 3 = 2. <b>Рядом</b>: А ближе к силовому +3, Б +1 → 8 − 4 = 4 ❌ (табуретка). <b>Свиты</b>: меняются местами на каждом витке → оба +2 → 7 − 5 = 2 ✅ (лифт). Помеха на проводах есть, в разнице — нет. Раскрутка у разъёма — не больше 1–1,5 см.</p>
+            <p class="note" style="margin:0">Сообщение — разница: 5 − 3 = 2. <b>Рядом</b>: А ближе к силовому +3, Б +1 → 8 − 4 = 4 ❌ (табуретка). <b>Свиты</b>: меняются местами на каждом витке → оба +2 → 7 − 5 = 2 ✅ (лифт). Помеха на проводах есть, в разнице — нет. Раскрутка у разъёма — не больше 13 мм (Т3.3).</p>
           </details>
         </div>
         <details class="panel fold">
@@ -3785,6 +3797,304 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+
+      <section class="sec" id="obzhim">
+        <details class="acc" data-acc="obzhim">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.3 · разделы 1–2 из 3 · разъём и обжимка</span>
+          <h2>Витая пара: раскладка T568B и обжимка RJ45</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Каждая пара — на свою пару контактов.</b> По T568B: оранжевая 1-2, синяя в середине 4-5, зелёная
+          разбита вокруг неё — 3 и 6, коричневая 7-8. Раскрутка у вилки — не больше 13 мм, оболочка — под фиксатор.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>RJ45</b></td><td>так все зовут разъём сетевого кабеля; правильно — 8P8C: 8 мест, 8 контактов</td></tr>
+            <tr><td><b>T568B, T568A</b></td><td>два порядка цветов из американского стандарта кабельных систем TIA-568. На объекте — одна, чаще B</td></tr>
+            <tr><td><b>Прямой кабель</b></td><td>на обоих концах одна раскладка: B — B</td></tr>
+            <tr><td><b>Кроссовер</b></td><td>A на одном конце, B на другом. Сегодня почти не нужен: гнёзда сами меняют пары (Auto MDI-X)</td></tr>
+            <tr><td><b>Обжимник</b></td><td>инструмент для вилок 8P8C: ножи контактов прорезают изоляцию жил</td></tr>
+            <tr><td><b>Патч-корд</b></td><td>короткий гибкий шнур с вилками: от розетки к прибору</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: вилка T568B — восемь жил, четыре пары</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Вилка RJ45, контакты с 1 по 8 слева направо по T568B: бело-оранжевый, оранжевый, бело-зелёный, синий, бело-синий, зелёный, бело-коричневый, коричневый. Оранжевая пара на 1 и 2, синяя на 4 и 5, зелёная разбита — на 3 и 6, коричневая на 7 и 8.">
+            <rect class="box" x="175" y="20" width="480" height="150" rx="10"/>
+            <text class="t mu" x="20" y="50">контакты сверху,</text><text class="t mu" x="20" y="72">носик от тебя,</text><text class="t mu" x="20" y="94">кабель к тебе</text>
+            <text class="t b" x="207" y="42" text-anchor="middle">1</text><rect x="190" y="52" width="34" height="110" rx="4" fill="#ffffff" stroke="#888"/><rect x="201" y="52" width="12" height="110" fill="#f08a24"/><text class="t b" x="267" y="42" text-anchor="middle">2</text><rect x="250" y="52" width="34" height="110" rx="4" fill="#f08a24" stroke="#888"/><text class="t b" x="327" y="42" text-anchor="middle">3</text><rect x="310" y="52" width="34" height="110" rx="4" fill="#ffffff" stroke="#888"/><rect x="321" y="52" width="12" height="110" fill="#2e9d48"/><text class="t b" x="387" y="42" text-anchor="middle">4</text><rect x="370" y="52" width="34" height="110" rx="4" fill="#2f6fd6" stroke="#888"/><text class="t b" x="447" y="42" text-anchor="middle">5</text><rect x="430" y="52" width="34" height="110" rx="4" fill="#ffffff" stroke="#888"/><rect x="441" y="52" width="12" height="110" fill="#2f6fd6"/><text class="t b" x="507" y="42" text-anchor="middle">6</text><rect x="490" y="52" width="34" height="110" rx="4" fill="#2e9d48" stroke="#888"/><text class="t b" x="567" y="42" text-anchor="middle">7</text><rect x="550" y="52" width="34" height="110" rx="4" fill="#ffffff" stroke="#888"/><rect x="561" y="52" width="12" height="110" fill="#8a5a2b"/><text class="t b" x="627" y="42" text-anchor="middle">8</text><rect x="610" y="52" width="34" height="110" rx="4" fill="#8a5a2b" stroke="#888"/>
+            <text class="t b" x="237" y="205" text-anchor="middle">оранжевая 1-2</text>
+            <text class="t b" x="417" y="210" text-anchor="middle">синяя 4-5</text>
+            <text class="t b" x="597" y="205" text-anchor="middle">коричневая 7-8</text>
+            <path d="M327 168 V190 H507 V168" fill="none" stroke="#2e9d48" stroke-width="3"/>
+            <text class="t b" x="417" y="238" text-anchor="middle" style="fill:#2e9d48">зелёная — разбита: 3 и 6</text>
+            <text class="t mu" x="672" y="70">белая — первой</text><text class="t mu" x="672" y="92">в паре, кроме</text><text class="t mu" x="672" y="114">синей: 4 — синий,</text><text class="t mu" x="672" y="136">5 — бело-синий</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: собери разъём T568B</h4></summary>
+          <p class="note" style="margin:0 0 12px">Нажимай жилы по порядку — они встают в вилку слева, с контакта 1. Нажми на занятый контакт — жила вернётся.</p>
+          <div class="rj-plug" id="rjP" aria-label="Вилка: контакты с 1 по 8"></div>
+          <span class="lbl">Жилы</span>
+          <div class="rj-wires" id="rjW"></div>
+          <div class="pd-pts" style="margin-top:12px"><button type="button" class="preset" id="rjChk">✔ Проверить</button><button type="button" class="preset" id="rjClr">↺ Сначала</button></div>
+          <div class="mm-msg" id="rjMsg" aria-live="polite"></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Обжимка по шагам</h4></summary>
+            <ol class="mistakes steps" aria-label="Шаги">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Колпачок — на кабель заранее</b><span>после обжимки его не надеть</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Снять оболочку ≈ 3 см</b><span>жилы не надрезать: надрезанная ломается через месяц</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Раскрутить, выпрямить, разложить по T568B</b><span>плотно, без перехлёста</span></div></li>
+              <li><span class="n" aria-hidden="true">4</span><div><b>Обрезать ровно — по инструкции вилки</b><span>у вилок TE — 14,3 мм открытых жил. Раскрутка пар — не больше 13 мм (ГОСТ Р 53246-2008, п. 8.2.5)</span></div></li>
+              <li><span class="n" aria-hidden="true">5</span><div><b>Завести до упора</b><span>контакты сверху, носик от тебя. В торце видны концы всех 8 жил; оболочка — внутри, под фиксатором</span></div></li>
+              <li><span class="n" aria-hidden="true">6</span><div><b>Обжать до щелчка, проверить</b><span>глазами — порядок цветов, потом тестер</span></div></li>
+            </ol>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Все 8 жил</b><span>гигабит идёт по четырём парам, PoE — бывает по свободным</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Одна раскладка на весь объект</b><span>и она записана в документации</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Вилка под свой кабель</b><span>для одножильного и многожильного — разные</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Обжимать под питанием</b><span>другой конец — отключить: пассивный PoE даёт 24–48 В всегда, по виду его не отличить</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Лезть к камере под потолком без допуска</b><span>от 1,8 м — работа на высоте: только обученным и с допуском (приказ Минтруда № 782н, Т2.7)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Жилы без оболочки внутри вилки</b><span>фиксатор держит оболочку; без неё жилы дёргаются за контакты</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Пары подряд: оранжевая, зелёная, синяя, коричневая</b><span>зелёная встаёт на 3 и 4 — пара разбита, тестер молчит.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>В синей паре первым бело-синий</b><span>в B на 4 — сплошной синий, на 5 — бело-синий.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Раскрутка 3 см</b><span>раскрученный кусок ловит помеху (Т1.7), кабель «плавает».</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Обжали 4 жилы «для 100 Мбит/с»</b><span>гигабит и PoE по свободным парам не заработают.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="tester">
+        <details class="acc" data-acc="tester">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.3 · раздел 3 из 3 · тестер</span>
+          <h2>Проверка тестером: что значат огоньки</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Тестер — прозвонка сразу на восемь жил.</b> Огоньки на ответной коробке бегут в том же порядке,
+          что на главной, — жилы пришли куда надо. Но разбитую пару простой тестер не видит: цвета в вилке проверяй глазами.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Главная, ответная</b></td><td>две коробки тестера: главная «звонит» в жилы по очереди, ответная показывает, где звонок вышел</td></tr>
+            <tr><td><b>G</b></td><td>экран кабеля FTP (с фольгой): загорелся — экран целый</td></tr>
+            <tr><td><b>Разбитая пара</b></td><td>жилы двух разных пар на контактах одной пары: огоньки «норма», а связь плохая</td></tr>
+            <tr><td><b>PoE</b></td><td>питание по сетевому кабелю (Т3.2): стандартный без «подписи» не включится, пассивный даёт 24–48 В всегда — тестер в такое гнездо не включают</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: норма и перепутанные жилы</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Слева норма: каждая жила с 1 по 8 главной коробки приходит на тот же номер ответной. Справа ошибка: жилы 3 и 6 поменялись местами, на ответной огоньки идут 1, 2, 6, 4, 5, 3, 7, 8.">
+            <text class="t b" x="205" y="22" text-anchor="middle">норма: все 8 по порядку</text><text class="t mu" x="90" y="44" text-anchor="middle">главная</text><text class="t mu" x="320" y="44" text-anchor="middle">ответная</text><line x1="98" y1="61" x2="312" y2="61" stroke="#f08a24" stroke-width="3" stroke-dasharray="6 4"/><text class="t" x="70" y="66" text-anchor="end">1</text><circle cx="90" cy="61" r="6" fill="var(--ok)"/><circle cx="320" cy="61" r="6" fill="var(--ok)"/><text class="t" x="340" y="66">1</text><line x1="98" y1="83" x2="312" y2="83" stroke="#f08a24" stroke-width="3"/><text class="t" x="70" y="88" text-anchor="end">2</text><circle cx="90" cy="83" r="6" fill="var(--ok)"/><circle cx="320" cy="83" r="6" fill="var(--ok)"/><text class="t" x="340" y="88">2</text><line x1="98" y1="105" x2="312" y2="105" stroke="#2e9d48" stroke-width="3" stroke-dasharray="6 4"/><text class="t" x="70" y="110" text-anchor="end">3</text><circle cx="90" cy="105" r="6" fill="var(--ok)"/><circle cx="320" cy="105" r="6" fill="var(--ok)"/><text class="t" x="340" y="110">3</text><line x1="98" y1="127" x2="312" y2="127" stroke="#2f6fd6" stroke-width="3"/><text class="t" x="70" y="132" text-anchor="end">4</text><circle cx="90" cy="127" r="6" fill="var(--ok)"/><circle cx="320" cy="127" r="6" fill="var(--ok)"/><text class="t" x="340" y="132">4</text><line x1="98" y1="149" x2="312" y2="149" stroke="#2f6fd6" stroke-width="3" stroke-dasharray="6 4"/><text class="t" x="70" y="154" text-anchor="end">5</text><circle cx="90" cy="149" r="6" fill="var(--ok)"/><circle cx="320" cy="149" r="6" fill="var(--ok)"/><text class="t" x="340" y="154">5</text><line x1="98" y1="171" x2="312" y2="171" stroke="#2e9d48" stroke-width="3"/><text class="t" x="70" y="176" text-anchor="end">6</text><circle cx="90" cy="171" r="6" fill="var(--ok)"/><circle cx="320" cy="171" r="6" fill="var(--ok)"/><text class="t" x="340" y="176">6</text><line x1="98" y1="193" x2="312" y2="193" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="6 4"/><text class="t" x="70" y="198" text-anchor="end">7</text><circle cx="90" cy="193" r="6" fill="var(--ok)"/><circle cx="320" cy="193" r="6" fill="var(--ok)"/><text class="t" x="340" y="198">7</text><line x1="98" y1="215" x2="312" y2="215" stroke="#8a5a2b" stroke-width="3"/><text class="t" x="70" y="220" text-anchor="end">8</text><circle cx="90" cy="215" r="6" fill="var(--ok)"/><circle cx="320" cy="215" r="6" fill="var(--ok)"/><text class="t" x="340" y="220">8</text><text class="t b" x="605" y="22" text-anchor="middle" style="fill:var(--bad)">перепутаны 3 и 6</text><text class="t mu" x="490" y="44" text-anchor="middle">главная</text><text class="t mu" x="720" y="44" text-anchor="middle">ответная</text><line x1="498" y1="61" x2="712" y2="61" stroke="#f08a24" stroke-width="3" stroke-dasharray="6 4"/><text class="t" x="470" y="66" text-anchor="end">1</text><circle cx="490" cy="61" r="6" fill="var(--ok)"/><circle cx="720" cy="61" r="6" fill="var(--ok)"/><text class="t" x="740" y="66">1</text><line x1="498" y1="83" x2="712" y2="83" stroke="#f08a24" stroke-width="3"/><text class="t" x="470" y="88" text-anchor="end">2</text><circle cx="490" cy="83" r="6" fill="var(--ok)"/><circle cx="720" cy="83" r="6" fill="var(--ok)"/><text class="t" x="740" y="88">2</text><line x1="498" y1="105" x2="712" y2="171" stroke="#2e9d48" stroke-width="3" stroke-dasharray="6 4"/><text class="t" x="470" y="110" text-anchor="end">3</text><circle cx="490" cy="105" r="6" fill="var(--ok)"/><circle cx="720" cy="171" r="6" fill="var(--bad)"/><text class="t" x="740" y="176">6</text><line x1="498" y1="127" x2="712" y2="127" stroke="#2f6fd6" stroke-width="3"/><text class="t" x="470" y="132" text-anchor="end">4</text><circle cx="490" cy="127" r="6" fill="var(--ok)"/><circle cx="720" cy="127" r="6" fill="var(--ok)"/><text class="t" x="740" y="132">4</text><line x1="498" y1="149" x2="712" y2="149" stroke="#2f6fd6" stroke-width="3" stroke-dasharray="6 4"/><text class="t" x="470" y="154" text-anchor="end">5</text><circle cx="490" cy="149" r="6" fill="var(--ok)"/><circle cx="720" cy="149" r="6" fill="var(--ok)"/><text class="t" x="740" y="154">5</text><line x1="498" y1="171" x2="712" y2="105" stroke="#2e9d48" stroke-width="3"/><text class="t" x="470" y="176" text-anchor="end">6</text><circle cx="490" cy="171" r="6" fill="var(--ok)"/><circle cx="720" cy="105" r="6" fill="var(--bad)"/><text class="t" x="740" y="110">3</text><line x1="498" y1="193" x2="712" y2="193" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="6 4"/><text class="t" x="470" y="198" text-anchor="end">7</text><circle cx="490" cy="193" r="6" fill="var(--ok)"/><circle cx="720" cy="193" r="6" fill="var(--ok)"/><text class="t" x="740" y="198">7</text><line x1="498" y1="215" x2="712" y2="215" stroke="#8a5a2b" stroke-width="3"/><text class="t" x="470" y="220" text-anchor="end">8</text><circle cx="490" cy="215" r="6" fill="var(--ok)"/><circle cx="720" cy="215" r="6" fill="var(--ok)"/><text class="t" x="740" y="220">8</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: что показал тестер</h4></summary>
+          <p class="note" style="margin:0 0 12px">Главная коробка «звонит» в жилы 1–8 по очереди. Под каждым номером — какой огонёк загорелся на ответной. Что с кабелем?</p>
+          <div class="mm-msg warn" id="tsQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="tsO"></div>
+          <div class="mm-msg" id="tsMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="tsNext">🎲 Следующий кабель</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что видишь — что это</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Все 8 по порядку</b></td><td>жилы на месте — можно включать</td></tr>
+              <tr><td><b>Номер не горит</b></td><td>обрыв: жила не дошла до ножа или надрезана</td></tr>
+              <tr><td><b>Два номера местами</b></td><td>перепутаны жилы в одной из вилок</td></tr>
+              <tr><td><b>1 и 2 местами</b></td><td>перевёрнута пара: белая и цветная поменялись</td></tr>
+              <tr><td><b>Два горят вместе</b></td><td>замыкание: жилы касаются</td></tr>
+              <tr><td><b>1→3, 2→6, 3→1, 6→2</b></td><td>A на одном конце, B на другом — кроссовер</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Как показываются обрыв и замыкание — зависит от модели: смотри инструкцию своего тестера.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Чего простой тестер не видит</h4></summary>
+            <ul class="mistakes" aria-label="Не видит">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Разбитую пару</b><span>зелёные на 3 и 4 в обеих вилках — огоньки по порядку. Видят тестеры с функцией «разбитая пара» (Fluke MicroScanner PoE, LinkIQ) и сертифицирующие (Т4.8)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Плохой контакт «чуть-чуть»</b><span>маленький ток тестера проходит, гигабит сыплет ошибками</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Длину и категорию линии</b><span>«пройдёт ли линия по категории 5e» — сертифицирующий тестер. Линия до 90 м, канал со шнурами до 100 м (Т4.8)</span></div></li>
+            </ul>
+            <p class="note" style="margin:8px 0 0">Подозрение изнутри: гнездо гигабитное, а скорость 100 — пары 4-5, 7-8 или разбитая пара (общая практика).</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Тестер сказал норма»</b><span>и не смотрят цвета в вилке — разбитая пара прошла.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Тестер — в коммутатор PoE</b><span>тестер — для кабеля без напряжения (так пишет инструкция), а пассивный PoE даёт его всегда. Только в кабель без приборов.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Переобжимают обе вилки</b><span>хватит той, где порядок не B.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Подёргали — «заработало»</b><span>не переобжали после обрыва — через неделю снова.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="ping">
+        <details class="acc" data-acc="ping">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.4 · разделы 1–2 из 4 · порядок и ping</span>
+          <h2>Диагностика снизу вверх и ping: как читать ответы</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Спрашивай сеть по ступенькам, снизу вверх:</b> огонёк и кабель → свой адрес (ipconfig) → ping →
+          сканер и SADP → Wireshark. «Нет» на ступеньке — ищи здесь, выше не поднимайся. Только своя сеть.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ipconfig</b></td><td>команда Windows: свой адрес, маска, шлюз (Win + R → cmd)</td></tr>
+            <tr><td><b>ping</b></td><td>«ты тут?»: эхо-запрос и эхо-ответ служебного протокола ICMP (RFC 792)</td></tr>
+            <tr><td><b>мс</b></td><td>миллисекунда: за сколько пришёл ответ. В своей сети — меньше 1–2</td></tr>
+            <tr><td><b>TTL</b></td><td>Time To Live, «сколько прыжков ещё можно». 64 — Linux и камеры, 128 — Windows</td></tr>
+            <tr><td><b>ARP</b></td><td>«у кого такой IP? скажи свой MAC» — так приборы одной улицы находят друг друга</td></tr>
+            <tr><td><b>Потери</b></td><td>сколько запросов из отправленных остались без ответа, %</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: ступеньки диагностики</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Пять ступенек снизу вверх: 1 огонёк и кабель, 2 ipconfig — свой адрес, 3 ping, 4 сканер и SADP, 5 Wireshark. Нет на ступеньке — ищем здесь.">
+            <rect class="box" x="20" y="186" width="260" height="34" rx="6"/><text class="t b" x="34" y="209">1  огонёк и кабель (Т3.3)</text><rect class="box" x="145" y="146" width="260" height="34" rx="6"/><text class="t b" x="159" y="169">2  ipconfig: мой адрес?</text><rect class="box" x="270" y="106" width="260" height="34" rx="6"/><text class="t b" x="284" y="129">3  ping: отвечает?</text><rect class="box" x="395" y="66" width="260" height="34" rx="6"/><text class="t b" x="409" y="89">4  сканер, SADP: кто есть?</text><rect class="box" x="520" y="26" width="260" height="34" rx="6"/><text class="t b" x="534" y="49">5  Wireshark: что говорит?</text>
+            <text class="t b" x="20" y="240" style="fill:var(--bad)">«нет» на ступеньке → ищем здесь, выше не поднимаемся</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: ответил ли ping</h4></summary>
+          <p class="note" style="margin:0 0 12px">Вот что написала командная строка. Что это значит и куда смотреть?</p>
+          <div class="mm-msg warn" id="pgQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="pgO"></div>
+          <div class="mm-msg" id="pgMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="pgNext">🎲 Следующий ответ</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Ответы ping: что значат</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Ответ от … время&lt;1мс TTL=64</b></td><td>прибор тут, дорога есть</td></tr>
+              <tr><td><b>Превышен интервал ожидания</b></td><td>ответа нет: на своей улице прибор есть, но молчит на ping (брандмауэр, настройка) — или ответ потерялся за шлюзом</td></tr>
+              <tr><td><b>Ответ от <i>своего</i> адреса: Заданный узел недоступен</b></td><td>на улице никто не откликнулся на ARP: выключен, кабель, адрес другой</td></tr>
+              <tr><td><b>Общий сбой</b></td><td>беда у ноутбука: плата, кабель, защита</td></tr>
+              <tr><td><b>TTL=128 на адресе камеры</b></td><td>там Windows — двойник IP</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Потери и плохой кабель</h4></summary>
+            <ol class="mistakes steps" aria-label="Шаги">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Не 4 запроса, а сотня</b><span><code>ping -n 100 192.168.1.27</code> — редкие потери видно только так</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Потери = (отправлено − получено) ÷ отправлено × 100</b><span>(100 − 88) ÷ 100 × 100 = 12 %. В своей проводной сети — 0 %</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Есть потери — <code>ping -t</code> и шевелить кабель</b><span>где запросы пропадают — там плохая вилка (Т3.3)</span></div></li>
+              <li><span class="n" aria-hidden="true">4</span><div><b>Ping по дороге: шлюз → коммутатор → регистратор → камера</b><span>где ответы кончились — там и ищем</span></div></li>
+            </ol>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ищут наверху, а внизу нет огонька</b><span>ping и программы без линка ничего не скажут.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Не смотрят свой адрес</b><span>ноутбук на 169.254 или на другой улице — «никто не отвечает».</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Не пингуется — значит, нет»</b><span>прибор может не отвечать на ping по настройке — проверь сканером или SADP.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Четыре запроса — и успокоились</b><span>редкие потери видно на сотне.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="skaner">
+        <details class="acc" data-acc="skaner">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.4 · разделы 3–4 из 4 · сканер и Wireshark</span>
+          <h2>Сканер IP, SADP и Wireshark: кто есть в сети и что говорит</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Сканер видит свою улицу, SADP — свои камеры с любым адресом, Wireshark — разговоры через твою плату.</b>
+          Всё это — только в сети объекта с разрешения хозяина и на своём стенде. Чужую сеть не сканировать и не слушать.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Сканер IP</b></td><td>спрашивает все адреса улицы по очереди: IP, MAC, производитель (Advanced IP Scanner, Angry IP Scanner)</td></tr>
+            <tr><td><b>SADP</b></td><td>утилита Hikvision: находит свои камеры даже с чужой улицы — если в тех же проводах, без роутера и VLAN (Т3.1)</td></tr>
+            <tr><td><b>arp -a</b></td><td>команда: с кем ноутбук недавно говорил на улице — IP и MAC</td></tr>
+            <tr><td><b>Wireshark</b></td><td>записывает и показывает все сообщения через сетевую плату ноутбука</td></tr>
+            <tr><td><b>Зеркалирование</b></td><td>port mirroring, SPAN: управляемый коммутатор копирует трафик гнезда камеры в гнездо ноутбука</td></tr>
+            <tr><td><b>УК РФ</b></td><td>Уголовный кодекс: ст. 272 — неправомерный доступ к компьютерной информации, ст. 138 — тайна переписки и сообщений</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: что видит ноутбук в коммутаторе</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 275" role="img" aria-label="Камера, регистратор и ноутбук включены в один коммутатор. Разговор камеры с регистратором ноутбук не видит. Широковещательные ARP, DHCP и SADP видит. Чтобы видеть камеру — зеркалирование порта.">
+            <rect class="box" x="290" y="150" width="250" height="60" rx="8"/><text class="t b" x="415" y="186" text-anchor="middle">Коммутатор</text>
+            <rect class="box" x="20" y="20" width="170" height="60" rx="8"/><text class="t b" x="105" y="56" text-anchor="middle">Камера</text>
+            <rect class="box" x="330" y="20" width="170" height="60" rx="8"/><text class="t b" x="415" y="56" text-anchor="middle">Регистратор</text>
+            <rect class="box" x="595" y="20" width="170" height="60" rx="8"/><text class="t b" x="680" y="48" text-anchor="middle">Ноутбук</text><text class="t mu" x="680" y="70" text-anchor="middle">Wireshark</text>
+            <line x1="105" y1="80" x2="330" y2="150" stroke="var(--minus)" stroke-width="3"/>
+            <line x1="415" y1="80" x2="415" y2="150" stroke="var(--minus)" stroke-width="3"/>
+            <line x1="680" y1="80" x2="500" y2="150" stroke="var(--line)" stroke-width="3"/>
+            <text class="t" x="20" y="120">видео камера → регистратор</text>
+            <text class="t b" x="20" y="142" style="fill:var(--bad)">✗ ноутбуку не видно</text>
+            <text class="t" x="565" y="120">ARP, DHCP, SADP — «всем»*</text>
+            <text class="t b" x="565" y="142" style="fill:var(--ok)">✓ видно</text>
+            <text class="t mu" x="20" y="240">* SADP — многоадресный: простой коммутатор несёт во все гнёзда</text><text class="t mu" x="20" y="264">увидеть камеру целиком — зеркалирование порта: гнездо камеры → копия → гнездо ноутбука</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: чем искать — и можно ли</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация с объекта — выбери инструмент или ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="sqQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="sqO"></div>
+          <div class="mm-msg" id="sqMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="sqNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что чем ищут</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Сканер IP</b></td><td>кто есть на своей улице; двойник IP — чужой MAC на адресе</td></tr>
+              <tr><td><b>SADP, ConfigTool</b></td><td>новая камера с заводским адресом, камера с чужой улицы — своей фирмы, в том же коммутаторе</td></tr>
+              <tr><td><b>arp -a</b></td><td>MAC того, кого только что пропинговал, — сверить с наклейкой</td></tr>
+              <tr><td><b>Wireshark</b></td><td>последняя ступень: кабель, адрес и ping в порядке, а работает не так</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Фильтры Wireshark</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><code>arp</code></td><td>кто спрашивает «у кого IP?» и кто отвечает — два MAC на один адрес = двойник</td></tr>
+              <tr><td><code>dhcp</code></td><td>камера просит адрес — отвечает ли ей кто-нибудь</td></tr>
+              <tr><td><code>icmp</code></td><td>твои ping и ответы</td></tr>
+              <tr><td><code>ip.addr == 192.168.1.23</code></td><td>всё про один прибор</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">На Windows Wireshark ставится вместе с драйвером Npcap — он «слушает» плату.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Только своя сеть</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Сеть объекта — с разрешения хозяина</b><span>лучше письменно: в договоре или заявке</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Свой стенд</b><span>учиться — только на нём</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Офисная, чужая сеть, кафе</b><span>сканер похож на начало атаки; доступ к чужой информации — УК РФ ст. 272, перехват сообщений — ст. 138</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Пересылать файл записи</b><span>в нём пароли и видео. После разбора — удалить</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Новую камеру ищут сканером</b><span>она на заводском адресе другой улицы — нужен SADP.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Wireshark первым делом</b><span>тысячи строк. Сначала огонёк, адрес, ping.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ждут разговор камеры из соседнего гнезда</b><span>коммутатор его не покажет — нужно зеркалирование.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Сканируют офисную сеть «из интереса»</b><span>только своя сеть.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
       <!-- ▲ Т3 · разделы -->
       <!-- ▼ Т4 · разделы · поток А: разделы уроков Т4 -->
       <!-- ▲ Т4 · разделы -->
@@ -3879,6 +4189,14 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Пассивный PoE</b></td><td>24/48 В всегда, без проверки: только «своему» прибору</td></tr>
               <tr><td><b>VLAN</b></td><td>отдельная сеть в тех же проводах: гнёзда управляемого коммутатора не одинаковые</td></tr>
               <tr><td><b>Проброс порта</b></td><td>дверь из интернета к прибору. Опасно; лучше облако производителя или VPN</td></tr>
+              <tr><td><b>T568B</b></td><td>порядок жил в вилке: б-ор, ор, б-зл, сн, б-сн, зл, б-кр, кр. Зелёная — на 3 и 6</td></tr>
+              <tr><td><b>Раскрутка</b></td><td>у вилки — не больше 13 мм; оболочка — под фиксатор</td></tr>
+              <tr><td><b>Разбитая пара</b></td><td>жилы двух пар на контактах одной: тестер «норма», связь плохая</td></tr>
+              <tr><td><b>Кроссовер</b></td><td>A на одном конце, B на другом. Почти не нужен — Auto MDI-X</td></tr>
+              <tr><td><b>TTL в ping</b></td><td>64 — камеры и Linux, 128 — Windows: так ловят двойника</td></tr>
+              <tr><td><b>Потери ping</b></td><td>(отправлено − получено) ÷ отправлено × 100. В своей сети — 0 %</td></tr>
+              <tr><td><b>Сканер IP</b></td><td>видит свою улицу. SADP — свои камеры с любым адресом в тех же проводах</td></tr>
+              <tr><td><b>Зеркалирование</b></td><td>копия трафика гнезда камеры в гнездо ноутбука — для Wireshark</td></tr>
               <!-- ▲ Т3 · словарь -->
               <!-- ▼ Т4 · словарь · поток А -->
               <!-- ▲ Т4 · словарь -->
@@ -4409,6 +4727,19 @@ const ZK = {
         zkU("Вт ÷ В = А; А × Ом = В"),
         `<div><span class="c">${v.L > 100 ? "Больше 100 м: стандарт не обещает связь — первыми отвалятся данные. " : ""}Расчёт упрощённый, для медного кабеля: на деле хуже (скрутки, нагрев, кабель из омеднённого алюминия).</span></div>`]; },
     err:"считают на одну жилу и на одну сторону. Ток идёт туда и обратно (2L), а в PoE — по двум жилам сразу (S = 0,4)." },
+  // Т3.4: потери ping — сколько запросов из отправленных остались без ответа
+  pingL: { q:"Потери ping, %", t:"Сколько процентов запросов ping потеряно", f:"потери = (отправлено − получено) ÷ отправлено × 100",
+    w:"ping до камеры, регистратора, шлюза", ex1:"(100 − 88) ÷ 100 × 100 = 12 %",
+    when:"ping пишет в конце «отправлено, получено» — и надо понять, плохо ли это. В своей проводной сети потерь быть не должно: 0 %. Ответов нет совсем — это 100 %, считать не нужно.",
+    fields:[["s","Отправлено","шт",100],["r","Получено","шт",88]],
+    ex:[["Камера 7: 100 → 88",{s:100,r:88}],["Регистратор: 100 → 100",{s:100,r:100}],["200 → 190",{s:200,r:190}]],
+    calc:v => { if (v.r > v.s) return [zkL("Проверь числа", zkOk(false, "", "получено больше, чем отправлено — так не бывает"))];
+      const lost = v.s - v.r, p = lost / v.s * 100;
+      return [zkW("ping", "1. Потеряно", `${qn(v.s)} − ${qn(v.r)} = <mark>${qn(lost)}</mark>`),
+        zkW("ping", "2. В процентах", `${qn(lost)} ÷ ${qn(v.s)} × 100 = <mark>${qn(p)} %</mark>`),
+        zkL("3. Норма — 0 % в своей проводной сети", lost === 0 ? zkOk(true, "0 % — дорога чистая", "") + (v.s < 100 ? " — но запросов мало: редкие потери видно на сотне, ping -n 100" : "") : zkOk(false, "", `${qn(p)} % — ищи кабель, вилку, разбитую пару: ping -t и шевелить кабель`)),
+        zkU("шт ÷ шт × 100 = %")]; },
+    err:"делают 4 запроса и успокаиваются: одна потеря из 100 на четырёх не видна. Для проверки линии — ping -n 100 или -t." },
   // ▲ Т3 · ZK
   // ▼ Т4 · ZK · поток А
   // ▲ Т4 · ZK
@@ -4433,6 +4764,7 @@ const ZKM = [
   // ▼ Т3 · ZKM · поток Б
   ["Сеть: IP-адреса", [["ipN","Сколько приборов влезет в подсеть","маска /24, /25…"], ["ipBlk","В какой подсети адрес","маска не 255.255.255.0"]]],
   ["Сеть: PoE", [["poeB","Хватит ли бюджета PoE","камеры на один коммутатор"], ["poeL","Потеря на кабеле PoE","почему 48 В, а не 12"]]],
+  ["Сеть: проверка", [["pingL","Потери ping, %","отправлено и получено"]]],
   // ▲ Т3 · ZKM
   // ▼ Т4 · ZKM · поток А
   // ▲ Т4 · ZKM
@@ -4819,7 +5151,7 @@ function tpRender(){
   const t = n === 0 ? "Помехи нет: 5 − 3 = 2. Сдвинь ползунок — поднеси силовой ближе."
     : TP.m === "par" ? `А ближе к силовому → +${qn(a)}, Б дальше → +${qn(b)}. ${qn(A)} − ${qn(B)} = ${qn(D)} вместо 2 — «табуретка» под одним проводом, сообщение испорчено.`
     : TP.m === "tw" ? `Провода меняются местами на каждом витке → оба получили по +${qn(a)}. ${qn(A)} − ${qn(B)} = 2 — «лифт» поднял обоих: помеха на проводах есть, в разнице её нет.`
-    : `На раскрученных 10 см провода снова «просто рядом»: А +${qn(a)}, Б +${qn(b)}. Пришло ${qn(D)} вместо 2 — меньше ошибка, чем без витков, но есть. Раскрутка — не больше 1–1,5 см.`;
+    : `На раскрученных 10 см провода снова «просто рядом»: А +${qn(a)}, Б +${qn(b)}. Пришло ${qn(D)} вместо 2 — меньше ошибка, чем без витков, но есть. Раскрутка — не больше 13 мм (Т3.3).`;
   $("tpMsg").className = "mm-msg " + st; $("tpMsg").textContent = t;
 }
 document.querySelectorAll("#tpM button").forEach(b => b.addEventListener("click", () => { TP.m = b.dataset.v; tpRender(); }));
@@ -6276,6 +6608,128 @@ $("pbSw").addEventListener("change", e => { PB.sw = Number(e.target.value); pbRe
 $("pbEx").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const [sw, c] = PB_EX[b.dataset.i];
   PB.sw = sw; PB.c = c.slice(); $("pbSw").value = String(sw); pbRender(); });
 pbRender();
+// ===== Т3.3–Т3.4: викторина, где ситуация — с разметкой (огоньки тестера, вывод ping): [ситуация HTML, [ответы], номер верного, почему] =====
+function t33Quiz(px, data, keep){
+  let i = Math.floor(Math.random() * data.length);
+  const show = () => {
+    const [q, opts] = data[i], ord = opts.map((o, k) => k);
+    if (!keep) ord.sort(() => Math.random() - 0.5);   // верный не всегда первый
+    $(px + "Q").innerHTML = q;
+    $(px + "O").innerHTML = ord.map(k => `<button type="button" class="preset" data-k="${k}">${opts[k]}</button>`).join("");
+    $(px + "Msg").className = "mm-msg"; $(px + "Msg").textContent = "Выбери ответ.";
+  };
+  $(px + "O").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    const [, opts, ok, why] = data[i], hit = Number(b.dataset.k) === ok;
+    $(px + "Msg").className = "mm-msg " + (hit ? "ok" : "bad");
+    $(px + "Msg").innerHTML = `<p><b>${hit ? "Верно" : "Нет, верно: " + opts[ok]}.</b> ${why}</p>`; });
+  $(px + "Next").addEventListener("click", () => { i = (i + 1 + Math.floor(Math.random() * (data.length - 1))) % data.length; show(); });
+  show();
+}
+
+// ===== Т3.3, раздел 1: собери разъём T568B =====
+const RJ_W = { wo:["бело-оранжевый","#f08a24",1], o:["оранжевый","#f08a24",0], wg:["бело-зелёный","#2e9d48",1], bl:["синий","#2f6fd6",0],
+  wb:["бело-синий","#2f6fd6",1], g:["зелёный","#2e9d48",0], wbr:["бело-коричневый","#8a5a2b",1], br:["коричневый","#8a5a2b",0] };
+const RJ_B = ["wo","o","wg","bl","wb","g","wbr","br"], RJ_A = ["wg","g","wo","bl","wb","o","wbr","br"];
+let rjS = [], rjOrd = Object.keys(RJ_W);
+const rjSw = k => { const [, c, st] = RJ_W[k];
+  return `<span class="rj-sw" style="background:${st ? `linear-gradient(90deg,#fff 0 32%,${c} 32% 68%,#fff 68%)` : c}"></span>`; };
+function rjRender(){
+  $("rjP").innerHTML = Array.from({ length: 8 }, (x, i) => rjS[i]
+    ? `<button type="button" class="rj-slot" data-i="${i}" aria-label="Контакт ${i + 1}: ${RJ_W[rjS[i]][0]}. Нажми, чтобы убрать">${rjSw(rjS[i])}<b>${i + 1}</b></button>`
+    : `<button type="button" class="rj-slot" data-i="${i}" disabled aria-label="Контакт ${i + 1}: пусто"><span class="rj-sw rj-empty"></span><b>${i + 1}</b></button>`).join("");
+  $("rjW").innerHTML = rjOrd.map(k => `<button type="button" class="preset rj-w" data-k="${k}"${rjS.includes(k) ? " disabled" : ""}>${rjSw(k)}${RJ_W[k][0]}</button>`).join("");
+}
+function rjReset(){ rjS = []; rjOrd = Object.keys(RJ_W).sort(() => Math.random() - 0.5);
+  $("rjMsg").className = "mm-msg"; $("rjMsg").textContent = "Начни с контакта 1. Вспомни пары: оранжевая, синяя в середине, зелёная вокруг неё, коричневая."; rjRender(); }
+$("rjW").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled || rjS.length >= 8) return;
+  rjS.push(b.dataset.k); rjRender(); if (rjS.length === 8) $("rjMsg").textContent = "Все 8 на месте — нажми «Проверить»."; });
+$("rjP").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return;
+  rjS.splice(Number(b.dataset.i), 1); rjRender(); });
+$("rjClr").addEventListener("click", rjReset);
+$("rjChk").addEventListener("click", () => {
+  const m = $("rjMsg");
+  if (rjS.length < 8){ m.className = "mm-msg warn"; m.textContent = `Положено ${rjS.length} из 8 — обжимают все восемь жил: гигабит и PoE идут и по парам 4-5, 7-8.`; return; }
+  if (rjS.join() === RJ_B.join()){ m.className = "mm-msg ok";
+    m.innerHTML = "<p><b>Верно: T568B.</b> Оранжевая пара — 1-2, синяя в середине — 4-5, зелёная разбита вокруг неё — 3 и 6, коричневая — 7-8.</p><p>Дальше: обрезать ровно, раскрутка не больше 13 мм, оболочка под фиксатор.</p>"; return; }
+  if (rjS.join() === RJ_A.join()){ m.className = "mm-msg warn";
+    m.innerHTML = "<p><b>Это T568A</b> — оранжевая и зелёная пары поменялись местами. Работает так же, но на объекте одна раскладка, обычно B.</p><p>A на одном конце и B на другом — кроссовер, кабельный журнал будет врать.</p>"; return; }
+  const bad = rjS.map((k, i) => k === RJ_B[i] ? "" : `<li>Контакт ${i + 1}: у тебя ${RJ_W[k][0]}, нужен <b>${RJ_W[RJ_B[i]][0]}</b></li>`).filter(Boolean);
+  const tips = [];
+  if (rjS[2] !== "wg" || rjS[5] !== "g") tips.push("Зелёная пара должна стоять на 3 и 6 — вокруг синей. Зелёные рядом — «разбитая пара»: тестер скажет «норма», а связь плохая.");
+  if (rjS[3] === "wb" && rjS[4] === "bl") tips.push("В синей паре наоборот: на 4 — сплошной синий, на 5 — бело-синий. Единственная пара, где цветная первая.");
+  m.className = "mm-msg bad";
+  m.innerHTML = `<p><b>Не T568B — ошибок: ${bad.length}.</b></p><ul class="nf-log">${bad.join("")}</ul>` + tips.map(t => `<p>${t}</p>`).join("");
+});
+rjReset();
+
+// ===== Т3.3, раздел 3: что показал тестер — огоньки ответной под номерами главной =====
+const tsLed = r => `<div class="ts-row"><span class="ts-l">главная</span>${[1,2,3,4,5,6,7,8].map(n => `<span class="ts-c">${n}</span>`).join("")}</div>`
+  + `<div class="ts-row"><span class="ts-l">ответная</span>${r.map((v, i) => `<span class="ts-c ${v === i + 1 ? "on" : v ? "hl" : "off"}">${v || "·"}</span>`).join("")}</div>`;
+const TS_O = ["Норма", "Обрыв жилы", "Перепутаны жилы", "Перевёрнута пара", "Замыкание", "Кроссовер: A и B", "Разбитая пара"];
+const tsCase = (r, note, ok, why) => [tsLed(r) + (note ? `<p style="margin:10px 0 0">${note}</p>` : ""), TS_O, ok, why];
+t33Quiz("ts", [
+  tsCase([1,2,3,4,5,6,7,8], "Новый патч-корд, обжат по T568B с двух сторон.", 0,
+    "Все 8 по порядку: каждая жила пришла на свой номер. Можно включать — но цвета в вилке глазами всё равно посмотри."),
+  tsCase([1,2,0,4,5,6,7,8], "", 1,
+    "Номер 3 не загорелся — жила 3 никуда не пришла: не дошла до ножа контакта или надрезана. Посмотреть обе вилки, переобжать ту, где жила короткая."),
+  tsCase([1,2,3,4,5,6,7,0], "", 1,
+    "Номер 8 не горит — обрыв коричневой жилы. На 100 Мбит/с камера может работать (там пары 1-2 и 3-6), а гигабит и PoE по 7-8 — нет."),
+  tsCase([1,2,6,4,5,3,7,8], "", 2,
+    "3 и 6 поменялись местами: в одной из вилок зелёная пара положена наоборот. Переобжать вилку, где порядок не B."),
+  tsCase([2,1,3,4,5,6,7,8], "", 3,
+    "1 и 2 местами — бело-оранжевый и оранжевый поменялись: пара перевёрнута. Переобжать."),
+  tsCase([1,2,3,"4·5","4·5",6,7,8], "На ответной 4 и 5 загораются вместе.", 4,
+    "Два огонька вместе — жилы 4 и 5 касаются: надрез изоляции или вилка. Переобжать; не ушло — кабель повреждён по длине."),
+  tsCase([3,6,1,4,5,2,7,8], "", 5,
+    "1→3, 2→6, 3→1, 6→2 — оранжевая и зелёная пары поменялись: на одном конце T568A, на другом B. Работать будет (Auto MDI-X), но на объекте одна раскладка — переобжать в B."),
+  tsCase([1,2,3,4,5,6,7,8], "Тестер — норма. Но гнездо гигабитное, а коммутатор показывает 100 Мбит/с, камера иногда пропадает. В вилке зелёные жилы лежат рядом, на 3 и 4.", 6,
+    "Разбитая пара: жилы в обеих вилках одинаково не там, поэтому огоньки по порядку. Пара 3-6 собрана из двух разных пар — витки не гасят помеху. Простой тестер такое не видит — переобжать по T568B."),
+], true);
+
+// ===== Т3.4, раздел 2: ответил ли ping — вывод командной строки =====
+const pgOut = s => `<pre class="pg-out">${s}</pre>`;
+t33Quiz("pg", [
+  [pgOut("C:\\&gt; ping 192.168.1.23\nОтвет от 192.168.1.23: число байт=32 время&lt;1мс TTL=64\nОтвет от 192.168.1.23: число байт=32 время&lt;1мс TTL=64\nОтвет от 192.168.1.23: число байт=32 время&lt;1мс TTL=64\nОтвет от 192.168.1.23: число байт=32 время&lt;1мс TTL=64"),
+    ["Камера тут, дорога есть", "Камеры нет", "Двойник IP"], 0,
+    "Ответ на каждый запрос, время меньше 1 мс, TTL=64 — как отвечают камеры (Linux). Сеть до неё в порядке: ищи дальше, в настройках регистратора."],
+  [pgOut("C:\\&gt; ping 192.168.1.25\nОтвет от 192.168.1.25: число байт=32 время&lt;1мс TTL=128\nОтвет от 192.168.1.25: число байт=32 время&lt;1мс TTL=128"),
+    ["На адресе камеры, похоже, компьютер — двойник", "Камера в порядке", "Плохой кабель"], 0,
+    "TTL=128 по умолчанию у Windows, камеры отвечают 64. Проверь <code>arp -a</code> или сканером, чей MAC на этом адресе."],
+  [pgOut("C:\\&gt; ping 192.168.1.27\nПревышен интервал ожидания для запроса.\nПревышен интервал ожидания для запроса.\nПревышен интервал ожидания для запроса.\nПревышен интервал ожидания для запроса."),
+    ["Ответа нет: прибор, похоже, есть, но на ping молчит", "У ноутбука сломана сетевая плата", "Камера точно сгорела"], 0,
+    "По Microsoft «интервал ожидания» на своей улице — прибор откликнулся на ARP, но на ping не отвечает: брандмауэр, настройка. Бывает и вперемешку с обрывом — огонёк всё равно глянь. Дальше — SADP или сканер."],
+  [pgOut("C:\\&gt; ping 192.168.1.30\nОтвет от 192.168.1.50: Заданный узел недоступен.\nОтвет от 192.168.1.50: Заданный узел недоступен."),
+    ["На улице никто не откликнулся на «у кого .30?»", "Камера ответила, всё хорошо", "Мешает брандмауэр камеры"], 0,
+    "Ответ от 192.168.1.50 — это твой ноутбук, а не камера. Он спросил по ARP «у кого .30?» — никто не отозвался. Прибора с этим адресом на улице нет: выключен, кабель или адрес другой."],
+  [pgOut("C:\\&gt; ipconfig\n   IPv4-адрес. . . . . . . . . : 169.254.37.5\n   Маска подсети . . . . . . . : 255.255.0.0\nC:\\&gt; ping 192.168.1.23\nОбщий сбой."),
+    ["Ноутбук не получил адрес — сначала свой адрес", "Камера сломана", "Нужен другой кабель к камере"], 0,
+    "169.254 — ноутбук выдал себе адрес сам: DHCP не ответил. Улица другая, до камеры ему не дойти. Вписать ноутбуку статический адрес на улице камер (Т3.1), потом ping."],
+  [pgOut("Статистика Ping для 192.168.1.27:\n    Пакетов: отправлено = 100, получено = 93, потеряно = 7\n    (7% потерь)"),
+    ["7 % потерь — искать плохой кабель или вилку", "Норма: 93 из 100 дошло", "Камеру менять"], 0,
+    "В своей проводной сети потерь быть не должно — 0 %. <code>ping -t</code> на камеру и шевелить кабель у вилок: где запросы пропадают, там и плохой контакт (Т3.3)."],
+  [pgOut("C:\\&gt; ping 192.168.1.1\nОтвет от 192.168.1.1: число байт=32 время&lt;1мс TTL=64\nC:\\&gt; ping 192.168.1.10\nОтвет от 192.168.1.50: Заданный узел недоступен.\nОтвет от 192.168.1.50: Заданный узел недоступен."),
+    ["Ноутбук в сети; молчит регистратор .10 — искать на его участке", "Нет связи вообще", "Сломан роутер"], 0,
+    "Шлюз ответил — ноутбук на улице и сеть живая. На «у кого .10?» никто не откликнулся (ответ от своего .50) — регистратора на улице нет: его огонёк, кабель, питание, адрес."],
+]);
+
+// ===== Т3.4, разделы 3–4: чем искать — и можно ли =====
+t33Quiz("sq", [
+  ["Новая камера Hikvision, адрес неизвестен — наверное, заводской. Чем найти?", ["SADP", "Сканер IP своей улицы", "ping 192.168.1.1"], 0,
+    "Заводской адрес может быть с другой улицы — сканер спрашивает только свою. SADP кричит многоадресно «всем в коммутаторе» и находит свои камеры с любым адресом — если нет роутера и VLAN между ними."],
+  ["Нужен список всех приборов улицы 192.168.1.x — с MAC и производителем. Чем?", ["Сканер IP", "SADP", "Тестер витой пары"], 0,
+    "Сканер по очереди спрашивает все адреса улицы и показывает IP, MAC и производителя. SADP видит только приборы своей фирмы."],
+  ["Камера на DHCP «без адреса». Хочешь увидеть, просит ли она адрес и отвечает ли кто. Чем?", ["Wireshark, фильтр dhcp", "Сканер IP", "ping камеры"], 0,
+    "У камеры нет адреса — сканер и ping её не найдут. Запросы DHCP широковещательные, Wireshark их видит из любого гнезда."],
+  ["Хочешь видеть, что камера шлёт регистратору. Ноутбук с Wireshark в соседнем гнезде. Что сделать?", ["Включить зеркалирование порта камеры", "Ничего — и так видно", "Взять гнездо подальше"], 0,
+    "Коммутатор несёт кадры только в гнездо получателя (Т3.2). Копию трафика камеры в гнездо ноутбука даёт зеркалирование на управляемом коммутаторе."],
+  ["В офисе, где ты работаешь, коллега: «давай просканируем сеть — интересно, какие тут камеры». Как быть?", ["Не сканировать: это не твоя сеть и нет разрешения", "Сканировать, раз офис свой", "Сканировать только ночью"], 0,
+    "Сеть — администратора, не твоя. Сканер похож на начало атаки и нарушает правила организации; доступ к чужой информации — УК РФ ст. 272, перехват сообщений — ст. 138. Учиться — на своём стенде."],
+  ["Записал трафик на объекте, там видны пароли старых камер. Коллега просит файл в общий чат. Что делать?", ["Не пересылать; после разбора удалить", "Переслать — свои же", "Выложить в облако"], 0,
+    "Запись — чужие разговоры: пароли, видео, адреса. Хранить у себя только для разбора и удалить. А пароли камер — сменить (Т3.2)."],
+  ["На один адрес два разных MAC отвечают «это я». Где это видно лучше всего?", ["Wireshark, фильтр arp", "Тестер витой пары", "ipconfig"], 0,
+    "ARP-ответы двух приборов на один IP — двойник. Wireshark ещё и сам подпишет предупреждение о дублировании адреса."],
+]);
+
 // ▲ Т3 · тренажёры
 // ▼ Т4 · тренажёры · поток А: тренажёры уроков Т4
 // ▲ Т4 · тренажёры
@@ -6408,6 +6862,8 @@ const MODS = [
   // ▼ Т3 · MODS · поток Б (чаты 8–11)
   { id:"m31", c:"Т3.1", n:"IP-адрес, маска, шлюз", d:"Почему регистратор не видит камеру: адрес, подсеть, шлюз, DHCP", s:[["ipadr","IP-адрес и маска"],["shluz","Шлюз, DHCP, статика"],["nevid","Камера не видна: по шагам"]] },
   { id:"m32", c:"Т3.2", n:"Коммутатор, роутер, PoE", d:"Кто разносит данные, как кормить камеры по кабелю, VLAN и доступ снаружи", s:[["kommut","Коммутатор и роутер"],["poe","PoE и бюджет"],["vlan","VLAN и удалённый доступ"]] },
+  { id:"m33", c:"Т3.3", n:"Витая пара: обжимка и тестер", d:"Раскладка T568B, обжимка RJ45 по шагам, что значат огоньки тестера", s:[["obzhim","Разъём и обжимка"],["tester","Проверка тестером"]] },
+  { id:"m34", c:"Т3.4", n:"Диагностика: ping, сканер", d:"Снизу вверх: огонёк, свой адрес, ping, сканер и SADP, Wireshark — только своя сеть", s:[["ping","Порядок и ping"],["skaner","Сканер и Wireshark"]] },
   // ▲ Т3 · MODS
   // ▼ Т4 · MODS · поток А (чаты 12–21)
   // ▲ Т4 · MODS
