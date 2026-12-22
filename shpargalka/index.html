@@ -441,6 +441,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 /* ▼ Т3 · стили · поток Б */
 .nf-log{margin:12px 0 0;padding-left:22px;font-size:15px} .nf-log li+li{margin-top:4px}
 #nevid .trn .lbl{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
+.pb-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pb-ctl{display:flex;align-items:center;gap:8px;flex:none} .pb-ctl b{min-width:24px;text-align:center;font:600 17px var(--f-mono)}
+.pb-ctl .preset{min-width:44px;text-align:center;font-size:18px;padding:4px 10px}
 /* ▲ Т3 · стили */
 /* ▼ Т4 · стили · поток А */
 /* ▲ Т4 · стили */
@@ -534,6 +537,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <!-- ▼ Т3 · формулы · поток Б -->
               <tr><td class="fm">адресов = 2^(32 − N); приборов = адресов − 2</td><td><b>подсеть</b> (улица)</td><td>влезут ли приборы; /N — длина маски</td><td class="ex">/24 → 256 → 254</td><td><button type="button" class="preset" data-zk="ipN">Посчитать</button></td></tr>
               <tr><td class="fm">длина улицы = 256 − число маски</td><td><b>адрес</b> при маске не .0</td><td>одна ли подсеть у двух адресов</td><td class="ex">128 → .0–.127 и .128–.255</td><td><button type="button" class="preset" data-zk="ipBlk">Посчитать</button></td></tr>
+              <tr><td class="fm">n × P × 1,25 ≤ бюджет PoE</td><td><b>коммутатор PoE</b> на несколько камер</td><td>P — макс. с ИК из паспорта; каждая ≤ 12,95 (af) или 25,5 Вт (at)</td><td class="ex">8 × 9,6 × 1,25 = 96 > 65 Вт</td><td><button type="button" class="preset" data-zk="poeB">Посчитать</button></td></tr>
+              <tr><td class="fm">R = 0,0175 × 2L ÷ 0,4; ΔU = (P ÷ U) × R</td><td>сетевой <b>кабель PoE</b></td><td>две жилы по 0,2 мм² в каждую сторону</td><td class="ex">6 Вт, 100 м: 48 В → 1,1 В</td><td><button type="button" class="preset" data-zk="poeL">Посчитать</button></td></tr>
               <!-- ▲ Т3 · формулы -->
               <!-- ▼ Т4 · формулы · поток А -->
               <!-- ▲ Т4 · формулы -->
@@ -3492,6 +3497,294 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+      <section class="sec" id="kommut">
+        <details class="acc" data-acc="kommut">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.2 · раздел 1 из 5 · коммутатор и роутер</span>
+          <h2>Коммутатор и роутер: почтальон улицы и дверь наружу</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Коммутатор разносит данные по одной улице, роутер выводит с неё.</b> Коммутатор знает приборы по MAC
+          и несёт кадр только в нужное гнездо. Роутер соединяет разные улицы и интернет — его адрес и есть шлюз.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Коммутатор</b></td><td>switch — коробка с гнёздами: соединяет приборы одной сети, несёт данные тому, кому адресованы</td></tr>
+            <tr><td><b>Роутер</b></td><td>маршрутизатор: соединяет разные подсети и интернет. Его адрес — шлюз</td></tr>
+            <tr><td><b>Порт</b></td><td>гнездо RJ45 — разъём сетевого кабеля</td></tr>
+            <tr><td><b>MAC</b></td><td>заводской номер сетевой платы: по нему коммутатор знает, в каком гнезде прибор</td></tr>
+            <tr><td><b>NVR</b></td><td>сетевой видеорегистратор — пишет видео с IP-камер</td></tr>
+            <tr><td><b>Uplink</b></td><td>гнездо и кабель «к старшему»: к роутеру или следующему коммутатору</td></tr>
+            <tr><td><b>Мбит/с</b></td><td>мегабит в секунду — скорость гнезда (100 или 1 000) и поток камеры (например, 4)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: коммутатор, роутер или гигабит</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация с объекта — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="kqQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="kqO"></div>
+          <div class="mm-msg" id="kqMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="kqNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Коммутатор и роутер: как отличить</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>Коммутатор</b></td><td><b>Роутер</b></td></tr>
+              <tr><td>Соединяет</td><td>приборы одной улицы</td><td>разные улицы, интернет</td></tr>
+              <tr><td>Везёт по</td><td>MAC (номер платы)</td><td>IP (номер в сети)</td></tr>
+              <tr><td>Свой IP</td><td>простому не нужен</td><td>обязательно — это шлюз</td></tr>
+              <tr><td>На корпусе</td><td>много одинаковых гнёзд</td><td>гнездо WAN + несколько LAN</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Домашний «роутер» — три прибора в одной коробке: роутер + коммутатор на 4 гнезда + Wi-Fi.
+              Коммутатор учит MAC сам и носит кадр только в нужное гнездо (IEEE 802.1Q, п. 8.7–8.8).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Хватит ли скорости гнезда</h4></summary>
+            <ol class="mistakes steps" aria-label="Шаги">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Поток камеры — из паспорта</b><span>например, 4 Мбит/с</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Сложи все камеры, что идут через гнездо</b><span>16 × 4 = 64 Мбит/с — к NVR и через uplink</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Сравни со скоростью гнезда</b><span>100 Мбит/с — занято 64 %, впритык. 1 000 — 6 %, спокойно</span></div></li>
+            </ol>
+            <p class="note" style="margin:8px 0 0">Гнездо к регистратору и uplink — гигабитные, камере хватает 100 Мбит/с (общая практика).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Неуправляемый, управляемый, хаб</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Неуправляемый</b></td><td>включил и работает: настроек и своего IP нет</td></tr>
+              <tr><td><b>Управляемый</b></td><td>свой IP (постоянный, Т3.1), VLAN, PoE по гнёздам, журнал</td></tr>
+              <tr><td><b>Хаб</b></td><td>старый предок: шлёт всё во все гнёзда. Встретил — кандидат на замену</td></tr>
+            </table></div>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Второй роутер вместо коммутатора</b><span>получается вторая улица — регистратор камер не видит (Т3.1).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>NVR с 16 камерами через гнездо 100 Мбит/с</b><span>64 Мбит/с — впритык, на телефон уже не влезет.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ищут IP у неуправляемого коммутатора</b><span>его нет.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="poe">
+        <details class="acc" data-acc="poe">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.2 · разделы 2–3 из 5 · PoE и бюджет</span>
+          <h2>PoE: питание по сетевому кабелю и бюджет коммутатора</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Коммутатор кормит камеру по тому же кабелю — 48 В⎓.</b> Сначала проверяет «подпись», потом даёт питание.
+          У гнезда свой предел, у коммутатора — общий бюджет: Σ ватт × 1,25 ≤ бюджет, как ампер у блока питания (Т1.1).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>PoE</b></td><td>Power over Ethernet — питание по сетевому кабелю, около 48 В⎓</td></tr>
+            <tr><td><b>PSE</b></td><td>тот, кто даёт питание: коммутатор PoE или инжектор</td></tr>
+            <tr><td><b>PD</b></td><td>тот, кто берёт: камера, точка Wi-Fi</td></tr>
+            <tr><td><b>Инжектор</b></td><td>переходник: обычный порт + блок питания → кабель с PoE</td></tr>
+            <tr><td><b>Бюджет PoE</b></td><td>сколько ватт коммутатор отдаёт на все гнёзда вместе — в паспорте</td></tr>
+            <tr><td><b>802.3af / at</b></td><td>стандарты PoE (IEEE — институт инженеров, 802.3 — стандарт Ethernet): гнездо даёт 15,4 / 30 Вт</td></tr>
+            <tr><td><b>ИК</b></td><td>инфракрасная подсветка: ночью включается и добавляет ватт</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: данные и питание в одном кабеле</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Коммутатор PoE слева, камера справа, между ними кабель до 100 метров. По кабелю идут данные и 48 вольт. Ниже — проверка подписи: у камеры есть резистор 25 килоом, питание подаётся; у ноутбука подписи нет, питание не подаётся.">
+            <rect class="box" x="20" y="30" width="170" height="80" rx="8"/><text class="t b" x="105" y="58" text-anchor="middle">Коммутатор PoE</text><text class="t mu" x="105" y="80" text-anchor="middle">PSE — даёт</text><text class="t m" x="105" y="100" text-anchor="middle">+48 В⎓</text>
+            <rect class="box" x="640" y="30" width="170" height="80" rx="8"/><text class="t b" x="725" y="58" text-anchor="middle">Камера</text><text class="t mu" x="725" y="80" text-anchor="middle">PD — берёт</text><text class="t m" x="725" y="100" text-anchor="middle">6 Вт</text>
+            <line x1="190" y1="58" x2="640" y2="58" stroke="var(--minus)" stroke-width="4"/><text class="t" x="415" y="50" text-anchor="middle">данные</text>
+            <line x1="190" y1="86" x2="640" y2="86" stroke="var(--plus)" stroke-width="4"/><text class="t" x="415" y="106" text-anchor="middle">питание по тем же парам · до 100 м</text>
+            <line x1="20" y1="132" x2="810" y2="132" stroke="var(--line)"/>
+            <text class="t b" x="20" y="160">Сначала проверка «подписи»:</text>
+            <text class="t" x="20" y="188">камера: внутри резистор ≈ 25 кОм →</text><text class="t b" x="330" y="188" style="fill:var(--ok)">✓ подпись есть — даю 48 В</text>
+            <text class="t" x="20" y="216">ноутбук: подписи нет →</text><text class="t b" x="330" y="216" style="fill:var(--ok)">✓ не даю ничего — работают только данные</text>
+            <text class="t b" x="610" y="216" style="fill:var(--bad)">✗ пассивный PoE не проверяет</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: PoE — включится ли прибор</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери, кто даёт питание, кого включаем и какой длины кабель. Внизу — что дойдёт до прибора.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Кто даёт питание</span><div class="seg" id="poS">
+                <button type="button" data-v="af" aria-pressed="true">Коммутатор 802.3af</button><button type="button" data-v="at" aria-pressed="false">Коммутатор 802.3at</button><button type="button" data-v="pas" aria-pressed="false">Пассивный инжектор 24 В</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Кого включаем</span><div class="seg" id="poD">
+                <button type="button" data-v="cam" aria-pressed="true">Камера 6 Вт (PoE af)</button><button type="button" data-v="ptz" aria-pressed="false">Поворотная 20 Вт (PoE at)</button><button type="button" data-v="pc" aria-pressed="false">Ноутбук без PoE</button><button type="button" data-v="ap" aria-pressed="false">Точка Wi-Fi «пассивный 24 В»</button></div></div>
+              <div style="margin-top:10px"><label class="lbl" for="poL">Длина кабеля: <b id="poLv"></b></label>
+                <input id="poL" type="range" min="10" max="150" step="10" value="100"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 120" role="img" aria-label="Источник питания, кабель и прибор. Цвет кабеля показывает, идёт ли питание."><g id="poG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="poU"></b><span>вольт у прибора</span></div>
+                <div><b class="txt" id="poW"></b><span>потеря в кабеле</span></div>
+                <div><b><span class="pill" id="poP"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="poMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: калькулятор бюджета PoE</h4></summary>
+          <p class="note" style="margin:0 0 12px">Набери камеры кнопками «+» и «−», выбери коммутатор. Мощность камер — максимальная, с ИК, как в паспорте.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><label for="pbSw">Коммутатор (числа — из его паспорта)</label><select class="zk-sel" id="pbSw">
+                <option value="0">4 гнезда 802.3at, бюджет 35 Вт</option><option value="1" selected>8 гнёзд 802.3at, бюджет 65 Вт</option>
+                <option value="2">8 гнёзд 802.3at, бюджет 120 Вт</option><option value="3">16 гнёзд 802.3at, бюджет 230 Вт</option></select></div>
+              <div class="pb-list" id="pbL" style="margin-top:10px"></div>
+              <div style="margin-top:10px"><span class="lbl">Примеры</span><div class="pd-pts" id="pbEx">
+                <button type="button" class="preset" data-i="0">Склад: 8 камер по 9,6 Вт</button><button type="button" class="preset" data-i="1">+ одна поворотная</button>
+                <button type="button" class="preset" data-i="2">Магазин: 4 купола</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="pbS"></b><span>сумма × 1,25</span></div>
+                <div><b class="txt" id="pbB"></b><span>бюджет</span></div>
+                <div><b><span class="pill" id="pbP"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="pbMsg" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="note" style="margin:12px 0 0">Посчитать своими числами: <button type="button" class="preset" data-zk="poeB">Хватит ли бюджета PoE</button></p>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Почему 48 В, а не 12</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td>Камера 6 Вт, 100 м, R ≈ 8,8 Ом</td><td><b>12 В</b></td><td><b>48 В</b></td></tr>
+              <tr><td>Ток I = P ÷ U</td><td>0,5 А</td><td>0,125 А</td></tr>
+              <tr><td>Потеря ΔU = I × R</td><td>4,4 В</td><td>≈ 1,1 В</td></tr>
+              <tr><td>До камеры</td><td><b>7,6 В</b> — не включится</td><td><b>≈ 47 В</b> — с запасом</td></tr>
+              <tr><td>Потеря в ваттах I × ΔU</td><td>2,2 Вт</td><td>≈ 0,14 Вт</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">R — формула Т1.1: 0,0175 × 2L ÷ S. Жила сетевого кабеля 0,2 мм², в PoE ток в каждую сторону идёт по двум
+              жилам — S = 0,4. Вольт вчетверо больше — потеря вольт вчетверо меньше, ватт — в 16 раз.
+              <button type="button" class="preset" data-zk="poeL">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Стандарты PoE: сколько на гнездо</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Стандарт</b></td><td><b>Даёт гнездо</b></td><td><b>Дойдёт до прибора</b></td></tr>
+              <tr><td>802.3af (PoE)</td><td>15,4 Вт</td><td><b>12,95 Вт</b></td></tr>
+              <tr><td>802.3at (PoE+)</td><td>30 Вт</td><td><b>25,5 Вт</b></td></tr>
+              <tr><td>802.3bt тип 3</td><td>60 Вт</td><td><b>51 Вт</b></td></tr>
+              <tr><td>802.3bt тип 4</td><td>90 Вт</td><td><b>71,3 Вт</b></td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Камеру сравнивают с правой колонкой: часть ватт теряется в кабеле. Мощность камеры — максимальная, с ИК
+              и подогревом. До 100 м (IEEE 802.3, разделы 33 и 145).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Подпись и пассивный PoE</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Стандартный PoE сначала проверяет</b><span>у прибора с PoE «подпись» ≈ 25 кОм. Нет подписи — питание не даёт</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>В стандартное гнездо PoE можно что угодно</b><span>ноутбук получит только данные</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Пассивный инжектор — только «своему» прибору</b><span>даёт 24 или 48 В всегда: прибор без PoE может сгореть. Подписать на объекте</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Не дальше 100 м</b><span>дальше — промежуточный коммутатор или удлинитель PoE</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Бюджет PoE — 4 шага</h4></summary>
+            <ol class="mistakes steps" aria-label="Шаги">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Каждая камера ≤ предел гнезда</b><span>9,6 Вт (ночью) ≤ 12,95 — хватит 802.3af</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Сложи максимальные мощности</b><span>8 × 9,6 = 76,8 Вт — уже больше 65: ночью гнёзда отключатся</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>× 1,25 — запас (Т1.1)</b><span>76,8 × 1,25 = 96 Вт: часть ватт уходит в кабель, блок стареет, добавят камеру</span></div></li>
+              <li><span class="n" aria-hidden="true">4</span><div><b>Сравни с бюджетом из паспорта</b><span>96 > 65 — мало: коммутатор на 120 Вт или по 4 камеры на два (48 ≤ 65)</span></div></li>
+            </ol>
+            <p class="note" style="margin:8px 0 0">Не хватит — коммутатор отключает гнёзда, обычно ночью, когда включается ИК. Некоторые коммутаторы
+              откладывают на гнездо весь класс камеры (15,4 Вт) — смотри паспорт. Из розетки (ИБП) коммутатор берёт PoE + себя + потери 10–15 %: 5 + 4 × 9,6 ночью (Т2.1).</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Пассивный инжектор в ноутбук «на проверку»</b><span>24 В на жилах без спроса.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Камеру сравнивают с 15,4 Вт</b><span>до прибора доходит 12,95.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Типовая» мощность без ИК</b><span>ночью камера ест больше и перезагружается.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«8 гнёзд × 30 Вт = 240 Вт»</b><span>бюджет в паспорте, например 65.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>PoE дальше 100 м</b><span>90 м кабеля + 10 м шнуров. Дальше первыми отваливаются данные.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="vlan">
+        <details class="acc" data-acc="vlan">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.2 · разделы 4–5 из 5 · обзорно</span>
+          <h2>VLAN и удалённый доступ</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>VLAN — две сети в одних проводах, доступ снаружи — дверь, которую открывают осторожно.</b> Гнёзда управляемого
+          коммутатора не одинаковые. Смотреть камеры из дома — через облако производителя или VPN, а не пробросом.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>VLAN</b></td><td>Virtual LAN — виртуальная сеть: управляемый коммутатор делит гнёзда на отдельные сети</td></tr>
+            <tr><td><b>Trunk</b></td><td>магистраль: гнездо, которое носит кадры нескольких VLAN — к роутеру или коммутатору, не к прибору</td></tr>
+            <tr><td><b>NAT</b></td><td>Network Address Translation — роутер выпускает улицу под одним внешним адресом и не пускает чужих снаружи</td></tr>
+            <tr><td><b>Проброс порта</b></td><td>правило в роутере: «пришло на порт 8000 — отдай 192.168.1.10»</td></tr>
+            <tr><td><b>P2P-облако</b></td><td>сервис производителя (Hik-Connect, DMSS): регистратор сам держит связь с облаком</td></tr>
+            <tr><td><b>VPN</b></td><td>Virtual Private Network — защищённый туннель в сеть объекта</td></tr>
+            <tr><td><b>SADP</b></td><td>утилита Hikvision для поиска камер в сети (Т3.1)</td></tr>
+            <tr><td><b>RTSP</b></td><td>правила передачи видеопотока, порт 554 (Т4.1)</td></tr>
+            <tr><td><b>CVE / CVSS</b></td><td>номер уязвимости в общем реестре / её опасность от 0 до 10</td></tr>
+            <tr><td><b>NVR</b></td><td>сетевой видеорегистратор</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: VLAN и доступ снаружи — как правильно</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация с объекта — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="vqQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="vqO"></div>
+          <div class="mm-msg" id="vqMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="vqNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>VLAN: что нужно монтажнику</h4></summary>
+            <ul class="mistakes" aria-label="VLAN">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Гнездо — по проекту или таблице портов</b><span>гнёзда не одинаковые: офисное — другая сеть, камера там «не видна»</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Прибор не включают в trunk</b><span>это гнездо к роутеру или следующему коммутатору</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Утилита ищет только в своём VLAN</b><span>SADP не найдёт камеру из другого (Т3.1)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Настраивает администратор или наладчик по проекту</b><span>не «на глаз»</span></div></li>
+            </ul>
+            <p class="note" style="margin:8px 0 0">Номер VLAN — от 1 до 4094: метка 12 битов (IEEE 802.1Q). Зачем: вирус с офисного ПК не доберётся
+              до камер, видео не тормозит офис, гость Wi-Fi не видит регистратор.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Три способа смотреть из дома</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>① Проброс порта</b></td><td>просто, но регистратор виден <b>всему интернету</b>: подбор пароля, дыры в прошивке</td></tr>
+              <tr><td><b>② P2P-облако</b></td><td>в роутере ничего не открыто; доверяем облаку производителя</td></tr>
+              <tr><td><b>③ VPN</b></td><td>открыт один вход — туннель с ключом, а не регистратор; надёжнее всего, сложнее настроить</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Почему просто так не зайти: 192.168.x.x в интернете нет, а NAT роутера выбрасывает всё, что пришло
+              снаружи без спроса (RFC 3022).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Если доступ снаружи всё-таки нужен</h4></summary>
+            <ol class="mistakes steps" aria-label="Правила">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Решает заказчик</b><span>монтажник не открывает сеть объекта «для удобства»</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Облако или VPN, а не проброс</b><span>облако ничего не открывает, VPN — один вход с ключом, а не регистратор</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Свой сложный пароль</b><span>не заводской, не пустой</span></div></li>
+              <li><span class="n" aria-hidden="true">4</span><div><b>Свежая прошивка</b><span>пример дыры — CVE-2021-36260 в камерах Hikvision (CVSS 9,8): команды без пароля</span></div></li>
+              <li><span class="n" aria-hidden="true">5</span><div><b>Только регистратор, не каждую камеру; всё записать</b><span>что открыто, какой порт, у кого доступ (Т6.1)</span></div></li>
+            </ol>
+            <p class="note" style="margin:8px 0 0">Порты по умолчанию: 80 — веб, 554 — видеопоток (RTSP), 8000 — служебный у Hikvision. Нестандартный
+              внешний порт — меньше «шума», но не защита. Камеры снимают людей: требования к таким данным (152-ФЗ) — забота заказчика.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Камеру в «любое» гнездо управляемого коммутатора</b><span>оно в другом VLAN.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Проброс на каждую камеру</b><span>каждая — открытая дверь в сеть объекта.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Заводской пароль, старая прошивка</b><span>на открытом регистраторе — находка для сканеров.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Открыли доступ без заказчика</b><span>решает и отвечает он.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т3 · разделы -->
       <!-- ▼ Т4 · разделы · поток А: разделы уроков Т4 -->
       <!-- ▲ Т4 · разделы -->
@@ -3578,6 +3871,14 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>MAC-адрес</b></td><td>заводской номер сетевой платы, на наклейке. Отличает двух «двойников» с одним IP</td></tr>
               <tr><td><b>Конфликт адресов</b></td><td>два прибора с одним IP: связь то есть, то нет. Новые камеры включают по одной</td></tr>
               <tr><td><b>169.254.x.x</b></td><td>адрес, который прибор дал себе сам: DHCP не ответил</td></tr>
+              <tr><td><b>Коммутатор</b></td><td>почтальон одной улицы: несёт кадр в гнездо получателя по MAC. Своего IP у простого нет</td></tr>
+              <tr><td><b>Роутер</b></td><td>дверь наружу: соединяет улицы и интернет, его адрес — шлюз. Обычно ещё DHCP и NAT</td></tr>
+              <tr><td><b>PoE</b></td><td>питание по сетевому кабелю, ≈ 48 В⎓. Стандартный сначала проверяет «подпись» ≈ 25 кОм</td></tr>
+              <tr><td><b>802.3af / at</b></td><td>гнездо даёт 15,4 / 30 Вт, до прибора доходит 12,95 / 25,5 Вт</td></tr>
+              <tr><td><b>Бюджет PoE</b></td><td>ватты на все гнёзда вместе, из паспорта. Σ × 1,25 ≤ бюджет</td></tr>
+              <tr><td><b>Пассивный PoE</b></td><td>24/48 В всегда, без проверки: только «своему» прибору</td></tr>
+              <tr><td><b>VLAN</b></td><td>отдельная сеть в тех же проводах: гнёзда управляемого коммутатора не одинаковые</td></tr>
+              <tr><td><b>Проброс порта</b></td><td>дверь из интернета к прибору. Опасно; лучше облако производителя или VPN</td></tr>
               <!-- ▲ Т3 · словарь -->
               <!-- ▼ Т4 · словарь · поток А -->
               <!-- ▲ Т4 · словарь -->
@@ -4080,6 +4381,34 @@ const ZK = {
         `<div>${H === S ? zkOk(false, "", `.${H} — адрес самой улицы, прибору не дают`) : H === E ? zkOk(false, "", `.${H} — «всем на улице», прибору не дают`) : zkOk(true, `.${H} — обычный номер дома на улице .${S}–.${E}`, "")}</div>`,
         `<div><span class="c">Второй прибор видит этот напрямую, только если его последнее число тоже от ${S} до ${E} (и первые три одинаковые).</span></div>`]; },
     err:"применяют «первые три числа» и считают .100 и .130 соседями. При маске 128 улицы .0–.127 и .128–.255 — разные." },
+  // Т3.2: хватит ли бюджета PoE коммутатора — та же логика, что «хватит ли блока» (Т1.1), только ватты
+  poeB: { q:"Хватит ли бюджета PoE", t:"Хватит ли коммутатора PoE на все камеры", f:"n × P × 1,25 ≤ бюджет; P ≤ предел гнезда",
+    w:"камеры по PoE на один коммутатор", ex1:"8 × 9,6 × 1,25 = 96 > 65 Вт → мало",
+    when:"подбираешь коммутатор PoE или камеры ночью «отваливаются» по одной. P — максимальная мощность камеры из паспорта (с ИК), бюджет — из паспорта коммутатора.",
+    fields:[["n","Сколько камер","шт",8],["P","Мощность камеры, макс.","Вт",9.6],["B","Бюджет PoE коммутатора","Вт",65]],
+    ex:[["Склад: 8 × 9,6 Вт, бюджет 65",{n:8,P:9.6,B:65}],["Те же 8 камер, бюджет 120",{n:8,P:9.6,B:120}],["Поровну: 4 камеры на 65",{n:4,P:9.6,B:65}],["4 купола по 4 Вт, бюджет 60",{n:4,P:4,B:60}],["Камера 14 Вт — какое гнездо?",{n:2,P:14,B:65}]],
+    calc:v => { const s = v.n * v.P, need = s * 1.25;
+      return [zkW("камера", "1. Влезет ли в гнездо: до прибора af — 12,95 Вт, at — 25,5", v.P <= 12.95 ? zkOk(true, `${qn(v.P)} ≤ 12,95 — хватит гнезда 802.3af`, "") : v.P <= 25.5 ? zkOk(false, "", `${qn(v.P)} > 12,95 — нужно гнездо 802.3at`) : zkOk(false, "", `${qn(v.P)} > 25,5 — нужен 802.3bt`)),
+        zkW("все", "2. Сумма (ватты складываются)", `${qn(v.n)} × ${qn(v.P)} Вт = <mark>${qn(s)} Вт</mark>`),
+        zkW("все", "3. С запасом × 1,25 (Т1.1: часть ватт уходит в кабель, блок стареет, добавят камеру)", `${qn(s)} × 1,25 = <mark>${qn(need)} Вт</mark>`),
+        zkL("4. Сравни с бюджетом", need <= v.B ? zkOk(true, `${qn(need)} ≤ ${qn(v.B)} Вт — хватит`, "") : s > v.B ? zkOk(false, "", `${qn(s)} > ${qn(v.B)} Вт даже без запаса — коммутатор будет отключать гнёзда`) : zkOk(false, "", `${qn(need)} > ${qn(v.B)} Вт — впритык, без запаса: бюджет побольше или часть камер на другой`)),
+        zkU("шт × Вт × 1,25 = Вт")]; },
+    err:"считают «гнёзда × 30 Вт» вместо бюджета из паспорта и берут «типовую» мощность без ИК. Ночью камеры отваливаются." },
+  // Т3.2: сколько теряется в сетевом кабеле при PoE — формула Т1.1, две жилы по 0,2 мм² в каждую сторону
+  poeL: { q:"Потеря на кабеле PoE", t:"Сколько вольт и ватт съест сетевой кабель", f:"I = P ÷ U; R = 0,0175 × 2L ÷ 0,4; ΔU = I × R",
+    w:"PoE 48 В или для сравнения 12 В", ex1:"6 Вт, 100 м: 48 В → 1,1 В; 12 В → 4,4 В",
+    when:"хочешь понять, почему по сетевому кабелю питают 48 В, а не 12, или прикинуть потерю на длинной линии PoE. Жила сетевого кабеля 0,2 мм²; в PoE ток в каждую сторону идёт по двум жилам — как 0,4 мм².",
+    fields:[["P","Мощность прибора","Вт",6],["L","Длина кабеля","м",100],["U","Напряжение","В",48]],
+    ex:[["Камера 6 Вт, 100 м, 48 В",{P:6,L:100,U:48}],["То же на 12 В",{P:6,L:100,U:12}],["Поворотная 20 Вт, 100 м, 48 В",{P:20,L:100,U:48}]],
+    calc:v => { const I = v.P / v.U, R = 0.0175 * 2 * v.L / 0.4, dU = I * R, left = v.U - dU;
+      return [zkW("прибор", "1. Ток (умный прибор: I = P ÷ U)", `${qn(v.P)} Вт ÷ ${qn(v.U)} В = <mark>${zkA(I)}</mark>`),
+        zkW("провод", "2. Сопротивление: туда и обратно, S = 0,4 мм²", `0,0175 × 2 × ${qn(v.L)} ÷ 0,4 = <mark>${qn(R)} Ом</mark>`),
+        zkW("провод", "3. Потеря вольт", `${qn(I)} А × ${qn(R)} Ом = <mark>${qn(dU)} В</mark>`),
+        zkW("прибор", "4. Дошло", `${qn(v.U)} − ${qn(dU)} = <mark>${left > 0 ? qn(left) : 0} В</mark> ` + (v.U >= 40 ? zkOk(left >= 37, "— прибору PoE af нужно не меньше 37 В (паспорт, например 36–57 В)", "— меньше 37 В: прибор PoE не включится") : zkOk(left >= v.U * 0.9, "— в пределах −10 %", "— больше 10 % потеряно: прибор может не включиться"))),
+        zkL("5. Потеря в ваттах (греет кабель)", `${qn(I)} × ${qn(dU)} = ${qn(I * dU)} Вт`),
+        zkU("Вт ÷ В = А; А × Ом = В"),
+        `<div><span class="c">${v.L > 100 ? "Больше 100 м: стандарт не обещает связь — первыми отвалятся данные. " : ""}Расчёт упрощённый, для медного кабеля: на деле хуже (скрутки, нагрев, кабель из омеднённого алюминия).</span></div>`]; },
+    err:"считают на одну жилу и на одну сторону. Ток идёт туда и обратно (2L), а в PoE — по двум жилам сразу (S = 0,4)." },
   // ▲ Т3 · ZK
   // ▼ Т4 · ZK · поток А
   // ▲ Т4 · ZK
@@ -4103,6 +4432,7 @@ const ZKM = [
   // ▲ Т2 · ZKM
   // ▼ Т3 · ZKM · поток Б
   ["Сеть: IP-адреса", [["ipN","Сколько приборов влезет в подсеть","маска /24, /25…"], ["ipBlk","В какой подсети адрес","маска не 255.255.255.0"]]],
+  ["Сеть: PoE", [["poeB","Хватит ли бюджета PoE","камеры на один коммутатор"], ["poeL","Потеря на кабеле PoE","почему 48 В, а не 12"]]],
   // ▲ Т3 · ZKM
   // ▼ Т4 · ZKM · поток А
   // ▲ Т4 · ZKM
@@ -5838,6 +6168,114 @@ $("nfDx").addEventListener("click", e => { const b = e.target.closest("button");
     `<p>Проверок сделано: ${nfDone.length}. Нажми «Загадай другую».</p>`; });
 $("nfNew").addEventListener("click", nfNew);
 nfRender();
+// ===== Т3.2: викторина «ситуация → ответ» (разделы kommut и vlan) — [ситуация, [ответы], номер верного, почему] =====
+function t32Quiz(px, data){
+  let i = 0;
+  const show = () => {
+    const [q, opts] = data[i], ord = opts.map((o, k) => k).sort(() => Math.random() - 0.5);   // верный не всегда первый
+    $(px + "Q").textContent = q;
+    $(px + "O").innerHTML = ord.map(k => `<button type="button" class="preset" data-k="${k}">${opts[k]}</button>`).join("");
+    $(px + "Msg").className = "mm-msg"; $(px + "Msg").textContent = "Выбери ответ.";
+  };
+  $(px + "O").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    const [, opts, ok, why] = data[i], hit = Number(b.dataset.k) === ok;
+    $(px + "Msg").className = "mm-msg " + (hit ? "ok" : "bad");
+    $(px + "Msg").innerHTML = `<p><b>${hit ? "Верно" : "Нет, верно: " + opts[ok]}.</b> ${why}</p>`; });
+  $(px + "Next").addEventListener("click", () => { i = (i + 1 + Math.floor(Math.random() * (data.length - 1))) % data.length; show(); });
+  show();
+}
+t32Quiz("kq", [
+  ["На складе не хватает гнёзд: 12 камер, а в роутере 4 гнезда LAN. Что докупить?", ["Коммутатор на 16 гнёзд", "Второй роутер", "Хаб"], 0,
+    "Коммутатор добавляет гнёзда на той же улице. Второй роутер сделает вторую улицу — регистратор камер не увидит (Т3.1). Хабы не выпускают."],
+  ["Кто из них — шлюз для камер (его адрес вписывают в поле «Шлюз»)?", ["Роутер", "Коммутатор", "Регистратор"], 0,
+    "Шлюз — дверь с улицы наружу, это роутер. Коммутатор возит только по своей улице, регистратор в интернет не выводит."],
+  ["По какому номеру коммутатор решает, в какое гнездо нести кадр?", ["По MAC-адресу получателя", "По IP-адресу", "Во все гнёзда сразу"], 0,
+    "Коммутатор сам учит, за каким гнездом какой MAC живёт (IEEE 802.1Q). По IP возит роутер. Во все сразу — это хаб."],
+  ["16 камер по 4 Мбит/с, регистратор в гнезде 100 Мбит/с. Что сделать?", ["Регистратор — в гигабитное гнездо", "Ничего: 64 меньше 100", "Поставить второй роутер"], 0,
+    "16 × 4 = 64 Мбит/с — занято 64 %, впритык: второй поток на телефон уже не влезет. 64 из 1 000 — 6 %."],
+  ["Новый неуправляемый коммутатор. Какой у него IP-адрес?", ["Никакого: неуправляемому он не нужен", "192.168.1.1", "Как у роутера"], 0,
+    "Неуправляемый коммутатор просто разносит кадры, своего адреса у него нет. IP есть у управляемого — постоянный (Т3.1)."],
+  ["Дома одна коробка: роутер, гнёзда и Wi-Fi. Что это на самом деле?", ["Три прибора в одном корпусе", "Один коммутатор", "Один роутер без коммутатора"], 0,
+    "Роутер + коммутатор на 4 гнезда + точка Wi-Fi. На объекте их ставят отдельно."],
+]);
+t32Quiz("vq", [
+  ["Камеру включили в свободное гнездо управляемого коммутатора. Огонёк горит, регистратор её не видит. Что первым?", ["Проверить VLAN гнезда по таблице портов", "Сменить камеру", "Перезагрузить роутер"], 0,
+    "Гнёзда управляемого коммутатора не одинаковые: офисное — другая сеть, камера там «не на той улице» (Т3.1)."],
+  ["Куда включают гнездо trunk (магистраль) с несколькими VLAN?", ["К роутеру или следующему коммутатору", "К камере", "К ноутбуку монтажника"], 0,
+    "Trunk носит кадры с метками нескольких сетей — это связь «коробка — коробка». Прибор в него не включают."],
+  ["Заказчик: «пробросьте все 8 камер, хочу смотреть с телефона». Что предложить?", ["Облако производителя или VPN", "Проброс на каждую камеру", "Проброс, но на порт 8001"], 0,
+    "Проброс открывает прибор всему интернету: подбор пароля и дыры прошивки. Облако в роутере ничего не открывает, VPN — один вход с ключом, а не регистратор. Другой номер порта — не защита."],
+  ["Проброс всё-таки нужен. Что обязательно?", ["Свой сложный пароль и свежая прошивка", "Заводской пароль — его знает поддержка", "Ничего: роутер защитит"], 0,
+    "Открытый регистратор находят сканеры за часы. Пример дыры — CVE-2021-36260 у Hikvision: команды без пароля на старой прошивке."],
+  ["Почему с телефона не набрать 192.168.1.10 и не увидеть регистратор склада?", ["Частный адрес: в интернете его нет, NAT не пускает", "Нужен другой браузер", "Регистратор выключен"], 0,
+    "192.168.x.x — только внутри зданий (Т3.1). Роутер выбрасывает пришедшее снаружи без спроса (NAT, RFC 3022)."],
+  ["Зачем отделять видео от офиса VLAN-ами?", ["Чтобы вирус с ПК не добрался до камер и видео не тормозило офис", "Чтобы камеры работали быстрее 100 Мбит/с", "Чтобы не нужен был роутер"], 0,
+    "Две сети в одних проводах: соседи по сети видят друг друга, другую сеть — только через роутер."],
+  ["Кто решает, открывать ли доступ к камерам снаружи?", ["Заказчик (его администратор)", "Монтажник — для удобства", "Производитель камеры"], 0,
+    "Это его сеть и видео людей (152-ФЗ). Монтажник предлагает безопасный способ и записывает, что открыто."],
+]);
+
+// ===== Т3.2, раздел 2: PoE — включится ли прибор =====
+const PO = { s:"af", d:"cam", L:100 };
+const PO_DEV = { cam:{ n:"камера", P:6, need:"af" }, ptz:{ n:"поворотная", P:20, need:"at" }, pc:{ n:"ноутбук", P:0 }, ap:{ n:"точка Wi-Fi", P:5, pas:1 } };
+function poRender(){
+  const D = PO_DEV[PO.d], src = PO.s, L = PO.L, R = 0.0175 * 2 * L / 0.4, std = src !== "pas";
+  const U0 = std ? 48 : 24, lim = src === "at" ? 25.5 : 12.95;
+  let st, k, msg, U = 0, loss = 0;
+  if (std && PO.d === "pc"){ st = "только данные"; k = "ok"; msg = "Коммутатор проверил «подпись» — у ноутбука её нет. Питание не подано, работают только данные. Ноутбуку ничего не грозит."; }
+  else if (std && D.pas){ st = "не включится"; k = "warn"; msg = "У точки на пассивный PoE нет «подписи» — стандартный коммутатор питание не даст. Ей нужен свой пассивный инжектор из комплекта."; }
+  else if (!std && PO.d === "pc"){ st = "опасно"; k = "bad"; msg = "Пассивный инжектор даёт 24 В на жилы всегда, никого не спрашивая. Сетевая плата ноутбука может сгореть. Пассивный PoE — только прибору, в паспорте которого так написано."; U = 24; }
+  else if (!std && !D.pas){ st = "не включится"; k = "bad"; msg = `Стандартной ${D.n} нужно около 48 В, а пассивный инжектор даёт 24 — не включится. И проверки «подписи» у него нет: путать инжекторы нельзя.`; U = 24; }
+  else {
+    const I = D.P / U0; loss = I * I * R; U = U0 - I * R;
+    if (D.P > lim){ st = "не хватит"; k = "bad"; U = 0; loss = 0; msg = `${D.n[0].toUpperCase() + D.n.slice(1)} ест до ${D.P} Вт, а гнездо ${src === "at" ? "802.3at" : "802.3af"} гарантирует прибору ${qn(lim)} Вт. Нужен 802.3at (до 25,5 Вт).`; }
+    else { st = "работает"; k = "ok"; msg = `Ток ${D.P} ÷ ${U0} = ${f(I, 3)} А, кабель ${L} м ≈ ${f(R, 1)} Ом: потеря ${f(I * R, 1)} В — до прибора около ${f(U, 0)} В.` + (D.pas ? " Пассивный инжектор — именно для этой точки, подпиши его." : ""); }
+  }
+  if (L > 100){ if (k === "ok") k = "warn"; msg += ` Но ${L} м — больше 100: стандарт обещает данные и PoE только до 100 м. Ставят промежуточный коммутатор или удлинитель PoE.`; }
+  const on = U > 0 && !(st === "не включится" && !std), col = st === "опасно" ? "var(--bad)" : on ? "var(--plus)" : "var(--muted)";
+  $("poG").innerHTML = `<rect x="2" y="30" width="118" height="52" rx="6" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><text class="b" x="61" y="52" text-anchor="middle">${std ? "коммутатор" : "инжектор"}</text><text x="61" y="72" text-anchor="middle">${std ? "48 В⎓" : "24 В всегда"}</text>` +
+    `<path d="M120 50 H220" stroke="var(--minus)" stroke-width="3"/><path d="M120 64 H220" stroke="${col}" stroke-width="4" ${on ? "" : 'stroke-dasharray="6 5"'}/>` +
+    `<text x="170" y="100" text-anchor="middle" class="mu">${L} м</text>` +
+    `<rect x="220" y="30" width="118" height="52" rx="6" fill="var(--bg)" stroke="${k === "bad" ? "var(--bad)" : "var(--fg)"}" stroke-width="2"/><text class="b" x="279" y="52" text-anchor="middle">${D.n}</text><text x="279" y="72" text-anchor="middle">${D.P ? D.P + " Вт" : "без PoE"}</text>`;
+  setSeg("poS", src); setSeg("poD", PO.d);
+  $("poLv").textContent = L + " м";
+  $("poU").textContent = U > 0 ? f(U, U0 === 24 ? 0 : 1) + " В" : "0 В";
+  $("poW").textContent = loss > 0 ? f(loss, 2) + " Вт" : "—";
+  $("poP").className = "pill " + k; $("poP").textContent = st;
+  $("poMsg").className = "mm-msg " + k; $("poMsg").textContent = msg;
+}
+[["poS", "s"], ["poD", "d"]].forEach(([id, key]) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => { PO[key] = b.dataset.v; poRender(); })));
+$("poL").addEventListener("input", e => { PO.L = +e.target.value; poRender(); });
+poRender();
+
+// ===== Т3.2, раздел 3: калькулятор бюджета PoE =====
+const PB_SW = [{ n:4, lim:25.5, s:"802.3at", B:35 }, { n:8, lim:25.5, s:"802.3at", B:65 }, { n:8, lim:25.5, s:"802.3at", B:120 }, { n:16, lim:25.5, s:"802.3at", B:230 }];
+const PB_T = [["Купольная без ИК", 4], ["Камера из Т1.1, ночью с ИК", 9.6], ["Уличная с ИК и подогревом", 12], ["Поворотная", 20]];
+const PB = { sw:1, c:[0, 8, 0, 0] };
+const PB_EX = [[1, [0, 8, 0, 0]], [1, [0, 8, 0, 1]], [0, [4, 0, 0, 0]]];
+$("pbL").innerHTML = PB_T.map(([t, P], i) => `<div class="pb-row"><span><b>${t}</b>, ${qn(P)} Вт</span><span class="pb-ctl"><button type="button" class="preset" data-i="${i}" data-d="-1" aria-label="Убрать: ${t}">−</button><b id="pbN${i}">0</b><button type="button" class="preset" data-i="${i}" data-d="1" aria-label="Добавить: ${t}">+</button></span></div>`).join("");
+function pbRender(){
+  const S = PB_SW[PB.sw], n = PB.c.reduce((a, x) => a + x, 0), sum = PB.c.reduce((a, x, i) => a + x * PB_T[i][1], 0), need = sum * 1.25;
+  const big = PB_T.filter((t, i) => PB.c[i] && t[1] > S.lim), ports = n <= S.n, fits = need <= S.B;
+  PB.c.forEach((x, i) => { $("pbN" + i).textContent = x; });
+  $("pbS").textContent = f(need, need % 1 ? 1 : 0) + " Вт"; $("pbB").textContent = S.B + " Вт";
+  const ok = n > 0 && ports && fits && !big.length;
+  $("pbP").className = "pill " + (!n ? "warn" : ok ? "ok" : "bad"); $("pbP").textContent = !n ? "нет камер" : ok ? "хватит" : "не хватит";
+  const p = [];
+  if (!n){ $("pbMsg").className = "mm-msg warn"; $("pbMsg").textContent = "Добавь камеры кнопкой «+»."; return; }
+  p.push(`<p>Шаг 1. Каждая — в своё гнездо до ${qn(S.lim)} Вт (${S.s}): ${big.length ? `<b>${big.map(t => t[0].toLowerCase() + " " + qn(t[1]) + " Вт").join(", ")} — больше, гнездо не потянет</b>` : "все влезают"}.</p>`);
+  p.push(`<p>Шаг 2. Сумма: ${PB.c.map((x, i) => x ? `${x} × ${qn(PB_T[i][1])}` : "").filter(Boolean).join(" + ")} = ${qn(sum)} Вт.</p><p>Шаг 3. С запасом: ${qn(sum)} × 1,25 = ${f(need, need % 1 ? 1 : 0)} Вт.</p>`);
+  p.push(`<p>Шаг 4. ${fits ? `${f(need, need % 1 ? 1 : 0)} ≤ ${S.B} Вт — бюджета хватает.` : `<b>${f(need, need % 1 ? 1 : 0)} > ${S.B} Вт — не хватает.</b> ${sum > S.B ? "Даже без запаса больше бюджета: ночью с ИК коммутатор начнёт отключать гнёзда." : "Без запаса влезает, но впритык."} Нужен бюджет не меньше ${Math.ceil(need)} Вт или часть камер — на другой коммутатор.`}` +
+    ` Гнёзд: ${n} из ${S.n}${ports ? "" : " — <b>не хватает гнёзд</b>"}.</p>`);
+  p.push(`<p>Из розетки (ИБП, Т2.1) коммутатор возьмёт ${f(sum, sum % 1 ? 1 : 0)} + свои ватты (паспорт, например 5) и ещё 10–15 % потерь — около ${Math.ceil((sum + 5) * 1.15)} Вт.</p>`);
+  $("pbMsg").className = "mm-msg " + (ok ? "ok" : "bad"); $("pbMsg").innerHTML = p.join("");
+}
+$("pbL").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const i = Number(b.dataset.i);
+  PB.c[i] = Math.max(0, Math.min(24, PB.c[i] + Number(b.dataset.d))); pbRender(); });
+$("pbSw").addEventListener("change", e => { PB.sw = Number(e.target.value); pbRender(); });
+$("pbEx").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const [sw, c] = PB_EX[b.dataset.i];
+  PB.sw = sw; PB.c = c.slice(); $("pbSw").value = String(sw); pbRender(); });
+pbRender();
 // ▲ Т3 · тренажёры
 // ▼ Т4 · тренажёры · поток А: тренажёры уроков Т4
 // ▲ Т4 · тренажёры
@@ -5969,6 +6407,7 @@ const MODS = [
   // ▲ Т2 · MODS
   // ▼ Т3 · MODS · поток Б (чаты 8–11)
   { id:"m31", c:"Т3.1", n:"IP-адрес, маска, шлюз", d:"Почему регистратор не видит камеру: адрес, подсеть, шлюз, DHCP", s:[["ipadr","IP-адрес и маска"],["shluz","Шлюз, DHCP, статика"],["nevid","Камера не видна: по шагам"]] },
+  { id:"m32", c:"Т3.2", n:"Коммутатор, роутер, PoE", d:"Кто разносит данные, как кормить камеры по кабелю, VLAN и доступ снаружи", s:[["kommut","Коммутатор и роутер"],["poe","PoE и бюджет"],["vlan","VLAN и удалённый доступ"]] },
   // ▲ Т3 · MODS
   // ▼ Т4 · MODS · поток А (чаты 12–21)
   // ▲ Т4 · MODS
