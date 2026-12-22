@@ -3540,7 +3540,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <summary><h4>Пожарная линия: с кем рядом нельзя</h4></summary>
             <ul class="mistakes" aria-label="Разнос">
               <li><span class="n no" aria-hidden="true">✗</span><div><b>В одном жгуте, трубе, неметаллическом коробе с чужой проводкой</b><span>СП 6.13130.2025, п. 6.6</span></div></li>
-              <li><span class="n no" aria-hidden="true">✗</span><div><b>В одном коробе или лотке, на лотках с общим креплением</b><span>п. 6.7 (кроме эстакад и кабельных сооружений)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>В одном коробе или лотке с чужой проводкой</b><span>п. 6.7. На общем креплении — только разные системы лотков с работоспособностью по ГОСТ Р 53316; эстакады — свои исключения</span></div></li>
               <li><span class="n yes" aria-hidden="true">✓</span><div><b>Параллельно проводке выше 50 В~ / 75 В⎓ — не ближе 300 мм</b><span>п. 6.4, иначе защита от помех. Кроме участков до 1 м и пересечений. Подробно — Т2.4</span></div></li>
             </ul>
           </details>
@@ -3921,6 +3921,364 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <li><span class="n no" aria-hidden="true">✗</span><div><b>Меряют без нагрузки</b><span>ΔU = I × R = 0 — увидишь 12 В и решишь, что всё хорошо.</span></div></li>
             <li><span class="n no" aria-hidden="true">✗</span><div><b>Меряют днём</b><span>ИК выключена, ток меньше.</span></div></li>
             <li><span class="n no" aria-hidden="true">✗</span><div><b>Меряют в коробке</b><span>плохой контакт на последнем метре не виден.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="pomeha">
+        <details class="acc" data-acc="pomeha">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.4 · раздел 1 из 5 · источник → путь → приёмник</span>
+          <h2>Откуда помеха</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>У любой помехи три части:</b> кто шумит, как шум доходит и кто его слышит. Путей три — по полю напряжения, по полю тока
+          и по проводам, — и лечат их по-разному. Сначала найди путь, потом лечи.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Помеха</b></td><td>чужое электричество в сигнале: лишние вольты, которые прибор принимает за сигнал</td></tr>
+            <tr><td><b>Наводка</b></td><td>помеха «по воздуху» от соседнего провода (Т1.7)</td></tr>
+            <tr><td><b>Петля</b></td><td>круг «туда — обратно» из двух жил: чем он шире, тем больше поля тока ловит</td></tr>
+            <tr><td><b>Частотник</b></td><td>преобразователь частоты: крутит насосы, вентиляторы, лифты — сильно шумит</td></tr>
+            <tr><td><b>Степень жёсткости</b></td><td>уровень испытания прибора на помехи: выше номер — сильнее импульсы (ГОСТ Р 53325)</td></tr>
+            <tr><td><b>АПС, ППК, RS-485</b></td><td>пожарная сигнализация; её прибор-«мозг»; интерфейс, по которому приборы говорят по одной паре (Т5.1)</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: источник, путь, приёмник</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Три колонки. Источники: силовой кабель, двигатель, частотник, сварка, молния. Пути: поле напряжения, поле тока через петлю, по проводам через общую землю. Приёмники: шлейф, RS-485, коаксиал, аудио. Лечат: разнос, закрыть путь, крепче приёмник.">
+              <text class="t b" x="10" y="24">ИСТОЧНИК</text><text class="t b" x="300" y="24">ПУТЬ</text><text class="t b" x="610" y="24">ПРИЁМНИК</text>
+              <rect class="box" x="10" y="36" width="230" height="112" rx="4"/>
+              <text class="t" x="20" y="60">силовой кабель 230 В</text><text class="t" x="20" y="84">насос, лифт, двигатель</text><text class="t" x="20" y="108">частотник, сварка</text><text class="t" x="20" y="132">молния, включение</text>
+              <rect class="box" x="300" y="36" width="250" height="112" rx="4"/>
+              <text class="t" x="310" y="64">по полю напряжения</text><text class="t" x="310" y="96">по полю тока (петля)</text><text class="t" x="310" y="128">по проводам: земля, «0 В»</text>
+              <rect class="box" x="610" y="36" width="210" height="112" rx="4"/>
+              <text class="t" x="620" y="60">шлейф: ложная тревога</text><text class="t" x="620" y="84">RS-485: нет связи</text><text class="t" x="620" y="108">коаксиал: полосы</text><text class="t" x="620" y="132">аудио: гул</text>
+              <line x1="240" y1="92" x2="296" y2="92" stroke="var(--plus)" stroke-width="3"/><line x1="550" y1="92" x2="606" y2="92" stroke="var(--plus)" stroke-width="3"/>
+              <text class="t m" x="10" y="186">Лечат там, где дешевле: источник дальше (разнос) → путь закрыть (витая пара,</text>
+              <text class="t m" x="10" y="210">экран, развязка) → приёмник крепче (прибор с нужной помехоустойчивостью)</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Три пути — три лечения</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td></td><td><b>Откуда</b></td><td><b>Лечат</b></td><td><b>Не поможет</b></td></tr>
+              <tr><td><b>Поле напряжения</b></td><td>рядом 230 В, даже без тока («призрак», Т1.7)</td><td>экран на земле, разнос</td><td>—</td></tr>
+              <tr><td><b>Поле тока</b></td><td>рядом большой ток: насос, сварка</td><td>разнос, туда-обратно в одной паре, стальная труба</td><td>тонкая фольга на 50 Гц (общая практика)</td></tr>
+              <tr><td><b>По проводам</b></td><td>две земли, разные блоки, общий блок с мотором</td><td>одна точка земли, общий «0 В», развязка</td><td>«заземлить везде»</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему петля</h4></summary>
+            <p class="note" style="margin:0">Поле тока наводит вольты в <b>круге</b> «туда — обратно». Жилы в одном кабеле — круг в миллиметры, поля через него мало.
+              «Плюс» по одной стене, «минус» по другой — круг шириной в коридор, поля много. Правило: туда и обратно — рядом, в одном кабеле или паре.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Импульсы и ГОСТ</h4></summary>
+            <p class="note" style="margin:0">Включение двигателя, сварка, молния — микросекунды, но вольт много. ГОСТ Р 53325-2012, прил. Б (обязательное): приборы пожарной
+              автоматики испытывают на импульсы, провалы, статику, радиополе — степень жёсткости не ниже 2-й («Сигнал-20П» — 3-я). Разнос это не отменяет.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Сразу экранированный кабель</b><span>если шум идёт по земле, экран не поможет, а лишняя земля сделает хуже.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Плюс» и «минус» разными трассами</b><span>большая петля — большая наводка.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ищут в приборе</b><span>а шумит насос за стеной: сначала «когда» и «где» (раздел 5).</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="raznos">
+        <details class="acc" data-acc="raznos">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.4 · раздел 2 из 5 · 300 мм, пересечение под 90°</span>
+          <h2>Разнос и пересечения</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Пожарная линия — не ближе 300 мм вдоль силовой выше 50 В~ / 75 В⎓</b> (СП 6.13130.2025, п. 6.4), кроме участков до 1 м и пересечений.
+          Любая слаботочка до 42 В — не в одной трубе с цепями выше 42 В, а в коробе и на лотке — только через сплошную перегородку (ПУЭ, п. 2.1.16).</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>СПЗ</b></td><td>системы противопожарной защиты: пожарная сигнализация, оповещение, дымоудаление и др.</td></tr>
+            <tr><td><b>Параллельная прокладка</b></td><td>линия идёт вдоль силовой. Сетчатый и лестничный лоток — тоже «параллельно»: сетка не защищает</td></tr>
+            <tr><td><b>Защита от помех</b></td><td>когда можно ближе 300 мм: у каждой линии свой сплошной металлический короб, перфорированный лоток с крышкой, труба или металлорукав (п. 6.4)</td></tr>
+            <tr><td><b>СКС</b></td><td>сеть здания на витой паре (Т2.2, Т4.8)</td></tr>
+            <tr><td><b>ПУЭ</b></td><td>Правила устройства электроустановок — главный свод правил для электропроводки</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: можно ли так проложить</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери линию и как она идёт рядом с кабелем 230 В. Подвигай расстояние и длину — скажу, что говорит норма и какой пункт.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Наша линия</span><div class="seg" id="rnL">
+                <button type="button" data-v="0" aria-pressed="true">Пожарная (СПЗ)</button><button type="button" data-v="1" aria-pressed="false">Охрана, видео 12 В</button><button type="button" data-v="2" aria-pressed="false">СКС, витая пара</button></div></div>
+              <div><span class="lbl">Как идёт рядом с 230 В</span><div class="seg" id="rnH">
+                <button type="button" data-v="0" aria-pressed="true">Открыто вдоль</button><button type="button" data-v="1" aria-pressed="false">Сетчатый лоток рядом</button><button type="button" data-v="2" aria-pressed="false">В одном лотке</button><button type="button" data-v="3" aria-pressed="false">Один лоток, перегородка</button><button type="button" data-v="4" aria-pressed="false">В своей металлической трубе</button><button type="button" data-v="5" aria-pressed="false">Пересекаются</button></div></div>
+              <div><span class="lbl">Расстояние: <b id="rnDv">150 мм</b></span>
+                <input id="rnD" type="range" min="0" max="500" step="10" value="150"></div>
+              <div><span class="lbl">Длина вдоль: <b id="rnLv">20 м</b></span>
+                <input id="rnLen" type="range" min="0.5" max="60" step="0.5" value="20"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 140" role="img" aria-label="Силовой кабель и наша линия: расстояние между ними и как они идут."><g id="rnG"></g></svg>
+              <div class="mm-msg" id="rnMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: вдоль и поперёк</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Слева: силовой кабель и линия пожарной сигнализации параллельно, не ближе 300 миллиметров. Справа: пересечение под прямым углом — можно. Внизу: в одном лотке, коробе, трубе с чужой проводкой — нельзя.">
+              <line x1="10" y1="50" x2="420" y2="50" stroke="var(--bad)" stroke-width="6"/><text class="t b" x="10" y="36">силовой 230 В</text>
+              <line x1="10" y1="130" x2="420" y2="130" stroke="var(--minus)" stroke-width="3"/><text class="t b" x="10" y="156">линия связи СПЗ</text>
+              <line x1="215" y1="58" x2="215" y2="122" stroke="currentColor" stroke-dasharray="4 3"/><text class="t" x="225" y="96">≥ 300 мм</text>
+              <line x1="640" y1="20" x2="640" y2="160" stroke="var(--bad)" stroke-width="6"/><line x1="480" y1="100" x2="800" y2="100" stroke="var(--minus)" stroke-width="3"/>
+              <text class="t" x="655" y="40">пересечение под 90° —</text><text class="t" x="655" y="62">можно (п. 6.4)</text>
+              <text class="t m" x="10" y="200">В одном лотке, коробе, трубе с чужой проводкой — нельзя (п. 6.6, 6.7; ПУЭ, п. 2.1.16)</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Пожарная: п. 6.4</h4></summary>
+            <ul class="mistakes" aria-label="Пункт 6.4">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Не ближе 300 мм</b><span>вдоль линий выше 50 В~ / 75 В⎓ без защиты от помех</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Можно ближе</b><span>участки до 1 м, пересечения; или у каждой линии свой сплошной металлический короб, перфорированный лоток с крышкой, труба, металлорукав (силовая до 230 В~)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Лотки на общей консоли</b><span>п. 6.7: только разные системы лотков и работоспособность линий СПЗ по ГОСТ Р 53316 — по проекту</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Сетчатый, лестничный лоток</b><span>это параллельная прокладка — не защита</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Оптика и чужие системы</b><span>на оптику и кабели связи других систем (охрана, СКС) пункт не распространяется — примечание</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Всё остальное и СКС</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Любая до 42 В</b></td><td>ПУЭ, п. 2.1.16: не в одной трубе, коробе, пучке, на одном лотке с цепями выше 42 В. В коробе и на лотке можно — в разных отсеках со сплошной несгораемой перегородкой (0,25 ч); в трубе — нельзя</td></tr>
+              <tr><td><b>Охрана, видео вдоль</b></td><td>в СП числа нет; старое Пособие к РД 78.145-93 давало 0,5 м (не применяется, но бывает в ТЗ); ориентир — 300 мм (общая практика)</td></tr>
+              <tr><td><b>СКС в общем лотке</b></td><td>разделители по всей длине (ГОСТ Р 58238-2018, п. 7.3)</td></tr>
+              <tr><td><b>СКС вдоль</b></td><td>до 35 м — без разноса; дальше 30 мм или металлическая перегородка, кроме последних 15 м, экранированной — не нужно; от люминесцентных ламп 130 мм (ГОСТ Р 50571-4-44, п. 444.6, текст 2011 г.). RS-485 пожарки по витой паре — линия СПЗ: 300 мм</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему расстояние работает</h4></summary>
+            <p class="note" style="margin:0">Поле кабеля, где фаза и ноль рядом, слабеет быстро: вдвое дальше — примерно вчетверо слабее (общая практика, физика поля).
+              Поэтому 30 см дают много, а «впритык» — худшее. Если «туда» и «обратно» силового идут разными путями, поле спадает медленнее — разнос помогает хуже.
+              Пересечение — короткий кусок рядом с источником, вдоль — вся длина.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Сетчатый лоток «рядом, не вместе»</b><span>для п. 6.4 — параллельная прокладка: нужно 300 мм.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Охранке можно всё»</b><span>ПУЭ, п. 2.1.16: не в одном лотке с 230 В без перегородки.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«20 см — почти 30»</b><span>норма — не ближе 300 мм.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="paraekran">
+        <details class="acc" data-acc="paraekran">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.4 · раздел 3 из 5 · одна пара, одна точка</span>
+          <h2>Витая пара и экран на практике</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>A и B — из одной пары, экран — в одной точке, «0 В» приборов — общий.</b> Витая пара вычитает помеху, если провода свиты
+          друг с другом. Экран нужен на тяжёлых объектах и работает, только когда подключён правильно.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>A, B, «0 В»</b></td><td>два провода пары RS-485 и общий минус приборов</td></tr>
+            <tr><td><b>Разбитая пара</b></td><td>A взяли из одной пары, B — из другой: скрутки между ними нет</td></tr>
+            <tr><td><b>Дренажная жила</b></td><td>голая медь вдоль фольги экрана — за неё подключают (Т1.6)</td></tr>
+            <tr><td><b>F/UTP</b></td><td>витая пара с общим экраном из фольги (Т2.2)</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: пара и экран</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Сверху: хорошо — туда и обратно в одной паре, петля в миллиметры. Плохо — плюс и минус разными стенами, петля большая. Снизу: экран заземлён у прибора в одной точке, в коробке соединён, у дальнего конца изолирован.">
+              <text class="t b" x="10" y="24">ХОРОШО: одна пара</text>
+              <path d="M20 50 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="var(--plus)" stroke-width="3"/>
+              <path d="M20 50 q15 12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="var(--minus)" stroke-width="3"/>
+              <text class="t" x="20" y="84">петля в миллиметры — поля мало</text>
+              <text class="t b" x="450" y="24">ПЛОХО: разными стенами</text>
+              <line x1="450" y1="44" x2="800" y2="44" stroke="var(--plus)" stroke-width="3"/><line x1="450" y1="88" x2="800" y2="88" stroke="var(--minus)" stroke-width="3"/>
+              <text class="t" x="560" y="72">петля большая — наводка</text>
+              <rect class="box" x="10" y="128" width="90" height="40" rx="4"/><text class="t b" x="55" y="154" text-anchor="middle">ППК</text>
+              <line x1="100" y1="148" x2="740" y2="148" stroke="var(--line)" stroke-width="10" opacity=".5"/>
+              <line x1="55" y1="168" x2="55" y2="190" stroke="currentColor"/><text class="t b" x="55" y="210" text-anchor="middle">⏚ одна точка</text>
+              <rect class="box" x="400" y="130" width="70" height="36" rx="4"/><text class="t" x="435" y="200" text-anchor="middle">в коробке — соединить</text>
+              <circle cx="750" cy="148" r="8" fill="none" stroke="currentColor"/><text class="t" x="790" y="200" text-anchor="end">у конца — изолировать</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Витая пара: три правила</h4></summary>
+            <ul class="mistakes" aria-label="Витая пара">
+              <li><span class="n yes" aria-hidden="true">1</span><div><b>A и B — одна пара</b><span>«Болид»: кабель парной скрутки, от 100 м — обязательно («С2000М», п. 2.2.4.1)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">2</span><div><b>Пары не разбивать</b><span>из разных пар помеха не вычитается (Т3.3)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">3</span><div><b>Раскрутка — минимум</b><span>у клемм и разъёмов; у СКС — не больше 13 мм (Т3.3)</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Экран: когда и как</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Когда</b></td><td>«тяжёлая электромагнитная обстановка» («С2000М»): производство, насосные, частотники, сварка. Линия с экраном бывает короче — больше ёмкость</td></tr>
+              <tr><td><b>Одна точка</b></td><td>обычно у прибора; или куски, изолированные друг от друга, у каждого своя точка («С2000М», рис. 8)</td></tr>
+              <tr><td><b>Непрерывно</b></td><td>в коробках экраны соединить; у дальнего конца — обрезать и закрыть термоусадкой (Т1.6)</td></tr>
+              <tr><td><b>Пожарная линия</b></td><td>СП 6.13130.2025, п. 6.4: экран витой пары для цифровых систем (ГОСТ Р 54429) — по ГОСТ Р 70303, если документация изготовителя не говорит иное; другие экраны (КПСЭ), короба, трубы — по ГОСТ Р 50571.5.54</td></tr>
+              <tr><td><b>СКС, F/UTP</b></td><td>по своим правилам, через разъёмы и шкаф (ГОСТ Р 53246-2025 → ИСО/МЭК 14763-2) — не путать со шлейфом</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Общий «0 В»</h4></summary>
+            <p class="note" style="margin:0">Приборы RS-485 от <b>разных</b> блоков питания: «0 В» всех объединяют — свободной парой или незаземлённым экраном. «0 В» не заземляют,
+              в крайнем случае — в одной точке; иначе разность бывает до десятков вольт («С2000М», п. 2.2.4.1). Тот же контур, что в Т1.7, только на «0 В».</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Экран не подключили</b><span>просто фольга (Т2.2).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Экран с двух сторон</b><span>контур, ток по экрану (Т1.6).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Только A и B</b><span>без общего «0 В» у приборов на разных блоках.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="polosy">
+        <details class="acc" data-acc="polosy">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.4 · раздел 4 из 5 · контур, наводка или лампы</span>
+          <h2>Полосы на видео</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Плывущие полосы на аналоговой камере — чаще всего контур заземления:</b> лечат изолятором у регистратора. Полосы, которые есть только
+          при включённом свете, — не помеха, а мерцание. У IP-камеры полос 50 Гц нет: порт развязан (обычно трансформатором).</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>AHD, TVI, CVI</b></td><td>аналоговое HD-видео по коаксиалу — три похожих стандарта</td></tr>
+            <tr><td><b>Изолятор</b></td><td>коробочка на коаксиал: вход и выход не соединены металлом — круг контура разорван (Т1.7)</td></tr>
+            <tr><td><b>Приёмопередатчик (балун)</b></td><td>переходник «коаксиал — витая пара»: видео идёт разницей по паре</td></tr>
+            <tr><td><b>PE</b></td><td>защитный провод в вилке и розетке — его не отключают (Т1.6)</td></tr>
+            <tr><td><b>IP-камера, CCA</b></td><td>камера, которая передаёт видео по сети; алюминиевая жила, покрытая медью (Т2.2)</td></tr>
+          </table></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: контур на коаксиале</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 210" role="img" aria-label="Камера заземлена через кронштейн, регистратор — через вилку с защитным проводом. Оплётка коаксиала замыкает круг, по ней течёт ток, на видео полосы. Изолятор у регистратора разрывает круг.">
+              <rect class="box" x="10" y="40" width="120" height="44" rx="4"/><text class="t b" x="70" y="68" text-anchor="middle">камера</text>
+              <rect class="box" x="560" y="40" width="150" height="44" rx="4"/><text class="t b" x="635" y="68" text-anchor="middle">регистратор</text>
+              <rect x="440" y="48" width="90" height="28" rx="4" fill="var(--gold)" opacity=".8"/><text class="t b" x="485" y="67" text-anchor="middle">изолятор</text>
+              <line x1="130" y1="62" x2="440" y2="62" stroke="var(--plus)" stroke-width="3"/><line x1="530" y1="62" x2="560" y2="62" stroke="var(--plus)" stroke-width="3"/>
+              <text class="t" x="285" y="52" text-anchor="middle">коаксиал: оплётка = «ноль»</text>
+              <line x1="70" y1="84" x2="70" y2="130" stroke="currentColor"/><text class="t" x="70" y="150" text-anchor="middle">кронштейн → земля №1</text>
+              <line x1="635" y1="84" x2="635" y2="130" stroke="currentColor"/><text class="t" x="635" y="150" text-anchor="middle">вилка с PE → земля №2</text>
+              <text class="t m" x="10" y="194">Без изолятора: круг замкнут → ток 50 Гц по оплётке → полосы. С изолятором — круга нет</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Что видно → что это</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Плывущие полосы</b></td><td>контур заземления → изолятор у регистратора на время: пропали? Лечение — изолятор. Камеру изолировать от кронштейна — плановой работой: только с питанием 12/24 В, на высоте — с допуском (Т2.7)</td></tr>
+              <tr><td><b>Полосы, «снег» при работе насоса, лифта</b></td><td>наводка от силового → перекладка своей линии (силовой двигает только электрик), витая пара с приёмопередатчиками</td></tr>
+              <tr><td><b>Только при включённом свете</b></td><td>не помеха: мерцание (Т1.7) → выключи свет или выдержка 1/100 — ушли? Настройки камеры, 50 Гц</td></tr>
+              <tr><td><b>IP: замирания, квадраты, обрывы</b></td><td>чаще кабель: обжим, раскрутка, CCA, &gt; 100 м (Т3.3, Т3.4)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Изолятор и IP</h4></summary>
+            <p class="note" style="margin:0">Изолятор HD-видео (например, OSNOVO I-HC) ставят у регистратора — против «паразитных „земляных“ токов» (руководство).
+              Нужен, когда кабель идёт между точками с разными «нулями», — по одному в каждый кабель. У IP-камеры порт Ethernet развязан
+              (обычно трансформатором): изоляция испытывается 1500 В~ 60 с (IEEE 802.3, прил. J) — контура по сигналу нет.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Отключают PE регистратора</b><span>полосы уйдут, а корпус при пробое — под 230 В.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Мерцание лечат изолятором</b><span>контуру всё равно, горит ли свет (Т1.7).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>У IP ищут наводку</b><span>а виноват обжим или CCA.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="poisk">
+        <details class="acc" data-acc="poisk">
+          <summary><span class="acc-t"><span class="eyebrow">Т2.4 · раздел 5 из 5 · когда → где → замер → опыт</span>
+          <h2>Поиск помехи на объекте</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Сначала «когда» и «где», потом лечение.</b> Помеха совпадает по времени с работой источника. Замер V~ на клеммах 12/24 В и
+          опыт с временным кабелем или изолятором показывают путь.</p>
+        <details class="panel fold">
+          <summary><h4>Слова раздела — простыми словами</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Журнал ППК</b></td><td>список событий прибора со временем — по нему видно, когда тревоги</td></tr>
+            <tr><td><b>V~ на шлейфе</b></td><td>переменное напряжение поверх постоянного: в норме почти 0 (Т1.7)</td></tr>
+            <tr><td><b>Опыт</b></td><td>временно убрать путь (кабель поверху, изолятор) и посмотреть, пропало ли</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: откуда помеха</h4></summary>
+          <p class="note" style="margin:0 0 12px">Симптом с объекта — выбери причину. Объясню, почему так и как проверить.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Ситуация</span><div class="seg" id="pmS"></div></div>
+              <div><button type="button" class="preset" id="pmRnd">🎲 Случайная ситуация</button></div>
+              <div class="readout">
+                <div><b id="pmScore"></b><span>верно сразу</span></div>
+              </div>
+            </div>
+            <div>
+              <p class="note" id="pmTxt" style="margin:0 0 10px" aria-live="polite"></p>
+              <div class="ug-opts" id="pmO"></div>
+              <div class="mm-msg" id="pmMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Схема: пять шагов</h4></summary>
+            <div class="tbl"><svg class="sch" viewBox="0 0 830 120" role="img" aria-label="Пять шагов поиска помехи: когда, где, замер V~, экран, опыт.">
+              <rect class="box" x="10" y="30" width="140" height="52" rx="4"/><text class="t b" x="80" y="52" text-anchor="middle">1. Когда?</text><text class="t" x="80" y="72" text-anchor="middle">журнал, архив</text>
+              <rect class="box" x="175" y="30" width="140" height="52" rx="4"/><text class="t b" x="245" y="52" text-anchor="middle">2. Где?</text><text class="t" x="245" y="72" text-anchor="middle">одна линия, все</text>
+              <rect class="box" x="340" y="30" width="140" height="52" rx="4"/><text class="t b" x="410" y="52" text-anchor="middle">3. Замер V~</text><text class="t" x="410" y="72" text-anchor="middle">на клеммах 12 В</text>
+              <rect class="box" x="505" y="30" width="140" height="52" rx="4"/><text class="t b" x="575" y="52" text-anchor="middle">4. Экран</text><text class="t" x="575" y="72" text-anchor="middle">прозвонка (Т1.6)</text>
+              <rect class="box" x="670" y="30" width="150" height="52" rx="4"/><text class="t b" x="745" y="52" text-anchor="middle">5. Опыт</text><text class="t" x="745" y="72" text-anchor="middle">пропало → путь</text>
+              <text class="t m" x="10" y="110">Совпало по времени с насосом или сваркой — источник почти найден</text>
+            </svg></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Ложная тревога — не всегда помеха</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>В одно время с оборудованием</b></td><td>наводка — этот урок</td></tr>
+              <tr><td><b>При вибрации, клемма тёплая</b></td><td>плохой контакт (Т2.6)</td></tr>
+              <tr><td><b>Один извещатель, пыль</b></td><td>грязный извещатель — техобслуживание</td></tr>
+              <tr><td><b>Все линии вместе с пропажей сети</b></td><td>питание, РИП (Т2.1)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасно</h4></summary>
+            <ul class="mistakes" aria-label="Безопасность">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Мерить на клеммах 12/24 В</b><span>в силовой щит и к сетевому вводу 230 В в корпусе ППК или РИП не лезть (Т1.5)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Перекладываем свою линию</b><span>силовой кабель двигает только электрик со снятым напряжением</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Шлейф отключить — по согласованию</b><span>пульт предупредить (Т2.1, раздел 3д)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Насос или станок выключает хозяин</b><span>не ты (общая практика)</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Меняют прибор</b><span>не посмотрев журнал по времени.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Экран там, где контакт</b><span>помеха — по времени, контакт — по вибрации.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Пугаются «призрака»</b><span>V~ на отключённом проводе — наводка через ёмкость (Т1.7).</span></div></li>
           </ul>
         </details>
           </div>
@@ -5788,6 +6146,14 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Гирлянда и звезда</b></td><td>приборы друг за другом на одном кабеле / у каждого свой кабель. В гирлянде первый участок несёт ток всех</td></tr>
               <tr><td><b>Прикидка «всё в конце»</b></td><td>весь ток до дальней точки: хуже настоящего, то есть с запасом</td></tr>
               <tr><td><b>Замер под нагрузкой</b></td><td>напряжение мерят, когда прибор берёт ток (ночью, ИК). Без тока потери нет</td></tr>
+              <tr><td><b>Источник, путь, приёмник</b></td><td>три части любой помехи: кто шумит, как шум доходит, кто его слышит. Лечат там, где дешевле</td></tr>
+              <tr><td><b>Петля</b></td><td>круг «туда — обратно» из двух жил. Шире круг — больше наводки от поля тока: туда и обратно ведут рядом</td></tr>
+              <tr><td><b>Разнос 300 мм</b></td><td>линии связи СПЗ — не ближе 300 мм вдоль линий выше 50 В~ / 75 В⎓ без защиты от помех; кроме участков до 1 м и пересечений (СП 6.13130.2025, п. 6.4)</td></tr>
+              <tr><td><b>ПУЭ, п. 2.1.16</b></td><td>цепи до 42 В нельзя в одной трубе, коробе, на одном лотке с цепями выше 42 В — только через сплошную несгораемую перегородку</td></tr>
+              <tr><td><b>Разбитая пара</b></td><td>A и B взяли из разных пар: скрутки между ними нет, помеха не вычитается</td></tr>
+              <tr><td><b>Общий «0 В»</b></td><td>минусы приборов RS-485 на разных блоках питания объединяют; «0 В» не заземляют («Болид»)</td></tr>
+              <tr><td><b>Изолятор (видео)</b></td><td>коробочка на коаксиал у регистратора: разрывает контур заземления, полосы уходят</td></tr>
+              <tr><td><b>Частотник</b></td><td>преобразователь частоты для двигателей насосов, вентиляторов, лифтов — сильный источник помех</td></tr>
               <!-- ▲ Т2 · словарь -->
               <!-- ▼ Т3 · словарь · поток Б -->
               <tr><td><b>IP-адрес</b></td><td>номер прибора в сети: 4 числа от 0 до 255. Регистратор находит камеру только по нему</td></tr>
@@ -8298,6 +8664,139 @@ document.querySelectorAll("#gpS button").forEach(b => b.addEventListener("click"
 document.querySelectorAll("#gpT button").forEach(b => b.addEventListener("click", () => { GP.t = b.dataset.v; gpRender(); }));
 gpRender();
 
+// ===== Т2.4: тренажёры «Можно ли так проложить» и «Откуда помеха» =====
+// Т2.4, раздел 2: линия L (0 — СПЗ, 1 — охрана/видео 12 В, 2 — СКС), как идёт H, расстояние d мм, длина вдоль len м
+const RN = { L:0, H:0, d:150, len:20 };
+const RN_H = ["открыто вдоль", "сетчатый лоток рядом", "в одном лотке", "один лоток с перегородкой", "в своей металлической трубе", "пересечение"];
+function rnEval(){
+  const { L, H, d, len } = RN;
+  if (H === 5) return ["ok", L === 0 ? "Можно: места пересечения п. 6.4 СП 6.13130.2025 разрешает. Лучше под прямым углом — рядом с источником только короткий кусок."
+    : L === 2 ? "Можно: пересечение — по возможности под прямым углом (ГОСТ Р 50571-4-44, п. 444.6)." : "Можно: пересекай под прямым углом — рядом с источником только короткий кусок (общая практика)."];
+  if (H === 2) return ["bad", L === 0 ? "Нельзя: СП 6.13130.2025, п. 6.7 — не в одном коробе или лотке с проводками других систем; и ПУЭ, п. 2.1.16 — цепи до 42 В с цепями выше 42 В."
+    : L === 2 ? "Нельзя без разделителя: ГОСТ Р 58238-2018, п. 7.3 — разделители по всей длине; и ПУЭ, п. 2.1.16 — до 42 В с выше 42 В не на одном лотке."
+    : "Нельзя: ПУЭ, п. 2.1.16 — цепи до 42 В не на одном лотке, в одном коробе и трубе с цепями выше 42 В. Даже если камера работает."];
+  if (H === 3) return L === 0 ? ["bad", "Нельзя: п. 6.7 запрещает общий лоток с чужой проводкой, перегородка это не отменяет. Перегородку п. 6.4 разрешает только экранированным линиям СПЗ (связь и питание до 110 В) рядом с цепями самой СПЗ до 230 В и только в отсеках сплошного металлического короба или перфорированного лотка с крышкой."]
+    : ["ok", (L === 2 ? "Можно: разделитель по всей длине параллельного участка (ГОСТ Р 58238-2018, п. 7.3); " : "Можно: ") + "разные отсеки со сплошной продольной перегородкой из несгораемого материала, огнестойкость не меньше 0,25 ч (ПУЭ, п. 2.1.16). В одной трубе так нельзя — отсеков в ней нет."];
+  if (H === 4) return ["ok", L === 0 ? "Можно ближе 300 мм: п. 6.4 допускает параллельную прокладку, если у линии своя металлическая труба (силовая — до 230 В~). Трубу заземляют по ГОСТ Р 50571.5.54."
+    : "Можно: своя металлическая труба отделяет линию от силовой и ослабляет помеху (общая практика)."];
+  // открыто вдоль или сетчатый лоток рядом
+  const mesh = H === 1 ? " Сетчатый лоток — тоже параллельная прокладка: сетка не защищает (п. 6.4)." + (L === 0 ? " Лотки на одной консоли — ещё и п. 6.7: общий узел крепления только для разных систем лотков с работоспособностью по ГОСТ Р 53316." : "") : "";
+  if (L === 0){
+    if (len <= 1) return ["ok", `Можно: участок параллельной прокладки до 1 м — исключение п. 6.4.${mesh}`];
+    return d >= 300 ? ["ok", `Можно: ${d} мм ≥ 300 мм (п. 6.4).${mesh}`]
+      : ["bad", `Нельзя: ${d} мм ближе 300 мм на ${f(len, 1)} м без защиты от помех (СП 6.13130.2025, п. 6.4). Отодвинь или убери в свой металлический короб, трубу.${mesh}`];
+  }
+  if (L === 1){
+    if (len <= 1 || d >= 300) return ["ok", `Можно. В СП 6.13130 числа для охраны и видео нет (примечание к п. 6.4); 300 мм — ориентир (общая практика). Старое Пособие к РД 78.145-93 давало 0,5 м — его ещё встретишь в ТЗ.${H === 1 ? " Лотки разные — это главное (ПУЭ, п. 2.1.16)." : ""}`];
+    return ["warn", `Числа в СП нет, но ${d} мм на ${f(len, 1)} м — риск наводки, особенно у аналогового видео (общая практика). Ориентир — 300 мм; старое Пособие к РД 78.145-93 давало 0,5 м.`];
+  }
+  if (len <= 35) return ["ok", `Можно: параллельно до 35 м разнос не нужен (ГОСТ Р 50571-4-44, п. 444.6, текст 2011 г.). Но RS-485 пожарки по витой паре — линия СПЗ: ей 300 мм.`];
+  return d >= 30 ? ["ok", `Можно: длиннее 35 м — 30 мм есть (п. 444.6).`]
+    : ["bad", `Длиннее 35 м неэкранированную пару отделяют на 30 мм или металлической перегородкой (ГОСТ Р 50571-4-44, п. 444.6), кроме последних 15 м у оборудования. Экранированной — не нужно.`];
+}
+function rnRender(){
+  setSeg("rnL", RN.L); setSeg("rnH", RN.H);
+  $("rnD").value = RN.d; $("rnLen").value = RN.len; $("rnDv").textContent = RN.d + " мм"; $("rnLv").textContent = f(RN.len, 1) + " м";
+  const H = RN.H, y = 36 + Math.min(RN.d, 500) * 0.16, lab = ["линия СПЗ", "охрана, видео", "СКС"][RN.L];
+  let g = "";
+  if (H === 5){
+    g += `<line x1="170" y1="6" x2="170" y2="124" stroke="var(--bad)" stroke-width="6"/><text class="mu" x="180" y="18">230 В</text>`;
+    g += `<line x1="10" y1="66" x2="330" y2="66" stroke="var(--minus)" stroke-width="3"/><text class="mu" x="10" y="56">${lab}</text>`;
+  } else {
+    const yy = (H === 2 || H === 3 || H === 4) ? 58 : y;
+    if (H === 1) g += `<rect x="6" y="20" width="328" height="20" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><rect x="6" y="${(yy - 10).toFixed(1)}" width="328" height="20" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>`;
+    if (H === 2 || H === 3) g += `<rect x="6" y="18" width="328" height="54" fill="none" stroke="currentColor"/>`;
+    if (H === 3) g += `<line x1="6" y1="45" x2="334" y2="45" stroke="currentColor" stroke-width="3"/>`;
+    if (H === 4) g += `<rect x="6" y="${yy - 8}" width="328" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>`;
+    g += `<line x1="10" y1="30" x2="330" y2="30" stroke="var(--bad)" stroke-width="6"/><text class="mu" x="10" y="14">230 В</text>`;
+    g += `<line x1="10" y1="${yy.toFixed(1)}" x2="330" y2="${yy.toFixed(1)}" stroke="var(--minus)" stroke-width="3"/><text class="mu" x="330" y="${(yy + 18).toFixed(1)}" text-anchor="end">${lab}</text>`;
+    if (H === 0 || H === 1) g += `<line x1="150" y1="33" x2="150" y2="${(yy - 2).toFixed(1)}" stroke="currentColor" stroke-dasharray="3 3"/><text class="b" x="160" y="${(Math.max(yy, 50) - 4).toFixed(1)}">${RN.d} мм</text>`;
+  }
+  $("rnG").innerHTML = g;
+  const [c, t] = rnEval(), m = $("rnMsg"); m.className = "mm-msg " + c; m.textContent = t;
+}
+document.querySelectorAll("#rnL button").forEach(b => b.addEventListener("click", () => { RN.L = +b.dataset.v; rnRender(); }));
+document.querySelectorAll("#rnH button").forEach(b => b.addEventListener("click", () => { RN.H = +b.dataset.v; rnRender(); }));
+$("rnD").addEventListener("input", e => { RN.d = +e.target.value; rnRender(); });
+$("rnLen").addEventListener("input", e => { RN.len = +e.target.value; rnRender(); });
+rnRender();
+
+// Т2.4, раздел 5: откуда помеха. o: [вариант, 2 — верно / 1 — можно, но / 0 — нет, объяснение]
+const PM = [
+  { n:"Тревоги в 8:00", t:"Ложные тревоги на шлейфе АПС каждое утро около 8:00, днём и ночью тихо. Шлейф идёт по коридору вдоль кабеля к вентустановке.",
+    o:[["Наводка от силового рядом",2,"Совпадение по времени: в 8:00 включают вентиляцию, по её кабелю идёт большой ток. Проверь: V~ на клеммах шлейфа в 8:00, опыт с временным кабелем подальше. Лечение — разнос 300 мм (п. 6.4)."],
+       ["Плохой контакт",0,"Контакт сбоит от вибрации и температуры, а тут — строго по расписанию оборудования."],
+       ["Грязный извещатель",0,"Пыль даёт тревоги от одного извещателя в любое время, а не каждое утро в 8:00."],
+       ["Контур заземления",0,"У обычного шлейфа без экрана нет второй земли — контуру неоткуда взяться. А время совпадает с вентиляцией."]] },
+  { n:"Полосы плывут", t:"Аналоговая камера AHD на металлическом столбе. На картинке широкие горизонтальные полосы медленно плывут — днём и ночью, всегда. Регистратор в серверной.",
+    o:[["Контур заземления",2,"Классика: камера заземлена через столб, регистратор — через вилку с PE, оплётка замыкает круг (Т1.7). Проверь изолятором у регистратора: пропали — контур."],
+       ["Наводка от силового рядом",0,"Наводка связана с работой оборудования рядом. Постоянные плывущие полосы — сначала контур."],
+       ["Не помеха: мерцание и выдержка",0,"Мерцание зависит от света: выключи свет или поставь выдержку 1/100. А здесь полосы всегда, днём и ночью."],
+       ["Отключить PE регистратора",0,"Полосы уйдут, но корпус при пробое окажется под 230 В. PE не трогают — изолятор или камера изолирована от столба."]] },
+  { n:"Полосы при свете", t:"Камера в офисе, выдержка 1/500. Полосы на картинке есть, только когда в помещении включён свет; выключили — пропали.",
+    o:[["Не помеха: мерцание и выдержка",2,"Мерцание света и короткая выдержка (Т1.7, раздел 2). Лечат в меню камеры: антимерцание 50 Гц, выдержка 1/100."],
+       ["Контур заземления",0,"Контуру всё равно, горит ли свет, — а тут полосы пропадают вместе со светом."],
+       ["Наводка от силового рядом",0,"Наводка в проводе не зависит от того, горит ли свет в кадре."],
+       ["Нужен изолятор",0,"Изолятор лечит контур, а тут провод ни при чём."]] },
+  { n:"RS-485, два РИП", t:"«С2000М» и прибор в соседнем корпусе на RS-485. Прибор питается от своего РИП, проложены только A и B. Связь то есть, то нет.",
+    o:[["Нет общего «0 В»",2,"При разных источниках «Болид» требует объединить «0 В» всех приборов — свободной парой или незаземлённым экраном. Иначе разность бывает до десятков вольт («С2000М», п. 2.2.4.1)."],
+       ["Нужен экранированный кабель",1,"Может пригодиться на тяжёлом объекте, но первым делом — общий «0 В»: помеха здесь идёт по проводам."],
+       ["Заземлить «0 В» у каждого прибора",0,"Это создаст контур. «0 В» не заземляют, в крайнем случае — в одной точке."],
+       ["Плохой контакт",0,"Не первое, что проверять: в глаза бросается, что нет общего «0 В»."]] },
+  { n:"Экран к шкафу", t:"Шлейф на экранированном кабеле работал. После ремонта начались «неисправности». Электрик «для надёжности» прикрутил экран к корпусу шкафа у дальнего извещателя.",
+    o:[["Экран заземлён с двух сторон",2,"Экран теперь соединяет две разные земли — по нему течёт ток (Т1.6). Вернуть одну точку: у ППК. У дальнего конца экран изолируют."],
+       ["Наводка от силового рядом",0,"Трасса не менялась. Изменилось подключение экрана."],
+       ["Нужен экран потолще",0,"Экран есть. Беда в том, как он подключён."],
+       ["Грязный извещатель",0,"Совпало с ремонтом экрана, а не с пылью."]] },
+  { n:"Разные пары", t:"RS-485 по UTP: A — оранжевый, B — бело-зелёный. На длинной линии рядом с цехом связь сбоит, на короткой — нет.",
+    o:[["Разбитая пара",2,"A и B из разных пар — скрутки между ними нет, помеха не вычитается. Нужна одна пара: оранжевый и бело-оранжевый («С2000М», п. 2.2.4.1)."],
+       ["Нет общего «0 В»",1,"Проверить стоит, но главное здесь — разные пары под A и B."],
+       ["Контур заземления",0,"Тут нет второй земли — есть разбитая пара."],
+       ["Не помеха",0,"Сбоит именно у цеха на длинной линии — помеха есть, а пара её не вычитает."]] },
+  { n:"IP пропадает", t:"IP-камера каждые несколько минут пропадает и появляется. Кабель 95 м, куплен самый дешёвый, обжимали в спешке.",
+    o:[["Кабель: обжим, CCA, длина",2,"У IP чаще виноват кабель: дешёвый может быть CCA, плюс 95 м и спешный обжим (Т2.2, Т3.3). Проверь тестером и маркировку на оболочке."],
+       ["Контур заземления",0,"Порт Ethernet развязан трансформатором (изоляция 1500 В) — контура по сигналу нет."],
+       ["Наводка 50 Гц",0,"Наводка 50 Гц не рисует сбои IP сама по себе; сначала — кабель."],
+       ["Не помеха: лампы",0,"Камера пропадает из сети — это не картинка от ламп."]] },
+  { n:"Гул при сварке", t:"В громкоговорителях оповещения низкий гул «ммм», когда в соседнем помещении работает сварка. Линия оповещения идёт рядом с её кабелем.",
+    o:[["Наводка от силового рядом",2,"Совпадение со сваркой: большой ток рядом, поле тока. Лечат разносом, пересечением под 90°, «туда и обратно» в одной паре."],
+       ["Плохой контакт",0,"Контакт трещит от вибрации, а не строго при сварке."],
+       ["Не помеха: лампы",0,"Это звук, а не картинка."],
+       ["Сломан усилитель",0,"Без сварки гула нет — усилитель исправен."]] },
+  { n:"Тревога при двери", t:"Тревога на одном шлейфе, когда хлопает входная дверь. Клемма в коробке рядом с дверью тёплая.",
+    o:[["Плохой контакт",2,"Вибрация и тёплая клемма — признаки плохого контакта. Переоконцевать, перезатянуть (Т2.6)."],
+       ["Наводка от силового рядом",0,"Наводка совпадает с работой оборудования, а не с хлопком двери."],
+       ["Экран заземлён с двух сторон",0,"Контур шумит постоянно, не от двери."],
+       ["Грязный извещатель",0,"Дверь и тёплая клемма — это контакт."]] },
+  { n:"Сетчатый лоток", t:"Шлейф лежит на сетчатом лотке в 15 см от силового кабеля насосной. Тревоги — когда работают насосы.",
+    o:[["Наводка: нарушен разнос",2,"Сетчатый лоток — параллельная прокладка, 15 см меньше 300 мм (п. 6.4). Время совпадает с насосами. Лечение — разнос или металлический короб."],
+       ["Поставить экранированный кабель",1,"Может помочь, но норма нарушена всё равно: п. 6.4 требует 300 мм или защиту. Сначала разнос."],
+       ["Плохой контакт",0,"Тревоги строго при насосах — это источник, а не контакт."],
+       ["Не помеха: лампы",0,"Шлейфу лампы не мешают так."]] },
+];
+// верный вариант в массиве стоит первым — при показе сдвигаем, чтобы он не был всегда сверху
+PM.forEach((x, i) => { const k = (i * 3 + 1) % x.o.length; x.o = x.o.slice(k).concat(x.o.slice(0, k)); });
+const PMS = { s:0, a:-1, ok:0, all:0, done:{} };
+$("pmS").innerHTML = PM.map((x, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 0}">${x.n}</button>`).join("");
+function pmRender(){
+  const x = PM[PMS.s], a = PMS.a;
+  setSeg("pmS", PMS.s); $("pmTxt").textContent = x.t;
+  $("pmO").innerHTML = x.o.map((o, i) => `<button type="button" class="preset${a < 0 ? "" : o[1] === 2 ? " ok" : i === a ? " bad" : ""}" data-i="${i}">${o[0]}</button>`).join("");
+  $("pmScore").textContent = PMS.all ? `${PMS.ok} из ${PMS.all}` : "—";
+  const m = $("pmMsg");
+  if (a < 0){ m.className = "mm-msg"; m.textContent = "Выбери причину."; return; }
+  const o = x.o[a];
+  m.className = "mm-msg " + ["bad", "warn", "ok"][o[1]];
+  m.textContent = (o[1] === 2 ? "Верно. " : o[1] === 1 ? "Можно, но… " : "Нет. ") + o[2];
+}
+document.querySelectorAll("#pmS button").forEach(b => b.addEventListener("click", () => { PMS.s = +b.dataset.v; PMS.a = -1; pmRender(); }));
+$("pmO").addEventListener("click", e => { const c = e.target.closest("button"); if (!c) return;
+  PMS.a = +c.dataset.i;
+  if (!PMS.done[PMS.s]){ PMS.done[PMS.s] = 1; PMS.all++; if (PM[PMS.s].o[PMS.a][1] === 2) PMS.ok++; }   // считаем только первую попытку
+  pmRender(); });
+$("pmRnd").addEventListener("click", () => { let n; do { n = Math.floor(Math.random() * PM.length); } while (n === PMS.s); PMS.s = n; PMS.a = -1; pmRender(); });
+pmRender();
+
 // ▲ Т2 · тренажёры
 // ▼ Т3 · тренажёры · поток Б: тренажёры уроков Т3
 // ===== Т3.1, разделы 1–2: калькулятор подсети — одна ли улица =====
@@ -9095,6 +9594,7 @@ const MODS = [
   { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, аккумулятор, ИБП — что куда ставить и как проверять", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: номинальный ток и вольты"],["akb","Аккумулятор: жив ли он"],["ibp","ИБП: какой и на сколько"],["rezerv","Расчёт резерва: РИП и ИБП"]] },
   { id:"m22", c:"Т2.2", n:"Кабели", d:"Марка, диаметр и сечение, витая пара, огнестойкие — какой кабель куда", s:[["marka","Марка кабеля: как читать"],["sechenie","Диаметр или сечение"],["vitaya","Витая пара: медь, улица"],["pozhkab","Кабель и пожар: нг, LS, FR"],["kuda","Какой кабель куда"]] },
   { id:"m23", c:"Т2.3", n:"Падение напряжения", d:"Сколько можно потерять, какое сечение, гирлянда, где поставить блок, замер", s:[["zapas","Сколько вольт можно потерять"],["sechnuzh","Какое сечение нужно"],["girlyanda","Гирлянда и звезда"],["mestobp","Где поставить блок питания"],["zamer","Замер под нагрузкой"]] },
+  { id:"m24", c:"Т2.4", n:"Защита от помех", d:"Источник и путь, разнос 300 мм, витая пара и экран, полосы на видео, поиск помехи", s:[["pomeha","Откуда помеха"],["raznos","Разнос и пересечения"],["paraekran","Витая пара и экран"],["polosy","Полосы на видео"],["poisk","Поиск помехи на объекте"]] },
   // ▲ Т2 · MODS
   // ▼ Т3 · MODS · поток Б (чаты 8–11)
   { id:"m31", c:"Т3.1", n:"IP-адрес, маска, шлюз", d:"Почему регистратор не видит камеру: адрес, подсеть, шлюз, DHCP", s:[["ipadr","IP-адрес и маска"],["shluz","Шлюз, DHCP, статика"],["nevid","Камера не видна: по шагам"]] },
