@@ -439,6 +439,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 /* ▼ Т2 · стили · поток А */
 /* ▲ Т2 · стили */
 /* ▼ Т3 · стили · поток Б */
+.nf-log{margin:12px 0 0;padding-left:22px;font-size:15px} .nf-log li+li{margin-top:4px}
+#nevid .trn .lbl{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
 /* ▲ Т3 · стили */
 /* ▼ Т4 · стили · поток А */
 /* ▲ Т4 · стили */
@@ -528,6 +530,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <!-- ▼ Т2 · формулы · поток А -->
               <!-- ▲ Т2 · формулы -->
               <!-- ▼ Т3 · формулы · поток Б -->
+              <tr><td class="fm">адресов = 2^(32 − N); приборов = адресов − 2</td><td><b>подсеть</b> (улица)</td><td>влезут ли приборы; /N — длина маски</td><td class="ex">/24 → 256 → 254</td><td><button type="button" class="preset" data-zk="ipN">Посчитать</button></td></tr>
+              <tr><td class="fm">длина улицы = 256 − число маски</td><td><b>адрес</b> при маске не .0</td><td>одна ли подсеть у двух адресов</td><td class="ex">128 → .0–.127 и .128–.255</td><td><button type="button" class="preset" data-zk="ipBlk">Посчитать</button></td></tr>
               <!-- ▲ Т3 · формулы -->
               <!-- ▼ Т4 · формулы · поток А -->
               <!-- ▲ Т4 · формулы -->
@@ -2843,6 +2847,353 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 
       <!-- ▲ Т2 · разделы -->
       <!-- ▼ Т3 · разделы · поток Б: разделы уроков Т3 -->
+      <section class="sec" id="ipadr">
+        <details class="acc" data-acc="ipadr">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.1 · разделы 1–2 из 5 · адрес и маска</span>
+          <h2>IP-адрес и маска: кто на одной улице</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>IP-адрес — номер прибора в сети, маска — где кончается улица.</b> Регистратор находит камеру только по
+          номеру и только на своей улице. При маске 255.255.255.0 улица — первые три числа: 192.168.1.64 и 192.168.0.10 — уже разные улицы.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>IP-адрес</b></td><td>номер прибора в сети (IP — Internet Protocol, правила пересылки данных): 4 числа от 0 до 255, 192.168.1.64</td></tr>
+            <tr><td><b>Маска</b></td><td>второе число рядом с адресом: 255.255.255.0. 255 — «часть улицы», 0 — «номер дома»</td></tr>
+            <tr><td><b>/24</b></td><td>та же маска короче: 24 флажка из 32 отданы улице. /24 = 255.255.255.0</td></tr>
+            <tr><td><b>Подсеть</b></td><td>улица: приборы с одинаковой частью «улица». Видят друг друга напрямую</td></tr>
+            <tr><td><b>MAC-адрес</b></td><td>заводской номер сетевой платы, как VIN машины: 44:19:B6:2A:7C:01, на наклейке. Вписывать не нужно</td></tr>
+            <tr><td><b>NVR</b></td><td>сетевой видеорегистратор — пишет видео с IP-камер</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: адрес, маска, улица</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Адрес 192.168.1.23 над маской 255.255.255.0: первые три числа — улица, последнее — номер дома. Ниже три прибора: камера и регистратор на улице 192.168.1 видят друг друга, новая камера на улице 192.168.0 — нет.">
+            <text class="t mu" x="20" y="44">адрес</text><text class="t mu" x="20" y="88">маска</text>
+            <g class="t m">
+              <rect class="box" x="90" y="22" width="110" height="34" rx="6"/><text class="t big" x="145" y="46" text-anchor="middle">192</text>
+              <rect class="box" x="215" y="22" width="110" height="34" rx="6"/><text class="t big" x="270" y="46" text-anchor="middle">168</text>
+              <rect class="box" x="340" y="22" width="110" height="34" rx="6"/><text class="t big" x="395" y="46" text-anchor="middle">1</text>
+              <rect class="box" x="480" y="22" width="110" height="34" rx="6" style="stroke:var(--gold)"/><text class="t big" x="535" y="46" text-anchor="middle">23</text>
+              <rect class="box" x="90" y="66" width="110" height="34" rx="6"/><text class="t big" x="145" y="90" text-anchor="middle">255</text>
+              <rect class="box" x="215" y="66" width="110" height="34" rx="6"/><text class="t big" x="270" y="90" text-anchor="middle">255</text>
+              <rect class="box" x="340" y="66" width="110" height="34" rx="6"/><text class="t big" x="395" y="90" text-anchor="middle">255</text>
+              <rect class="box" x="480" y="66" width="110" height="34" rx="6" style="stroke:var(--gold)"/><text class="t big" x="535" y="90" text-anchor="middle">0</text>
+            </g>
+            <path d="M90 112 V120 H450 V112" fill="none" stroke="currentColor" stroke-width="2"/><text class="t b" x="270" y="138" text-anchor="middle">улица: 192.168.1 (255 — «это улица»)</text>
+            <path d="M480 112 V120 H590 V112" fill="none" stroke="var(--gold)" stroke-width="2"/><text class="t b" x="535" y="138" text-anchor="middle">дом: 23 (0)</text>
+            <text class="t" x="620" y="46">/24 — 24 флажка</text><text class="t" x="620" y="64">отданы улице</text><text class="t mu" x="620" y="90">254 прибора на улице</text>
+            <line x1="20" y1="156" x2="810" y2="156" stroke="var(--line)" stroke-width="1"/>
+            <text class="t m" x="20" y="184">камера 192.168.1.23</text><text class="t m" x="250" y="184">NVR 192.168.1.10</text>
+            <text class="t b" x="470" y="184" style="fill:var(--ok)">✓ улица одна — видят друг друга</text>
+            <text class="t m" x="20" y="222">новая 192.168.0.64</text><text class="t m" x="250" y="222">NVR 192.168.1.10</text>
+            <text class="t b" x="470" y="222" style="fill:var(--bad)">✗ 0 ≠ 1 — разные улицы, не видит</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: калькулятор подсети — одна ли улица</h4></summary>
+          <p class="note" style="margin:0 0 12px">Впиши адрес камеры и регистратора, выбери маску — или нажми пример. Полоса — последнее число
+            адреса, от 0 до 255: на ней видно, где кончается улица.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div class="qf"><label for="ipcA">Камера</label><div class="qbox"><input id="ipcA" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.64"></div></div>
+              <div class="qf" style="margin-top:10px"><label for="ipcB">Второй прибор (регистратор)</label><div class="qbox"><input id="ipcB" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.0.10"></div></div>
+              <div style="margin-top:10px"><label for="ipcM">Маска — у обоих одна</label><select class="zk-sel" id="ipcM">
+                <option value="16">255.255.0.0 · /16</option><option value="24" selected>255.255.255.0 · /24</option>
+                <option value="25">255.255.255.128 · /25</option><option value="26">255.255.255.192 · /26</option>
+                <option value="27">255.255.255.224 · /27</option><option value="28">255.255.255.240 · /28</option>
+                <option value="30">255.255.255.252 · /30</option></select></div>
+              <div style="margin-top:10px"><span class="lbl">Примеры</span><div class="pd-pts" id="ipcEx">
+                <button type="button" class="preset" data-i="0">Новая Hikvision и NVR объекта</button>
+                <button type="button" class="preset" data-i="1">Обе на одной улице</button>
+                <button type="button" class="preset" data-i="2">/25: .100 и .130</button>
+                <button type="button" class="preset" data-i="3">/16: третье число разное</button>
+                <button type="button" class="preset" data-i="4">Камере дали .255</button>
+                <button type="button" class="preset" data-i="5">Две новые камеры</button>
+                <button type="button" class="preset" data-i="6">Опечатка .300</button></div></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 160" role="img" aria-label="Две полосы от 0 до 255 — последнее число адреса камеры и регистратора. Подсвечена улица каждого и место прибора на ней."><g id="ipcG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="ipcSa"></b><span>улица камеры</span></div>
+                <div><b class="txt" id="ipcSb"></b><span>улица регистратора</span></div>
+                <div><b><span class="pill" id="ipcP"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="ipcMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Адрес: 4 числа от 0 до 255</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>4 числа</b></td><td>всегда четыре: 192.168.1.23. Три или пять — опечатка</td></tr>
+              <tr><td><b>от 0 до 255</b></td><td>каждое число внутри прибора — 8 флажков (бит), а 8 флажков дают 256 значений. 300 — опечатка</td></tr>
+              <tr><td><b>улица + дом</b></td><td>у приборов одного склада первые три числа одинаковые, последнее — своё</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">RFC 791 (документ, где описан IP), разд. 3.1: адрес — 32 бита.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Откуда адрес и чем он не MAC</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Заводской</b></td><td>новая камера: Hikvision — 192.168.1.64, Dahua — 192.168.1.108 (руководство на модель)</td></tr>
+              <tr><td><b>Выдал DHCP</b></td><td>служба в роутере, адрес на время — раздел «Шлюз, DHCP, статика»</td></tr>
+              <tr><td><b>Вписали руками</b></td><td>статический: камеры, регистраторы, контроллеры на объекте</td></tr>
+              <tr><td><b>MAC</b></td><td>заводской номер платы, на наклейке. Регистратор подключает камеру по <b>IP</b>; MAC помогает отличить двух «двойников»</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Частные адреса: 192.168.x.x</h4></summary>
+            <p class="note" style="margin:0">192.168.x.x, 10.x.x.x и 172.16.x.x–172.31.x.x — для сетей внутри зданий: в интернете они ничего не значат,
+              и на каждом объекте их используют заново (RFC 1918, разд. 3). Поэтому с телефона из дома напрямую на 192.168.1.64 не зайти — как
+              попадают снаружи, Т3.2.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Сколько приборов влезет на улицу</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Маска</b></td><td><b>Адресов</b></td><td><b>Приборов</b></td></tr>
+              <tr><td>255.255.0.0 · /16</td><td>65 536</td><td>65 534</td></tr>
+              <tr><td><b>255.255.255.0 · /24</b></td><td><b>256</b></td><td><b>254</b> — почти любой объект</td></tr>
+              <tr><td>255.255.255.128 · /25</td><td>128</td><td>126</td></tr>
+              <tr><td>255.255.255.192 · /26</td><td>64</td><td>62</td></tr>
+              <tr><td>255.255.255.252 · /30</td><td>4</td><td>2</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><b>Адресов = 2^(32 − N)</b>, приборов — на 2 меньше: .0 — адрес самой улицы, .255 — «всем на улице»
+              (RFC 1122, разд. 3.2.1.3). /24: 2⁸ = 256 − 2 = 254. <button type="button" class="preset" data-zk="ipN">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Маска не 255.255.255.0: длина улицы</h4></summary>
+            <ol class="mistakes steps" aria-label="Шаги">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Длина улицы = 256 − последнее число маски</b><span>255.255.255.128 → 256 − 128 = 128</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Улицы идут подряд с 0</b><span>.0–.127 и .128–.255</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Где адрес?</b><span>.100 — на первой улице, .130 — на второй: напрямую не видят, хотя первые три числа одинаковые</span></div></li>
+            </ol>
+            <p class="note" style="margin:8px 0 0">Правило «сравни первые три числа» — только для маски 255.255.255.0. Маска у всех приборов улицы одна.
+              <button type="button" class="preset" data-zk="ipBlk">Посчитать</button></p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Сравнивают по последнему числу</b><span>важна улица: 192.168.1.64 и 192.168.0.64 — разные подсети.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Первые три числа» при маске /25</b><span>улица короче: считай 256 − 128 = 128.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Прибору дают .0 или .255 при /24</b><span>это адрес улицы и «всем на улице».</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Маску вписывают «пошире, для надёжности»</b><span>у соседей маска одна, иначе связь ломается непонятно.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Ищут камеру по MAC с наклейки</b><span>регистратор подключает по IP.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="shluz">
+        <details class="acc" data-acc="shluz">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.1 · разделы 3–4 из 5 · шлюз, DHCP, статика</span>
+          <h2>Шлюз, DHCP и статический адрес</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Шлюз — дверь с улицы наружу, DHCP — выдача адресов на время.</b> Регистратору на той же улице шлюз не нужен,
+          а телефону снаружи — нужен. Камере дают постоянный адрес: регистратор помнит её по номеру.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Шлюз</b></td><td>адрес роутера (маршрутизатора) на этой улице — дверь наружу: к телефону, в облако, в интернет</td></tr>
+            <tr><td><b>DHCP</b></td><td>Dynamic Host Configuration Protocol — служба в роутере: раздаёт адрес, маску и шлюз на время (аренда)</td></tr>
+            <tr><td><b>Пул DHCP</b></td><td>диапазон, из которого роутер раздаёт адреса, например .100–.200</td></tr>
+            <tr><td><b>Статический</b></td><td>адрес, вписанный в прибор руками. Сам не меняется</td></tr>
+            <tr><td><b>Резервирование</b></td><td>в роутере: «прибору с таким MAC (заводским номером сетевой платы) — всегда этот адрес»</td></tr>
+            <tr><td><b>169.254.x.x</b></td><td>адрес, который прибор дал себе сам: DHCP не ответил</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: шлюз и DHCP — что случится</h4></summary>
+          <p class="note" style="margin:0 0 12px">Склад: улица 192.168.1, маска /24, роутер .1, регистратор .10. Камеру добавили в регистратор
+            в первый день по тому адресу, что у неё был. Телефон смотрит саму камеру — через её облако или проброс на неё (Т3.2).
+            Меняй настройки и события.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Шлюз камеры</span><div class="seg" id="gwG">
+                <button type="button" data-v="ok" aria-pressed="true">192.168.1.1</button><button type="button" data-v="bad" aria-pressed="false">192.168.0.1</button><button type="button" data-v="none" aria-pressed="false">пусто</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Адрес камеры</span><div class="seg" id="gwA">
+                <button type="button" data-v="st" aria-pressed="true">Статический .23</button><button type="button" data-v="dhcp" aria-pressed="false">DHCP</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Что случилось</span><div class="seg" id="gwE">
+                <button type="button" data-v="day" aria-pressed="true">Обычный день</button><button type="button" data-v="reboot" aria-pressed="false">Моргнул свет, роутер перезагрузился</button><button type="button" data-v="new" aria-pressed="false">Роутер заменили</button></div></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 170" role="img" aria-label="Регистратор и камера на одной улице, роутер — дверь наружу, за ним телефон. Зелёная линия — связь есть, красная — нет."><g id="gwSv"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="gwIp"></b><span>адрес камеры сейчас</span></div>
+                <div><b><span class="pill" id="gwNv"></span></b><span>регистратор</span></div>
+                <div><b><span class="pill" id="gwPh"></span></b><span>телефон снаружи</span></div>
+              </div>
+              <div class="mm-msg" id="gwMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: постоянный адрес или DHCP</h4></summary>
+          <p class="note" style="margin:0 0 12px">Правило: к кому <b>обращаются по адресу</b> — тому постоянный. Кто сам ходит к другим — DHCP.</p>
+          <div class="readout" style="grid-template-columns:1fr" aria-live="polite"><div><b class="txt" id="sdDev"></b><span>прибор</span></div></div>
+          <div class="pd-pts" style="margin-top:12px" id="sdAns">
+            <button type="button" class="preset" data-v="st">Постоянный адрес</button><button type="button" class="preset" data-v="dhcp">DHCP</button>
+            <button type="button" class="preset" id="sdNext">🎲 Следующий прибор</button></div>
+          <div class="mm-msg" id="sdMsg" aria-live="polite"></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Шлюз: что меняет, а что нет</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Шлюз камеры</b></td><td><b>Регистратор (та же улица)</b></td><td><b>Телефон смотрит камеру напрямую</b></td></tr>
+              <tr><td>192.168.1.1 — роутер этой улицы</td><td>видит</td><td>видит, если настроен доступ (Т3.2)</td></tr>
+              <tr><td>192.168.0.1 — чужая улица</td><td><b>видит</b></td><td><b>нет</b></td></tr>
+              <tr><td>пусто</td><td><b>видит</b></td><td><b>нет</b></td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><b>«В регистраторе есть, с телефона нет» — ищи шлюз.</b> Шлюз — на той же улице, что и прибор:
+              до двери он идёт пешком (RFC 1122, разд. 3.3.1.1; RFC 2132, разд. 3.5). Шлюз — роутер, не регистратор.</p>
+            <p class="note" style="margin:8px 0 0"><b>Чей шлюз — того, кого смотрит телефон.</b> Чаще приложение подключается к регистратору — проверяй шлюз
+              регистратора. Телефон смотрит саму камеру (её облако, проброс на неё) — шлюз камеры. Камеры в PoE-гнёздах регистратора
+              живут в его внутренней сети (руководство на модель).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Проверка шлюза — 3 шага</h4></summary>
+            <ol class="mistakes steps" aria-label="Шаги">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Улица камеры</b><span>192.168.1.23, маска /24 → 192.168.1</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Улица шлюза</b><span>192.168.0.1 → 192.168.0</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Сравни</b><span>1 ≠ 0 — дверь на чужой улице, наружу не выйти. Верно: адрес роутера этой улицы, 192.168.1.1</span></div></li>
+            </ol>
+          </details>
+          <details class="panel fold">
+            <summary><h4>DHCP и статический адрес</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>DHCP</b> — гостиница</td><td>адрес дают на время (аренда, RFC 2131, разд. 1). Служба старается дать прежний, но вправе другой (разд. 4.3.1). Чаще всего адрес «уезжает» после замены или сброса роутера, у простых — и после перезагрузки</td></tr>
+              <tr><td><b>Статический</b> — своя квартира</td><td>вписан руками, сам не меняется</td></tr>
+              <tr><td><b>Кому постоянный</b></td><td>камеры, регистраторы, контроллеры, роутер — к ним обращаются по адресу (общая практика). Ноутбуки и телефоны — DHCP</td></tr>
+              <tr><td><b>Резервирование</b></td><td>все адреса в роутере. Заменили роутер и не перенесли список — адреса поплыли</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>План адресов: статические — вне пула</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>.1</b></td><td>роутер (шлюз)</td></tr>
+              <tr><td><b>.10</b></td><td>NVR, статический</td></tr>
+              <tr><td><b>.21 … .28</b></td><td>8 камер, статические</td></tr>
+              <tr><td><b>.100 … .200</b></td><td>пул DHCP: ноутбуки, телефоны</td></tr>
+              <tr><td><b>.201 … .254</b></td><td>запас</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Статический из пула (.150) — однажды роутер выдаст его ноутбуку: конфликт. Пул смотрят в настройках
+              DHCP роутера, все адреса записывают в таблицу (общая практика).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>169.254.x.x — DHCP не ответил</h4></summary>
+            <p class="note" style="margin:0">Ноутбук на DHCP не получил адреса и дал его себе сам (RFC 3927; у Windows это APIPA). Камеру с такого адреса
+              не найти: сначала разберись, почему ноутбуку никто не выдал адрес — роутер выключен, кабель, в сети нет DHCP.</p>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Шлюз остался от старой улицы</b><span>адрес 192.168.5.23, шлюз 192.168.1.1 — дверь не найти.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Не видно с телефона» ищут в регистраторе</b><span>регистратор видит — улица в порядке, дело в двери.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Камеры на DHCP: «и так работает»</b><span>до первой замены или сброса роутера, у простых — и до перезагрузки.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Статический из пула DHCP</b><span>через неделю тот же адрес у ноутбука.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Адреса не записали</b><span>через год никто не знает, где какая камера.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="nevid">
+        <details class="acc" data-acc="nevid">
+          <summary><span class="acc-t"><span class="eyebrow">Т3.1 · раздел 5 из 5 · поиск неисправности</span>
+          <h2>«Камера не видна»: ищем по шагам</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>От простого и физического — к настройкам.</b> Огонёк на порту → какой адрес → та же улица → двойник → не сменился ли
+          адрес → шлюз. Каждый шаг отрезает свою причину.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>IP-адрес</b></td><td>номер прибора в сети: 192.168.1.25. Регистратор ищет камеру по нему</td></tr>
+            <tr><td><b>MAC</b></td><td>заводской номер сетевой платы, на наклейке: отличает двух «двойников» с одним IP</td></tr>
+            <tr><td><b>DHCP</b></td><td>служба в роутере: раздаёт адреса на время — адрес может смениться</td></tr>
+            <tr><td><b>Огонёк порта</b></td><td>лампочка у гнезда коммутатора: горит — связь по проводу есть</td></tr>
+            <tr><td><b>Утилита производителя</b></td><td>программа завода для поиска его камер: SADP у Hikvision, ConfigTool у Dahua</td></tr>
+            <tr><td><b>Конфликт адресов</b></td><td>два прибора с одним IP: связь то есть, то нет (RFC 5227, разд. 2.4)</td></tr>
+            <tr><td><b>ping</b></td><td>команда «ты тут?»: прибор отвечает, если он в сети и до него есть дорога (Т3.4)</td></tr>
+            <tr><td><b>NVR</b></td><td>сетевой видеорегистратор</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: почему камера не видна — загадай неисправность</h4></summary>
+          <p class="note" style="margin:0 0 12px">Неисправность загадана. Читай жалобу, делай проверки (лучше по порядку) и ставь диагноз.</p>
+          <div class="mm-msg warn" id="nfCase" style="margin:0 0 12px" aria-live="polite"></div>
+          <span class="lbl">Проверки</span>
+          <div class="pd-pts" id="nfChk">
+            <button type="button" class="preset" data-v="1">1. Огонёк порта</button><button type="button" class="preset" data-v="2">2. Утилита: адрес камеры</button>
+            <button type="button" class="preset" data-v="3">3. Улица камеры и NVR</button><button type="button" class="preset" data-v="4">4. Нет ли двойника</button>
+            <button type="button" class="preset" data-v="5">5. Адрес в NVR и в утилите</button><button type="button" class="preset" data-v="6">6. Шлюз и телефон</button></div>
+          <ol class="nf-log" id="nfLog" aria-live="polite"></ol>
+          <span class="lbl" style="margin-top:12px">Диагноз</span>
+          <div class="pd-pts" id="nfDx">
+            <button type="button" class="preset" data-v="link">Питание или кабель</button><button type="button" class="preset" data-v="net">Чужая подсеть</button>
+            <button type="button" class="preset" data-v="dup">Конфликт адресов</button><button type="button" class="preset" data-v="dhcp">Адрес сменился (DHCP)</button>
+            <button type="button" class="preset" data-v="gw">Шлюз</button></div>
+          <div class="mm-msg" id="nfMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="nfNew">🎲 Загадай другую</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Порядок поиска — 6 шагов</h4></summary>
+            <ol class="mistakes steps" aria-label="Шаги">
+              <li><span class="n" aria-hidden="true">1</span><div><b>Огонёк порта, питание</b><span>не горит — питание, кабель, разъём (Т3.2, Т3.3). До адресов не дошли</span></div></li>
+              <li><span class="n" aria-hidden="true">2</span><div><b>Утилита: какой адрес</b><span>адрес, маска, шлюз, MAC камеры</span></div></li>
+              <li><span class="n" aria-hidden="true">3</span><div><b>Та же улица, что у NVR?</b><span>нет — вписать адрес своей улицы</span></div></li>
+              <li><span class="n" aria-hidden="true">4</span><div><b>Нет ли двойника?</b><span>то видна, то нет; два прибора с одним адресом — каждому свой</span></div></li>
+              <li><span class="n" aria-hidden="true">5</span><div><b>Адрес сменился?</b><span>в NVR один, в утилите другой — была на DHCP. Дать постоянный</span></div></li>
+              <li><span class="n" aria-hidden="true">6</span><div><b>В NVR видна, с телефона нет</b><span>шлюз; верный — доступ снаружи (Т3.2)</span></div></li>
+            </ol>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Утилита производителя</h4></summary>
+            <p class="note" style="margin:0">SADP (Hikvision), ConfigTool (Dahua): находит камеры, показывает адрес, маску, шлюз, MAC и меняет адрес
+              (Hikvision «Activate and Access», разд. 1.1; Dahua, краткое руководство, разд. 3). Регистратор стучится по номеру, а утилита
+              кричит «всем, кто тут есть» — поэтому видит и камеру с чужой улицы в тех же проводах: один коммутатор, без роутера между и без деления
+              на VLAN — виртуальные сети, Т3.2 (общая практика).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Новые камеры — по одной</h4></summary>
+            <p class="note" style="margin:0">У всех новых камер одной марки заводской адрес один (Hikvision — 192.168.1.64). Включил разом — конфликт,
+              регистратор увидит одну, и то через раз. Включил одну → дал свой адрес → записал в таблицу → следующая (общая практика).
+              Пароль задают при первом включении (у Hikvision — «активация»), пустым не оставляют и на корпусе не пишут.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Камера на чужой улице: как вписать адрес</h4></summary>
+            <ul class="mistakes" aria-label="Как">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Через утилиту</b><span>она умеет менять адрес камеры</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Ноутбук временно на улицу камеры</b><span>192.168.1.200, маска 255.255.255.0, шлюз пустой → браузер на 192.168.1.64 → поменять → ноутбуку вернуть DHCP</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Не в сети объекта наугад</b><span>.200 может быть занят: подключайся к камере напрямую или через отдельный коммутатор (общая практика)</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасность</h4></summary>
+            <ul class="mistakes" aria-label="Безопасность">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Проверки — где разрешили</b><span>сеть объекта, где ты работаешь, и свой стенд</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Чужую сеть не сканировать</b><span>офисную и любую, где не разрешали, — ни утилитой, ни сканером (общая практика, Т3.4)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Пароль камеры не пустой и не на корпусе</b><span>камера в сети — дверь в неё</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold">
+          <summary><h4>Где ошибаются</h4></summary>
+          <ul class="mistakes" aria-label="Ошибки">
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Начинают с настроек регистратора</b><span>сначала огонёк порта: нет связи по проводу — адрес не поможет.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Включают все новые камеры разом</b><span>заводские адреса одинаковые — конфликт.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Регистратор видит — сеть в порядке»</b><span>а жалоба — «не видно с телефона»: проверь шлюз.</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>«Не ответил на ping — значит, нет прибора»</b><span>может быть чужая улица или ответ на ping выключен (так у Windows по умолчанию).</span></div></li>
+            <li><span class="n no" aria-hidden="true">✗</span><div><b>Починили и не записали</b><span>следующий наладчик начнёт с нуля.</span></div></li>
+          </ul>
+        </details>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т3 · разделы -->
       <!-- ▼ Т4 · разделы · поток А: разделы уроков Т4 -->
       <!-- ▲ Т4 · разделы -->
@@ -2915,6 +3266,14 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <!-- ▼ Т2 · словарь · поток А -->
               <!-- ▲ Т2 · словарь -->
               <!-- ▼ Т3 · словарь · поток Б -->
+              <tr><td><b>IP-адрес</b></td><td>номер прибора в сети: 4 числа от 0 до 255. Регистратор находит камеру только по нему</td></tr>
+              <tr><td><b>Маска, /24</b></td><td>какая часть адреса — улица. 255.255.255.0 = /24: улица — первые три числа</td></tr>
+              <tr><td><b>Подсеть</b></td><td>улица: приборы видят друг друга напрямую. /24 — 254 прибора (.0 и .255 не дают)</td></tr>
+              <tr><td><b>Шлюз</b></td><td>адрес роутера своей улицы — дверь наружу. Регистратору на той же улице не нужен</td></tr>
+              <tr><td><b>DHCP</b></td><td>служба в роутере: раздаёт адреса на время. Камерам — постоянный адрес вне пула</td></tr>
+              <tr><td><b>MAC-адрес</b></td><td>заводской номер сетевой платы, на наклейке. Отличает двух «двойников» с одним IP</td></tr>
+              <tr><td><b>Конфликт адресов</b></td><td>два прибора с одним IP: связь то есть, то нет. Новые камеры включают по одной</td></tr>
+              <tr><td><b>169.254.x.x</b></td><td>адрес, который прибор дал себе сам: DHCP не ответил</td></tr>
               <!-- ▲ Т3 · словарь -->
               <!-- ▼ Т4 · словарь · поток А -->
               <!-- ▲ Т4 · словарь -->
@@ -3358,6 +3717,38 @@ const ZK = {
   // ▼ Т2 · ZK · поток А
   // ▲ Т2 · ZK
   // ▼ Т3 · ZK · поток Б
+  // Т3.1: сколько адресов и приборов в подсети по длине маски /N
+  ipN: { q:"Сколько приборов в подсети", t:"Сколько адресов и приборов на улице (в подсети)", f:"адресов = 2^(32 − N); приборов = адресов − 2",
+    w:"знаешь маску: /24 или 255.255.255.0", ex1:"/24 → 256 адресов → 254 прибора",
+    when:"планируешь адреса объекта: влезут ли все камеры, регистраторы и ноутбуки на одну улицу. Маска — в настройках роутера или в таблице адресов.",
+    fields:[["N","Длина маски, /N (от 8 до 30)","/",24]],
+    ex:[["/24 — 255.255.255.0",{N:24}],["/25 — 255.255.255.128",{N:25}],["/16 — 255.255.0.0",{N:16}],["/30 — связь роутер — роутер",{N:30}]],
+    calc:v => { const N = v.N;
+      if (N !== Math.round(N) || N < 8 || N > 30) return [`<div><span class="c">Длина маски — целое число от 8 до 30: сколько флажков из 32 отдано улице.</span></div>`];
+      const h = 32 - N, A = 2 ** h;
+      return [zkW("маска", "1. На номер дома остаётся флажков", `32 − ${N} = <mark>${h}</mark>`),
+        zkW("улица", "2. Адресов: 2 × 2 × … столько раз, сколько флажков", `2<sup>${h}</sup> = <mark>${A.toLocaleString("ru-RU")}</mark>`),
+        zkW("улица", "3. Приборам: минус адрес самой улицы и «всем на улице»", `${A.toLocaleString("ru-RU")} − 2 = <mark>${(A - 2).toLocaleString("ru-RU")}</mark>`),
+        zkL("4. Та же маска в точках", `/${N} = <mark>${[0, 1, 2, 3].map(i => 256 - 2 ** (8 - Math.max(0, Math.min(8, N - 8 * i)))).join(".")}</mark>`),
+        zkU("флажки → адреса → приборы")]; },
+    err:"забывают вычесть 2: при /24 приборов 254, а не 256. И путают направление: /25 — улица вдвое МЕНЬШЕ, чем /24, а не больше." },
+  // Т3.1: маска не 255.255.255.0 — в какой улице адрес
+  ipBlk: { q:"В какой подсети адрес", t:"Где улица адреса, если маска не 255.255.255.0", f:"длина улицы = 256 − число маски; начало = целых улиц × длина",
+    w:"маска 255.255.255.128, .192, .224…", ex1:"маска 128, адрес .130 → улица .128–.255",
+    when:"маска кончается не на 0 (например 255.255.255.128) — правило «первые три числа» не работает. Берём последнее число маски и последнее число адреса.",
+    fields:[["M","Последнее число маски","",128],["H","Последнее число адреса","",130]],
+    ex:[["128, адрес .130",{M:128,H:130}],["128, адрес .100",{M:128,H:100}],["192, адрес .70",{M:192,H:70}],["252, адрес .6",{M:252,H:6}],["128, адрес .127",{M:128,H:127}]],
+    calc:v => { const M = v.M, H = v.H;
+      if (![128, 192, 224, 240, 248, 252].includes(M)) return [`<div><span class="c">Последнее число маски бывает 128, 192, 224, 240, 248 или 252. 0 — это маска 255.255.255.0: там улица — первые три числа, считать не нужно.</span></div>`];
+      if (H !== Math.round(H) || H > 255) return [`<div><span class="c">Последнее число адреса — целое, от 1 до 255.</span></div>`];
+      const B = 256 - M, k = Math.floor(H / B), S = k * B, E = S + B - 1;
+      return [zkW("маска", "1. Длина улицы", `256 − ${M} = <mark>${B}</mark> номеров`),
+        zkW("адрес", "2. Сколько целых улиц до адреса", `${H} ÷ ${B} = ${qn(H / B)} → целых <mark>${k}</mark>`),
+        zkW("улица", "3. Начало и конец улицы", `${k} × ${B} = <mark>.${S}</mark> … ${S} + ${B} − 1 = <mark>.${E}</mark>`),
+        zkL("4. Приборам", `.${S + 1} … .${E - 1} — ${B - 2} шт.`),
+        `<div>${H === S ? zkOk(false, "", `.${H} — адрес самой улицы, прибору не дают`) : H === E ? zkOk(false, "", `.${H} — «всем на улице», прибору не дают`) : zkOk(true, `.${H} — обычный номер дома на улице .${S}–.${E}`, "")}</div>`,
+        `<div><span class="c">Второй прибор видит этот напрямую, только если его последнее число тоже от ${S} до ${E} (и первые три одинаковые).</span></div>`]; },
+    err:"применяют «первые три числа» и считают .100 и .130 соседями. При маске 128 улицы .0–.127 и .128–.255 — разные." },
   // ▲ Т3 · ZK
   // ▼ Т4 · ZK · поток А
   // ▲ Т4 · ZK
@@ -3379,6 +3770,7 @@ const ZKM = [
   // ▼ Т2 · ZKM · поток А
   // ▲ Т2 · ZKM
   // ▼ Т3 · ZKM · поток Б
+  ["Сеть: IP-адреса", [["ipN","Сколько приборов влезет в подсеть","маска /24, /25…"], ["ipBlk","В какой подсети адрес","маска не 255.255.255.0"]]],
   // ▲ Т3 · ZKM
   // ▼ Т4 · ZKM · поток А
   // ▲ Т4 · ZKM
@@ -4878,6 +5270,153 @@ mmRender();
 // ▼ Т2 · тренажёры · поток А: тренажёры уроков Т2
 // ▲ Т2 · тренажёры
 // ▼ Т3 · тренажёры · поток Б: тренажёры уроков Т3
+// ===== Т3.1, разделы 1–2: калькулятор подсети — одна ли улица =====
+// адрес — 4 числа 0–255; считаем целым числом, без битовых операций (в JS они знаковые)
+const IP_P = 4294967296;
+const ipParse = s => { const m = String(s).trim().replace(/,/g, ".").match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return null; const a = m.slice(1).map(Number); return a.every(x => x <= 255) ? a[0] * 16777216 + a[1] * 65536 + a[2] * 256 + a[3] : null; };
+const ipStr = n => [Math.floor(n / 16777216) % 256, Math.floor(n / 65536) % 256, Math.floor(n / 256) % 256, n % 256].join(".");
+const ipNet = (n, p) => { const size = 2 ** (32 - p); return [n - n % size, n - n % size + size - 1, size]; };   // [улица, «всем», адресов]
+const ipMask = p => ipStr(IP_P - 2 ** (32 - p));
+const IPC_EX = [["192.168.1.64", "192.168.0.10", 24], ["192.168.1.23", "192.168.1.10", 24], ["192.168.1.100", "192.168.1.130", 25],
+  ["10.0.5.20", "10.0.7.3", 16], ["192.168.1.255", "192.168.1.10", 24], ["192.168.1.64", "192.168.1.64", 24], ["192.168.1.300", "192.168.1.10", 24]];
+function ipcRender(){
+  const sa = $("ipcA").value, sb = $("ipcB").value, p = Number($("ipcM").value), a = ipParse(sa), b = ipParse(sb);
+  const msg = $("ipcMsg"), FG = "var(--fg)";
+  if (a === null || b === null){
+    const badS = a === null ? sa : sb;
+    $("ipcG").innerHTML = `<text x="170" y="84" text-anchor="middle">впиши адрес: 4 числа от 0 до 255</text>`;
+    $("ipcSa").textContent = a === null ? "не адрес" : ipStr(ipNet(a, p)[0]); $("ipcSb").textContent = b === null ? "не адрес" : ipStr(ipNet(b, p)[0]);
+    $("ipcP").className = "pill bad"; $("ipcP").textContent = "ошибка";
+    msg.className = "mm-msg bad"; msg.textContent = `«${badS.trim() || "пусто"}» — не адрес: нужны 4 числа через точку, каждое от 0 до 255. 300 — опечатка: 8 флажков дают только 0–255.`;
+    return;
+  }
+  const [na, ba, size] = ipNet(a, p), [nb, bb] = ipNet(b, p), same = na === nb, blk = Math.min(256, size);
+  // полосы: последнее число адреса 0–255, подсвечена улица прибора
+  const bar = (y, n, net, who, col) => {
+    const x0 = 20, W = 300, k = W / 256, st = net % 256, last = n % 256;
+    let s = `<text x="${x0}" y="${y - 8}">${who}: ${ipStr(n - last).replace(/\.0$/, "")}.…</text>` +
+      `<rect x="${x0}" y="${y}" width="${W}" height="22" rx="3" fill="var(--bg)" stroke="${FG}" stroke-width="1.5"/>` +
+      `<rect x="${x0 + st * k}" y="${y}" width="${blk * k}" height="22" fill="${col}" opacity=".45"/>`;
+    if (blk >= 16 && blk < 256) for (let c = blk; c < 256; c += blk) s += `<line x1="${x0 + c * k}" y1="${y}" x2="${x0 + c * k}" y2="${y + 22}" stroke="${FG}" stroke-width="1"/>`;
+    s += `<path d="M${x0 + (last + 0.5) * k} ${y + 24} l-6 10 h12 z" fill="${FG}"/><text class="b" x="${Math.min(300, Math.max(30, x0 + (last + 0.5) * k))}" y="${y + 50}" text-anchor="middle">.${last}</text>`;
+    return s;
+  };
+  $("ipcG").innerHTML = bar(20, a, na, "камера", "var(--gold)") + bar(92, b, nb, "регистратор", same ? "var(--gold)" : "var(--minus)") +
+    `<text class="mu" x="20" y="158">0</text><text class="mu" x="320" y="158" text-anchor="end">255</text>`;
+  $("ipcSa").textContent = ipStr(na); $("ipcSb").textContent = ipStr(nb);
+  const conflict = a === b, edge = n => { const [x, y] = ipNet(n, p); return n === x ? "адрес самой улицы" : n === y ? "«всем на улице»" : ""; };
+  const ea = edge(a), eb = edge(b);
+  const bad = !same || conflict || ea || eb;
+  $("ipcP").className = "pill " + (bad ? "bad" : "ok"); $("ipcP").textContent = conflict ? "конфликт" : !same ? "разные улицы" : ea || eb ? "не тот номер" : "одна улица";
+  const step1 = p >= 24 ? `Маска ${ipMask(p)}: длина улицы = 256 − ${256 - blk} = ${blk}: номеров на улице ${blk}, приборам — ${blk - 2}.`
+    : `Маска ${ipMask(p)} (/${p}): на дом ${32 - p} флажков = ${(size).toLocaleString("ru-RU")} адресов. Улица — первые ${p / 8} числа.`;
+  const step2 = `Камера: улица ${ipStr(na)} … ${ipStr(ba)}. Регистратор: улица ${ipStr(nb)} … ${ipStr(bb)}.`;
+  let free = nb + Math.min(23, size - 2);                 // подсказка — свободный номер улицы, не сам регистратор
+  if (free === b) free = b - nb > 1 ? nb + 1 : nb + 2;
+  const step3 = conflict ? "Один адрес у двух приборов — это конфликт: связь будет то есть, то нет. Каждому — свой номер."
+    : ea ? `У камеры ${ipStr(a)} — это ${ea} при такой маске. Прибору его не дают.`
+    : eb ? `У регистратора ${ipStr(b)} — это ${eb} при такой маске. Прибору его не дают.`
+    : same ? "Улица одна — видят друг друга напрямую, через коммутатор." + (p !== 24 && Math.floor(a / 256) !== Math.floor(b / 256) ? " Первые три числа разные, а улица одна: маска шире." : "")
+    : `Улицы разные — регистратор камеру напрямую не видит.` + (p !== 24 && Math.floor(a / 256) === Math.floor(b / 256) ? " Первые три числа одинаковые, а улицы разные: маска не 255.255.255.0." : "") +
+      ` Дай камере адрес улицы регистратора, например ${ipStr(free)}.`;
+  msg.className = "mm-msg " + (bad ? "bad" : "ok");
+  msg.innerHTML = `<p>${step1}</p><p>${step2}</p><p><b>${step3}</b></p>`;
+}
+["ipcA", "ipcB"].forEach(id => $(id).addEventListener("input", ipcRender));
+$("ipcM").addEventListener("change", ipcRender);
+$("ipcEx").addEventListener("click", e => { const x = e.target.closest("button"); if (!x) return;
+  const [a, b, p] = IPC_EX[x.dataset.i]; $("ipcA").value = a; $("ipcB").value = b; $("ipcM").value = String(p); ipcRender(); });
+ipcRender();
+
+// ===== Т3.1, разделы 3–4: шлюз и DHCP — что случится =====
+const GW = { g:"ok", a:"st", e:"day" };
+function gwRender(){
+  if (GW.a === "dhcp") GW.g = "ok";                      // при DHCP шлюз выдаёт роутер — вписать чужой нельзя
+  const st = GW.a === "st", addr = st ? 23 : GW.e === "day" ? 37 : 41, known = st ? 23 : 37, nvr = addr === known;
+  const gwOk = GW.g === "ok", ph = nvr && gwOk && GW.e !== "new";
+  const OK = "var(--ok)", BAD = "var(--bad)", FG = "var(--fg)";
+  const box = (x, y, w, t1, t2, c) => `<rect x="${x}" y="${y}" width="${w}" height="40" rx="6" fill="var(--bg)" stroke="${c || FG}" stroke-width="2"/>` +
+    `<text class="b" x="${x + w / 2}" y="${y + 17}" text-anchor="middle">${t1}</text><text x="${x + w / 2}" y="${y + 34}" text-anchor="middle">${t2}</text>`;
+  $("gwSv").innerHTML = `<rect x="4" y="4" width="214" height="162" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/><text class="mu" x="14" y="160">улица 192.168.1</text>` +
+    box(14, 14, 90, "NVR", ".10") + box(120, 14, 90, "камера", "." + addr, nvr ? FG : BAD) + box(120, 100, 90, "роутер", GW.e === "new" ? ".1 новый" : ".1") + box(240, 100, 92, "телефон", "снаружи") +
+    `<path d="M104 34 H120" stroke="${nvr ? OK : BAD}" stroke-width="4"/>` +
+    `<path d="M165 54 V100" stroke="${gwOk ? (nvr ? OK : BAD) : BAD}" stroke-width="4" ${gwOk ? "" : 'stroke-dasharray="6 5"'}/>` +
+    `<path d="M210 120 H240" stroke="${ph ? OK : BAD}" stroke-width="4"/>` +
+    `<text x="270" y="40" text-anchor="middle" class="mu">шлюз:</text><text x="270" y="58" text-anchor="middle" class="b">${GW.g === "ok" ? "192.168.1.1" : GW.g === "bad" ? "192.168.0.1" : "пусто"}</text>`;
+  setSeg("gwG", GW.g); setSeg("gwA", GW.a); setSeg("gwE", GW.e);
+  document.querySelectorAll("#gwG button").forEach(b => { b.disabled = GW.a === "dhcp"; });
+  $("gwIp").textContent = "192.168.1." + addr;
+  $("gwNv").className = "pill " + (nvr ? "ok" : "bad"); $("gwNv").textContent = nvr ? "видит" : "нет связи";
+  $("gwPh").className = "pill " + (ph ? "ok" : "bad"); $("gwPh").textContent = ph ? "видит" : "нет";
+  const t = [];
+  if (!nvr) t.push(`Камера была на DHCP: в первый день у неё был .${known}, регистратор так её и запомнил. ${GW.e === "new" ? "Новый роутер старых аренд не знает и" : "Простой роутер после перезагрузки забыл аренды и"} выдал .${addr} — по старому номеру никого, «нет связи». Камера жива! Лечение — постоянный адрес вне пула.`);
+  else if (st) t.push(GW.e === "day" ? "Статический .23: регистратор знает его, камера никого не спрашивает." : "Статический .23 сам не меняется — регистратору всё равно, что случилось с роутером.");
+  else t.push("Сегодня DHCP выдал тот же .37 и шлюз 192.168.1.1 — он раздаёт и шлюз, поэтому чужой тут не впишешь. Нажми «Моргнул свет» или «Роутер заменили».");
+  if (GW.g === "bad") t.push("Шлюз 192.168.0.1 — на чужой улице: до двери камера не дотянется. Регистратору это не мешает — он на той же улице.");
+  else if (GW.g === "none") t.push("Шлюза нет: наружу камера не знает дороги. Регистратору шлюз не нужен — поэтому ошибка живёт годами.");
+  else if (nvr && GW.e === "new") t.push("Шлюз верный. Если доступ снаружи сделан пробросом на роутере, на новом его настраивают заново (Т3.2); облаку камеры роутер не важен.");
+  else if (nvr) t.push("Шлюз — роутер этой улицы: дорога наружу есть" + (ph ? " (доступ снаружи настроен, Т3.2)." : "."));
+  if (!nvr && gwOk) t.push("С телефона тоже не видно: доступ снаружи ведёт на старый адрес.");
+  $("gwMsg").className = "mm-msg " + (nvr && ph ? "ok" : nvr ? "warn" : "bad");
+  $("gwMsg").innerHTML = t.map(x => `<p>${x}</p>`).join("");
+}
+[["gwG", "g"], ["gwA", "a"], ["gwE", "e"]].forEach(([id, k]) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => { GW[k] = b.dataset.v; gwRender(); })));
+gwRender();
+
+// ===== Т3.1, раздел 4: постоянный адрес или DHCP =====
+const SD = [
+  ["IP-камера", "st", "Регистратор стучится к ней по адресу. Сменится адрес — «нет связи»."],
+  ["Видеорегистратор (NVR)", "st", "К нему подключаются компьютер охраны и телефон — по адресу."],
+  ["Ноутбук монтажника", "dhcp", "К нему никто не обращается. На объекте возьмёт свободный адрес сам — и не займёт чужой."],
+  ["Телефон охранника", "dhcp", "Он сам ходит к регистратору, к нему никто не стучится."],
+  ["Контроллер СКУД (системы контроля и управления доступом)", "st", "Сервер СКУД обращается к нему по адресу."],
+  ["Роутер", "st", "Его адрес — шлюз у всех приборов улицы. Сменится — у всех пропадёт дверь наружу."],
+  ["Управляемый коммутатор", "st", "В его настройки заходят по адресу — он должен быть известен заранее."],
+];
+let sdI = 0;
+function sdShow(){ $("sdDev").textContent = SD[sdI][0]; $("sdMsg").className = "mm-msg"; $("sdMsg").textContent = "Постоянный или DHCP?"; }
+$("sdAns").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "sdNext"){ sdI = (sdI + 1 + Math.floor(Math.random() * (SD.length - 1))) % SD.length; sdShow(); return; }
+  const [, ans, why] = SD[sdI], hit = b.dataset.v === ans;
+  $("sdMsg").className = "mm-msg " + (hit ? "ok" : "bad");
+  $("sdMsg").textContent = (hit ? "Верно: " : "Нет: ") + (ans === "st" ? "постоянный адрес. " : "DHCP. ") + why; });
+sdShow();
+
+// ===== Т3.1, раздел 5: почему камера не видна — загадай неисправность =====
+// check: что покажет проверка 1–6 при каждой неисправности; key — проверка, которая доказывает диагноз
+const NF = {
+  link: { c:"Охранник: «Камера 5 — нет связи». Утром её задели лестницей.", key:1, fix:"Огонька нет — связи по проводу нет. Питание (PoE, Т3.2), кабель, разъём (Т3.3). До адресов дело не дошло.",
+    r:["Не горит.", "Камеру не нашла.", "Сравнивать нечего: адреса камеры не видно.", "Двойников нет: камеры вообще не видно.", "В NVR — 192.168.1.25, в утилите камеры нет.", "В NVR нет — с телефона тоже."] },
+  net: { c:"Монтажник: «Повесил новую камеру — регистратор её не находит».", key:3, fix:"Новая камера на заводском 192.168.1.64, а улица объекта — 192.168.0. Вписать ей адрес своей улицы (утилитой), маску и шлюз этой сети.",
+    r:["Горит, мигает.", "Нашла: 192.168.1.64, маска 255.255.255.0, шлюз 192.168.1.1, MAC …7C:0A.", "Камера — улица 192.168.1, NVR — 192.168.0.10, улица 192.168.0. Разные!", "Двойников нет.", "В NVR этой камеры ещё нет — новая.", "В NVR нет — с телефона тоже."] },
+  dup: { c:"Охранник: «Камера 5 то есть, то нет, а иногда показывает склад вместо ворот».", key:4, fix:"Два прибора с адресом 192.168.1.25. Различаем по MAC, второму даём свой адрес и записываем в таблицу.",
+    r:["Горит, мигает.", "Нашла две камеры: обе 192.168.1.25!", "Улица одна: 192.168.1.", "Да: 192.168.1.25 у двух камер — MAC …7C:01 и …7C:0A.", "В NVR — 192.168.1.25, утилита — тоже .25, но у двух.", "В NVR то есть, то нет — с телефона так же."] },
+  dhcp: { c:"Охранник: «Камера 5 пропала ночью, когда моргал свет».", key:5, fix:"Камера была на DHCP: роутер после перезагрузки выдал другой адрес. Вписать ей 192.168.1.25 статически, вне пула DHCP, проверить в NVR, записать в таблицу.",
+    r:["Горит, мигает.", "Нашла: 192.168.1.41, маска 255.255.255.0, шлюз 192.168.1.1, DHCP включён.", "Улица одна: 192.168.1.", "Двойников нет.", "В NVR записан 192.168.1.25, а у камеры — .41. Адрес сменился!", "В NVR нет связи — с телефона тоже."] },
+  gw: { c:"Директор смотрит камеру 5 с телефона через её облако: «Не видно. А на мониторе охраны — видно».", key:6, fix:"Регистратор камеру видит — улица в порядке. Телефон смотрит саму камеру, а шлюз у неё пустой: наружу она не знает дороги. Вписать адрес роутера этой улицы, 192.168.1.1. Если шлюз верный — доступ снаружи, Т3.2.",
+    r:["Горит, мигает.", "Нашла: 192.168.1.25, маска 255.255.255.0, шлюз — пусто.", "Улица одна: 192.168.1.", "Двойников нет.", "Совпадают: 192.168.1.25.", "В NVR видна, с телефона — нет. Шлюз камеры пустой."] },
+};
+const NF_DX = { link:"питание или кабель", net:"чужая подсеть", dup:"конфликт адресов", dhcp:"адрес сменился (DHCP)", gw:"шлюз" };
+let nfF = "dhcp", nfDone = [], nfOver = false;
+function nfNew(){ const ks = Object.keys(NF).filter(k => k !== nfF); nfF = ks[Math.floor(Math.random() * ks.length)]; nfDone = []; nfOver = false; nfRender(); }
+function nfRender(){
+  $("nfCase").textContent = "Жалоба. " + NF[nfF].c;
+  $("nfLog").innerHTML = nfDone.map(i => `<li><b>${$("nfChk").querySelector(`[data-v="${i}"]`).textContent}:</b> ${NF[nfF].r[i - 1]}</li>`).join("");
+  if (!nfOver){ $("nfMsg").className = "mm-msg"; $("nfMsg").textContent = nfDone.length ? `Проверок: ${nfDone.length}. Хватит — ставь диагноз.` : "Начни с проверки 1: от простого и физического к настройкам."; }
+}
+$("nfChk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const i = Number(b.dataset.v);
+  if (!nfDone.includes(i)) nfDone.push(i); nfRender(); });
+$("nfDx").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  const F = NF[nfF], hit = b.dataset.v === nfF, proof = nfDone.includes(F.key), first = nfDone[0] === 1 || nfF === "link" && nfDone.includes(1);
+  nfOver = true; nfRender();
+  $("nfMsg").className = "mm-msg " + (hit && proof ? "ok" : hit ? "warn" : "bad");
+  $("nfMsg").innerHTML = `<p><b>${hit ? "Верно" : "Нет"}: ${NF_DX[nfF]}.</b> ${F.fix}</p>` +
+    (hit && !proof ? `<p>Угадал, но доказательства не было: его даёт проверка ${F.key}.</p>` : "") +
+    (!first ? "<p>Начинай с огонька порта: нет связи по проводу — никакой адрес не поможет.</p>" : "") +
+    `<p>Проверок сделано: ${nfDone.length}. Нажми «Загадай другую».</p>`; });
+$("nfNew").addEventListener("click", nfNew);
+nfRender();
 // ▲ Т3 · тренажёры
 // ▼ Т4 · тренажёры · поток А: тренажёры уроков Т4
 // ▲ Т4 · тренажёры
@@ -5008,6 +5547,7 @@ const MODS = [
   { id:"m7", c:"Т2.1", n:"Источники питания", d:"Блок питания, РИП, аккумулятор, ИБП — что куда ставить и как проверять", s:[["korobki","Три коробки: БП, РИП, ИБП"],["pasport","Паспорт РИП: номинальный ток и вольты"],["akb","Аккумулятор: жив ли он"]] },
   // ▲ Т2 · MODS
   // ▼ Т3 · MODS · поток Б (чаты 8–11)
+  { id:"m31", c:"Т3.1", n:"IP-адрес, маска, шлюз", d:"Почему регистратор не видит камеру: адрес, подсеть, шлюз, DHCP", s:[["ipadr","IP-адрес и маска"],["shluz","Шлюз, DHCP, статика"],["nevid","Камера не видна: по шагам"]] },
   // ▲ Т3 · MODS
   // ▼ Т4 · MODS · поток А (чаты 12–21)
   // ▲ Т4 · MODS
