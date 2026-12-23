@@ -612,6 +612,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">Q ≈ G × (t1 − t2) ÷ 1000</td><td><b>тепло</b>, грубо, Гкал</td><td>G — т/ч воды; 1 Гкал/ч ≈ 1163 кВт; точно — вычислитель</td><td class="ex">10 т/ч, 90/70 → 0,2 Гкал/ч</td><td><button type="button" class="preset" data-zk="qHeat">Посчитать</button></td></tr>
               <tr><td class="fm">Kv = Q ÷ √ΔP;  Kvs ≥ 1,2 · Kv</td><td><b>пропускная способность</b> клапана</td><td>ΔP — перепад на клапане, бар; запас 1,2 — правило Danfoss</td><td class="ex">1,5 м³/ч, 1 бар → Kvs 2,5</td><td><button type="button" class="preset" data-zk="kvV">Посчитать</button></td></tr>
               <tr><td class="fm">t = ход × скорость</td><td><b>время хода</b> трёхпозиционного привода</td><td>ход клапана, мм × с/мм привода; вписать в контроллер</td><td class="ex">5 мм × 14 с/мм = 70 с</td><td><button type="button" class="preset" data-zk="tHod">Посчитать</button></td></tr>
+              <tr><td class="fm">П = E ÷ Xp × 100 %;  Kp = 100 ÷ Xp</td><td><b>П-часть ПИД</b></td><td>E = уставка − измеренное; у ОВЕН больше Xp — мягче</td><td class="ex">Xp 30, E 3 °C → 10 %</td><td><button type="button" class="preset" data-zk="pidP">Посчитать</button></td></tr>
+              <tr><td class="fm">tвкл = Y × CP</td><td><b>ШИМ</b>: время включения</td><td>CP — период; пускателю — больше, ТТР — 1–2 с</td><td class="ex">40 %, CP 10 с → 4 с вкл</td><td><button type="button" class="preset" data-zk="shimT">Посчитать</button></td></tr>
               <!-- ▲ Т8 · формулы -->
               <!-- ▼ Т5 · формулы · поток А -->
               <tr><td class="fm">n = Rт ÷ Rизм</td><td><b>линия RS-485</b>: сколько терминаторов</td><td>омы между A и B, все приборы выключены; Rт — паспорт (у «Болида» 620 Ом)</td><td class="ex">620 ÷ 310 = 2 — норма</td><td><button type="button" class="preset" data-zk="rsT">Посчитать</button></td></tr>
@@ -12640,6 +12642,197 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </details>
       </section>
 
+      <section class="sec" id="regul">
+        <details class="acc" data-acc="regul">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.7 · разделы 1–2 из 4 · вкл-выкл и ПИД</span>
+          <h2>Двухпозиционный регулятор и ПИД простыми словами</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Вкл-выкл ходит «пилой» вокруг уставки, гистерезис бережёт реле.</b> ПИД даёт плавный выход: П — по ошибке
+          сейчас, И — добирает остаток, Д — тормозит по скорости. Только П при нагреве — ниже уставки.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>E</b></td><td>ошибка: уставка − измеренное (РЭ ОВЕН ТРМ210, п. 7.7.1)</td></tr>
+            <tr><td><b>HYSt</b></td><td>гистерезис у ОВЕН: зона вокруг уставки, где выход не переключается</td></tr>
+            <tr><td><b>ПИД, П, И, Д</b></td><td>пропорционально-интегрально-дифференциальный регулятор и его три части</td></tr>
+            <tr><td><b>Xp, Kp</b></td><td>полоса пропорциональности (ошибка, при которой П = 100 %) и усиление; Xp = 100 / Kp</td></tr>
+            <tr><td><b>τи (Ti), τд (Td)</b></td><td>постоянные интегрирования и дифференцирования, секунды</td></tr>
+            <tr><td><b>σ</b></td><td>перерегулирование: на сколько процентов проскочили уставку</td></tr>
+            <tr><td><b>ТЭН, ГВС, ИТП</b></td><td>трубчатый электронагреватель; горячее водоснабжение; тепловой пункт дома (Т8.1)</td></tr>
+            <tr><td><b>РЭ, ТАУ</b></td><td>руководство по эксплуатации; теория автоматического управления (учебник ТПУ)</td></tr>
+            <tr><td><b>ΣE, ΔE, Δt</b></td><td>сумма ошибок; изменение ошибки между измерениями; время между ними</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: три части ПИД</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Ошибка E — уставка минус измеренное — идёт в три части. П: сколько промахнулись сейчас, E делить на Xp. И: сколько промаха накопилось. Д: как быстро меняется промах. Их сумма — выход 0–100 процентов на клапан.">
+            <rect class="box" x="20" y="80" width="150" height="60" rx="6"/><text class="t m" x="95" y="106" text-anchor="middle">E = уставка − T</text><text class="t m mu" x="95" y="128" text-anchor="middle">ошибка</text>
+            <line x1="170" y1="110" x2="210" y2="110" stroke="var(--muted)" stroke-width="2"/>
+            <line x1="210" y1="40" x2="210" y2="180" stroke="var(--muted)" stroke-width="2"/>
+            <line x1="210" y1="40" x2="240" y2="40" stroke="var(--muted)" stroke-width="2"/><line x1="210" y1="110" x2="240" y2="110" stroke="var(--muted)" stroke-width="2"/><line x1="210" y1="180" x2="240" y2="180" stroke="var(--muted)" stroke-width="2"/>
+            <rect class="box" x="240" y="15" width="300" height="50" rx="6"/><text class="t b" x="255" y="38">П</text><text class="t m" x="285" y="38">промах сейчас: E ÷ Xp</text><text class="t m mu" x="285" y="56">резче — Xp меньше</text>
+            <rect class="box" x="240" y="85" width="300" height="50" rx="6"/><text class="t b" x="255" y="108">И</text><text class="t m" x="285" y="108">копит промах, добирает</text><text class="t m mu" x="285" y="126">быстрее — τи меньше</text>
+            <rect class="box" x="240" y="155" width="300" height="50" rx="6"/><text class="t b" x="255" y="178">Д</text><text class="t m" x="285" y="178">скорость промаха: ΔE/Δt</text><text class="t m mu" x="285" y="196">шум — дёргает</text>
+            <line x1="540" y1="40" x2="580" y2="110" stroke="var(--muted)" stroke-width="2"/><line x1="540" y1="110" x2="580" y2="110" stroke="var(--muted)" stroke-width="2"/><line x1="540" y1="180" x2="580" y2="110" stroke="var(--muted)" stroke-width="2"/>
+            <circle cx="595" cy="110" r="15" fill="none" stroke="var(--gold)" stroke-width="2"/><text class="t b" x="595" y="116" text-anchor="middle">Σ</text>
+            <line x1="610" y1="110" x2="650" y2="110" stroke="var(--gold)" stroke-width="2"/>
+            <rect x="650" y="80" width="130" height="60" rx="6" fill="none" stroke="var(--gold)" stroke-width="2"/><text class="t m" x="715" y="106" text-anchor="middle">выход Y</text><text class="t m mu" x="715" y="128" text-anchor="middle">0…100 %</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: вкл-выкл и гистерезис</h4></summary>
+          <p class="note" style="margin:0 0 12px">Уставка 60 °C, нагрев, датчик шумит ±0,5 °C. Двигай гистерезис — смотри «пилу» и сколько раз в час щёлкает пускатель. Модель учебная.</p>
+          <div class="ctl">
+            <div><span class="lbl">Объект</span><div class="seg" id="g8hI">
+              <button type="button" data-v="f" aria-pressed="true">Быстрый (бойлер)</button><button type="button" data-v="s" aria-pressed="false">Инерционный (бак, длинная труба)</button></div></div>
+            <div style="margin-top:10px"><label class="lbl" for="g8hH">Гистерезис HYSt: <b id="g8hHv"></b></label><input id="g8hH" type="range" min="0" max="3" step="0.5" value="1"></div>
+          </div>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="График температуры за последние 10 минут и состояние нагревателя: включён или выключен.">
+            <line x1="50" y1="20" x2="50" y2="200" stroke="var(--muted)"/><line x1="50" y1="200" x2="590" y2="200" stroke="var(--muted)"/>
+            <line x1="50" y1="110" x2="590" y2="110" stroke="var(--gold)" stroke-dasharray="6 4"/><text class="t m" x="600" y="115" style="fill:var(--gold)">уставка 60</text>
+            <text class="t m mu" x="10" y="25">70</text><text class="t m mu" x="10" y="205">50</text>
+            <polyline id="g8hHi" fill="none" stroke="var(--muted)" stroke-dasharray="3 4" points=""/><polyline id="g8hLo" fill="none" stroke="var(--muted)" stroke-dasharray="3 4" points=""/>
+            <polyline id="g8hT" fill="none" stroke="var(--bad)" stroke-width="2" points=""/>
+            <polyline id="g8hO" fill="none" stroke="var(--ok)" stroke-width="2" points=""/>
+            <text class="t m" x="600" y="45" style="fill:var(--bad)">температура</text><text class="t m" x="600" y="232" style="fill:var(--ok)">ТЭН вкл / выкл</text>
+            <text class="t m mu" x="50" y="248">последние 10 минут</text>
+          </svg></div>
+          <div class="readout" aria-live="polite">
+            <div><b id="g8hP"></b><span>«пила»</span></div>
+            <div><b id="g8hN"></b><span>включений в час</span></div>
+          </div>
+          <div class="mm-msg" id="g8hMsg" aria-live="polite"></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: ползунки П, И, Д и график</h4></summary>
+          <p class="note" style="margin:0 0 12px">Учебная модель ГВС: греем с 20 до 60 °C, на 300-й секунде открыли краны. Красное — температура, зелёное — выход на клапан, %.</p>
+          <div class="ctl">
+            <div><span class="lbl">Готовые настройки</span><div class="seg" id="g8pM">
+              <button type="button" data-v="p" aria-pressed="false">Только П</button><button type="button" data-v="pi" aria-pressed="false">ПИ</button><button type="button" data-v="pid" aria-pressed="true">ПИД</button><button type="button" data-v="osc" aria-pressed="false">Слишком резко</button></div></div>
+            <div style="margin-top:10px"><label class="lbl" for="g8pXp">Xp (П): <b id="g8pXpv"></b> — меньше = резче</label><input id="g8pXp" type="range" min="3" max="60" step="1" value="15"></div>
+            <div style="margin-top:10px"><label class="lbl" for="g8pTi">τи (И): <b id="g8pTiv"></b> — 0 = выключена</label><input id="g8pTi" type="range" min="0" max="200" step="5" value="35"></div>
+            <div style="margin-top:10px"><label class="lbl" for="g8pTd">τд (Д): <b id="g8pTdv"></b> — 0 = выключена</label><input id="g8pTd" type="range" min="0" max="30" step="1" value="5"></div>
+          </div>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="График за 10 минут: температура и выход регулятора на клапан, в процентах. Пунктир — уставка 60 градусов. Вертикальная линия на 300-й секунде — открыли краны.">
+            <line x1="50" y1="20" x2="50" y2="200" stroke="var(--muted)"/><line x1="50" y1="200" x2="590" y2="200" stroke="var(--muted)"/>
+            <line x1="50" y1="92" x2="590" y2="92" stroke="var(--gold)" stroke-dasharray="6 4"/><text class="t m" x="600" y="97" style="fill:var(--gold)">уставка 60 °C</text>
+            <line x1="320" y1="20" x2="320" y2="200" stroke="var(--muted)" stroke-dasharray="3 4"/><text class="t m mu" x="326" y="34">открыли краны</text>
+            <text class="t m mu" x="14" y="25">100</text><text class="t m mu" x="20" y="205">0</text><text class="t m mu" x="50" y="222">0 с</text><text class="t m mu" x="560" y="222">600 с</text>
+            <polyline id="g8pU" fill="none" stroke="var(--ok)" stroke-width="1.5" points=""/>
+            <polyline id="g8pT" fill="none" stroke="var(--bad)" stroke-width="2.5" points=""/>
+            <text class="t m" x="600" y="140" style="fill:var(--bad)">температура, °C</text><text class="t m" x="600" y="164" style="fill:var(--ok)">выход на клапан, %</text>
+          </svg></div>
+          <div class="readout" aria-live="polite">
+            <div><b id="g8pO"></b><span>перерегулирование σ</span></div>
+            <div><b id="g8pS"></b><span>вышли на 60 ± 1 °C</span></div>
+            <div><b id="g8pE"></b><span>ошибка в конце</span></div>
+          </div>
+          <div class="mm-msg" id="g8pMsg" aria-live="polite"></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Вкл-выкл и ПИД: цифры</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Гистерезис</b></td><td>нагрев: вкл ниже «уставка − HYSt», выкл выше «уставка + HYSt»; завод 1,0 (ТРМ210, п. 7.6)</td></tr>
+              <tr><td><b>Формула ОВЕН</b></td><td>Y = (1/Xp)·(E + ΣE·Δt/τи + τд·ΔE/Δt) (ТРМ210, п. 7.7.1)</td></tr>
+              <tr><td><b>Заводские ТРМ210</b></td><td>Xp 30, τи 100 с, τд 20 с (табл. А.1)</td></tr>
+              <tr><td><b>Пример П</b></td><td>Xp 30 °C, E 3 °C → 10 %; Xp 10 °C → 30 %</td></tr>
+              <tr><td><b>σ</b></td><td>(Tмакс − Tуст) ÷ (Tуст − Tнач) × 100, Tуст — где успокоилось; обычно 10–30 % (учебник ТАУ ТПУ, ф. 5.2)</td></tr>
+              <tr><td><b>Режим</b></td><td>ТРМ210 по заводу — ПИД (CntL = PID); вкл-выкл — CntL = ONOF, нагрев/охлаждение — OREU</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">П-часть и Kp: <button type="button" class="preset" data-zk="pidP">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Гистерезис 0 «для точности»</b><span>пускатель щёлкает сотни раз в час и горит</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Xp и Kp перепутали</b><span>у ОВЕН больше Xp — мягче, а не резче</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Только П</b><span>при нагреве устанавливается ниже уставки — статическая ошибка</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>τи слишком маленький</b><span>проскакивает уставку и качается</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Д на шумном датчике</b><span>клапан дёргается — в ИТП Д часто 0</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="pidnastr">
+        <details class="acc" data-acc="pidnastr">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.7 · разделы 3–4 из 4 · выход и настройка</span>
+          <h2>ШИМ, «больше — меньше» и настройка ПИД на объекте</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Аналог — привод встаёт сам; ШИМ — ТЭН включён долю времени; трёхпозиционный — импульс = ΔY × время хода.</b>
+          Настраивают с разрешения, записав старые параметры, по одному параметру за раз; автонастройку — только где колебания не опасны.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ШИМ, CP</b></td><td>широтно-импульсная модуляция: выход 40 % = включено 40 % времени; CP — период, с</td></tr>
+            <tr><td><b>ТТР</b></td><td>твердотельное реле: без контактов, на тиристорах — ему частые включения не страшны</td></tr>
+            <tr><td><b>КЗР</b></td><td>клапан запорно-регулирующий с приводом «больше — меньше» (Т8.6)</td></tr>
+            <tr><td><b>ΔY</b></td><td>на сколько изменился выход регулятора, доля хода</td></tr>
+            <tr><td><b>Тк, A1/A3</b></td><td>период колебаний; первый и третий размах — для ручной настройки</td></tr>
+            <tr><td><b>ПНР</b></td><td>пусконаладочные работы</td></tr>
+            <tr><td><b>ТЭН, ГВС, ИТП, РЭ</b></td><td>электронагреватель; горячее водоснабжение; тепловой пункт; руководство по эксплуатации</td></tr>
+            <tr><td><b>Xp, τи, τд</b></td><td>полоса пропорциональности, постоянные И и Д (раздел выше)</td></tr>
+            <tr><td><b>Di, K, τ (ТРМ32)</b></td><td>длительность импульса, коэффициент и постоянная регулятора ГВС</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: три способа выдать «40 %»</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 200" role="img" aria-label="Аналоговый выход: 40 процентов — 10,4 миллиампера, привод встаёт на 40 процентов. ШИМ: период 10 секунд, 4 секунды включено, 6 выключено. Трёхпозиционный: выход вырос на 10 процентов — импульс «больше» на 0,1 от времени хода, 7 секунд при ходе 70 секунд.">
+            <rect class="box" x="20" y="20" width="235" height="150" rx="6"/><text class="t b" x="137" y="46" text-anchor="middle">АНАЛОГ</text>
+            <text class="t m" x="137" y="80" text-anchor="middle">40 % → 10,4 мА</text><text class="t m mu" x="137" y="106" text-anchor="middle">или 4 В из 0–10</text><text class="t m" x="137" y="132" text-anchor="middle" style="fill:var(--ok)">привод встаёт сам</text>
+            <rect class="box" x="275" y="20" width="235" height="150" rx="6" style="stroke:var(--gold)"/><text class="t b" x="392" y="46" text-anchor="middle">ШИМ → ТЭН</text>
+            <rect x="300" y="66" width="44" height="20" fill="var(--ok)"/><rect x="344" y="66" width="66" height="20" fill="none" stroke="var(--muted)"/><rect x="410" y="66" width="44" height="20" fill="var(--ok)"/><rect x="454" y="66" width="36" height="20" fill="none" stroke="var(--muted)"/>
+            <text class="t m" x="392" y="114" text-anchor="middle">CP 10 с: 4 вкл, 6 выкл</text><text class="t m mu" x="392" y="140" text-anchor="middle">пускатель — CP больше</text>
+            <rect class="box" x="530" y="20" width="250" height="150" rx="6"/><text class="t b" x="655" y="46" text-anchor="middle">«БОЛЬШЕ — МЕНЬШЕ»</text>
+            <text class="t m" x="655" y="80" text-anchor="middle">было 30 %, надо 40 %</text><text class="t m" x="655" y="106" text-anchor="middle" style="fill:var(--ok)">«больше» 0,1 × 70 = 7 с</text><text class="t m mu" x="655" y="132" text-anchor="middle">время хода — из Т8.6</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: выход и настройка</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="g8qQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="g8qO"></div>
+          <div class="mm-msg" id="g8qMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="g8qNext">🎲 Следующий вопрос</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Выход: цифры</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>ШИМ ТРМ210</b></td><td>импульс = Y × CP (п. 5.7); ТТР и тиристоры — CP 1–2 с, реле и пускатель — больше (п. 7.7.2.4)</td></tr>
+              <tr><td><b>Трёхпозиционный</b></td><td>импульс = ΔY × время хода; + «больше», − «меньше» (ТРМ212, п. 7.4.1)</td></tr>
+              <tr><td><b>ТРМ32, ГВС</b></td><td>Di = 2,5·K·(E + τ·ΔE) мс раз в 6 с — ПИД в приростной форме: E — как И, τ·ΔE — как П (п. 4.5.1); короче 0,3 с — копит; завод: 70 °C, зона 1 °C (табл. Д.1), K 50, τ 5 (табл. Д.4)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">ШИМ: <button type="button" class="preset" data-zk="shimT">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Настройка на ПНР</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>1. До</b></td><td>разрешение дежурного; старые параметры — фото; датчик и клапан проверены; защиты не трогать; в шкафу — по наряду или распоряжению, с группой (Т8.1)</td></tr>
+              <tr><td><b>2. Авто</b></td><td>ТРМ210: уставка 0,75–0,85 от допустимой, раскачивает вкл-выкл (п. 7.7.3) — только где колебания не опасны</td></tr>
+              <tr><td><b>3. Вручную</b></td><td>Xp 9999, И и Д = 0 → Xp вдвое до первых признаков колебаний → старт τи ≈ Тк/2, уменьшать τи; A3/A1 ≈ 0,1–0,2; не выходит — τд = τи/5 (п. 7.7.5, табл. 7.1)</td></tr>
+              <tr><td><b>4. Качается</b></td><td>Xp больше или τи больше; большая Д — τд меньше; по одному и ждать</td></tr>
+              <tr><td><b>5. После</b></td><td>по согласованию: скачок уставки вниз или нагрузки → σ, время, ошибка → протокол ПНР; в автомат, доложить</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>ШИМ 1 с на пускатель</b><span>тысячи включений в час — контакты горят</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Зона нечувствительности 0</b><span>привод клапана дёргается без остановки</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Несколько параметров сразу</b><span>не понять, что помогло; старые не записаны — не вернуть</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Автонастройка ГВС днём</b><span>раскачка — горячая вода из крана у людей</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Настраивают ПИД вместо ремонта</b><span>виноват клапан «с запасом» или датчик (Т8.4, Т8.6)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
       <!-- ▲ Т8 · разделы -->
       <!-- ▼ Т5 · разделы · поток А: разделы уроков Т5 -->
       <section class="sec" id="rs485">
@@ -13282,6 +13475,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>НО и НЗ (арматура)</b></td><td>куда встаёт без энергии: открыто или закрыто; не путать с НЗ-контактом</td></tr>
               <tr><td><b>Возвратная пружина</b></td><td>без питания двигает шток до упора; открыто или закрыто — решает клапан</td></tr>
               <tr><td><b>Позиционер</b></td><td>получает 4–20 мА и подаёт воздух в пневмопривод, пока шток не встанет на место</td></tr>
+              <tr><td><b>Гистерезис</b></td><td>зона вокруг уставки, где вкл-выкл регулятор не переключается: бережёт реле (Т8.7)</td></tr>
+              <tr><td><b>ПИД</b></td><td>регулятор с плавным выходом: П — по ошибке, И — добирает, Д — тормозит</td></tr>
+              <tr><td><b>Xp</b></td><td>полоса пропорциональности: ошибка, при которой П = 100 %; Xp = 100 / Kp</td></tr>
+              <tr><td><b>Статическая ошибка</b></td><td>остаток промаха у П-регулятора — убирает И-часть</td></tr>
+              <tr><td><b>Перерегулирование</b></td><td>на сколько процентов проскочили уставку; обычно 10–30 %</td></tr>
+              <tr><td><b>ШИМ</b></td><td>выход 40 % = включено 40 % времени периода</td></tr>
               <!-- ▲ Т8 · словарь -->
               <!-- ▼ Т5 · словарь · поток А -->
               <tr><td><b>RS-485</b></td><td>интерфейс («дорога»): пара проводов A и B, сигнал — разница, говорит один (Т5.1)</td></tr>
@@ -14485,6 +14684,34 @@ const ZK = {
         zkOk(true, "впиши полный ход в контроллер; проверь секундомером на ПНР", ""),
         zkU("мм × с/мм = с")]; },
     err:"путают скорость (с/мм) со временем хода (с); берут наибольший ход привода вместо хода клапана; люфт копит ошибку — нужны концевые выключатели или отключение по усилию." },
+  // Т8.7, раздел 2: П-часть ПИД и связь Xp с Kp
+  pidP: { q:"П-часть и Kp", t:"Сколько процентов даст П-часть при данной ошибке и полосе Xp", f:"П = E ÷ Xp × 100 %;  Kp = 100 ÷ Xp",
+    w:"уставку, измеренное значение и полосу пропорциональности Xp из меню регулятора (у ОВЕН — параметр P)", ex1:"Xp 30 °C, уставка 60, сейчас 57 → 10 %",
+    when:"понять, почему клапан приоткрыт «чуть-чуть» при заметной ошибке, и сравнить настройки ОВЕН (Xp) с регулятором, где задают Kp.",
+    fields:[["s","Уставка","°C",60],["m","Сейчас","°C",57],["x","Xp","°C",30]],
+    ex:[["Заводской Xp 30",{s:60,m:57,x:30}],["Резче: Xp 10",{s:60,m:57,x:10}],["Перегрели: 63 °C",{s:60,m:63,x:15}]],
+    calc:v => { if (!(v.x > 0)) return [`<div><span class="c">Xp больше нуля.</span></div>`];
+      const e = v.s - v.m, p = e / v.x * 100, kp = 100 / v.x, out = Math.max(0, Math.min(100, p));
+      return [zkL("1. Ошибка E", `${qn(v.s)} − ${qn(v.m)} = <mark>${f(e, 1)} °C</mark>`),
+        zkL("2. П-часть", `${f(e, 1)} ÷ ${qn(v.x)} × 100 = <mark>${f(p, 1)} %</mark>${p !== out ? ` → выход упрётся в ${f(out, 0)} %` : ""}`),
+        zkL("3. Kp", `100 ÷ ${qn(v.x)} = ${f(kp, 2)} %/°C`),
+        e < 0 ? zkOk(false, "", "ошибка меньше нуля — П-часть просит прикрыть клапан") : zkOk(true, "И-часть добавит к этому, пока ошибка не станет ноль", ""),
+        zkU("°C ÷ °C = доля; × 100 = %")]; },
+    err:"путают Xp и Kp: у ОВЕН больше Xp — регулятор мягче." },
+  // Т8.7, раздел 3: ШИМ — сколько секунд включено
+  shimT: { q:"ШИМ: время включения", t:"Сколько секунд из периода включён нагреватель и сколько раз в час щёлкает реле", f:"tвкл = Y × CP;  включений в час ≈ 3600 ÷ CP",
+    w:"выход регулятора (%) и период ШИМ CP (с) из меню", ex1:"40 %, CP 10 с → 4 с вкл, 6 с выкл, ≈ 360 раз в час",
+    when:"подбор периода ШИМ под коммутирующий аппарат: ТТР выдержит частые включения, пускатель — нет.",
+    fields:[["y","Выход","%",40],["c","Период CP","с",10]],
+    ex:[["40 %, CP 10 с",{y:40,c:10}],["Завод: CP 1 с, 50 %",{y:50,c:1}],["Пускатель: CP 60 с, 30 %",{y:30,c:60}]],
+    calc:v => { if (!(v.c > 0 && v.y >= 0 && v.y <= 100)) return [`<div><span class="c">Период больше нуля, выход 0…100 %.</span></div>`];
+      const on = v.y / 100 * v.c, n = v.y > 0 && v.y < 100 ? 3600 / v.c : 0;
+      return [zkL("1. Включено", `${qn(v.y)} % × ${qn(v.c)} с = <mark>${f(on, 1)} с</mark>, выключено ${f(v.c - on, 1)} с`),
+        zkL("2. Включений в час", `3600 ÷ ${qn(v.c)} ≈ <mark>${f(n, 0)}</mark>${n ? "" : " (выход 0 или 100 % — не переключается)"}`),
+        zkL("3. Без остановки", `≈ ${f(n * 24, 0)} в сутки, ≈ ${f(n * 24 * 365 / 1e6, 2)} млн в год`),
+        n > 360 ? zkOk(false, "", "так часто — только ТТР или тиристоры; пускателю нужен период больше (ТРМ210, п. 7.7.2.4)") : zkOk(true, "сравни с износостойкостью реле или пускателя в паспорте — для пускателя и сотни раз в час много", ""),
+        zkU("% × с = с; с в час ÷ с = раз")]; },
+    err:"оставляют заводской CP = 1 с, а коммутируют пускателем." },
   // ▲ Т8 · ZK
   // ▼ Т5 · ZK · поток А
   // Т5.1, раздел 2: сколько терминаторов на линии RS-485 — по омам между A и B (все приборы выключены)
@@ -14580,6 +14807,7 @@ const ZKM = [
   ["КИПиА: температура", [["rtT","Омы → градусы","Pt100, 100П, 50М"], ["rLine","Ошибка 2 проводов","длина и сечение"], ["tcCu","Термопару удлинили медью","холодный спай"]]],
   ["КИПиА: расход и учёт", [["impQ","Импульсы → расход","вес импульса"], ["qHeat","Тепло — грубо","Гкал и кВт"]]],
   ["КИПиА: клапаны и приводы", [["kvV","Kv и Kvs клапана","правило 1,2"], ["tHod","Время хода привода","для контроллера"]]],
+  ["КИПиА: регулирование", [["pidP","П-часть и Kp","Xp ОВЕН"], ["shimT","ШИМ: время включения","период CP"]]],
   // ▲ Т8 · ZKM
   // ▼ Т5 · ZKM · поток А
   ["Автоматика: RS-485 и Modbus", [["rsT","Сколько терминаторов на линии","омы между A и B"], ["regV","Число из регистра Modbus","множитель, знак"], ["mbT","Сколько длится опрос линии","скорость, приборы, регистры"]]],
@@ -19124,6 +19352,116 @@ t33Quiz("v8q", [
     "Моментные выключатели (SQ3, SQ4) берегут мотор и задвижку (РЭ «Тулаэлектропривод», п. 1.2.4)."],
 ]);
 
+// ===== Т8.7, раздел 1: двухпозиционный регулятор и гистерезис (модель учебная, общая практика) =====
+const G8H = { i:"f", h:1 };
+const G8H_O = { f:{ L:2, tau:90, n:"быстрый объект" }, s:{ L:20, tau:150, n:"инерционный объект" } };
+function g8hSim(h, L, tau){
+  let T = 60, on = 0, sw = 0, seed = 7; const buf = Array(L).fill(0), Tt = [], Oo = [];
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5;   // шум датчика ±0,5 °C, один и тот же каждый раз
+  for (let k = 0; k < 3600; k++){
+    const m = T + rnd();
+    if (!on && m < 60 - h) { on = 1; if (k >= 600) sw++; } else if (on && m > 60 + h) on = 0;
+    buf.push(on); const od = buf.shift();
+    T += (20 + 60 * od - T) / tau; Tt.push(T); Oo.push(on);
+  }
+  return { Tt, Oo, sw: Math.round(sw * 3600 / 3000) };
+}
+function g8hRender(){
+  setSeg("g8hI", G8H.i); $("g8hH").value = G8H.h; $("g8hHv").textContent = f(G8H.h, 1) + " °C";
+  const O = G8H_O[G8H.i], { Tt, Oo, sw } = g8hSim(G8H.h, O.L, O.tau), tail = Tt.slice(3000), lo = Math.min(...tail), hi = Math.max(...tail);
+  const X = k => (50 + k * 0.9).toFixed(1), Y = v => (200 - (Math.max(50, Math.min(70, v)) - 50) * 9).toFixed(1);
+  $("g8hT").setAttribute("points", tail.map((v, k) => X(k) + "," + Y(v)).join(" "));
+  $("g8hO").setAttribute("points", Oo.slice(3000).map((v, k) => X(k) + "," + (v ? 214 : 232)).join(" "));
+  $("g8hHi").setAttribute("points", `50,${Y(60 + G8H.h)} 590,${Y(60 + G8H.h)}`); $("g8hLo").setAttribute("points", `50,${Y(60 - G8H.h)} 590,${Y(60 - G8H.h)}`);
+  $("g8hP").textContent = f(lo, 1) + "…" + f(hi, 1) + " °C"; $("g8hN").textContent = sw;
+  let t, cls;
+  const extra = (hi - lo) - 2 * G8H.h;                // насколько «пила» шире самого гистерезиса — это инерция
+  if (sw > 200) { cls = "bad"; t = `<b>${sw} включений в час</b> — шум датчика переключает выход у самой уставки. Пускатель так выработает ресурс за недели или месяцы (износостойкость — в паспорте; общая практика). Добавь гистерезис.`; }
+  else if (G8H.h === 0) { cls = "warn"; t = `<b>Гистерезис 0: ${sw} включений в час.</b> Объект инерционный и шум «тонет» в пиле, но у самой уставки выход всё равно дребезжит — ставь хотя бы 0,5–1 (завод ТРМ210 — 1,0).`; }
+  else if (extra > 4) { cls = "warn"; t = `<b>«Пила» ${f(lo, 1)}…${f(hi, 1)} °C</b> — шире гистерезиса на ${f(extra, 1)} °C: объект инерционный, после выключения ТЭН ещё отдаёт тепло, после включения долго греется. Гистерезис тут мало что решает; нужна точность — ПИД с плавным выходом.`; }
+  else if (G8H.h >= 2) { cls = "warn"; t = `<b>«Пила» ${f(lo, 1)}…${f(hi, 1)} °C</b> — её задаёт сам большой гистерезис ±${f(G8H.h, 1)} °C. Щёлкает редко (${sw} в час), но точность хуже — уменьши, если важна температура.`; }
+  else { cls = "ok"; t = `<b>${sw} включений в час, «пила» ${f(lo, 1)}…${f(hi, 1)} °C.</b> Компромисс: больше гистерезис — реже щёлкает, но шире «пила». Заводской HYSt у ТРМ210 — 1,0 (табл. А.1).`; }
+  $("g8hMsg").className = "mm-msg " + cls; $("g8hMsg").innerHTML = `<p>${t}</p>`;
+}
+document.querySelectorAll("#g8hI button").forEach(bt => bt.addEventListener("click", () => { G8H.i = bt.dataset.v; g8hRender(); }));
+$("g8hH").addEventListener("input", e => { G8H.h = +e.target.value; g8hRender(); });
+g8hRender();
+
+// ===== Т8.7, разделы 3–4: выход и настройка (общий t33Quiz) =====
+t33Quiz("g8q", [
+  ["ПИД посчитал 40 %. Сколько даст выход 4–20 мА?", ["10,4 мА", "8 мА", "16 мА"], 0,
+    "4 + 0,4 × 16 = 10,4 мА (Т8.2)."],
+  ["ШИМ у ТРМ210: выход 40 %, период CP 10 с. Как работает ТЭН?", ["4 с включён, 6 с выключен", "Включён на 40 % мощности всё время", "10 с включён, 40 с выключен"], 0,
+    "Импульс = выход × период (РЭ ТРМ210, п. 5.7). Реле не умеет «на 40 %», а включать на 40 % времени — умеет."],
+  ["Почему ТЭН через пускатель не гоняют ШИМ с периодом 1 с?", ["Тысячи включений в час — контакты выработают ресурс", "ТЭН не успеет нагреться", "Так запрещает ПУЭ"], 0,
+    "Для ТТР и тиристоров берут 1–2 с, для реле и пускателя — больше (ТРМ210, п. 7.7.2.4)."],
+  ["Трёхпозиционный привод, ход 70 с. Было 30 %, надо 40 %. Что выдаст контроллер?", ["«Больше» на 7 с", "«Больше» на 40 с", "Ток 10,4 мА"], 0,
+    "Импульс = ΔY × время хода = 0,1 × 70 с (ТРМ212, п. 7.4.1)."],
+  ["Зачем ТРМ32 зона нечувствительности вокруг уставки ГВС?", ["Чтобы привод не дёргался от шума", "Чтобы вода была горячее", "Для автонастройки"], 0,
+    "Внутри зоны импульсов нет: мотор и редуктор целы. Заводская — 1,0 °C (РЭ ТРМ32, прил. Д)."],
+  ["Контур качается и не успокаивается. Что сделать первым?", ["Увеличить Xp или τи — по одному", "Уменьшить Xp", "Выключить И"], 0,
+    "Больше Xp — П мягче, больше τи — И медленнее (ТРМ210, п. 7.7.4); стоит большая Д — уменьшить τд. По одному параметру и ждать."],
+  ["ТРМ32: Di = 2,5·K·(E + τ·ΔE). Почему это ПИД, хотя Д-слагаемого не видно?", ["Импульс сдвигает клапан, привод их складывает: E работает как И, τ·ΔE — как П", "Это не ПИД, а П-регулятор", "Д спрятана в K"], 0,
+    "Приростная форма (РЭ ТРМ32, п. 4.5.1): формула считает не положение, а сдвиг клапана."],
+  ["Когда нельзя запускать автонастройку ТРМ210?", ["Когда колебания опасны — например, ГВС днём", "Ночью", "Если включена Д"], 0,
+    "Автонастройка нарочно раскачивает температуру (п. 7.7.3). На ГВС это горячая вода из крана."],
+  ["Что сделать до изменения параметров регулятора на работающем ИТП?", ["Разрешение, записать старые параметры", "Сбросить на заводские", "Отключить защиты"], 0,
+    "Старые параметры — чтобы вернуть, если стало хуже. Защиты при настройке ПИД не трогают."],
+]);
+
+// ===== Т8.7: ПИД на модели ГВС — ползунки Xp, Ti, Td и график =====
+// Модель (общая практика, учебная): T' = (10 + 0,8·u(t − 10 с) − нагрузка − T) ÷ 60 с; уставка 60 °C; на 300-й секунде
+// открыли краны — нагрузка −10 °C. Регулятор — как в РЭ ОВЕН: Xp — полоса пропорциональности (°C), Ti, Td — секунды.
+const G8P = { xp:15, ti:35, td:5, m:"pid" };
+const G8P_M = { p:[10, 0, 0], pi:[15, 35, 0], pid:[15, 35, 5], osc:[5, 15, 0] };
+function g8pSim(Xp, Ti, Td){
+  const SP = 60, Ta = 10, K = 0.8, tau = 60, L = 10, N = 600;
+  let T = 20, I = 0, eP = SP - T; const buf = Array(L).fill(0), Tt = [], Uu = [];
+  for (let k = 0; k <= N; k++){
+    const load = k >= 300 ? 10 : 0, e = SP - T, dE = e - eP; eP = e;
+    const raw = (100 / Xp) * (e + (Ti > 0 ? I / Ti : 0) + Td * dE), u = Math.max(0, Math.min(100, raw));
+    if (Ti > 0 && !((raw > 100 && e > 0) || (raw < 0 && e < 0))) I += e;   // интеграл не копим, пока клапан упёрся
+    buf.push(u); const ud = buf.shift();
+    T += (Ta + K * ud - load - T) / tau;
+    Tt.push(T); Uu.push(u);
+  }
+  return { Tt, Uu };
+}
+// Оценка переходного процесса: σ, время входа в 60 ± 1 °C до 300-й секунды, ошибка в конце, раскачка по экстремумам
+function g8pEval(Tt){
+  const first = Tt.slice(0, 300), peak = Math.max(...first), ov = Math.max(0, (peak - 60) / 40 * 100);
+  const ext = [];                                   // экстремумы хвоста 420…600 с
+  for (let k = 421; k < 600; k++) if ((Tt[k] - Tt[k - 1]) * (Tt[k + 1] - Tt[k]) < 0) ext.push(Tt[k]);
+  let sw = 0; for (let i = 1; i < ext.length; i++) sw = Math.max(sw, Math.abs(ext[i] - ext[i - 1]));
+  const swing = ext.length >= 3 && sw > 1;
+  let ex = -1; for (let k = 299; k >= 0; k--) if (Math.abs(Tt[k] - 60) > 1) { ex = k; break; }
+  const e1 = []; for (let k = 151; k < 299; k++) if ((Tt[k] - Tt[k - 1]) * (Tt[k + 1] - Tt[k]) < 0) e1.push(Tt[k]);
+  let sw1 = 0; for (let i = 1; i < e1.length; i++) sw1 = Math.max(sw1, Math.abs(e1[i] - e1[i - 1]));
+  const ts = ex >= 270 || (e1.length >= 3 && sw1 > 1) ? -1 : ex + 1;
+  return { ov, peak, ts, endE: 60 - Tt[600], swing, sw };
+}
+function g8pRender(){
+  setSeg("g8pM", G8P.m);
+  $("g8pXp").value = G8P.xp; $("g8pTi").value = G8P.ti; $("g8pTd").value = G8P.td;
+  $("g8pXpv").textContent = G8P.xp + " °C"; $("g8pTiv").textContent = G8P.ti ? G8P.ti + " с" : "выкл."; $("g8pTdv").textContent = G8P.td ? G8P.td + " с" : "выкл.";
+  const { Tt, Uu } = g8pSim(G8P.xp, G8P.ti, G8P.td), X = k => (50 + k * 0.9).toFixed(1), Y = v => (200 - Math.max(0, Math.min(100, v)) * 1.8).toFixed(1);
+  $("g8pT").setAttribute("points", Tt.map((v, k) => X(k) + "," + Y(v)).join(" "));
+  $("g8pU").setAttribute("points", Uu.map((v, k) => X(k) + "," + Y(v)).join(" "));
+  const A = g8pEval(Tt), { ov, peak, ts, endE, swing, sw } = A;
+  $("g8pO").textContent = f(ov, 0) + " %"; $("g8pS").textContent = ts < 0 ? "нет" : f(ts, 0) + " с";
+  $("g8pE").textContent = swing ? "качается" : (endE >= 0 ? "" : "−") + f(Math.abs(endE), 1) + " °C";
+  let t, cls;
+  if (swing) { cls = "bad"; t = `<b>Раскачка:</b> температура ходит ±${f(sw / 2, 1)} °C и не успокаивается. ${G8P.td >= 15 ? "Большая Д на запаздывании сама раскачивает — уменьши Td (РЭ ТРМ210, п. 7.7.4)." : "Регулятор слишком «резкий»: увеличь Xp (П мягче) или Ti (И медленнее). На самой грани раскачки помогает и немного Д — попробуй Td 3–5 (модель учебная)."}`; }
+  else if (!G8P.ti && Math.abs(endE) > 0.5) { cls = "warn"; t = `<b>Только П:</b> устоялось на ${f(endE, 1)} °C ниже уставки — статическая ошибка. П-регулятору нужна ошибка, чтобы держать клапан открытым. Включи И (Ti) — он «доберёт» остаток.`; }
+  else if (ov > 10) { cls = "warn"; t = `<b>Перерегулирование ${f(ov, 0)} %:</b> проскочили уставку до ${f(peak, 1)} °C. Для ГВС это горячо из крана. Первым — Ti больше (маленькое Ti даёт проскок, п. 7.7.4); если ещё и качается — Xp больше.`; }
+  else if (ts < 0 || Math.abs(endE) > 0.5) { cls = "warn"; t = `<b>Медленно:</b> ${ts < 0 ? "за 300 с не вошли в 60 ± 1 °C" : "вошли за " + ts + " с"}${Math.abs(endE) > 0.5 ? `, а после открытия кранов к 600-й секунде ошибка ещё ${f(endE, 1)} °C` : ""}. Регулятор слишком мягкий: Ti меньше или Xp меньше — понемногу.`; }
+  else { cls = "ok"; t = `<b>Хорошо:</b> перерегулирование ${f(ov, 0)} %, вышли на 60 ± 1 °C за ${ts} с; после открытия кранов вернулись без ошибки${G8P.td ? ". Д (Td) здесь ускоряет выход на уставку" : ""}.`; }
+  $("g8pMsg").className = "mm-msg " + cls; $("g8pMsg").innerHTML = `<p>${t}</p>`;
+}
+document.querySelectorAll("#g8pM button").forEach(bt => bt.addEventListener("click", () => { G8P.m = bt.dataset.v; [G8P.xp, G8P.ti, G8P.td] = G8P_M[G8P.m]; g8pRender(); }));
+[["g8pXp", "xp"], ["g8pTi", "ti"], ["g8pTd", "td"]].forEach(([id, k]) => $(id).addEventListener("input", e => { G8P[k] = +e.target.value; G8P.m = ""; g8pRender(); }));
+g8pRender();
+
 // ▲ Т8 · тренажёры
 // ▼ Т5 · тренажёры · поток А: тренажёры уроков Т5
 // ===== Т5.1, разделы 1–2: собери линию RS-485 («Болид»: терминаторы 620 Ом, длина, отвод, «0 В») =====
@@ -19463,6 +19801,7 @@ const MODS = [
   { id:"m84", c:"Т8.4", n:"Температура", d:"Термосопротивления Pt100, 100П, 50М; 2-, 3-, 4-проводная схема; термопары K и L, холодный спай, компенсационный провод; 4–20 мА в головке, гильза", s:[["termosopr","Термосопротивление"],["termopara","Термопара и гильза"]] },
   { id:"m85", c:"Т8.5", n:"Расход и учёт", d:"Крыльчатый, электромагнитный, вихревой, ультразвуковой; прямые участки; импульсы, RS-485, M-Bus; узел учёта тепла и воды, пломбы", s:[["rashod","Расходомеры"],["uchet","Сигнал и узел учёта"]] },
   { id:"m86", c:"Т8.6", n:"Клапаны и приводы", d:"Задвижка, клапан, кран, Kvs; трёхпозиционный и аналоговый привод, привод задвижки; НО и НЗ, пружина, соленоид, пневмоклапан; проверка хода на ПНР", s:[["armatura","Арматура и приводы"],["nonz","НО, НЗ и проверка"]] },
+  { id:"m87", c:"Т8.7", n:"Регулирование", d:"Вкл-выкл и гистерезис; ПИД: П, И, Д, перерегулирование, статическая ошибка; ШИМ, импульсы «больше — меньше»; автонастройка и ручная настройка", s:[["regul","Вкл-выкл и ПИД"],["pidnastr","Выход и настройка"]] },
   // ▲ Т8 · MODS
   // ▼ Т5 · MODS · поток А (чаты 35–37)
   { id:"m51", c:"Т5.1", n:"RS-485 и Modbus", d:"Пара и разница, цепочка и терминаторы, адреса и опрос, регистры и функции 03, 06, 16, Modbus TCP и шлюз", s:[["rs485","RS-485: пара и линия"],["mbadr","Адреса и опрос"],["modbus","Modbus RTU: регистры"],["mbtcp","Modbus TCP и шлюз"]] },
