@@ -512,7 +512,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
             <ul class="mistakes" aria-label="Правила для СПЗ">
               <li><span class="n no" aria-hidden="true">✗</span><div><b>УЗО, дифавтомат, УЗДП на линии АПС</b><span>запрещено (п. 5.13): утечка отключит систему при пожаре</span></div></li>
               <li><span class="n ok" aria-hidden="true">✓</span><div><b>Каждый ППКП, ППУ, ИБЭ (РИП) — на свой аппарат защиты</b><span>КЗ в одном не отключит соседний (п. 5.16); C16 от ПЭСПЗ — на щит АПС</span></div></li>
-              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Насос пожаротушения — D, вентилятор ДУ — по перегрузкам</b><span>п. 5.12; выбирает проектировщик</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Насос пожаротушения — D; вентилятор ДУ — без тепловых расцепителей</b><span>п. 5.12 мягче (по перегрузкам, нет данных — от КЗ), СП 7.13130, п. 7.22 строже — выполняют строже (Т7.8); выбирает проектировщик</span></div></li>
               <li><span class="n no" aria-hidden="true">✗</span><div><b>Предохранители</b><span>в цепях питания СПЗ не применяют (п. 5.26)</span></div></li>
               <li><span class="n ok" aria-hidden="true">✓</span><div><b>Автомат подписан, красная метка</b><span>фасад ПЭСПЗ красный, «Не отключать!» (п. 5.11); C6 — практика</span></div></li>
             </ul>
