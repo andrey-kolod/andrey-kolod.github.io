@@ -592,6 +592,10 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">I = P ÷ (1,73 × 400 × cos φ × η)</td><td><b>три фазы</b>: насос, плита, щит</td><td>ток в каждой фазе — для автомата 3P и кабеля</td><td class="ex">15 кВт → 22 А</td><td><button type="button" class="preset" data-zk="i3f">Посчитать</button></td></tr>
               <!-- ▲ Т7 · формулы -->
               <!-- ▼ Т8 · формулы · поток А -->
+              <tr><td class="fm">X = Xmin + (I − 4) ÷ 16 × (Xmax − Xmin)</td><td><b>петля 4–20 мА</b>: ток → значение</td><td>шкала датчика — паспорт; 0 мА — обрыв, а не ноль</td><td class="ex">12 мА на 0–10 бар → 5 бар</td><td><button type="button" class="preset" data-zk="i420v">Посчитать</button></td></tr>
+              <tr><td class="fm">I = 4 + 16 × (X − Xmin) ÷ (Xmax − Xmin)</td><td><b>петля 4–20 мА</b>: значение → ток</td><td>какой ток должен быть при показании манометра</td><td class="ex">3 бар на 0–10 → 8,8 мА</td><td><button type="button" class="preset" data-zk="i420i">Посчитать</button></td></tr>
+              <tr><td class="fm">Uпит − 0,02 × (Rвх + Rпров) ≥ Uмин</td><td><b>петля 4–20 мА</b>: хватит ли вольт датчику</td><td>Uмин — паспорт датчика, Rвх — паспорт входа; Rн max = (Uпит − Uмин) ÷ 0,02</td><td class="ex">24 − 0,02 × 271 = 18,6 В ≥ 12</td><td><button type="button" class="preset" data-zk="loopU">Посчитать</button></td></tr>
+              <tr><td class="fm">I = U ÷ R</td><td><b>петля 4–20 мА</b>: ток по вольтам на входе</td><td>не разрывая петлю; R — паспорт входа (часто 250 Ом)</td><td class="ex">3 В ÷ 250 Ом = 12 мА</td><td><button type="button" class="preset" data-zk="iRv">Посчитать</button></td></tr>
               <!-- ▲ Т8 · формулы -->
               <!-- ▼ Т5 · формулы · поток А -->
               <tr><td class="fm">n = Rт ÷ Rизм</td><td><b>линия RS-485</b>: сколько терминаторов</td><td>омы между A и B, все приборы выключены; Rт — паспорт (у «Болида» 620 Ом)</td><td class="ex">620 ÷ 310 = 2 — норма</td><td><button type="button" class="preset" data-zk="rsT">Посчитать</button></td></tr>
@@ -10652,6 +10656,487 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
 
       <!-- ▲ Т7 · разделы -->
       <!-- ▼ Т8 · разделы · поток А: разделы уроков Т8 -->
+      <section class="sec" id="kontur">
+        <details class="acc" data-acc="kontur">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.1 · разделы 1–2 из 3 · контур и сигналы</span>
+          <h2>КИПиА: датчик → контроллер → исполнительный механизм</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Контур — круг с обратной связью.</b> Датчик меряет, контроллер сравнивает с уставкой, исполнительный
+          механизм меняет процесс — и датчик видит результат. Между звеньями — сигналы: «да — нет» (DI, DO), число (AI, AO, 4–20 мА)
+          или много чисел по RS-485.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>КИПиА</b></td><td>контрольно-измерительные приборы и автоматика: датчики, контроллеры, клапаны, приводы</td></tr>
+            <tr><td><b>ИТП</b></td><td>индивидуальный тепловой пункт: греет воду и отопление дома от городской сети</td></tr>
+            <tr><td><b>Уставка</b></td><td>значение, которое должен держать контур: 60 °C, 4 бар. Задаёт человек</td></tr>
+            <tr><td><b>Исполнительный механизм</b></td><td>то, что меняет процесс: клапан с приводом, насос с частотником, заслонка</td></tr>
+            <tr><td><b>DI, DO</b></td><td>дискретный вход и выход контроллера — «да — нет»</td></tr>
+            <tr><td><b>AI, AO</b></td><td>аналоговый вход и выход — число (4–20 мА, 0–10 В)</td></tr>
+            <tr><td><b>АПС, ППК</b></td><td>автоматическая пожарная сигнализация; прибор приёмно-контрольный (Т4.0)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: горячая вода в ИТП</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 260" role="img" aria-label="Контур горячей воды в ИТП. Уставка 60 градусов задана человеком. Контроллер сравнивает: на подаче 55, надо 60 — холодно, приоткрыть клапан. Команда идёт на клапан с электроприводом на трубе теплоносителя. Теплообменник нагревает воду, датчик температуры на трубе горячей воды видит результат и шлёт сигнал 4–20 миллиампер обратно в контроллер. Круг замкнулся — это контур.">
+            <text class="t m mu" x="330" y="22">уставка 60 °C — задал человек</text>
+            <line x1="415" y1="28" x2="415" y2="50" stroke="var(--fg)" stroke-width="2"/>
+            <rect class="box" x="290" y="50" width="250" height="56" rx="6"/><text class="t b" x="415" y="72" text-anchor="middle">КОНТРОЛЛЕР</text>
+            <text class="t m" x="415" y="94" text-anchor="middle">55 °C, а надо 60 → приоткрыть</text>
+            <rect class="box" x="30" y="170" width="190" height="44" rx="6"/><text class="t m" x="125" y="190" text-anchor="middle">ДАТЧИК t°</text><text class="t m mu" x="125" y="206" text-anchor="middle">на горячей воде</text>
+            <rect class="box" x="610" y="170" width="200" height="44" rx="6"/><text class="t m" x="710" y="190" text-anchor="middle">КЛАПАН с приводом</text><text class="t m mu" x="710" y="206" text-anchor="middle">на теплоносителе</text>
+            <path d="M125 170 V78 H290" fill="none" stroke="var(--ok)" stroke-width="3"/><text class="t m" x="135" y="130" style="fill:var(--ok)">сигнал 4–20 мА (AI)</text>
+            <path d="M540 78 H710 V170" fill="none" stroke="var(--gold)" stroke-width="3"/><text class="t m" x="560" y="130" style="fill:var(--gold)">команда (AO)</text>
+            <rect x="320" y="200" width="190" height="34" rx="6" fill="none" stroke="var(--fg)" stroke-dasharray="5 3"/><text class="t m" x="415" y="222" text-anchor="middle">ПРОЦЕСС: теплообменник</text>
+            <path d="M610 217 H510" stroke="var(--fg)" stroke-width="2" marker-end="none"/><path d="M320 217 H220" stroke="var(--fg)" stroke-width="2"/>
+            <text class="t m mu" x="415" y="252" text-anchor="middle">вода нагрелась → датчик видит: круг замкнулся (обратная связь)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: какое звено, какой сигнал</h4></summary>
+          <p class="note" style="margin:0 0 12px">ИТП, вентустановка, насосная — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="k8zQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="k8zO"></div>
+          <div class="mm-msg" id="k8zMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="k8zNext">🎲 Следующий вопрос</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Три звена — на объектах</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>ИТП, горячая вода</b></td><td>датчик температуры → контроллер → клапан на теплоносителе</td></tr>
+              <tr><td><b>ИТП, давление</b></td><td>датчик давления → контроллер → частотник насоса (Т7.8)</td></tr>
+              <tr><td><b>Вентустановка</b></td><td>датчик приточного воздуха → контроллер → клапан калорифера; мороз — защита от замерзания останавливает вентилятор</td></tr>
+              <tr><td><b>Насосная</b></td><td>датчик давления → контроллер → частотник держит, например, 4 бар</td></tr>
+              <tr><td><b>Сравни: АПС</b></td><td>извещатель → ППК → сирена: сирена дым не меняет — без обратной связи (Т4.0)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Сигналы: вход и выход</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>DI</b></td><td>в контроллер, «да — нет»: «насос работает», «авария частотника» — сухой контакт (Т1.8)</td></tr>
+              <tr><td><b>DO</b></td><td>из контроллера, «да — нет»: «пусти насос» — реле → контактор (Т7.8)</td></tr>
+              <tr><td><b>AI</b></td><td>в контроллер, число: температура, давление — 4–20 мА (Т8.2)</td></tr>
+              <tr><td><b>AO</b></td><td>из контроллера, число: «клапан на 35 %», «насос на 40 Гц»</td></tr>
+              <tr><td><b>Цифра</b></td><td>RS-485 и Modbus (Т5.1): счётчик тепла — десяток чисел по одной паре</td></tr>
+              <tr><td><b>Какой у датчика</b></td><td>паспорт, строка «выходной сигнал»; клеммы AI1, DI1, DO1; схема проекта</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Термостат — это датчик»</b><span>датчик и контроллер в одной коробке</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Контроллер знает, как надо»</b><span>знает только уставку, которую вписали</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Вход клапана»</b><span>для контроллера это выход (AO): он командует</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>4–20 мА на DI</b><span>контроллер видит «да — нет», а не число</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Ищут по всем звеньям</b><span>датчик, провода, контроллер, клапан — не только контроллер</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="kipraboty">
+        <details class="acc" data-acc="kipraboty">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.1 · раздел 3 из 3 · работа рядом с КИП</span>
+          <h2>Слаботочник рядом с КИПиА: что твоё и где опасно</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Твоё — сигналы: кабель, клеммы, маркировка, прозвонка, проверка тока.</b> Трубы под давлением — эксплуатация и слесари
+          КИПиА, 230/400 В в шкафу — электрик. Шкаф с 230 В — электроустановка: замер под питанием — по распоряжению и с группой. На работающем
+          объекте любая проверка сигнала — только с разрешения начальника смены (ПОТЭЭ, гл. XLIII): сигнал двигает живой процесс.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>КИПиА</b></td><td>контрольно-измерительные приборы и автоматика</td></tr>
+            <tr><td><b>ПНР</b></td><td>пусконаладочные работы</td></tr>
+            <tr><td><b>ИД</b></td><td>исполнительная документация: кабельный журнал, протоколы (Т6.1)</td></tr>
+            <tr><td><b>ПОТЭЭ</b></td><td>правила по охране труда при эксплуатации электроустановок (Т7.9)</td></tr>
+            <tr><td><b>Ручной режим</b></td><td>контур не реагирует на датчик: клапаном и насосом управляет человек</td></tr>
+            <tr><td><b>Распоряжение, наряд</b></td><td>письменное или устное задание на работу в электроустановке: без него — нельзя (ПОТЭЭ, пп. 4.1, 4.2; Т7.9)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: кто за что отвечает</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 210" role="img" aria-label="Технология — трубы, вода, пар: эксплуатация и слесари КИПиА, датчик на трубе ставят и снимают, когда давление сброшено. Электрика 230 и 400 вольт: электрик с группой, силовая часть шкафа и двигатели. Посередине сигналы 24 вольта, 4–20 миллиампер, RS-485 — это слаботочник: кабель от датчика до шкафа, клеммы, маркировка, прозвонка, проверка сигнала.">
+            <rect class="box" x="20" y="16" width="370" height="62" rx="6" style="stroke:var(--bad)"/><text class="t b" x="36" y="40">ТЕХНОЛОГИЯ: трубы, вода, пар</text><text class="t m mu" x="36" y="64">эксплуатация, слесари КИПиА; давление сброшено</text>
+            <rect class="box" x="440" y="16" width="370" height="62" rx="6" style="stroke:var(--bad)"/><text class="t b" x="456" y="40">ЭЛЕКТРИКА: 230/400 В</text><text class="t m mu" x="456" y="64">электрик с группой (Т7.9): силовое, двигатели</text>
+            <line x1="205" y1="78" x2="205" y2="118" stroke="var(--fg)" stroke-width="2"/><line x1="625" y1="78" x2="625" y2="118" stroke="var(--fg)" stroke-width="2"/>
+            <rect class="box" x="120" y="118" width="590" height="78" rx="6" style="stroke:var(--ok)"/><text class="t b" x="415" y="144" text-anchor="middle" style="fill:var(--ok)">СИГНАЛЫ 24 В · 4–20 мА · RS-485 — СЛАБОТОЧНИК</text>
+            <text class="t m" x="415" y="168" text-anchor="middle">кабель от датчика до шкафа · клеммы · маркировка</text><text class="t m" x="415" y="186" text-anchor="middle">прозвонка без питания · проверка тока под питанием · ИД</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: можно или нельзя</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуации на работающем ИТП — как поступить.</p>
+          <div class="mm-msg warn" id="k8bQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="k8bO"></div>
+          <div class="mm-msg" id="k8bMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="k8bNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Проверка сигнала на работающем объекте</h4></summary>
+            <ol class="mistakes steps">
+              <li><span class="n">1</span><div><b>Распоряжение и группа</b><span>шкаф с 230 В — электроустановка (ПОТЭЭ, пп. 4.1, 4.2); нет группы — меряет наладчик, ты рядом</span></div></li>
+              <li><span class="n">2</span><div><b>Разрешение начальника смены</b><span>что, где и сколько будешь делать (ПОТЭЭ, п. 43.4)</span></div></li>
+              <li><span class="n">3</span><div><b>Контур — в ручной режим</b><span>переводит оперативный персонал; датчик защиты — только с разрешения ответственного и с записью (924н, п. 41)</span></div></li>
+              <li><span class="n">4</span><div><b>Проверить</b><span>не разрывая петлю — вольтами на входе или клещами; 230 В рядом закрыты, инструмент изолированный (п. 4.5)</span></div></li>
+              <li><span class="n">5</span><div><b>Вернуть как было</b><span>провода, перемычки, щуп мультиметра в VΩ (Т1.4)</span></div></li>
+              <li><span class="n">6</span><div><b>Сказать, что закончил</b><span>контур возвращают в автомат; результат — в ИД</span></div></li>
+            </ol>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Открутить датчик с трубы</b><span>струя кипятка; снимают при сброшенном давлении и отключённом питании (ПД100И, разд. 5) — не монтажник</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Я только к клеммам 24 В»</b><span>в шкафу и 230/400 В: монтаж — при снятом напряжении, замер под питанием — по распоряжению и с группой</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Разорвать петлю «на секундочку»</b><span>контроллер увидит обрыв и двинет клапан</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Подать «1» на выход для проверки</b><span>насос запустится по-настоящему — только по согласованию</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Кабель аналоговых сигналов</b><span>витая пара с экраном, подальше от силовых (Т2.4)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="petlya">
+        <details class="acc" data-acc="petlya">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.2 · разделы 1–2 из 5 · ток и шкала</span>
+          <h2>Токовая петля 4–20 мА: почему ток и «живой ноль»</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>В последовательной цепи ток один (Т1.3)</b> — провод «съедает» вольты, а не ток, поэтому число доходит без искажений.
+          4 мА — начало шкалы, 20 мА — конец: доля шкалы = (I − 4) ÷ 16. 0 мА — не «ноль», а мёртвая линия.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>мА</b></td><td>миллиампер: 20 мА = 0,02 А (Т1.1)</td></tr>
+            <tr><td><b>4–20 мА</b></td><td>4 мА — начало шкалы датчика, 20 мА — конец, между ними — плавно</td></tr>
+            <tr><td><b>«Живой ноль»</b></td><td>ноль шкалы — 4 мА: ток есть всегда, 0 мА — линия мертва</td></tr>
+            <tr><td><b>Шкала (диапазон)</b></td><td>от какого до какого значения меряет датчик: 0–10 бар, −50…+150 °C — паспорт, наклейка</td></tr>
+            <tr><td><b>Rвх</b></td><td>входное сопротивление аналогового входа: по ГОСТ 26.011-80 не больше 250 Ом, у модулей ОВЕН около 50 Ом — паспорт входа</td></tr>
+            <tr><td><b>AI</b></td><td>аналоговый вход контроллера (Т8.1)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: петля одна — ток в ней один</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Блок питания 24 вольта, плюс идёт к датчику давления, датчик сам ставит ток 4–20 миллиампер, дальше провод 300 метров к входу контроллера с резистором 250 Ом и обратно к минусу блока. Ток во всех точках один и тот же: провод теряет вольты, но не ток. Контроллер меряет вольты на резисторе, U равно I на 250, знает ток и давление.">
+            <rect class="box" x="20" y="30" width="150" height="44" rx="6"/><text class="t m" x="95" y="57" text-anchor="middle">БЛОК 24 В⎓</text>
+            <rect class="box" x="560" y="30" width="250" height="44" rx="6"/><text class="t m" x="685" y="50" text-anchor="middle">ДАТЧИК давления</text><text class="t m mu" x="685" y="66" text-anchor="middle">сам ставит ток 4–20 мА</text>
+            <rect class="box" x="20" y="140" width="220" height="52" rx="6"/><text class="t m" x="130" y="161" text-anchor="middle">ВХОД КОНТРОЛЛЕРА (AI)</text><text class="t m mu" x="130" y="180" text-anchor="middle">резистор 250 Ом: U = I × 250</text>
+            <line x1="170" y1="52" x2="560" y2="52" stroke="var(--fg)" stroke-width="3"/><text class="t m" x="180" y="44">+</text>
+            <path d="M685 74 V166 H240" fill="none" stroke="var(--fg)" stroke-width="3"/>
+            <line x1="95" y1="74" x2="95" y2="140" stroke="var(--fg)" stroke-width="3"/><text class="t m" x="102" y="110">−</text>
+            <text class="t m mu" x="300" y="158">провод 300 м — теряет вольты (Т2.3), не ток</text>
+            <text class="t b" x="300" y="110" style="fill:var(--ok)">ток I — один во всех точках (Т1.3)</text>
+            <text class="t m mu" x="300" y="210">12 мА × 250 Ом = 3 В → контроллер знает ток → знает давление</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: шкала — ток ↔ значение</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери датчик и двигай значение — увидишь ток в петле, долю шкалы и вольты на входе 250 Ом.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Датчик</span><div class="seg" id="p8sK">
+                <button type="button" data-v="0" aria-pressed="true">0–10 бар</button><button type="button" data-v="1" aria-pressed="false">−50…+150 °C</button><button type="button" data-v="2" aria-pressed="false">0–4 м</button></div></div>
+              <div style="margin-top:10px"><label class="lbl" for="p8sX">Значение: <b id="p8sXv"></b></label><input id="p8sX" type="range" min="0" max="10" step="0.1" value="5"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 140" role="img" aria-label="Линейка тока от 0 до 22 миллиампер: коридор 4–20 — шкала датчика, под делениями тока — значения шкалы; золотой треугольник — текущий ток."><g id="p8sG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b id="p8sI"></b><span>в петле</span></div>
+                <div><b id="p8sP"></b><span>шкалы</span></div>
+                <div><b id="p8sU"></b><span>на входе 250 Ом</span></div>
+              </div>
+              <div class="mm-msg" id="p8sMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Формулы шкалы</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Доля шкалы</b></td><td>(I − 4) ÷ 16 — 16 мА вся шкала</td></tr>
+              <tr><td><b>Значение</b></td><td>X = Xmin + доля × (Xmax − Xmin)</td></tr>
+              <tr><td><b>Обратно</b></td><td>I = 4 + 16 × (X − Xmin) ÷ (Xmax − Xmin)</td></tr>
+              <tr><td><b>12 мА</b></td><td>середина: 0–10 бар → 5 бар; −50…+150 °C → 50 °C</td></tr>
+              <tr><td><b>3 бар на 0–10</b></td><td>4 + 16 × 0,3 = 8,8 мА</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Ток → значение: <button type="button" class="preset" data-zk="i420v">Посчитать</button> · Значение → ток: <button type="button" class="preset" data-zk="i420i">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Почему 4, а не 0</h4></summary>
+            <ul class="mistakes" aria-label="Причины">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Обрыв виден</b><span>0 мА не бывает при живой линии — значит, обрыв или нет питания</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Датчику есть чем питаться</b><span>двухпроводный берёт себе немного из этих 4 мА (раздел 4)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Сдвиг «0 В» не мешает</b><span>у 0–10 В сдвиг минусов 0,3 В на 0–100 °C — ошибка 3 °C; ток сдвиг не замечает</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«12 мА — 60 %»</b><span>шкала с 4 мА: (12 − 4) ÷ 16 = 50 %</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Шкала в датчике и в контроллере разная</b><span>0–16 и 0–10 бар — числа похожи, ошибка незаметна; сверить по паспорту</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«На длинной линии ток ослабнет»</b><span>нет: ток один, проверяют бюджет вольт (раздел 4)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="petsost">
+        <details class="acc" data-acc="petsost">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.2 · раздел 3 из 5 · что значат миллиамперы</span>
+          <h2>Петля: норма, обрыв, КЗ, отказ</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Как шлейф (Т1.3), только «норма» — весь коридор 4–20 мА.</b> 0 мА — обрыв или нет питания. ≤ 3,6 и ≥ 21 мА — датчик
+          сообщает отказ (NAMUR NE 43). КЗ линии — десятки мА: ток держит только вход, 24 В ÷ 250 Ом ≈ 96 мА.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>КЗ</b></td><td>короткое замыкание: «+» и «−» петли соединились до датчика</td></tr>
+            <tr><td><b>NAMUR NE 43</b></td><td>рекомендация NAMUR (объединение пользователей автоматики, Германия): какими токами датчик сообщает отказ</td></tr>
+            <tr><td><b>Отказ «вниз» / «вверх»</b></td><td>датчик сломался и сам ставит ток ниже 3,6 или от 21 мА; что выбрано — его настройка</td></tr>
+            <tr><td><b>ПНР</b></td><td>пусконаладочные работы</td></tr>
+            <tr><td><b>HART</b></td><td>цифра поверх петли: диагностика датчика «почему отказ» (раздел 5)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: линейка тока</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 150" role="img" aria-label="Линейка тока. 0 миллиампер — обрыв или нет питания. До 3,6 — отказ датчика вниз. 3,8–4 — чуть ниже шкалы. 4–20 — норма, значение шкалы. 20–20,5 — чуть выше шкалы. От 21 — отказ датчика вверх. Около 96 миллиампер — короткое замыкание линии, ток держит только вход контроллера.">
+            <line x1="20" y1="60" x2="810" y2="60" stroke="var(--line)" stroke-width="14"/>
+            <rect x="20" y="53" width="40" height="14" fill="var(--bad)" opacity=".7"/><rect x="60" y="53" width="104" height="14" fill="var(--bad)" opacity=".45"/>
+            <rect x="170" y="53" width="10" height="14" fill="var(--warn)" opacity=".7"/><rect x="180" y="53" width="400" height="14" fill="var(--ok)" opacity=".55"/>
+            <rect x="580" y="53" width="12" height="14" fill="var(--warn)" opacity=".7"/><rect x="604" y="53" width="110" height="14" fill="var(--bad)" opacity=".45"/><rect x="740" y="53" width="70" height="14" fill="var(--bad)" opacity=".75"/>
+            <text class="t m" x="20" y="40">0</text><text class="t m" x="148" y="40">3,6</text><text class="t m" x="178" y="40">4</text><text class="t m" x="570" y="40">20</text><text class="t m" x="598" y="40">21</text><text class="t m" x="745" y="40">≈ 96</text>
+            <text class="t m" x="20" y="92" style="fill:var(--bad)">обрыв</text><text class="t m" x="70" y="112" style="fill:var(--bad)">отказ ↓</text>
+            <text class="t b" x="380" y="92" text-anchor="middle" style="fill:var(--ok)">НОРМА: значение шкалы</text>
+            <text class="t m" x="610" y="92" style="fill:var(--bad)">отказ ↑</text><text class="t m" x="745" y="92" style="fill:var(--bad)">КЗ</text>
+            <text class="t m mu" x="20" y="140">как шлейф (Т1.3): обрыв — тока нет · КЗ — ток огромный · норма — ток «в коридоре»</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: что показывает петля</h4></summary>
+          <p class="note" style="margin:0 0 12px">Датчик 0–10 бар, блок 24 В, вход 250 Ом, провода 21 Ом. Выбери, что случилось, и двигай давление: увидишь ток,
+            вольты на входе и что покажет контроллер.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Что с петлёй</span><div class="seg" id="p8lF">
+                <button type="button" data-v="ok" aria-pressed="true">Норма</button><button type="button" data-v="obr" aria-pressed="false">Обрыв</button><button type="button" data-v="kz" aria-pressed="false">КЗ линии</button><button type="button" data-v="fdn" aria-pressed="false">Отказ ↓</button><button type="button" data-v="fup" aria-pressed="false">Отказ ↑</button><button type="button" data-v="low" aria-pressed="false">Блок 15 В</button></div></div>
+              <div style="margin-top:10px"><label class="lbl" for="p8lX">Давление в трубе: <b id="p8lXv"></b></label><input id="p8lX" type="range" min="0" max="10" step="0.1" value="5"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 190" role="img" aria-label="Петля: блок питания, миллиамперметр, датчик, вход контроллера; на экране контроллера — значение или ошибка. Зелёный — норма, жёлтый — вне шкалы, красный — неисправность."><g id="p8lG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b id="p8lI"></b><span>в петле</span></div>
+                <div><b id="p8lV"></b><span>на входе 250 Ом</span></div>
+                <div><b class="txt" id="p8lS"></b><span>что случилось</span></div>
+              </div>
+              <div class="mm-msg" id="p8lMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: сколько мА — и что это</h4></summary>
+          <p class="note" style="margin:0 0 12px">Число на мультиметре или на экране — что случилось.</p>
+          <div class="mm-msg warn" id="p8qQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="p8qO"></div>
+          <div class="mm-msg" id="p8qMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="p8qNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что видит контроллер</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>0 мА</b></td><td>обрыв или нет питания петли: провод, клеммы, предохранитель, блок</td></tr>
+              <tr><td><b>≤ 3,6 мА</b></td><td>датчик сообщает отказ «вниз» — его диагностика (HART), паспорт</td></tr>
+              <tr><td><b>3,8–4 мА</b></td><td>параметр чуть ниже начала шкалы</td></tr>
+              <tr><td><b>4–20 мА</b></td><td>норма — число по шкале</td></tr>
+              <tr><td><b>20–20,5 мА</b></td><td>параметр чуть выше конца шкалы</td></tr>
+              <tr><td><b>3,6–3,8 · 20,5–21</b></td><td>неопределённая зона NE 43: значение или отказ — по настройке датчика</td></tr>
+              <tr><td><b>21–~23 мА</b></td><td>отказ «вверх», перегрузка датчика (не по NE 43 — до 23 мА) или утечка по влаге</td></tr>
+              <tr><td><b>≈ 89–96 мА</b></td><td>КЗ линии: 24 В ÷ 250 Ом (у датчика + провода); на резисторе ≈ 2,3 Вт — паспорт входа</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>0 мА — «давление ноль»</b><span>ноль шкалы — 4 мА; 0 — обрыв</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«−25 %» — вакуум в трубе</b><span>это 0 мА: (0 − 4) ÷ 16 = −0,25</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Сразу менять датчик</b><span>сначала провод и питание петли</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>На ПНР — проверить обрыв</b><span>отключили провод — что показал контроллер? (общая практика)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="petpit">
+        <details class="acc" data-acc="petpit">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.2 · раздел 4 из 5 · питание и замер</span>
+          <h2>Питание петли: хватит ли вольт и как измерить ток</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Вольты блока делятся: вход, провода, датчик (Т1.3).</b> При 20 мА датчику должно остаться не меньше Uмин из паспорта:
+          Uпит − 0,02 × (Rвх + Rпров) ≥ Uмин. 24 В и 12 В у датчика — на петлю можно до 600 Ом.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Uпит</b></td><td>напряжение блока питания петли</td></tr>
+            <tr><td><b>Uмин</b></td><td>минимум вольт на клеммах датчика — паспорт</td></tr>
+            <tr><td><b>Rвх, Rпров</b></td><td>входное сопротивление AI: ≤ 250 Ом (ГОСТ 26.011-80), у ОВЕН ~50 Ом — паспорт; провода туда и обратно (Т2.3)</td></tr>
+            <tr><td><b>Rн</b></td><td>сопротивление нагрузки: всё в петле, кроме датчика</td></tr>
+            <tr><td><b>РЭ</b></td><td>руководство по эксплуатации — «паспорт» прибора с формулами</td></tr>
+            <tr><td><b>HART</b></td><td>цифра поверх петли (раздел 5)</td></tr>
+            <tr><td><b>Двухпроводный</b></td><td>питается от той же петли, по которой отдаёт ток</td></tr>
+            <tr><td><b>Четырёхпроводный (активный)</b></td><td>свой блок питания, сам выдаёт ток — на вход без питания петли</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: три способа измерить ток</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 180" role="img" aria-label="Первый: мультиметр в миллиамперах в разрыв — петля разорвана на время переключения, контроллер видит обрыв. Второй: вольтметр на входном резисторе 250 Ом, ток равен U на 250, 1–5 вольт это 4–20 миллиампер, петлю не трогаешь. Третий: токовые клещи на миллиамперы, ничего не разрывать; один человек с группой III.">
+            <text class="t b" x="20" y="26">1. мА — В РАЗРЫВ (Т1.4)</text>
+            <line x1="20" y1="70" x2="250" y2="70" stroke="var(--fg)" stroke-width="3"/><rect x="70" y="60" width="18" height="20" fill="var(--bg)"/><text class="t b" x="79" y="76" text-anchor="middle" style="fill:var(--bad)">✂</text>
+            <circle cx="150" cy="70" r="17" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><text class="t m" x="150" y="75" text-anchor="middle">мА</text>
+            <text class="t m mu" x="20" y="110">петля разорвана, пока</text><text class="t m mu" x="20" y="128">переключаешь → «обрыв»</text>
+            <text class="t b" x="300" y="26" style="fill:var(--ok)">2. ВОЛЬТЫ на 250 Ом</text>
+            <rect class="box" x="330" y="58" width="120" height="24" rx="4"/><text class="t m" x="390" y="75" text-anchor="middle">250 Ом</text>
+            <path d="M330 70 H310 V110 H350" fill="none" stroke="var(--fg)" stroke-width="2"/><path d="M450 70 H470 V110 H430" fill="none" stroke="var(--fg)" stroke-width="2"/>
+            <circle cx="390" cy="110" r="17" fill="var(--bg)" stroke="var(--ok)" stroke-width="2"/><text class="t m" x="390" y="115" text-anchor="middle">V</text>
+            <text class="t m mu" x="300" y="150">I = U ÷ 250: 1–5 В = 4–20 мА</text>
+            <text class="t b" x="580" y="26" style="fill:var(--ok)">3. КЛЕЩИ на мА</text>
+            <line x1="580" y1="70" x2="810" y2="70" stroke="var(--fg)" stroke-width="3"/><ellipse cx="690" cy="70" rx="26" ry="20" fill="none" stroke="var(--gold)" stroke-width="3"/>
+            <text class="t m mu" x="580" y="110">ничего не разрывать</text><text class="t m mu" x="580" y="128">группа III (ПОТЭЭ, п. 39.22)</text><text class="t m mu" x="580" y="146">клещи на амперы мА не видят</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: бюджет петли</h4></summary>
+          <p class="note" style="margin:0 0 12px">Двухпроводный датчик. Меняй блок, длину и сечение, вход и что нужно датчику — увидишь, сколько вольт ему остаётся при 20 мА.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><label class="lbl" for="p8bU">Блок питания: <b id="p8bUv"></b></label><input id="p8bU" type="range" min="10" max="36" step="1" value="24"></div>
+              <div style="margin-top:10px"><label class="lbl" for="p8bL">Длина до датчика: <b id="p8bLv"></b></label><input id="p8bL" type="range" min="10" max="2000" step="10" value="300"></div>
+              <div style="margin-top:10px"><span class="lbl">Сечение жилы</span><div class="seg" id="p8bS">
+                <button type="button" data-v="0.2" aria-pressed="false">0,2 мм²</button><button type="button" data-v="0.5" aria-pressed="true">0,5 мм²</button><button type="button" data-v="0.75" aria-pressed="false">0,75 мм²</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Вход контроллера (Rвх)</span><div class="seg" id="p8bR">
+                <button type="button" data-v="50" aria-pressed="false">50 Ом</button><button type="button" data-v="100" aria-pressed="false">100 Ом</button><button type="button" data-v="250" aria-pressed="true">250 Ом</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Датчику нужно (Uмин, паспорт)</span><div class="seg" id="p8bM">
+                <button type="button" data-v="10" aria-pressed="false">10 В</button><button type="button" data-v="12" aria-pressed="true">12 В</button><button type="button" data-v="15" aria-pressed="false">15 В</button></div></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 134" role="img" aria-label="Полоса вольт блока: жёлтое — съедает вход, красное — провода, зелёное — остаётся датчику; пунктир — сколько датчику нужно."><g id="p8bG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b id="p8bLeft"></b><span>датчику при 20 мА</span></div>
+                <div><b id="p8bRm"></b><span>можно навесить на петлю</span></div>
+                <div><b id="p8bIm"></b><span>датчик дотянет до</span></div>
+              </div>
+              <div class="mm-msg" id="p8bMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Бюджет петли</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Проверка</b></td><td>Uпит − 0,02 × (Rвх + Rпров) ≥ Uмин</td></tr>
+              <tr><td><b>Сколько ом можно</b></td><td>Rн max = (Uпит − Uмин) ÷ 0,02: 24 и 12 В → 600 Ом</td></tr>
+              <tr><td><b>Провода</b></td><td>0,0175 × 2L ÷ S (Т2.3): 2 × 300 м, 0,5 мм² → 21 Ом</td></tr>
+              <tr><td><b>Пример</b></td><td>24 − 0,02 × (250 + 21) = 18,6 В ≥ 12 — хватает</td></tr>
+              <tr><td><b>Блок 12 В</b></td><td>12 − 5,4 = 6,6 В; даже при 4 мА 10,9 В &lt; 12 — датчик не запустится</td></tr>
+              <tr><td><b>Паспорт главнее</b></td><td>считают на наибольший ток датчика: ОВЕН ПД100И (Uпит − 7) ÷ 0,023 — 23 мА, у модели 1х5 (Uпит − 12) ÷ 0,023 (РЭ, п. 7.4); HART — до 22 мА</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Бюджет петли: <button type="button" class="preset" data-zk="loopU">Посчитать</button> · Ток по вольтам на резисторе: <button type="button" class="preset" data-zk="iRv">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Мерить вольтами на входе или клещами</b><span>петлю не разрываешь — процесс не замечает</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Клемма с размыкателем</b><span>сначала мА в гнёзда, потом открыть нож; в конце нож закрыть, потом снять прибор</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>В разрыв — в ручном режиме</b><span>с разрешения (Т8.1, раздел 3); потом щуп в VΩ</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Мерить без распоряжения</b><span>шкаф с 230 В — электроустановка (ПОТЭЭ, пп. 4.2, 4.5)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Мультиметр в гнезде мА параллельно</b><span>КЗ петли (Т1.4)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Блок 12 В «раз датчик 12…36 В»</b><span>вход и провода съедают ~5 В</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Активный датчик на вход с питанием</b><span>два источника в петле — ток неверный, можно сжечь</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="hart">
+        <details class="acc" data-acc="hart">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.2 · раздел 5 из 5 · HART и «да — нет»</span>
+          <h2>HART поверх петли и дискретные сигналы</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>HART — цифра поверх тока</b>: маленькие колебания в среднем дают ноль, контроллер их не замечает, а по тем же двум проводам
+          можно настроить датчик и прочитать диагностику. <b>Дискретный вход</b> видит «да — нет» — и не видит обрыв простого НР-контакта.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>HART</b></td><td>цифровой протокол поверх 4–20 мА: настройка и диагностика датчика по тем же проводам</td></tr>
+            <tr><td><b>Коммуникатор</b></td><td>переносной прибор или модем к ноутбуку для HART</td></tr>
+            <tr><td><b>DI</b></td><td>дискретный вход контроллера</td></tr>
+            <tr><td><b>НР, НЗ</b></td><td>нормально разомкнутый, нормально замкнутый контакт (Т1.8)</td></tr>
+            <tr><td><b>PNP, NPN</b></td><td>выход трёхпроводного датчика: «даёт плюс» / «даёт минус» на вход</td></tr>
+            <tr><td><b>NAMUR (датчик)</b></td><td>дискретный датчик с контролем линии: ток в коридоре — норма, 0 или много — обрыв, КЗ</td></tr>
+            <tr><td><b>Гц</b></td><td>герц — раз в секунду (Т1.7)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: HART и дискретный вход</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 200" role="img" aria-label="Слева HART: ток 12 миллиампер с маленькими колебаниями, среднее те же 12 — аналоговое число не меняется; частоты 1200 и 2200 герц — единица и ноль. Справа дискретный вход 24 вольта: контакт НР замкнут — на входе 24 вольта, единица; разомкнут — 0, ноль; обрыв провода — тоже ноль, не видно.">
+            <text class="t b" x="20" y="26">HART: цифра «катается» по току</text>
+            <line x1="40" y1="40" x2="40" y2="160" stroke="var(--fg)"/><line x1="40" y1="160" x2="380" y2="160" stroke="var(--fg)"/>
+            <path d="M40 100 q10 -12 20 0 t20 0 q5 -12 10 0 t10 0 q5 -12 10 0 t10 0 q10 -12 20 0 t20 0 q5 -12 10 0 t10 0 q10 -12 20 0 t20 0 q5 -12 10 0 t10 0 q10 -12 20 0 t20 0 q10 -12 20 0 t20 0" fill="none" stroke="var(--gold)" stroke-width="2"/>
+            <line x1="40" y1="100" x2="380" y2="100" stroke="var(--ok)" stroke-dasharray="5 3"/><text class="t m" x="48" y="94">12 мА</text>
+            <text class="t m mu" x="40" y="182">среднее — те же 12 мА: число не меняется</text>
+            <text class="t b" x="440" y="26">DI 24 В: «да — нет»</text>
+            <text class="t m" x="440" y="62">+24 В ──[ НР ]──▶ DI1</text>
+            <text class="t m" x="440" y="96" style="fill:var(--ok)">замкнут → 24 В → «1»</text>
+            <text class="t m" x="440" y="122">разомкнут → 0 В → «0»</text>
+            <text class="t b" x="440" y="148" style="fill:var(--bad)">обрыв провода → 0 В → тоже «0»!</text>
+            <text class="t m mu" x="440" y="182">важное — НЗ, резисторы или NAMUR</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: HART, контакт, PNP и NPN</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="p8dQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="p8dO"></div>
+          <div class="mm-msg" id="p8dMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="p8dNext">🎲 Следующий вопрос</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>HART: что и как</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Сигнал</b></td><td>1 200 Гц — «1», 2 200 Гц — «0», около ±0,5 мА поверх постоянного тока; в среднем ноль (HCF_LIT-039)</td></tr>
+              <tr><td><b>Что можно</b></td><td>модель, шкала, диагностика «почему отказ», выставить 4, 12, 20 мА для проверки</td></tr>
+              <tr><td><b>Условие</b></td><td>в петле не меньше 230 Ом, обычно 250 — часто это сам вход; у входа 50 Ом — добавочный 250 Ом последовательно (или в модеме): +5 В в бюджет петли</td></tr>
+              <tr><td><b>Тест петли</b></td><td>датчик выдаёт 4, 12, 20 мА — ненастоящий ток: только в ручном режиме (коммуникатор сам напоминает)</td></tr>
+              <tr><td><b>Безопасность</b></td><td>сменил шкалу — смени и в контроллере; только по согласованию и с записью</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Дискретные: как не пропустить обрыв</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Сухой контакт</b></td><td>своего питания нет: +24 В блока шкафа через контакт приходит на вход; у части модулей питает сам вход (Т1.8)</td></tr>
+              <tr><td><b>НР на простом DI</b></td><td>обрыв = «нет аварии» — не видно</td></tr>
+              <tr><td><b>НЗ</b></td><td>норма «1»; авария или обрыв — «0»: как охранный шлейф</td></tr>
+              <tr><td><b>Резисторы</b></td><td>вход с контролем линии: коридор тока, как шлейф (Т1.3, Т4.2)</td></tr>
+              <tr><td><b>NAMUR</b></td><td>8,2 В через 1 кОм; порог 1,2–2,1 мА; ≤ 0,05 мА — обрыв, ≤ 100 Ом — КЗ (ГОСТ IEC 60947-5-6-2017)</td></tr>
+              <tr><td><b>Пороги DI 24 В</b></td><td>«1» — 15–30 В, «0» — до 5 В, открытый вход — «0» (ГОСТ IEC 61131-2-2012, табл. 8, тип 1)</td></tr>
+              <tr><td><b>PNP / NPN</b></td><td>тип датчика = тип входа, по паспортам</td></tr>
+            </table></div>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
       <!-- ▲ Т8 · разделы -->
       <!-- ▼ Т5 · разделы · поток А: разделы уроков Т5 -->
       <section class="sec" id="rs485">
@@ -11239,6 +11724,18 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Эвакуационное освещение</b></td><td>аварийный свет, чтобы выйти: пути ≥ 1 лк, у выходов 5 лк, ≥ 1 ч (СП 52, п. 7.6.3)</td></tr>
               <!-- ▲ Т7 · словарь -->
               <!-- ▼ Т8 · словарь · поток А -->
+              <tr><td><b>КИПиА</b></td><td>контрольно-измерительные приборы и автоматика: датчики, контроллеры, клапаны (Т8.1)</td></tr>
+              <tr><td><b>Контур управления</b></td><td>датчик → контроллер → исполнительный механизм → процесс → датчик: круг с обратной связью</td></tr>
+              <tr><td><b>Уставка</b></td><td>значение, которое держит контур (60 °C, 4 бар); задаёт человек</td></tr>
+              <tr><td><b>Исполнительный механизм</b></td><td>меняет процесс: клапан с приводом, насос с частотником, заслонка</td></tr>
+              <tr><td><b>DI, DO, AI, AO</b></td><td>дискретный вход и выход («да — нет»), аналоговый вход и выход (число); направление — от контроллера</td></tr>
+              <tr><td><b>4–20 мА</b></td><td>аналоговый сигнал током: 4 — начало шкалы, 20 — конец (Т8.2)</td></tr>
+              <tr><td><b>«Живой ноль»</b></td><td>ноль шкалы — 4 мА; 0 мА — обрыв или нет питания</td></tr>
+              <tr><td><b>NAMUR NE 43</b></td><td>уровни отказа петли: ≤ 3,6 и ≥ 21 мА — датчик сообщает, что сломан</td></tr>
+              <tr><td><b>Бюджет петли</b></td><td>хватит ли вольт двухпроводному датчику: Uпит − 0,02 × (Rвх + Rпров) ≥ Uмин</td></tr>
+              <tr><td><b>HART</b></td><td>цифра поверх 4–20 мА: настройка и диагностика датчика по тем же проводам</td></tr>
+              <tr><td><b>PNP, NPN</b></td><td>выход трёхпроводного датчика «даёт плюс» / «даёт минус»; тип входа должен совпадать</td></tr>
+              <tr><td><b>Датчик NAMUR</b></td><td>дискретный датчик с контролем линии: ток в коридоре — норма, 0 или много — неисправность</td></tr>
               <!-- ▲ Т8 · словарь -->
               <!-- ▼ Т5 · словарь · поток А -->
               <tr><td><b>RS-485</b></td><td>интерфейс («дорога»): пара проводов A и B, сигнал — разница, говорит один (Т5.1)</td></tr>
@@ -12130,6 +12627,69 @@ const ZK = {
     err:"делят на 400 без 1,73 (15 000 ÷ 400 = 37,5 А), складывают токи трёх фаз или у мотора забывают КПД." },
   // ▲ Т7 · ZK
   // ▼ Т8 · ZK · поток А
+  // Т8.2, раздел 2: ток петли 4–20 мА → значение по шкале датчика
+  i420v: { q:"Ток 4–20 мА → значение", t:"Сколько бар (градусов, метров) показывает ток в петле", f:"X = Xmin + (I − 4) ÷ 16 × (Xmax − Xmin)",
+    w:"ток петли и шкала датчика из паспорта (Xmin, Xmax)", ex1:"12 мА на 0–10 бар → 5 бар",
+    when:"мультиметр показал ток петли, а нужно сверить с тем, что видит контроллер или манометр на трубе. Шкалу берут из паспорта или наклейки датчика — и сверяют, что в контроллере она та же.",
+    fields:[["I","Ток в петле","мА",12],["a","Начало шкалы (Xmin)","",0],["b","Конец шкалы (Xmax)","",10]],
+    ex:[["12 мА, 0–10 бар",{I:12,a:0,b:10}],["12 мА, −50…+150 °C",{I:12,a:-50,b:150}],["8 мА, −50…+150 °C",{I:8,a:-50,b:150}]],
+    calc:v => { if (!(v.I >= 0 && v.b > v.a)) return [`<div><span class="c">Ток не меньше нуля, конец шкалы больше начала.</span></div>`];
+      const fr = (v.I - 4) / 16, x = v.a + fr * (v.b - v.a);
+      const st = v.I < 0.5 ? zkOk(false, "", "0 мА — обрыв или нет питания петли, а не «ноль шкалы»")
+        : v.I <= 3.6 ? zkOk(false, "", "3,6 мА и ниже — датчик сообщает отказ (NAMUR NE 43)")
+        : v.I > 30 ? zkOk(false, "", "десятки мА — КЗ линии: ток держит только вход")
+        : v.I >= 21 ? zkOk(false, "", "21 мА и выше — отказ датчика «вверх», перегрузка или утечка по влаге")
+        : v.I < 3.8 || v.I > 20.5 ? zkOk(false, "", "неопределённая зона NE 43: значение за шкалой или отказ — по настройке датчика")
+        : v.I < 4 || v.I > 20 ? zkOk(false, "", "чуть за шкалой: параметр за пределом Xmin…Xmax")
+        : zkOk(true, "в коридоре 4–20 мА — норма", "");
+      return [zkL("1. Доля шкалы: 16 мА — вся шкала", `(${qn(v.I)} − 4) ÷ 16 = <mark>${f(fr, 3)}</mark> = ${f(fr * 100, 1)} %`),
+        zkL("2. Значение", `${qn(v.a)} + ${f(fr, 3)} × (${qn(v.b)} − (${qn(v.a)})) = <mark>${f(x, 2)}</mark>`),
+        zkL("3. Что это за ток", st),
+        zkU("мА ÷ мА = доля; доля × единицы шкалы = единицы шкалы")]; },
+    err:"считают долю как I ÷ 20 (12 мА → «60 %») — забывают, что шкала начинается с 4 мА." },
+  // Т8.2, раздел 2: значение → какой ток должен дать датчик
+  i420i: { q:"Значение → ток 4–20 мА", t:"Какой ток должен дать датчик при этом значении", f:"I = 4 + 16 × (X − Xmin) ÷ (Xmax − Xmin)",
+    w:"значение (по манометру, термометру) и шкала датчика из паспорта", ex1:"3 бар на 0–10 бар → 8,8 мА",
+    when:"на ПНР: по манометру на трубе 3 бар — какой ток должен быть в петле. Не сходится — искать, кто врёт: датчик, шкала в контроллере или провода.",
+    fields:[["x","Значение","",3],["a","Начало шкалы (Xmin)","",0],["b","Конец шкалы (Xmax)","",10]],
+    ex:[["3 бар, 0–10 бар",{x:3,a:0,b:10}],["0 °C, −50…+150 °C",{x:0,a:-50,b:150}],["5 бар, 0–16 бар",{x:5,a:0,b:16}]],
+    calc:v => { if (!(v.b > v.a)) return [`<div><span class="c">Конец шкалы больше начала.</span></div>`];
+      const fr = (v.x - v.a) / (v.b - v.a), I = 4 + 16 * fr;
+      return [zkL("1. Доля шкалы", `(${qn(v.x)} − (${qn(v.a)})) ÷ (${qn(v.b)} − (${qn(v.a)})) = <mark>${f(fr, 3)}</mark>`),
+        zkL("2. Ток: 4 мА + доля от 16 мА", `4 + 16 × ${f(fr, 3)} = <mark>${f(I, 2)} мА</mark>`),
+        zkL("3. На входе 250 Ом", `${f(I, 2)} мА × 250 Ом = ${f(I * 0.25, 2)} В`),
+        fr < 0 || fr > 1 ? `<div><span class="c">Значение за шкалой — датчик, настроенный по NE 43, выдаст не больше 20,5 и не меньше 3,8 мА (другие — до 23 мА, паспорт): подбери датчик на другой диапазон.</span></div>` : "",
+        zkU("доля × 16 мА + 4 мА = мА")]; },
+    err:"забывают прибавить 4 мА (3 бар → «4,8 мА») или берут шкалу из контроллера, а не из паспорта датчика." },
+  // Т8.2, раздел 4: бюджет петли двухпроводного датчика
+  loopU: { q:"Бюджет петли 4–20 мА", t:"Хватит ли вольт двухпроводному датчику при 20 мА", f:"Uдатч = Uпит − 0,02 × (Rвх + 0,0175 × 2L ÷ S) ≥ Uмин",
+    w:"блок питания, Rвх входа (паспорт), длина и сечение кабеля, Uмин датчика (паспорт)", ex1:"24 В, 250 Ом, 300 м 0,5 мм² → 18,6 В ≥ 12",
+    when:"проект или замена: другой блок питания, длинная трасса, вход с другим Rвх, искрозащитный барьер (Т8.9). Не хватило вольт — вверху шкалы датчик покажет меньше, чем есть.",
+    fields:[["U","Блок питания","В",24],["R","Вход контроллера (Rвх)","Ом",250],["L","Длина до датчика","м",300],["S","Сечение жилы","мм²",0.5],["m","Датчику нужно (Uмин)","В",12]],
+    ex:[["24 В, 250 Ом, 300 м",{U:24,R:250,L:300,S:0.5,m:12}],["12 В, 250 Ом, 300 м",{U:12,R:250,L:300,S:0.5,m:12}],["24 В, 250 Ом, 1 500 м 0,2 мм²",{U:24,R:250,L:1500,S:0.2,m:12}]],
+    calc:v => { if (!(v.U > 0 && v.R >= 0 && v.L >= 0 && v.S > 0 && v.m > 0)) return [`<div><span class="c">Вольты, длина и сечение больше нуля.</span></div>`];
+      const rw = 0.0175 * 2 * v.L / v.S, uIn = 0.02 * v.R, uW = 0.02 * rw, left = v.U - uIn - uW, rmax = (v.U - v.m) / 0.02, imax = (v.U - v.m) / (v.R + rw) * 1000;
+      return [zkL("1. Провода туда и обратно (Т2.3)", `0,0175 × 2 × ${qn(v.L)} ÷ ${qn(v.S)} = <mark>${f(rw, 1)} Ом</mark>`),
+        zkL("2. При 20 мА съедают вход и провода", `0,02 × (${qn(v.R)} + ${f(rw, 1)}) = <mark>${f(uIn + uW, 2)} В</mark>`),
+        zkL("3. Датчику остаётся", `${qn(v.U)} − ${f(uIn + uW, 2)} = <mark>${f(left, 1)} В</mark>`),
+        zkL("4. Сравни с паспортом", left >= v.m ? zkOk(true, `${f(left, 1)} ≥ ${qn(v.m)} В — хватает; на петлю можно до ${f(rmax, 0)} Ом`, "")
+          : imax < 4 ? zkOk(false, "", `не хватает даже при 4 мА — датчик не запустится; блок выше, Rвх меньше или жила толще`)
+          : zkOk(false, "", `${f(left, 1)} < ${qn(v.m)} В — ток выше ${f(imax, 1)} мА не поднимется: вверху шкалы покажет меньше`)),
+        zkU("А × Ом = В")]; },
+    err:"берут блок 12 В, «раз датчик 12…36 В», и забывают, что вход 250 Ом при 20 мА съедает 5 В." },
+  // Т8.2, раздел 4: ток петли по вольтам на входном резисторе — не разрывая петлю
+  iRv: { q:"Ток петли по вольтам на резисторе", t:"Узнать ток петли вольтметром, не разрывая её", f:"I = U ÷ R",
+    w:"вольты на клеммах входного резистора и его номинал (паспорт входа)", ex1:"3 В на 250 Ом → 12 мА",
+    when:"работающий объект: разрывать петлю нельзя (контроллер увидит обрыв), а доступ к клеммам входа есть. Вольтметр параллельно резистору — процесс ничего не замечает.",
+    fields:[["U","Вольтметр на резисторе","В",3],["R","Номинал резистора (паспорт)","Ом",250]],
+    ex:[["3 В на 250 Ом",{U:3,R:250}],["1 В на 250 Ом",{U:1,R:250}],["0,6 В на 50 Ом",{U:0.6,R:50}]],
+    calc:v => { if (!(v.U >= 0 && v.R > 0)) return [`<div><span class="c">Омы больше нуля.</span></div>`];
+      const I = v.U / v.R * 1000;
+      return [zkL("1. Закон Ома (Т1.1)", `${qn(v.U)} ÷ ${qn(v.R)} = <mark>${f(I, 2)} мА</mark>`),
+        zkL("2. Доля шкалы", `(${f(I, 2)} − 4) ÷ 16 = <mark>${f((I - 4) / 16 * 100, 1)} %</mark>`),
+        zkL("3. Что это", I < 0.5 ? zkOk(false, "", "0 — обрыв или нет питания") : I <= 3.6 ? zkOk(false, "", "3,6 мА и ниже — отказ датчика") : I > 30 ? zkOk(false, "", "десятки мА — КЗ линии") : I >= 21 ? zkOk(false, "", "21 мА и выше — отказ «вверх», перегрузка или утечка") : zkOk(true, "в пределах шкалы", "")),
+        zkU("В ÷ Ом = А; × 1 000 = мА")]; },
+    err:"путают номинал резистора (50, 100 или 250 Ом — паспорт входа) или меряют не на резисторе, а на всей петле." },
   // ▲ Т8 · ZK
   // ▼ Т5 · ZK · поток А
   // Т5.1, раздел 2: сколько терминаторов на линии RS-485 — по омам между A и B (все приборы выключены)
@@ -12217,6 +12777,7 @@ const ZKM = [
   ["Электрика: три фазы", [["i3f","Ток трёхфазной нагрузки","кВт, cos φ, КПД"]]],
   // ▲ Т7 · ZKM
   // ▼ Т8 · ZKM · поток А
+  ["КИПиА: токовая петля 4–20 мА", [["i420v","Ток 4–20 мА → значение","шкала датчика"], ["i420i","Значение → ток 4–20 мА","что должен дать датчик"], ["loopU","Бюджет петли 4–20 мА","хватит ли вольт"], ["iRv","Ток петли по вольтам на резисторе","не разрывая петлю"]]],
   // ▲ Т8 · ZKM
   // ▼ Т5 · ZKM · поток А
   ["Автоматика: RS-485 и Modbus", [["rsT","Сколько терминаторов на линии","омы между A и B"], ["regV","Число из регистра Modbus","множитель, знак"], ["mbT","Сколько длится опрос линии","скорость, приборы, регистры"]]],
@@ -16130,6 +16691,168 @@ t33Quiz("rzv", [
 
 // ▲ Т7 · тренажёры
 // ▼ Т8 · тренажёры · поток А: тренажёры уроков Т8
+// ===== Т8.1, разделы 1–2: звено контура и сигнал (общий t33Quiz) =====
+t33Quiz("k8z", [
+  ["ИТП держит горячую воду 60 °C. Клапан с электроприводом на трубе теплоносителя — это…", ["Исполнительный механизм", "Датчик", "Контроллер"], 0,
+    "Он меняет процесс — пускает больше или меньше теплоносителя. Датчик меряет, контроллер сравнивает с уставкой и командует."],
+  ["Число «60 °C», которое держит контроллер ИТП, называется…", ["Уставка", "Параметр", "Сигнал"], 0,
+    "Уставку задаёт человек. Параметр — то, что меряют (температура), сигнал — то, что идёт по проводу (4–20 мА)."],
+  ["Комнатный термостат сам меряет и сам включает котёл. Что это?", ["Датчик и контроллер в одной коробке", "Только датчик", "Исполнительный механизм"], 0,
+    "Меряет — как датчик, сравнивает с уставкой и включает — как контроллер. Котёл (горелка) — исполнитель."],
+  ["Чем контур КИПиА отличается от пожарной сигнализации?", ["Исполнитель меняет то, что меряет датчик: круг замкнут", "Ничем", "В КИПиА нет датчиков"], 0,
+    "Клапан греет воду — датчик видит результат: обратная связь. Сирена дым не меняет — круга нет (Т4.0)."],
+  ["Сигнал «насос работает» от контактора насоса. Какой вход контроллера?", ["DI — дискретный", "AI — аналоговый", "AO — аналоговый выход"], 0,
+    "«Да — нет» — дискретный, и идёт в контроллер — вход. Обычно сухой контакт контактора (Т7.8)."],
+  ["Датчик температуры с выходом 4–20 мА. Какой вход?", ["AI — аналоговый", "DI — дискретный", "DO — дискретный выход"], 0,
+    "Ток показывает число — аналоговый сигнал, в контроллер — вход."],
+  ["Контроллер командует клапаном «открой на 35 %». Что это для контроллера?", ["AO — аналоговый выход", "AI — аналоговый вход", "DI — дискретный вход"], 0,
+    "Направление считают от контроллера: команда из него — выход; число — аналоговый."],
+  ["Счётчик тепла отдаёт десяток величин. Как его чаще подключают?", ["RS-485, Modbus — одна пара на все числа", "Десять пар 4–20 мА", "Дискретными входами"], 0,
+    "Цифровой интерфейс (Т5.1): одна пара на все приборы и все числа."],
+]);
+
+// ===== Т8.1, раздел 3: слаботочник рядом с КИПиА — можно или нельзя (общий t33Quiz) =====
+t33Quiz("k8b", [
+  ["Датчик давления на трубе ИТП «просто на резьбе». Открутить, чтобы прочитать маркировку?", ["Нельзя: труба под давлением и горячая — снимают после сброса давления, и не ты", "Можно, если быстро", "Можно в перчатках"], 0,
+    "Открутишь — струя кипятка. Снимают, когда участок перекрыт и давление сброшено (паспорт датчика); делает эксплуатация или слесарь КИПиА."],
+  ["Нужно проверить линию датчика на работающем ИТП. С чего начать?", ["Разрешение начальника смены: контур переводят в ручной режим", "Сразу разомкнуть провод", "Выключить автомат шкафа"], 0,
+    "Разрыв линии контроллер примет за обрыв или «холодно» и сдвинет клапан. Проверка под напряжением — с разрешения начальника смены (ПОТЭЭ, п. 43.4)."],
+  ["Датчик, который проверяешь, — защита от замерзания калорифера. Контур — в ручной режим?", ["Только с разрешения ответственного, на время и с записью: защита отключится", "Да, как всегда", "Защиту отключать не нужно — она сама"], 0,
+    "Ручной режим отключает и защиту. Работать с отключёнными защитами запрещено (924н, п. 41)."],
+  ["Клеммы 24 В — в шкафу рядом с контакторами насоса. Можно ли тебе мерить там сигнал под напряжением?", ["Только по распоряжению и с группой, 230 В рядом закрыты; иначе меряет наладчик", "Да, 24 В безопасно", "Да, если не трогать контакторы"], 0,
+    "Шкаф с 230/400 В — электроустановка, даже твои 24 В в нём (Т7.9): работа по наряду, распоряжению или перечню (ПОТЭЭ, пп. 4.1, 4.2), под напряжением — по п. 4.5. Монтаж — при снятом напряжении."],
+  ["Хочешь проверить выход «пуск насоса» — подать на него «1» с ноутбука.", ["Только по согласованию: насос реально запустится", "Можно, это же проверка", "Можно, если насос выключен автоматом"], 0,
+    "Выход управляет живым процессом. Как с записью регистров в Т5.1 — только когда те, кто управляет, готовы."],
+  ["Что из этого — работа монтажника слаботочки рядом с КИП?", ["Кабель от датчика до шкафа, клеммы, маркировка, прозвонка, проверка сигнала", "Снять датчик с трубы", "Подключить двигатель насоса 400 В"], 0,
+    "Трубы — эксплуатация и слесари КИПиА, силовое — электрик. Сигналы 24 В, 4–20 мА, RS-485 — твоё."],
+]);
+
+// ===== Т8.2, разделы 1–2: шкала — ток ↔ значение =====
+const P8S_K = [["Давление 0–10 бар", 0, 10, "бар", 1], ["Температура −50…+150 °C", -50, 150, "°C", 0], ["Уровень 0–4 м", 0, 4, "м", 2]];
+const P8S = { k:0, x:5 };
+function p8sRender(){
+  const fm = (x, d) => f(x, d).replace("-", "−");
+  const [, a, b, u, d] = P8S_K[P8S.k], frac = (P8S.x - a) / (b - a), I = 4 + 16 * frac;
+  setSeg("p8sK", String(P8S.k));
+  const r = $("p8sX"); r.min = a; r.max = b; r.step = (b - a) / 100; r.value = P8S.x;
+  $("p8sXv").textContent = fm(P8S.x, d) + " " + u;
+  $("p8sI").textContent = f(I, 2) + " мА"; $("p8sP").textContent = f(frac * 100, 0) + " %"; $("p8sU").textContent = f(I * 0.25, 2) + " В";
+  const X = mA => 20 + mA * 14;                       // 0…22 мА → 20…328
+  let g = `<line x1="${X(0)}" y1="60" x2="${X(22)}" y2="60" stroke="var(--line)" stroke-width="10"/>`
+    + `<line x1="${X(4)}" y1="60" x2="${X(20)}" y2="60" stroke="var(--ok)" stroke-width="10" opacity=".5"/>`;
+  [0, 4, 8, 12, 16, 20].forEach(m => { g += `<line x1="${X(m)}" y1="50" x2="${X(m)}" y2="70" stroke="var(--fg)"/><text class="t m" x="${X(m)}" y="88" text-anchor="middle">${m}</text>`
+    + (m >= 4 ? `<text class="t m mu" x="${X(m)}" y="108" text-anchor="middle">${fm(a + (m - 4) / 16 * (b - a), d)}</text>` : ""); });
+  g += `<text class="t m mu" x="4" y="108">обрыв</text>`;
+  g += `<path d="M${X(I)} 44 l-7 -12 h14 z" fill="var(--gold)"/><text class="t b" x="${X(I)}" y="24" text-anchor="middle">${f(I, 1)} мА</text>`;
+  g += `<text class="t m mu" x="${X(0)}" y="130">мА</text><text class="t m mu" x="${X(22)}" y="130" text-anchor="end">${u}</text>`;
+  $("p8sG").innerHTML = g;
+  $("p8sMsg").className = "mm-msg ok";
+  $("p8sMsg").innerHTML = `<p>Доля шкалы: (${f(I, 2)} − 4) ÷ 16 = ${f(frac, 3)}. Значение: ${fm(a, d)} + ${f(frac, 3)} × (${fm(b, d)} − (${fm(a, d)})) = <b>${fm(P8S.x, d)} ${u}</b>. `
+    + `На входе 250 Ом: ${f(I, 2)} мА × 250 Ом = ${f(I * 0.25, 2)} В.${a < 0 ? " Шкала начинается не с нуля — 4 мА это " + fm(a, 0) + " " + u + "." : ""}</p>`;
+}
+document.querySelectorAll("#p8sK button").forEach(bt => bt.addEventListener("click", () => { P8S.k = +bt.dataset.v; const [, a, b] = P8S_K[P8S.k]; P8S.x = (a + b) / 2; p8sRender(); }));
+$("p8sX").addEventListener("input", e => { P8S.x = +e.target.value; p8sRender(); });
+p8sRender();
+
+// ===== Т8.2, раздел 3: что показывает петля — норма, обрыв, КЗ, отказ (датчик 0–10 бар, блок 24 В, вход 250 Ом) =====
+const P8L = { s:"ok", x:5 };
+const P8L_T = {
+  ok:  ["Норма", "Ток в коридоре 4–20 мА — контроллер пересчитывает его в давление по шкале 0–10 бар."],
+  obr: ["Обрыв", "Цепь разомкнута — тока нет (Т1.3). С «живым нулём» 0 мА — это неисправность, а не «давление ноль». Ищи провод, клемму, предохранитель и блок питания петли."],
+  kz:  ["КЗ линии", "Провода замкнулись до датчика: ток держит только резистор входа — 24 В ÷ 250 Ом ≈ 96 мА (замкнуло у самого датчика — плюс провода: 24 ÷ 271 ≈ 89 мА), на резисторе ≈ 2,3 Вт. Вход без ограничения тока может сгореть — паспорт входа."],
+  fdn: ["Отказ «вниз»", "Датчик сам опустил ток до 3,6 мА и ниже — так он сообщает, что сломался (NAMUR NE 43). Смотри его диагностику (HART) и паспорт."],
+  fup: ["Отказ «вверх»", "21 мА и выше — датчик сообщает отказ «вверх» (NE 43). Похожий ток даёт утечка между проводами по влаге; КЗ — уже десятки мА. Что выбрано у датчика, вверх или вниз, — его настройка."],
+  low: ["Блок 15 В вместо 24", "При 20 мА вход и провода съедают 0,02 × 271 ≈ 5,4 В — из 15 В датчику осталось бы 9,6, а нужно 12: ток выше ≈ 11 мА он не поднимет. Внизу шкалы всё верно, вверху — меньше, чем есть."],
+};
+function p8lI(){ const n = 4 + 1.6 * P8L.x;
+  return { ok:n, obr:0, kz:96, fdn:3.5, fup:21.5, low:Math.min(n, (15 - 12) / 271 * 1000) }[P8L.s]; }
+function p8lRender(){
+  setSeg("p8lF", P8L.s); $("p8lX").value = P8L.x; $("p8lXv").textContent = f(P8L.x, 1) + " бар";
+  const I = p8lI(), val = (I - 4) / 16 * 10;
+  const show = I < 0.5 ? ["ОБРЫВ", "bad"] : I < 3.6 ? ["ОТКАЗ ↓", "bad"] : I < 3.8 ? ["ниже шкалы", "warn"] : I <= 20.5 ? [f(val, 2) + " бар", I > 20 || I < 4 ? "warn" : "ok"] : I < 30 ? ["ОТКАЗ ↑", "bad"] : ["КЗ / выше", "bad"];
+  const c = show[1] === "ok" ? "var(--ok)" : show[1] === "warn" ? "var(--warn)" : "var(--bad)";
+  let g = `<rect class="box" x="10" y="20" width="90" height="40" rx="6"/><text class="t m" x="55" y="45" text-anchor="middle">блок ${P8L.s === "low" ? 15 : 24} В</text>`
+    + `<rect class="box" x="230" y="20" width="100" height="40" rx="6"/><text class="t m" x="280" y="45" text-anchor="middle">датчик</text>`
+    + `<rect class="box" x="10" y="130" width="120" height="44" rx="6" style="stroke:${c}"/><text class="t m mu" x="70" y="148" text-anchor="middle">контроллер</text><text class="t b" x="70" y="166" text-anchor="middle" style="fill:${c}">${show[0]}</text>`
+    + `<line x1="100" y1="40" x2="230" y2="40" stroke="var(--fg)" stroke-width="3"/>`
+    + `<line x1="280" y1="60" x2="280" y2="152" stroke="var(--fg)" stroke-width="3"/><line x1="280" y1="152" x2="130" y2="152" stroke="var(--fg)" stroke-width="3"/>`
+    + `<line x1="55" y1="60" x2="55" y2="130" stroke="var(--fg)" stroke-width="3"/>`;
+  if (P8L.s === "obr") g += `<text class="t b" x="205" y="157" text-anchor="middle" style="fill:var(--bad)">✂</text><rect x="196" y="146" width="18" height="12" fill="var(--bg)"/>`;
+  if (P8L.s === "kz") g += `<line x1="200" y1="40" x2="200" y2="152" stroke="var(--bad)" stroke-width="3" stroke-dasharray="5 3"/><text class="t m" x="206" y="100" style="fill:var(--bad)">КЗ</text>`;
+  g += `<circle cx="160" cy="40" r="17" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><text class="t m" x="160" y="45" text-anchor="middle">мА</text>`
+    + `<text class="t b" x="160" y="84" text-anchor="middle">${I >= 30 ? "≈ 96" : f(I, 1)} мА</text>`;
+  $("p8lG").innerHTML = g;
+  $("p8lI").textContent = (I >= 30 ? "≈ 96" : f(I, 1)) + " мА"; $("p8lV").textContent = f(I * 0.25, 2) + " В"; $("p8lS").textContent = P8L_T[P8L.s][0];
+  $("p8lMsg").className = "mm-msg " + show[1]; $("p8lMsg").innerHTML = `<p>${P8L_T[P8L.s][1]}</p>`;
+}
+document.querySelectorAll("#p8lF button").forEach(bt => bt.addEventListener("click", () => { P8L.s = bt.dataset.v; p8lRender(); }));
+$("p8lX").addEventListener("input", e => { P8L.x = +e.target.value; p8lRender(); });
+p8lRender();
+
+// ===== Т8.2, раздел 3: загадка — сколько мА и что это (общий t33Quiz) =====
+t33Quiz("p8q", [
+  ["Датчик 0–10 бар, в петле 0 мА. Что это?", ["Обрыв линии или нет питания петли", "Давление 0 бар", "Отказ датчика «вверх»"], 0,
+    "С «живым нулём» ноль давления — 4 мА. 0 мА — цепь разомкнута или нет питания."],
+  ["Датчик 0–10 бар, в петле 4 мА.", ["Давление 0 бар — норма", "Обрыв", "Отказ датчика"], 0,
+    "4 мА — начало шкалы: (4 − 4) ÷ 16 = 0 → 0 бар. Ток есть — линия жива."],
+  ["В петле 3,5 мА.", ["Датчик сообщает отказ «вниз»", "Давление чуть ниже нуля — норма", "КЗ"], 0,
+    "Ниже 3,6 мА — сигнал отказа по NAMUR NE 43. Смотри диагностику датчика."],
+  ["В петле 22 мА, датчик по диагностике исправен.", ["Утечка между проводами по влаге или параметр сильно выше шкалы", "КЗ линии", "Обрыв"], 0,
+    "КЗ дало бы десятки мА (≈ 90–96). 22 мА: датчик насыщен (параметр за шкалой) или ток идёт мимо датчика по влаге — проверь сопротивление изоляции между жилами."],
+  ["Датчик −50…+150 °C, в петле 8 мА. Сколько градусов?", ["0 °C", "−25 °C", "50 °C"], 0,
+    "Доля (8 − 4) ÷ 16 = 0,25; −50 + 0,25 × 200 = 0 °C."],
+  ["Вверху шкалы датчик «застрял» на 11 мА, внизу всё верно. Похоже на…", ["Не хватает вольт в петле: проверь блок и бюджет", "Обрыв", "Неверная шкала в контроллере"], 0,
+    "Датчику не хватает напряжения — ток выше предела он не поднимет. Неверная шкала дала бы ошибку на всей шкале."],
+  ["Контроллер показывает «−25 %» давления при работающем насосе.", ["Похоже на 0 мА — обрыв", "Вакуум в трубе", "Датчик перегружен"], 0,
+    "−25 % шкалы = 0 мА: (0 − 4) ÷ 16 = −0,25. Так многие входы показывают обрыв."],
+]);
+
+// ===== Т8.2, раздел 4: бюджет петли — хватит ли вольт двухпроводному датчику =====
+const P8B = { U:24, L:300, S:0.5, R:250, m:12 };
+function p8bRender(){
+  setSeg("p8bS", String(P8B.S)); setSeg("p8bR", String(P8B.R)); setSeg("p8bM", String(P8B.m));
+  $("p8bU").value = P8B.U; $("p8bL").value = P8B.L; $("p8bUv").textContent = P8B.U + " В"; $("p8bLv").textContent = P8B.L + " м";
+  const rw = 0.0175 * 2 * P8B.L / P8B.S, uR = 0.02 * P8B.R, uW = 0.02 * rw, left = P8B.U - uR - uW, ok = left >= P8B.m;
+  const imax = Math.max(0, (P8B.U - P8B.m) / (P8B.R + rw) * 1000), rmax = (P8B.U - P8B.m) / 0.02;
+  const W = 320 / Math.max(P8B.U, uR + uW), xm = 10 + Math.max(0, P8B.U - P8B.m) * W;
+  const bar = (x, w, col) => w > 0 ? `<rect x="${x}" y="32" width="${w}" height="26" fill="${col}" opacity=".6"/>` : "";
+  const leg = (y, col, t) => `<rect x="10" y="${y - 11}" width="12" height="12" fill="${col}" opacity=".6"/><text class="t m" x="30" y="${y}">${t}</text>`;
+  let g = `<text class="t m mu" x="10" y="20">${P8B.U} В блока при 20 мА:</text>`;
+  g += bar(10, uR * W, "var(--warn)") + bar(10 + uR * W, uW * W, "var(--muted)") + bar(10 + (uR + uW) * W, Math.max(0, left) * W, ok ? "var(--ok)" : "var(--bad)");
+  g += `<line x1="${xm}" y1="26" x2="${xm}" y2="64" stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"/>`;
+  g += leg(84, "var(--warn)", `вход ${f(uR, 1)} В`) + leg(104, "var(--muted)", `провода ${f(uW, 2)} В (${f(rw, 1)} Ом)`)
+    + leg(124, ok ? "var(--ok)" : "var(--bad)", `датчику ${f(left, 1)} В`) + `<text class="t m mu" x="330" y="124" text-anchor="end">┆ нужно ${P8B.m}</text>`;
+  $("p8bG").innerHTML = g;
+  $("p8bLeft").textContent = f(left, 1) + " В"; $("p8bRm").textContent = rmax > 0 ? f(rmax, 0) + " Ом" : "—"; $("p8bIm").textContent = imax >= 20 ? "≥ 20 мА" : imax < 4 ? "не запустится" : f(imax, 1) + " мА";
+  $("p8bMsg").className = "mm-msg " + (ok ? "ok" : "bad");
+  $("p8bMsg").innerHTML = ok
+    ? `<p><b>Хватает:</b> при 20 мА вход съедает ${f(uR, 1)} В, провода ${f(uW, 2)} В, датчику остаётся ${f(left, 1)} В ≥ ${P8B.m} В. На петлю можно навесить до ${f(rmax, 0)} Ом: (${P8B.U} − ${P8B.m}) ÷ 0,02.</p>`
+    : imax < 4 ? `<p><b>Не хватает даже внизу шкалы:</b> при 4 мА вход и провода съедают ${f(0.004 * (P8B.R + rw), 1)} В, датчику остаётся ${f(P8B.U - 0.004 * (P8B.R + rw), 1)} В из нужных ${P8B.m} — он не запустится. Контроллер увидит ток ниже 4 мА, как при отказе или обрыве. Подними напряжение блока (в пределах паспорта датчика).</p>`
+    : `<p><b>Не хватает:</b> датчику остаётся ${f(left, 1)} В, а нужно ${P8B.m} В. Ток выше ${f(imax, 1)} мА он не поднимет — это ${f(Math.max(0, (imax - 4) / 16 * 100), 0)} % шкалы: вверху покажет меньше, чем есть. Подними напряжение блока (в пределах паспорта датчика), возьми вход с меньшим Rвх или толще провод.</p>`;
+}
+[["p8bS", "S"], ["p8bR", "R"], ["p8bM", "m"]].forEach(([id, k]) => document.querySelectorAll("#" + id + " button").forEach(bt => bt.addEventListener("click", () => { P8B[k] = +bt.dataset.v; p8bRender(); })));
+$("p8bU").addEventListener("input", e => { P8B.U = +e.target.value; p8bRender(); });
+$("p8bL").addEventListener("input", e => { P8B.L = +e.target.value; p8bRender(); });
+p8bRender();
+
+// ===== Т8.2, раздел 5: HART и дискретные сигналы (общий t33Quiz) =====
+t33Quiz("p8d", [
+  ["Почему контроллер не замечает HART поверх 4–20 мА?", ["Колебания маленькие и в среднем дают ноль — число не меняется", "HART идёт по третьему проводу", "Контроллер выключает петлю"], 0,
+    "Цифра — быстрые колебания тока около аналогового значения; среднее остаётся тем же."],
+  ["Что можно сделать по HART, не снимая датчик?", ["Прочитать и поменять шкалу, посмотреть диагностику", "Поменять мембрану", "Сбросить давление в трубе"], 0,
+    "Настройки и диагностика — по тем же двум проводам. Поменял шкалу — поменяй и в контроллере."],
+  ["Сигнал «авария насоса» — НР-контакт на простой DI. Провод оборвали. Что увидит контроллер?", ["«Нет аварии» — обрыв не виден", "«Авария»", "Ошибку «обрыв»"], 0,
+    "Разомкнутый контакт и оборванный провод дают одно и то же: 0 В, «0»."],
+  ["Как сделать, чтобы обрыв линии аварии был виден?", ["НЗ-контакт, резисторы с контролем линии или датчик NAMUR", "Взять кабель толще", "Поставить второй НР-контакт"], 0,
+    "НЗ: в норме «1», обрыв = «0» = авария (как охранный шлейф, Т1.8). Резисторы и NAMUR — ток в коридоре, как у шлейфа."],
+  ["Индуктивный датчик PNP подключили на вход «для NPN». Что будет?", ["Не сработает: PNP даёт плюс, а вход ждёт минус", "Сработает наоборот", "Сгорит контроллер"], 0,
+    "Тип выхода датчика и тип входа должны совпадать — по паспортам."],
+  ["Сухой контакт на DI: откуда на нём 24 В?", ["От блока питания шкафа через контакт (у части модулей — от самого входа)", "Из контакта", "Из датчика давления"], 0,
+    "У сухого контакта своего питания нет (Т1.8): он только замыкает цепь. Обычный вход 24 В ток потребляет (ГОСТ IEC 61131-2) — плюс приходит от блока шкафа."],
+  ["По HART запускаешь тест петли: датчик выдаст 20 мА. Что сначала?", ["Перевести контур в ручной режим — с разрешения", "Ничего, это же тест", "Отключить контроллер"], 0,
+    "Контроллер примет 20 мА за настоящее значение и двинет клапан. Коммуникатор сам напоминает убрать контур из автоматики."],
+]);
+
 // ▲ Т8 · тренажёры
 // ▼ Т5 · тренажёры · поток А: тренажёры уроков Т5
 // ===== Т5.1, разделы 1–2: собери линию RS-485 («Болид»: терминаторы 620 Ом, длина, отвод, «0 В») =====
@@ -16460,6 +17183,8 @@ const MODS = [
   { id:"m711", c:"Т7.11", n:"Розетки и аварийное освещение", d:"розетки и выключатели: высоты, количество, УЗО; ванные — зоны и IP; распаечные коробки; аварийное освещение — люксы, час, знаки «Выход»", s:[["rozetki","Розетки, коробки, аварийный свет"]] },
   // ▲ Т7 · MODS
   // ▼ Т8 · MODS · поток А (чаты 38–45)
+  { id:"m81", c:"Т8.1", n:"КИПиА: контур", d:"Датчик → контроллер → исполнительный механизм, уставка и обратная связь, сигналы DI, DO, AI, AO; где опасно рядом с КИП", s:[["kontur","Контур и сигналы"],["kipraboty","Работа рядом с КИП"]] },
+  { id:"m82", c:"Т8.2", n:"Токовая петля 4–20 мА", d:"Почему ток, «живой ноль», ток ↔ значение, обрыв, КЗ и отказ, бюджет петли, как измерить ток, HART, дискретные сигналы", s:[["petlya","Ток и шкала"],["petsost","Норма, обрыв, КЗ"],["petpit","Питание и замер"],["hart","HART и «да — нет»"]] },
   // ▲ Т8 · MODS
   // ▼ Т5 · MODS · поток А (чаты 35–37)
   { id:"m51", c:"Т5.1", n:"RS-485 и Modbus", d:"Пара и разница, цепочка и терминаторы, адреса и опрос, регистры и функции 03, 06, 16, Modbus TCP и шлюз", s:[["rs485","RS-485: пара и линия"],["mbadr","Адреса и опрос"],["modbus","Modbus RTU: регистры"],["mbtcp","Modbus TCP и шлюз"]] },
