@@ -580,6 +580,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">a = R × √2; штук ≈ ⌈L ÷ a⌉ × ⌈W ÷ a⌉</td><td><b>помещение</b>: сколько извещателей</td><td>R — дымовой 6,4 м (до 12 м), тепловой 3,5 м (до 9 м); каждую точку одним. «Двумя» — не × 2, а проверка: у угла второй ИП ≤ R</td><td class="ex">12 × 8 → 2 (безадресные — 4)</td><td><button type="button" class="preset" data-zk="ipKol">Посчитать</button></td></tr>
               <tr><td class="fm">ИПР = ⌈L ÷ 45⌉ + 1</td><td><b>коридор</b>: ручные извещатели</td><td>кнопки у выходов, между ≤ 45 м, до выхода из помещения ≤ 30 м (СП 484, п. 6.6.27)</td><td class="ex">80 м → 3</td><td><button type="button" class="preset" data-zk="iprN">Посчитать</button></td></tr>
               <tr><td class="fm">стена ≥ Σ ширин + (n − 1) × между + 2 × до угла</td><td><b>пост</b>: приборы в ряд</td><td>ширины — из паспортов; каждый зазор — из РЭ, о каком РЭ молчит — 50 мм (СП 484, п. 5.14); спереди ≥ 600 мм</td><td class="ex">710 + 4 × 50 = 910 мм</td><td><button type="button" class="preset" data-zk="mntW">Посчитать</button></td></tr>
+              <tr><td class="fm">L = S + 10 lg P − 20 lg r ≥ шум + 15</td><td><b>оповещатель</b>: хватит ли громкости</td><td>S — паспорт (дБ на 1 Вт и 1 м; не больше паспортного максимума), P — отвод, r — до дальней точки на 1,5 м; не тише 65 дБА, квартира +10 и 55 (СП 3, п. 6.8.2)</td><td class="ex">min(95,8; 95) − 18,1 = 76,9 ≥ 65</td><td><button type="button" class="preset" data-zk="souL">Посчитать</button></td></tr>
+              <tr><td class="fm">r = 10^((S + 10 lg P − нужно) ÷ 20)</td><td><b>оповещатель</b>: докуда хватит</td><td>самая дальняя точка — не дальше r; вдвое дальше — минус 6 дБ</td><td class="ex">кафе: 10^(15 ÷ 20) ≈ 5,6 м</td><td><button type="button" class="preset" data-zk="souR">Посчитать</button></td></tr>
+              <tr><td class="fm">n × p ≤ Pус; ΔU = (Σ ÷ 100) × R ≤ 10 %</td><td><b>линия 100 В</b>: усилитель и кабель</td><td>p — потребляемая (нет данных — × 1,25); R = 0,0175 × 2L ÷ s, s — сечение (Т2.3); 10 % — ориентир СП 3, п. В.3.4</td><td class="ex">40 × 3,75 = 150 Вт; 7 В — 7 %</td><td><button type="button" class="preset" data-zk="souP">Посчитать</button></td></tr>
               <!-- ▲ Т4 · формулы -->
               <!-- ▼ Т6 · формулы · поток Б -->
               <!-- ▲ Т6 · формулы -->
@@ -8123,6 +8126,378 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </details>
       </section>
 
+      <section class="sec" id="souespos">
+        <details class="acc" data-acc="souespos">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.5 · раздел 1 из 4 · способы оповещения</span>
+          <h2>СОУЭ: какой способ какому зданию</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>С 1 июня 2026 г. «типов СОУЭ» нет — есть четыре способа: звуковой, речевой, световой, тактильный.</b>
+          Звуковой или речевой — по таблице Б.1 СП 3.13130.2026 (порог площади, высоты или числа людей); световой и тактильный —
+          для глухих, в наушниках и в шуме выше 85 дБА. Включается автоматически за ≤ 10 с от «Пожара» (п. 6.3.2).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>СОУЭ</b></td><td>система оповещения и управления эвакуацией людей при пожаре (Т4.0)</td></tr>
+            <tr><td><b>СП 3</b></td><td>СП 3.13130.2026 — с 1 июня 2026 г. вместо СП 3.13130.2009 (приказ МЧС № 133)</td></tr>
+            <tr><td><b>ОП</b></td><td>оповещатель пожарный: сирена, громкоговоритель, мигалка, вибробраслет</td></tr>
+            <tr><td><b>ППУ</b></td><td>прибор пожарный управления: включает оповещение (Т4.4)</td></tr>
+            <tr><td><b>КФПО</b></td><td>класс функциональной пожарной опасности: Ф1.1 детсады, Ф1.3 жильё, Ф3.1 магазины, Ф4.3 офисы…</td></tr>
+            <tr><td><b>дБА</b></td><td>децибелы с поправкой под ухо — раздел 2</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: от дыма до оповещения</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 270" role="img" aria-label="Дым замечает извещатель, прибор приёмно-контрольный выдаёт «Пожар», сигнал идёт на прибор управления оповещением, и не позже чем через 10 секунд включается оповещение. Четыре способа: звуковой — сирена, речевой — голосом говорит, куда идти, световой — мигалки 0,5–2 герца, тактильный — вибрация. Звуковой или речевой выбирают по таблице Б.1, световой и тактильный — по пунктам 6.2.9 и 6.2.10.">
+            <rect class="box" x="10" y="16" width="150" height="56" rx="8"/><text class="t b" x="85" y="40" text-anchor="middle">Дым → ИП</text><text class="t mu" x="85" y="60" text-anchor="middle">Т4.3</text>
+            <rect class="box" x="200" y="16" width="170" height="56" rx="8"/><text class="t b" x="285" y="40" text-anchor="middle">ППКП: «Пожар»</text><text class="t mu" x="285" y="60" text-anchor="middle">СП 484, п. 7.2.1</text>
+            <rect class="box" x="410" y="16" width="190" height="56" rx="8"/><text class="t b" x="505" y="40" text-anchor="middle">ППУ СОУЭ</text><text class="t mu" x="505" y="60" text-anchor="middle">≤ 10 с (СП 3, п. 6.3.2)</text>
+            <rect x="640" y="16" width="180" height="56" rx="8" fill="none" stroke="var(--bad)" stroke-width="2"/><text class="t b" x="730" y="40" text-anchor="middle">Оповещение</text><text class="t mu" x="730" y="60" text-anchor="middle">выключить — вручную</text>
+            <line x1="160" y1="44" x2="198" y2="44" stroke="currentColor" marker-end="url(#ah)"/><line x1="370" y1="44" x2="408" y2="44" stroke="currentColor" marker-end="url(#ah)"/><line x1="600" y1="44" x2="638" y2="44" stroke="currentColor" marker-end="url(#ah)"/>
+            <path d="M730 72 V96 H100 V112 M310 96 V112 M520 96 V112 M730 96 V112" fill="none" stroke="currentColor"/>
+            <rect class="box" x="10" y="114" width="180" height="70" rx="8"/><text class="t b" x="100" y="140" text-anchor="middle">Звуковой</text><text class="t mu" x="100" y="162" text-anchor="middle">сирена, тон</text>
+            <rect class="box" x="220" y="114" width="180" height="70" rx="8"/><text class="t b" x="310" y="140" text-anchor="middle">Речевой</text><text class="t mu" x="310" y="162" text-anchor="middle">говорит, куда идти</text>
+            <rect class="box" x="430" y="114" width="180" height="70" rx="8"/><text class="t b" x="520" y="140" text-anchor="middle">Световой</text><text class="t mu" x="520" y="162" text-anchor="middle">вспышки 0,5–2 Гц</text>
+            <rect class="box" x="640" y="114" width="180" height="70" rx="8"/><text class="t b" x="730" y="140" text-anchor="middle">Тактильный</text><text class="t mu" x="730" y="162" text-anchor="middle">вибрация, браслет</text>
+            <text class="t" x="205" y="212" text-anchor="middle">какой из двух — табл. Б.1 (п. 6.2.7)</text>
+            <text class="t" x="625" y="212" text-anchor="middle">кому — пп. 6.2.9, 6.2.10</text>
+            <text class="t mu" x="415" y="250" text-anchor="middle">старые типы: 1–2 → звуковой, 3–5 → речевой (прил. А, табл. А.1)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: какой тип СОУЭ — какой способ</h4></summary>
+          <p class="note" style="margin:0 0 12px">Здание — выбери способ оповещения по СП 3.13130.2026. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="ouQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="ouO"></div>
+          <div class="mm-msg" id="ouMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="ouNext">🎲 Следующее здание</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Таблица Б.1: порог «звуковой → речевой»</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Детсады, больницы (Ф1.1)</b></td><td>речевой с 3 000 м²</td></tr>
+              <tr><td><b>Гостиницы, общежития (Ф1.2)</b></td><td>речевой с 3 500 м²</td></tr>
+              <tr><td><b>Жилые дома (Ф1.3)</b></td><td>речевой с высоты 28 м</td></tr>
+              <tr><td><b>Театры, кино, трибуны (Ф2.1, Ф2.3)</b></td><td>речевой больше 200 человек</td></tr>
+              <tr><td><b>Магазины (Ф3.1)</b></td><td>речевой с 3 500 м²</td></tr>
+              <tr><td><b>Кафе (Ф3.2)</b></td><td>речевой с 800 м²</td></tr>
+              <tr><td><b>Школы, вузы (Ф4.1, Ф4.2)</b></td><td>речевой с 3 000 м²</td></tr>
+              <tr><td><b>Офисы (Ф4.3)</b></td><td>речевой с 5 000 м²</td></tr>
+              <tr><td><b>Склады, производство (Ф5)</b></td><td>звуковой (можно речевой по заданию)</td></tr>
+              <tr><td><b>Подземная стоянка</b></td><td>речевой с 50 машино-мест</td></tr>
+              <tr><td><b>Иные здания и помещения, где 50 человек и больше сразу</b></td><td>речевой (строка 22 — для того, чего нет в строках 1–21)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Площадь — суммарная, всего здания (прим. 4); порог можно превысить на 5 % (прим. 2). В
+              венткамерах, на чердаках, в электрощитовых, санузлах и где шум больше 85 дБА речевой можно заменить звуковым (прим. 3).
+              Таблица сокращена — полная в СП 3.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Световой, тактильный, знаки «Выход»</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Световой</b></td><td>глухим (кроме жилых домов Ф1.3, Ф1.4); в наушниках и берушах; где громко нельзя; шум выше 85 дБА (п. 6.2.9). Вспышки 0,5–2 Гц (п. 6.16.1); высота — до 2,5 м по оси движения или 1,9…2,3 м на стене (п. 6.16.2)</td></tr>
+              <tr><td><b>Тактильный</b></td><td>вибрация или браслет: глухим, в наушниках, в шуме выше 85 дБА, персоналу (пп. 6.2.5, 6.2.10)</td></tr>
+              <tr><td><b>Знак «Выход»</b></td><td>теперь эвакуационный знак (раздел 9): над дверью 2,0…3,0 м по нижнему краю, на стене 1,5…2,0 м (пп. 9.3.6, 9.3.7)</td></tr>
+              <tr><td><b>Подсветка</b></td><td>световым ОП или фотолюминесценция (п. 9.4.1); при пожаре знак горит постоянно (п. 9.5.1)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как включается и выключается</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Сам, за ≤ 10 с</b><span>от сигнала сигнализации или пожаротушения (СП 3, п. 6.3.2; СП 484, п. 7.2.1); радио — 10 с зона, 32 с здание</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Вручную — с ППУ</b><span>каждая зона или все сразу, с уровнем доступа (п. 6.3.4)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Музыку — выключить до оповещения</b><span>реклама, фон, концертная аппаратура (п. 6.3.7) — раздел 4</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Само замолчит через минуту»</b><span>выключают вручную (п. 6.3.5); само — только в пожаробезопасной зоне и не раньше 3 мин (п. 6.3.6)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«СОУЭ 3-го типа» на новый объект</b><span>с 1 июня 2026 г. — способ; тип — только перевести по табл. А.1</span></div></li>
+            </ul>
+            <p class="note" style="margin:8px 0 0">Что ещё включается и выключается по «Пожару» — вентиляция, лифты, двери — Т4.10.</p>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="souegrom">
+        <details class="acc" data-acc="souegrom">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.5 · раздел 2 из 4 · громкость</span>
+          <h2>Громкость: хватит ли</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Сигнал — на 15 дБ громче шума и не тише 65 дБА, в любой точке на высоте 1,5 м</b> (СП 3, п. 6.8.2; в
+          квартирах +10 и 55). Сверху — не больше 110 дБА на 1,5 м (п. 6.8.4). Уровень в точке: <b>L = S + 10 lg P − 20 lg r</b>
+          (прил. В): вдвое дальше — минус 6 дБ.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>дБ</b></td><td>децибел: +3 дБ — мощность вдвое, +10 дБ — в 10 раз (как в оптике, Т3.5)</td></tr>
+            <tr><td><b>дБА</b></td><td>децибелы с поправкой «А» под ухо; на 1 000 Гц поправка 0 (СП 3, табл. В.2)</td></tr>
+            <tr><td><b>УЗД</b></td><td>уровень звукового давления — громкость; меряют шумомером</td></tr>
+            <tr><td><b>S</b></td><td>чувствительность оповещателя из паспорта: дБ на 1 Вт и 1 м (на 1 кГц)</td></tr>
+            <tr><td><b>lg</b></td><td>десятичный логарифм: lg 10 = 1, lg 100 = 2, lg 2 ≈ 0,3</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: вдвое дальше — минус 6 дБ</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Оповещатель с чувствительностью 91 децибел на 1 ватт и 1 метр включён на 3 ватта, паспортный максимум 95 децибел: 95 на 1 метре, 89 на 2 метрах, 83 на 4 метрах, 76,9 на 8 метрах. Норма для офиса с шумом 50 — 65, хватает. Для кафе с шумом 65 — 80, не хватает.">
+            <circle cx="40" cy="70" r="16" fill="none" stroke="currentColor" stroke-width="2"/><text class="t b" x="40" y="75" text-anchor="middle">ОП</text>
+            <text class="t mu" x="40" y="112" text-anchor="middle">91 дБ</text><text class="t mu" x="40" y="130" text-anchor="middle">3 Вт, макс. 95</text>
+            <line x1="60" y1="70" x2="800" y2="70" stroke="currentColor" marker-end="url(#ah)"/>
+            <line x1="130" y1="60" x2="130" y2="80" stroke="currentColor"/><text class="t" x="130" y="50" text-anchor="middle">1 м</text><text class="t b" x="130" y="102" text-anchor="middle">95</text>
+            <line x1="220" y1="60" x2="220" y2="80" stroke="currentColor"/><text class="t" x="220" y="50" text-anchor="middle">2 м</text><text class="t b" x="220" y="102" text-anchor="middle">89</text>
+            <line x1="400" y1="60" x2="400" y2="80" stroke="currentColor"/><text class="t" x="400" y="50" text-anchor="middle">4 м</text><text class="t b" x="400" y="102" text-anchor="middle">83</text>
+            <line x1="760" y1="60" x2="760" y2="80" stroke="currentColor"/><text class="t" x="760" y="50" text-anchor="middle">8 м</text><text class="t b" x="760" y="102" text-anchor="middle">76,9</text>
+            <text class="t mu" x="445" y="130" text-anchor="middle">L = min(91 + 10 lg 3; 95) − 20 lg r: по оси; «вдвое дальше» — минус 6 дБ</text>
+            <rect class="box" x="60" y="156" width="340" height="70" rx="8"/><text class="t b" x="230" y="182" text-anchor="middle">Офис: шум 50 → нужно 65</text><text class="t mu" x="230" y="206" text-anchor="middle">76,9 ≥ 65 — хватает ✓</text>
+            <rect x="430" y="156" width="340" height="70" rx="8" fill="none" stroke="var(--bad)" stroke-width="2"/><text class="t b" x="600" y="182" text-anchor="middle">Кафе: шум 65 → нужно 80</text><text class="t mu" x="600" y="206" text-anchor="middle">76,9 &lt; 80 — не хватает ✗</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: хватит ли громкости</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери помещение, двигай чувствительность, мощность отвода и расстояние до самой дальней точки.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><label for="olRm">Помещение (шум — СП 3, табл. В.1)</label><select class="zk-sel" id="olRm">
+                <option value="0" selected>Офис — 50 дБА</option><option value="1">Торговый зал — 60 дБА</option><option value="2">Класс — 60 дБА</option>
+                <option value="3">Зал кафе — 65 дБА</option><option value="4">Автостоянка — 70 дБА</option><option value="5">Номер гостиницы, спят — 50 дБА</option>
+                <option value="6">Комната квартиры — 40 дБА</option><option value="7">Венткамера — 80 дБА</option></select></div>
+              <div style="margin-top:10px"><label for="olMx">Максимум из паспорта (на 1 м)</label><select class="zk-sel" id="olMx">
+                <option value="0">не указан</option><option value="95" selected>95 дБ (ОПР-С103.1)</option><option value="100">100 дБ</option><option value="105">105 дБ</option></select></div>
+              <div style="margin-top:10px"><label class="lbl" for="olS">Чувствительность S: <b id="olSv"></b></label><input id="olS" type="range" min="80" max="100" step="1" value="91"></div>
+              <div style="margin-top:10px"><label class="lbl" for="olP">Отвод P: <b id="olPv"></b></label><input id="olP" type="range" min="0" max="5" step="1" value="2"></div>
+              <div style="margin-top:10px"><label class="lbl" for="olR">До дальней точки r: <b id="olRv"></b></label><input id="olR" type="range" min="1" max="30" step="0.5" value="8"></div>
+              <div style="margin-top:10px"><span class="lbl">Примеры</span><div class="pd-pts" id="olEx">
+                <button type="button" class="preset" data-i="0">ОПР-С103.1, офис, 8 м</button><button type="button" class="preset" data-i="1">Тот же в кафе</button>
+                <button type="button" class="preset" data-i="2">Номер гостиницы, 3 м</button></div></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="olL"></b><span>дойдёт</span></div>
+                <div><b class="txt" id="olN"></b><span>нужно</span></div>
+                <div><b><span class="pill" id="olSt"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="olMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Норма громкости — СП 3.13130.2026</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Громче шума</b></td><td>на 15 дБ, в квартирах на 10 (п. 6.8.2)</td></tr>
+              <tr><td><b>Не тише</b></td><td>65 дБА, в квартирах 55 (п. 6.8.2)</td></tr>
+              <tr><td><b>Где мерить</b></td><td>любая точка на 1,5 м от пола, двери закрыты</td></tr>
+              <tr><td><b>Шум &gt; 85 дБА</b></td><td>≥ 105 дБА и обязательно мигалки и (или) вибрация</td></tr>
+              <tr><td><b>Не громче</b></td><td>110 дБА на 1,5 м, 120 — в других доступных местах (п. 6.8.4); Ф1.1 — 95 (п. 6.8.5)</td></tr>
+              <tr><td><b>Спальни</b></td><td>у головы спящего: шум + 15, от 75 до 95 дБА (п. 6.9.1)</td></tr>
+              <tr><td><b>Высота ОП</b></td><td>≥ 2,3 м от пола до низа корпуса; ниже — только с защитой от снятия; в квартирах — без ограничения (п. 6.18.1). Монтаж на высоте — Т2.7</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">В старом СП 3.13130.2009 было «75 дБА на 3 м», «в спальнях ≥ 70» и «верх оповещателя ≥ 2,3 м» — теперь норма в любой точке, а 2,3 м — до низа корпуса.</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Шум помещений — СП 3, табл. В.1</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>40</b></td><td>жилые комнаты квартир</td></tr>
+              <tr><td><b>50</b></td><td>офисы, номера гостиниц, спальни общежитий, кабинеты врачей</td></tr>
+              <tr><td><b>60</b></td><td>классы, торговые залы, зрительные залы, вокзалы</td></tr>
+              <tr><td><b>65</b></td><td>залы кафе, спортзалы, серверные</td></tr>
+              <tr><td><b>70</b></td><td>автостоянки, музыкальные классы, кухни ресторанов</td></tr>
+              <tr><td><b>80</b></td><td>венткамеры, насосные, стадионы</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Справочно: при вводе системы шум уточняют замером (табл. В.1, прим. 2).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как считать по шагам</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>1. На 1 м</b></td><td>S + 10 × lg P: 91 + 4,8 = 95,8 дБ, но паспортный максимум 95 → берём 95</td></tr>
+              <tr><td><b>2. До точки</b></td><td>− 20 × lg r: 95 − 20 × lg 8 = 95 − 18,1 = 76,9 дБ (по оси)</td></tr>
+              <tr><td><b>3. Нужно</b></td><td>шум + 15, не меньше 65: офис 50 → 65</td></tr>
+              <tr><td><b>4. Сравнить</b></td><td>76,9 ≥ 65 ✓; кафе — нужно 80 ✗</td></tr>
+              <tr><td><b>Докуда хватит</b></td><td>r = 10^((95 − 80) ÷ 20) ≈ 5,6 м</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">S в паспорте диапазоном — бери меньшее (п. В.3.5). Вне оси оповещателя тише — по диаграмме направленности, на краю угла раскрыва ≈ −6 дБ (пп. В.4.1, В.4.2). Сирена: вместо S + 10 lg P — уровень на 1 м из паспорта.
+              <button type="button" class="preset" data-zk="souL">Сколько дойдёт</button>
+              <button type="button" class="preset" data-zk="souR">Докуда хватит</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Как меряют и где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Шумомер в 1 м по оси, на 1,5 м</b><span>в самом удалённом помещении; в спальнях — у головы; берут максимум (ГОСТ Р 59639, п. Б.4.1)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>И дальние углы</b><span>норма СП 3 — в любой точке, поэтому дальнюю точку меряют отдельно (общая практика)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Беруши у сирены</b><span>рядом больше 100 дБА (общая практика)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Уровень «на 1 м» сравнили с нормой</b><span>норма — в самой дальней точке</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Вдвое дальше — вдвое тише»</b><span>минус 6 дБ; 8 м — минус 18 дБ от первого метра</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Громче «на всякий случай»</b><span>в спальнях и детсадах потолок 95 дБА</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="soue100">
+        <details class="acc" data-acc="soue100">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.5 · раздел 3 из 4 · линия 100 В</span>
+          <h2>Речевое оповещение и линия 100 В</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Усилитель гонит звук по линии 100 В, в каждом громкоговорителе — трансформатор с отводами.</b> Высокое
+          напряжение — маленький ток и малая потеря в проводах (Т2.3). Сумма потребляемых мощностей ≤ мощности усилителя;
+          снятый оповещатель — «неисправность» за ≤ 100 с. 100 В — уже не сверхнизкое: монтаж — с отключённым блоком.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ОП, РО</b></td><td>оповещатель пожарный; РО — речевой оповещатель (так у «Болида»)</td></tr>
+            <tr><td><b>МК</b></td><td>модуль контроля линии «Рупор-300-МК» — в конце линии</td></tr>
+            <tr><td><b>Отвод</b></td><td>клемма трансформатора: 6, 3 или 1,5 Вт — громче или тише</td></tr>
+            <tr><td><b>СНН</b></td><td>сверхнизкое напряжение: до 50 В переменного (ПУЭ, п. 1.7.43)</td></tr>
+            <tr><td><b>FR</b></td><td>кабель, работающий в огне (Т2.2)</td></tr>
+            <tr><td><b>АКБ</b></td><td>аккумуляторная батарея блока</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: блок — линия — оповещатели</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Блок речевого оповещения «Рупор-300» с усилителем до 300 ватт, питание 230 вольт и аккумуляторы, команда «Пожар» от прибора. От блока — линия 100 вольт к оповещателям на 3, 3, 1 и 6 ватт; провода заходят на клеммы каждого оповещателя. В конце линии — модуль контроля. Сумма потребляемых мощностей не больше мощности усилителя, просадка в линии не больше 10 процентов.">
+            <rect x="10" y="40" width="190" height="110" rx="8" fill="none" stroke="var(--bad)" stroke-width="2"/><text class="t b" x="105" y="70" text-anchor="middle">«Рупор-300»</text><text class="t mu" x="105" y="94" text-anchor="middle">записи, усилитель</text><text class="t mu" x="105" y="116" text-anchor="middle">до 300 Вт</text><text class="t mu" x="105" y="138" text-anchor="middle">230 В + АКБ</text>
+            <line x1="200" y1="80" x2="800" y2="80" stroke="currentColor" stroke-width="3"/><line x1="200" y1="110" x2="800" y2="110" stroke="currentColor" stroke-width="3"/>
+            <text class="t b" x="300" y="70" text-anchor="middle">линия 100 В</text>
+            <rect class="box" x="360" y="140" width="80" height="44" rx="6"/><text class="t" x="400" y="167" text-anchor="middle">3 Вт</text>
+            <rect class="box" x="470" y="140" width="80" height="44" rx="6"/><text class="t" x="510" y="167" text-anchor="middle">3 Вт</text>
+            <rect class="box" x="580" y="140" width="80" height="44" rx="6"/><text class="t" x="620" y="167" text-anchor="middle">1 Вт</text>
+            <rect class="box" x="690" y="140" width="80" height="44" rx="6"/><text class="t" x="730" y="167" text-anchor="middle">6 Вт</text>
+            <path d="M385 80 V140 M415 110 V140 M495 80 V140 M525 110 V140 M605 80 V140 M635 110 V140 M715 80 V140 M745 110 V140" stroke="currentColor"/>
+            <rect class="box" x="776" y="66" width="48" height="58" rx="6"/><text class="t b" x="800" y="100" text-anchor="middle">МК</text>
+            <text class="t mu" x="415" y="214" text-anchor="middle">Σ потребляемых ≤ мощности усилителя · просадка ≤ 10 % (СП 3, п. В.3.4)</text>
+            <text class="t mu" x="415" y="238" text-anchor="middle">снятый ОП, обрыв, КЗ → «неисправность» за ≤ 100 с (пп. 5.4.2, 5.4.4)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: что не так с линией 100 В</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация на объекте — выбери, как правильно.</p>
+          <div class="mm-msg warn" id="onQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="onO"></div>
+          <div class="mm-msg" id="onMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="onNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Почему 100 В — расчёт</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Нагрузка</b></td><td>40 ОПР-С103.1 на 3 Вт × 3,75 Вт потребляемых = 150 Вт</td></tr>
+              <tr><td><b>Провода</b></td><td>200 м, 1,5 мм²: R = 0,0175 × 2 × 200 ÷ 1,5 = 4,67 Ом (Т2.3)</td></tr>
+              <tr><td><b>При 100 В</b></td><td>I = 150 ÷ 100 = 1,5 А; потеря 1,5 × 4,67 = 7 В — 7 % ✓ (ориентир ≤ 10 % — справочное прил. В, п. В.3.4)</td></tr>
+              <tr><td><b>При 24 В</b></td><td>I = 6,25 А; потеря 29 В — больше самого напряжения ✗</td></tr>
+              <tr><td><b>На 0,75 мм²</b></td><td>R = 9,33 Ом, потеря 14 В — 14 % ✗: дальние тише</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Это звуковой сигнал от усилителя, а не сеть: напряжение есть, пока идёт трансляция, и меняется с громкостью.
+              Прикидка: вся нагрузка в конце линии — худший случай (Т2.3). Кабель — огнестойкий FR, СОУЭ работает в огне 1,0 ч (СП 6.13130.2025, табл. 6.2; Т2.2). До силовых выше 110 В — ≥ 300 мм без защиты от помех (п. 6.4; Т2.4); с ДПЛС вместе не прокладывать (РЭ «Рупор-300», п. 2.2.4.4).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Мощность усилителя</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Правило</b></td><td>Σ (штук × потребляемая) ≤ мощность усилителя</td></tr>
+              <tr><td><b>Потребляемая</b></td><td>из таблицы изготовителя: ОПР-С103.1 3 Вт → 3,75; ОПР-С106.1 6 / 3 / 1,5 → 7,5 / 3,75 / 1,9</td></tr>
+              <tr><td><b>Нет таблицы</b></td><td>акустическая × 1,25 (РЭ «Рупор-300», п. 2.2.4.4): часть уходит в тепло</td></tr>
+              <tr><td><b>Пример</b></td><td>40 × 3,75 = 150 ≤ 300 ✓; 90 × 3,75 = 337,5 &gt; 300 ✗</td></tr>
+              <tr><td><b>Отказ усилителя</b></td><td>без речи — не больше 12 000 м², иначе резервный (СП 3, п. 6.4.3)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="souP">Хватит ли усилителя и линии</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Контроль линии и разборчивость</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Полярность</b><span>«+» к «+» на всех оповещателях — иначе противофаза, звук хуже (РЭ ОПР-С103.1, п. 2.2.4)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Через клеммы ОП</b><span>снят один оповещатель — «неисправность» (СП 3, п. 5.4.2): провода не скручивают между собой</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>≤ 100 с</b><span>неисправность на приборе (п. 5.4.4); контроль и во время музыки (п. 5.4.3)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Модуль контроля — в конце</b><span>«Рупор-300-МК»; без модулей линия не контролируется (РЭ, п. 1.4.2.5)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Разборчиво</b><span>≥ 90 % площади (п. 6.11.1); проще: шум ≤ 65, речь +10 дБ, между ОП ≤ 6 м (≤ 12 м двунаправленные) — п. 6.11.3</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Сирена и речь одновременно в одном зале</b><span>нельзя — слов не разобрать (п. 6.11.4)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>ОП с конденсатором или своим контролем</b><span>путают контроль «Рупор-300» (РЭ, п. 2.2.4.4)</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасность: 100 В — не сверхнизкое</h4></summary>
+            <ul class="mistakes" aria-label="Безопасность">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Граница — 50 В переменного</b><span>выше — уже не СНН (ПУЭ, п. 1.7.43): 12–24 В — СНН, 100 В — нет (ток через тело — Т1.5)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Оповещатель</b><span>монтаж — при отключённом блоке, группа не ниже II (РЭ ОПР-С103.1, п. 2.2.1)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Блок «Рупор-300»</b><span>группа не ниже III, без заземления нельзя (РЭ, п. 2.2.1); 230 В — электрик</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Порядок отключения по РЭ</b><span>сеть → автомат QF1 → сетевой кабель → клеммы X5, X6 → клеммы АКБ X1, X2, X4 (п. 2.2.4.1)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Отключил — проверь</b><span>прибором на клеммах линии 0 В (как в Т4.4). Нет группы — работаешь только с допущенным</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Это слаботочка — можно под напряжением»</b><span>на тесте оповещения на линии около 100 В, пики — выше (общая практика)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Отключили только сеть</b><span>блок с АКБ продолжит говорить — на линии снова 100 В</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="souezvuk">
+        <details class="acc" data-acc="souezvuk">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.5 · раздел 4 из 4 · трансляция и профзвук</span>
+          <h2>Трансляция, ГГС, профзвук и конференц</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Через громкоговорители СОУЭ можно играть музыку и делать объявления — но пожар главнее.</b> Приоритеты —
+          СП 3, п. 6.13.2: аварийный микрофон выше всех, музыка ниже всех. Профзвук и конференц-системы — не системы
+          безопасности: по «Пожару» концертную аппаратуру выключают (п. 6.3.7).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ГГС</b></td><td>громкоговорящая связь: объявления голосом по зонам; двусторонняя — с диспетчером (Т4.7)</td></tr>
+            <tr><td><b>ГО и ЧС</b></td><td>гражданская оборона и чрезвычайные ситуации — сигналы оповещения населения</td></tr>
+            <tr><td><b>ППУ</b></td><td>прибор пожарный управления — блок речевого оповещения</td></tr>
+            <tr><td><b>Профзвук</b></td><td>концертный и театральный звук: микшер, усилители, колонки 4–8 Ом</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: кто главнее в линии</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 300" role="img" aria-label="Приоритеты по пункту 6.13.2, сверху вниз: аварийный микрофон; записи, включённые вручную с прибора; сигналы гражданской обороны и ЧС; автоматическое сообщение о пожаре и эвакуации; сообщение о подготовке к эвакуации; обычные микрофоны; музыка и фон. Справа: профзвук по сигналу пожара выключается, пункт 6.3.7.">
+            <rect x="10" y="10" width="520" height="34" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/><text class="t b" x="24" y="32">1. Аварийный микрофон (пожарный пост)</text>
+            <rect class="box" x="10" y="50" width="520" height="34" rx="6"/><text class="t" x="24" y="72">2. Записи и сообщения, включённые вручную с ППУ</text>
+            <rect class="box" x="10" y="90" width="520" height="34" rx="6"/><text class="t" x="24" y="112">3. Сигналы ГО и ЧС, угроза теракта</text>
+            <rect class="box" x="10" y="130" width="520" height="34" rx="6"/><text class="t" x="24" y="152">4. Автоматически: «Пожар, эвакуация»</text>
+            <rect class="box" x="10" y="170" width="520" height="34" rx="6"/><text class="t" x="24" y="192">5. «Готовьтесь к эвакуации» (поэтапная)</text>
+            <rect class="box" x="10" y="210" width="520" height="34" rx="6"/><text class="t" x="24" y="232">6. Обычные микрофоны — объявления, ГГС</text>
+            <rect class="box" x="10" y="250" width="520" height="34" rx="6"/><text class="t mu" x="24" y="272">7. Музыка и фоновое озвучивание</text>
+            <line x1="560" y1="20" x2="560" y2="274" stroke="currentColor" marker-end="url(#ah)"/><text class="t mu" x="572" y="150">ниже — уступает</text>
+            <rect class="box" x="660" y="90" width="160" height="110" rx="8"/><text class="t b" x="740" y="120" text-anchor="middle">Профзвук</text><text class="t mu" x="740" y="144" text-anchor="middle">по «Пожару»</text><text class="t mu" x="740" y="166" text-anchor="middle">выключить</text><text class="t mu" x="740" y="188" text-anchor="middle">п. 6.3.7</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: кто главнее в линии</h4></summary>
+          <p class="note" style="margin:0 0 12px">Нажимай источники от самого главного к самому слабому — как в п. 6.13.2.</p>
+          <ol class="ord-done" id="ooD"></ol>
+          <div class="pd-pts" id="ooO"></div>
+          <div class="mm-msg" id="ooMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="ooNext">↺ Заново</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Музыка и аварийный микрофон</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Можно через СОУЭ</b></td><td>музыка, реклама, объявления, сигналы ГО и ЧС, антитеррор (п. 6.13.1)</td></tr>
+              <tr><td><b>Условия</b></td><td>приоритеты (п. 6.13.2); контроль линии и во время музыки (п. 5.4.3); плеер и микрофоны не мешают оповещению (п. 6.13.3)</td></tr>
+              <tr><td><b>Аварийный микрофон</b></td><td>на пожарном посту, высший приоритет: пожарным, при неисправностях, на учениях (п. 6.12.1)</td></tr>
+              <tr><td><b>Обязателен</b></td><td>высотные; зрелищные (Ф2) &gt; 1 000 мест; вокзалы &gt; 1 000 м²; многофункциональные здания и комплексы; где оповещают персонал; где эвакуация поэтапная (п. 6.12.2)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>ГГС, профзвук, конференц — узнать на объекте</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>ГГС</b></td><td>«подойдите на склад 3», посадка на вокзале — то же оборудование, приоритет «обычные микрофоны». Двусторонняя экстренная связь — СП 3, раздел 8: кнопки вызова в пожаробезопасных зонах, в 3 м от выходов из залов на 50+ мест (пп. 8.3.3, 8.3.4) — Т4.7</td></tr>
+              <tr><td><b>Профзвук</b></td><td>микшер, усилители, колонки 4–8 Ом без трансформатора: большой ток, короткие толстые провода (общая практика)</td></tr>
+              <tr><td><b>Конференц</b></td><td>пульты делегатов, «прошу слова», очередь, перевод, голосование; часто по Ethernet (Т3)</td></tr>
+              <tr><td><b>Чем не СОУЭ</b></td><td>нет требований к огню, резерву, контролю линии — оповещать о пожаре вместо СОУЭ не годятся (общая практика)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Музыка важнее</b><span>не настроили приоритеты — при пожаре в зале реклама (п. 6.13.2)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Концерт не замолчал</b><span>голос СОУЭ тонет — аппаратуру выключают до оповещения (п. 6.3.7, Т4.10)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Колонку 8 Ом — на линию 100 В</b><span>почти КЗ: 100 В на 8 Ом — 12,5 А; на 100 В — только с трансформатором (РЭ «Рупор-300»)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т4 · разделы -->
       <!-- ▼ Т6 · разделы · поток Б: разделы уроков Т6 -->
       <section class="sec" id="ispdok">
@@ -10652,6 +11027,10 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Зазоры у приборов</b></td><td>из РЭ; РЭ молчит — ≥ 50 мм до углов и соседей, спереди ≥ 600 мм (СП 484, п. 5.14)</td></tr>
               <tr><td><b>Резистор RS-485 «Болида»</b></td><td>620 Ом на плате, перемычкой — только у двух крайних приборов линии</td></tr>
               <tr><td><b>Включение РИП</b></td><td>проверить монтаж → АКБ (красный к «+») → вставка F1 → 230 В (электрик); выключают наоборот</td></tr>
+              <tr><td><b>Способы оповещения</b></td><td>звуковой, речевой, световой, тактильный (СП 3.13130.2026, п. 6.2.1); типов 1–5 больше нет: 1–2 → звуковой, 3–5 → речевой (табл. А.1)</td></tr>
+              <tr><td><b>Громкость оповещения</b></td><td>шум + 15 дБ, не тише 65 дБА в любой точке на 1,5 м (квартира +10 и 55); не громче 110 (СП 3, пп. 6.8.2, 6.8.4)</td></tr>
+              <tr><td><b>Линия 100 В</b></td><td>усилитель → громкоговорители с трансформатором; малый ток — малые потери; уже не сверхнизкое напряжение — монтаж с отключённым блоком</td></tr>
+              <tr><td><b>Аварийный микрофон</b></td><td>на пожарном посту, высший приоритет в линии оповещения (СП 3, пп. 6.12, 6.13.2)</td></tr>
               <!-- ▲ Т4 · словарь -->
               <!-- ▼ Т6 · словарь · поток Б -->
               <tr><td><b>ИД</b></td><td>исполнительная документация: как сделано на самом деле. Ведут по ходу, хранят весь срок здания</td></tr>
@@ -11491,6 +11870,52 @@ const ZK = {
         `<div><span class="c">Ещё: спереди ≥ 600 мм свободно, кнопки и огоньки — 0,75…1,8 м от пола (СП 484, пп. 5.13, 5.14).</span></div>`,
         zkU("мм + шт. × мм = мм")]; },
     err:"ставят приборы вплотную «для красоты», забывают зазор до угла стены или переносят 10 мм «между блоками» из РЭ на угол стены." },
+  // Т4.5: сколько децибел дойдёт до дальней точки — СП 3.13130.2026, прил. В (В.3.2, В.6.1), норма — п. 6.8.2
+  souL: { q:"Хватит ли громкости в дальней точке", t:"Уровень оповещателя в самой дальней точке и норма СП 3", f:"L = min(S + 10 × lg P; макс.) − 20 × lg r ≥ max(шум + 15; 65)",
+    w:"дойдёт ли сигнал оповещателя до дальнего угла громче нормы", ex1:"min(95,8; 95) − 18,1 = 76,9 ≥ 65 дБА",
+    when:"проверяешь расстановку оповещателей. S — чувствительность из паспорта (дБ на 1 Вт и 1 м; диапазон — бери меньшее, п. В.3.5), P — отвод, Вт; r — по прямой до самой дальней точки на высоте 1,5 м. Шум — замер или СП 3, табл. В.1. Сирена: S — уровень на 1 м из паспорта, P = 1.",
+    fields:[["S","Чувствительность S (1 Вт, 1 м)","дБ",91],["P","Мощность отвода P","Вт",3],["x","Макс. давление из паспорта (0 — нет)","дБ",95],["r","До дальней точки r (по оси)","м",8],["N","Шум помещения (табл. В.1)","дБА",50],["d","Громче шума на: 15, в квартире 10","дБ",15],["m","Не тише: 65; квартира 55; спальня 75","дБА",65]],
+    ex:[["Офис, ОПР-С103.1 на 3 Вт, 8 м",{S:91,P:3,x:95,r:8,N:50,d:15,m:65}],["Зал кафе, то же",{S:91,P:3,x:95,r:8,N:65,d:15,m:65}],["Номер гостиницы, 1 Вт, 3 м",{S:91,P:1,x:95,r:3,N:50,d:15,m:75}],["Квартира, 1 Вт, 5 м",{S:91,P:1,x:95,r:5,N:40,d:10,m:55}]],
+    calc:v => { if (!(v.P > 0 && v.r >= 1 && v.S > 0)) return [`<div><span class="c">Мощность больше нуля, расстояние — от 1 м (формула считает от 1 м).</span></div>`];
+      const a = 10 * Math.log10(v.P), L0 = v.S + a, cap = v.x > 0 && L0 > v.x, L1 = cap ? v.x : L0, b = 20 * Math.log10(v.r), L = L1 - b, need = Math.max(v.N + v.d, v.m);
+      return [zkW("отвод", "1. Прибавка от мощности", `10 × lg ${qn(v.P)} = <mark>${qn(a)} дБ</mark> → на 1 м: ${qn(v.S)} + ${qn(a)} = ${qn(L0)}${cap ? `, паспорт — не больше ${qn(v.x)}` : ""} → <mark>${qn(L1)} дБ</mark>`),
+        zkW("путь", "2. Ослабление с расстоянием", `20 × lg ${qn(v.r)} = <mark>${qn(b)} дБ</mark> → ${qn(L1)} − ${qn(b)} = <mark>${qn(L)} дБ</mark>`),
+        zkW("норма", "3. Сколько нужно (п. 6.8.2)", `${qn(v.N)} + ${qn(v.d)} = ${qn(v.N + v.d)}, не меньше ${qn(v.m)} → <mark>${qn(need)} дБА</mark>`),
+        zkL("4. Ответ", zkOk(L >= need, `хватает: ${qn(L)} ≥ ${qn(need)}, запас ${qn(L - need)} дБ`, `не хватает ${qn(need - L)} дБ: ближе, мощнее отвод или ещё один оповещатель (п. В.6.2)`)),
+        `<div><span class="c">Сверху: не больше 110 дБА на 1,5 м (п. 6.8.4), в спальнях и Ф1.1 — 95 (пп. 6.9.1, 6.8.5). Формула — по оси, без отражений и препятствий (п. В.6.2); вне оси — минус по диаграмме направленности (п. В.4.2).</span></div>`,
+        zkU("дБ + дБ − дБ = дБ")]; },
+    err:"сравнивают с нормой уровень «на 1 м» из паспорта и берут «75 дБА» из старого свода — а нужно шум + 15 в самой дальней точке." },
+  // Т4.5: докуда хватит одного оповещателя — обратный расчёт той же формулы
+  souR: { q:"Докуда хватит одного оповещателя", t:"Наибольшее расстояние, на котором оповещатель ещё даёт норму", f:"r = 10^((min(S + 10 × lg P; макс.) − нужно) ÷ 20)",
+    w:"как далеко от оповещателя может быть самая дальняя точка", ex1:"10^((95 − 80) ÷ 20) ≈ 5,6 м",
+    when:"расставляешь оповещатели в зале: до любой точки на 1,5 м — не дальше этого r. Для речевого ещё и разборчивость: между оповещателями ≤ 6 м (≤ 12 м двунаправленные), шум ≤ 65 — п. 6.11.3.",
+    fields:[["S","Чувствительность S (1 Вт, 1 м)","дБ",91],["P","Мощность отвода P","Вт",3],["x","Макс. давление из паспорта (0 — нет)","дБ",95],["N","Шум помещения (табл. В.1)","дБА",65],["d","Громче шума на: 15, в квартире 10","дБ",15],["m","Не тише: 65; квартира 55; спальня 75","дБА",65]],
+    ex:[["Кафе, 3 Вт",{S:91,P:3,x:95,N:65,d:15,m:65}],["Офис, 3 Вт",{S:91,P:3,x:95,N:50,d:15,m:65}],["Торговый зал, 1 Вт",{S:91,P:1,x:95,N:60,d:15,m:65}]],
+    calc:v => { if (!(v.P > 0 && v.S > 0)) return [`<div><span class="c">Мощность и чувствительность — больше нуля.</span></div>`];
+      const L0 = v.S + 10 * Math.log10(v.P), cap = v.x > 0 && L0 > v.x, L1 = cap ? v.x : L0, need = Math.max(v.N + v.d, v.m), r = Math.pow(10, (L1 - need) / 20);
+      return [zkW("отвод", "1. На 1 м", `${qn(v.S)} + 10 × lg ${qn(v.P)} = ${qn(L0)}${cap ? `, паспорт — не больше ${qn(v.x)}` : ""} → <mark>${qn(L1)} дБ</mark>`),
+        zkW("норма", "2. Нужно", `${qn(v.N)} + ${qn(v.d)}, не меньше ${qn(v.m)} → <mark>${qn(need)} дБА</mark>`),
+        zkW("запас", "3. Запас на расстояние", `${qn(L1)} − ${qn(need)} = <mark>${qn(L1 - need)} дБ</mark>`),
+        zkL("4. Ответ", r >= 1 ? `r = 10^(${qn(L1 - need)} ÷ 20) = <mark>${qn(r)} м</mark> — дальше норма не выполняется` : zkOk(false, "", "даже на 1 м не хватает: мощнее отвод или другой оповещатель")),
+        zkU("10^(дБ ÷ 20) = во сколько раз дальше 1 м → м")]; },
+    err:"делят запас децибел на 6 «по метру» — а 6 дБ это каждое удвоение расстояния, не каждый метр." },
+  // Т4.5: хватит ли усилителя и не просядет ли линия 100 В — РЭ «Рупор-300», п. 2.2.4.4; СП 3, п. В.3.4
+  souP: { q:"Хватит ли усилителя и линии 100 В", t:"Мощность усилителя и просадка в линии 100 В", f:"Σ = n × p ≤ Pус; ΔU% = (Σ ÷ 100) × (0,0175 × 2L ÷ s) ≤ 10 %",
+    w:"вытянет ли блок все громкоговорители линии и дойдёт ли до дальних напряжение", ex1:"40 × 3,75 = 150 ≤ 300 Вт; 1,5 А × 4,67 Ом = 7 В — 7 %",
+    when:"собираешь линию речевого оповещения. p — потребляемая мощность одного (таблица изготовителя; нет — акустическая × 1,25), Pус — паспорт блока («Рупор-300» — 300 Вт). Прикидка: весь ток — в конце линии, худший случай, как в Т2.3.",
+    fields:[["n","Оповещателей в линии","шт.",40],["p","Потребляемая мощность одного","Вт",3.75],["A","Мощность усилителя","Вт",300],["L","Длина линии","м",200],["s","Сечение жилы","мм²",1.5]],
+    ex:[["40 × ОПР-С103.1 на 3 Вт, 200 м, 1,5 мм²",{n:40,p:3.75,A:300,L:200,s:1.5}],["То же на 0,75 мм²",{n:40,p:3.75,A:300,L:200,s:0.75}],["90 штук на 3 Вт",{n:90,p:3.75,A:300,L:300,s:1.5}],["20 × ОПР-С106.1 на 6 Вт",{n:20,p:7.5,A:300,L:150,s:1.5}]],
+    calc:v => { if (!(v.n >= 1 && v.p > 0 && v.A > 0 && v.L > 0 && v.s > 0)) return [`<div><span class="c">Все числа — больше нуля.</span></div>`];
+      const P = v.n * v.p, I = P / 100, R = 0.0175 * 2 * v.L / v.s, dU = I * R;
+      return [zkW("сумма", "1. Сколько берут все", `${qn(v.n)} × ${qn(v.p)} = <mark>${qn(P)} Вт</mark>`),
+        zkL("2. Усилитель", zkOk(P <= v.A, `хватает: ${qn(P)} ≤ ${qn(v.A)} Вт`, `не хватает: ${qn(P)} > ${qn(v.A)} Вт — второй блок или меньший отвод`)),
+        zkW("ток", "3. Ток в линии при 100 В", `${qn(P)} ÷ 100 = <mark>${qn(I)} А</mark>`),
+        zkW("провод", "4. Сопротивление проводов (Т2.3)", `0,0175 × 2 × ${qn(v.L)} ÷ ${qn(v.s)} = <mark>${qn(R)} Ом</mark>`),
+        zkW("просадка", "5. Потеря напряжения", `${qn(I)} × ${qn(R)} = <mark>${qn(dU)} В</mark> — ${qn(dU)} % от 100 В`),
+        zkL("6. Ответ (ориентир СП 3, п. В.3.4)", zkOk(dU <= 10, `просадка ${qn(dU)} % ≤ 10 % — дальние не станут тише расчёта`, `просадка ${qn(dU)} % > 10 % — сечение больше или линию разделить`)),
+        ...(v.L > 400 ? [`<div><span class="c">Длина больше 400 м — у «Рупор-300» сегмент линии до 400 м (РЭ, табл. 1.2.1).</span></div>`] : []),
+        zkU("Вт ÷ В = А; Ом·мм²/м × м ÷ мм² = Ом; А × Ом = В")]; },
+    err:"складывают акустические ватты (3 Вт) вместо потребляемых (3,75) и берут тонкий кабель «раз это слаботочка»." },
   // ▲ Т4 · ZK
   // ▼ Т6 · ZK · поток Б
   // ▲ Т6 · ZK
@@ -11624,6 +12049,7 @@ const ZKM = [
   ["Сигнализация: шлейф", [["shlD","Что увидит прибор: один или два ИП","ОР и Rд"], ["shlN","Сколько извещателей в шлейф","ток и СП 484"], ["shlR","Сопротивление проводов шлейфа","длина, сечение"]]],
   ["Пожарные извещатели", [["ipKol","Сколько извещателей в помещении","дымовой или тепловой, алгоритм"], ["iprN","Сколько ИПР в коридор","45 м между кнопками"]]],
   ["Монтаж приборов", [["mntW","Хватит ли стены под приборы","ширины и зазоры"]]],
+  ["Оповещение (СОУЭ)", [["souL","Хватит ли громкости в дальней точке","паспорт, отвод, расстояние, шум"], ["souR","Докуда хватит одного оповещателя","обратный расчёт"], ["souP","Хватит ли усилителя и линии 100 В","мощность и просадка"]]],
   // ▲ Т4 · ZKM
   // ▼ Т6 · ZKM · поток Б
   // ▲ Т6 · ZKM
@@ -14908,6 +15334,91 @@ t6Order("mr", [
   ["Вставить F1, электрик включает 230 В", "пп. 4.1.2–4.1.3. Норма: горят «СЕТЬ», «АБ», «12 В» (табл. 3)."],
 ], "Выключают наоборот: 230 В → F1 → АКБ (п. 4.4). Потом — огоньки приборов, проверка резерва 5 минут без сети (ГОСТ Р 59638, Б.2.21) и пусконаладка (Т6.4).");
 
+// ===== Т4.5, раздел 1: какой тип СОУЭ — какой способ (общий t33Quiz) =====
+t33Quiz("ou", [
+  ["Офисное здание (Ф4.3), всего 4 200 м². Какой способ оповещения?", ["Звуковой — речевой только по заданию", "Речевой обязательно", "Только световой"], 0,
+    "СП 3.13130.2026, табл. Б.1: офисы — меньше 5 000 м² звуковой (со звёздочкой: можно заменить речевым по заданию на проектирование), с 5 000 — речевой."],
+  ["Торговый центр (Ф3.1), 12 000 м², три этажа.", ["Речевой", "Звуковой", "Тип 2"], 0,
+    "Табл. Б.1: магазины с 3 500 м² — речевой. Голос называет выход: в большом здании люди иначе идут туда, откуда пришли."],
+  ["Детский сад (Ф1.1), 2 100 м².", ["Звуковой, громкость не больше 95 дБА", "Речевой обязательно", "Звуковой, громкость любая"], 0,
+    "Табл. Б.1: Ф1.1 — меньше 3 000 м² звуковой. Но для Ф1.1 есть потолок — не больше 95 дБА на 1,5 м (п. 6.8.5)."],
+  ["Жилой дом (Ф1.3) высотой 45 м.", ["Речевой", "Звуковой", "Никакого"], 0,
+    "Табл. Б.1: многоквартирные дома 28 м и выше — речевой; ниже 28 м — звуковой."],
+  ["Цех с шумом станков 92 дБА, работают в наушниках.", ["Звук ≥ 105 дБА и обязательно световой и (или) тактильный", "Хватит сирены 75 дБА", "Только речевой"], 0,
+    "Шум выше 85 дБА: сигнал не меньше 105 дБА и обязательно световой и (или) тактильный способ (пп. 6.8.2, 6.2.9, 6.2.10). В наушниках сирену не услышат."],
+  ["В старом проекте написано «СОУЭ 4-го типа». Что это по новому СП?", ["Речевой способ", "Звуковой способ", "Световой способ"], 0,
+    "Приложение А, табл. А.1: типы 1–2 → звуковой, 3–5 → речевой. Остальные требования — по новому СП (п. 5.3.2)."],
+  ["Склад (Ф5.2), 6 000 м², людей мало.", ["Звуковой (речевой — по заданию)", "Речевой обязательно", "Не нужно никакого"], 0,
+    "Табл. Б.1, склады — звуковой со звёздочкой: можно заменить речевым по заданию. Порога по площади у Ф5.2 нет."],
+  ["Кафе (Ф3.2), 900 м², в зале сирена и речевые громкоговорители включаются вместе.", ["Нельзя: в одном зале одновременно — только речевой", "Можно — громче будет", "Можно, если сирена тише"], 0,
+    "Кафе с 800 м² — речевой (табл. Б.1). Звуковой и речевой в одном акустически связанном пространстве нельзя: сирена заглушит слова (п. 6.11.4)."],
+  ["В здании работают сотрудники с нарушением слуха.", ["Добавить световой (и тактильный) способ", "Сделать сирену громче", "Ничего — услышат коллеги"], 0,
+    "П. 6.2.9: световой — для людей с нарушениями слуха; тактильный — тоже (п. 6.2.10). Громкость глухому не поможет."],
+]);
+
+// ===== Т4.5, раздел 2: хватит ли громкости =====
+const OL = { rm:0, S:91, p:2, r:8, mx:95 };
+const OL_P = [1, 1.5, 3, 6, 10, 20];                                    // отводы трансформатора, Вт
+const OL_RM = [["офис", 50, "o"], ["торговый зал", 60, "o"], ["класс", 60, "o"], ["зал кафе", 65, "o"], ["автостоянка", 70, "o"],
+  ["номер гостиницы (спят)", 50, "s"], ["комната квартиры", 40, "k"], ["венткамера", 80, "o"]];   // шум — СП 3, табл. В.1
+const OL_EX = [{ rm:0, S:91, p:2, r:8, mx:95 }, { rm:3, S:91, p:2, r:8, mx:95 }, { rm:5, S:91, p:0, r:3, mx:95 }];
+function olRender(){
+  const [nm, N, t] = OL_RM[OL.rm], P = OL_P[OL.p], L0 = OL.S + 10 * Math.log10(P), cap = OL.mx > 0 && L0 > OL.mx;
+  const L1 = cap ? OL.mx : L0, L = L1 - 20 * Math.log10(OL.r);
+  const need = t === "k" ? Math.max(N + 10, 55) : t === "s" ? Math.max(N + 15, 75) : Math.max(N + 15, 65);
+  const top = t === "s" ? 95 : 110, rMax = Math.pow(10, (L1 - need) / 20);
+  const rule = t === "k" ? `квартира: шум ${N} + 10, не меньше 55 (п. 6.8.2)` : t === "s" ? `спальня: шум ${N} + 15, от 75 до 95 у головы (п. 6.9.1)` : `шум ${N} + 15, не меньше 65 (п. 6.8.2)`;
+  let k, st, msg = `На 1 м: ${f(OL.S, 0)} + 10 × lg ${f(P, P % 1 ? 1 : 0)} = ${f(L0, 1)} дБ${cap ? `, но паспортный максимум ${OL.mx} — берём ${OL.mx}` : ""}. По оси, на ${f(OL.r, 1)} м: ${f(L1, 1)} − 20 × lg ${f(OL.r, 1)} = ${f(L, 1)} дБ. Нужно — ${rule}: ${f(need, 0)} дБА.`;
+  if (L < need){ k = "bad"; st = "не хватит"; msg += ` Не хватает ${f(need - L, 1)} дБ: этого оповещателя хватит до ${f(rMax, 1)} м — ставь ближе, отвод мощнее или ещё один (п. В.6.2).`; }
+  else if (t === "s" && L > top){ k = "bad"; st = "слишком громко"; msg += ` У головы спящего больше 95 дБА — нельзя (п. 6.9.1): отвод меньше или дальше.`; }
+  else { k = "ok"; st = "хватит"; msg += ` Запас ${f(L - need, 1)} дБ; хватит до ${f(rMax, 1)} м.`; }
+  if (L1 > top && t !== "s") msg += ` Внимание: на 1 м уже ${f(L1, 1)} дБ — у оповещателя на 1,5 м больше ${top} дБА быть не должно (п. 6.8.4).`;
+  if (t === "s" && k === "ok") msg += " У самой дальней кровати не больше 95 дБА; у ближней будет громче — проверь и её (п. 6.9.1).";
+  if (N > 85) msg += " Шум выше 85 дБА — ещё и световой или тактильный способ.";
+  $("olSv").textContent = f(OL.S, 0) + " дБ (1 Вт, 1 м)"; $("olPv").textContent = f(P, P % 1 ? 1 : 0) + " Вт"; $("olRv").textContent = f(OL.r, 1) + " м";
+  $("olS").value = OL.S; $("olP").value = OL.p; $("olR").value = OL.r; $("olRm").value = String(OL.rm); $("olMx").value = String(OL.mx);
+  $("olL").textContent = f(L, 1) + " дБ"; $("olN").textContent = f(need, 0) + " дБА";
+  $("olSt").className = "pill " + k; $("olSt").textContent = st;
+  $("olMsg").className = "mm-msg " + k; $("olMsg").textContent = msg;
+}
+[["olS", "S"], ["olP", "p"], ["olR", "r"]].forEach(([id, key]) => $(id).addEventListener("input", e => { OL[key] = +e.target.value; olRender(); }));
+$("olRm").addEventListener("change", e => { OL.rm = +e.target.value; olRender(); });
+$("olMx").addEventListener("change", e => { OL.mx = +e.target.value; olRender(); });
+$("olEx").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; Object.assign(OL, OL_EX[+b.dataset.i]); olRender(); });
+olRender();
+
+// ===== Т4.5, раздел 3: что не так с линией 100 В (общий t33Quiz) =====
+t33Quiz("on", [
+  ["Чтобы не тянуть провод до каждого оповещателя, от линии сделали отводы скруткой в коробках.", ["Нельзя: провода линии — только через клеммы оповещателя", "Можно, если пропаять", "Можно — так короче"], 0,
+    "СП 3, п. 5.4.2: снятие хотя бы одного оповещателя — «неисправность» на приборе. Со скруткой сняли оповещатель — линия цела, прибор молчит. РЭ «Рупор-300»: соединять только через клеммы РО."],
+  ["50 оповещателей по 6 Вт (потребляют по 7,5 Вт) на «Рупор-300». Хватит?", ["Нет: 50 × 7,5 = 375 Вт больше 300", "Да: 50 × 6 = 300 Вт — ровно", "Да, усилитель сам убавит"], 0,
+    "Считают потребляемую мощность (РЭ «Рупор-300», табл. 2.2.1): 375 > 300. Второй блок или часть на отвод 3 Вт — если громкости хватит (раздел 2)."],
+  ["Идёт проверка оповещения. Монтажник поправляет провод на клеммах громкоговорителя.", ["Нельзя: на линии до 100 В — отключить блок", "Можно — это слаботочка", "Можно в перчатках"], 0,
+    "100 В выше сверхнизкого (до 50 В переменного — ПУЭ, п. 1.7.43). РЭ ОПР-С103.1, п. 2.2.1: монтаж при отключённом блоке речевого оповещения."],
+  ["Перед монтажом в блоке «Рупор-300» выключили автомат 230 В. Можно работать?", ["Нет: ещё снять клеммы АКБ", "Да, сети нет — безопасно", "Да, если индикаторы погасли"], 0,
+    "РЭ «Рупор-300», п. 2.2.1: при отключённом питании и снятых клеммах аккумуляторов. Без сети блок работает от АКБ — и снова 100 В на линии. 230 В подключает электрик."],
+  ["Линия 300 м, нагрузка 150 Вт, кабель 0,75 мм². Что с дальними оповещателями?", ["Тише расчёта: потеря ≈ 21 %, больше 10 %", "Всё в порядке", "Громче — ток больше"], 0,
+    "I = 150 ÷ 100 = 1,5 А; R = 0,0175 × 600 ÷ 0,75 = 14 Ом; потеря 21 В — 21 %. СП 3, п. В.3.4: не больше 10 %, иначе громкость падает. Сечение больше (Т2.3)."],
+  ["Модуль контроля «Рупор-300-МК» поставили у самого блока — «так удобнее проверять».", ["Нельзя: модуль — в конце линии", "Можно — контроль всё равно есть", "Модуль вообще не нужен"], 0,
+    "Модуль контролирует линию до себя: в конце сегмента — видна вся линия (РЭ «Рупор-300»). У блока — обрыв дальше него не виден."],
+  ["Купили недорогие громкоговорители со встроенным разделительным конденсатором.", ["Для «Рупор-300» нельзя", "Можно, конденсатор безвреден", "Можно, если их меньше 10"], 0,
+    "РЭ «Рупор-300», п. 2.2.4.4: запрещено использовать РО со встроенным блокирующим конденсатором или своей системой контроля — они мешают контролю линии."],
+  ["Линию 100 В решили вести в одном лотке с кабелями розеток 230 В, без перегородок.", ["Нельзя: ≥ 300 мм или защита линии от помех", "Можно — это тоже «сила»", "Можно, если кабель FR"], 0,
+    "СП 6.13130.2025, п. 6.4 (Т2.4): линии СПЗ выше 50 В~ не ближе 300 мм к силовым выше 110 В, если у них нет защиты от электромагнитных помех. Как защитить (металлический короб, труба) — проект (общая практика)."],
+  ["Линию 100 В хотят положить в один короб с ДПЛС «Болида» — «обе же слаботочка».", ["Нельзя: РЭ «Рупор-300» запрещает совместную прокладку с ДПЛС", "Можно — напряжения маленькие", "Можно, если кабели экранированы"], 0,
+    "РЭ «Рупор-300», п. 2.2.4.4: «не допускается совместная прокладка линий оповещения и ДПЛС» — сбои адресной линии. ДПЛС — Т4.2."],
+]);
+
+// ===== Т4.5, раздел 4: кто главнее в линии (общий t6Order из блока Т6) =====
+t6Order("oo", [
+  ["Аварийный микрофон на пожарном посту", "высший приоритет: пожарные и дежурный перебивают всё (СП 3, пп. 6.12.4, 6.13.2)."],
+  ["Записи, включённые вручную с ППУ", "дежурный сам включил нужное сообщение — оно важнее автоматики."],
+  ["Сигналы ГО и ЧС, угроза теракта", "оповещение населения и антитеррор — выше пожарных автоматических."],
+  ["Автоматически: «Пожар, эвакуация»", "включилось по сигналу пожарной сигнализации за ≤ 10 с (п. 6.3.2)."],
+  ["«Готовьтесь к эвакуации» — при поэтапной", "предупреждение соседним зонам слабее, чем «уходите» в зоне пожара."],
+  ["Обычные микрофоны — объявления, ГГС", "«подойдите на склад 3» уступает любому оповещению."],
+  ["Музыка и фоновое озвучивание", "всегда последняя; перед оповещением её выключают (п. 6.3.7)."],
+], "Порядок — СП 3.13130.2026, п. 6.13.2. Контроль линии работает и во время музыки (п. 5.4.3).");
 // ▲ Т4 · тренажёры
 // ▼ Т6 · тренажёры · поток Б: тренажёры уроков Т6
 // ===== Т6: тренажёр «шаги по порядку» — нажимаешь шаги, ошибёшься — скажет, какой нужен сейчас и почему =====
@@ -15727,6 +16238,7 @@ const MODS = [
   { id:"m42", c:"Т4.2", n:"ОПС и АПС: прибор и шлейф", d:"Охрана и пожарная, прибор «Сигнал-20П», коридоры шлейфа, добавочный резистор, адресная линия", s:[["opsaps","ОПС и АПС, прибор"],["shlpr","Шлейф на приборе"],["adresn","Адресная линия"]] },
   { id:"m43", c:"Т4.3", n:"Пожарные извещатели: какой и сколько", d:"Дымовой, тепловой, пламени, ручной; круг зоны контроля, алгоритмы A, B, C, сколько ставить; кнопки и зоны", s:[["izvtip","Какой извещатель"],["izvrazm","Где и сколько"],["iprzona","Ручные и зона"]] },
   { id:"m44", c:"Т4.4", n:"Монтаж ППКП, модулей и РИП", d:"Порядок монтажа, где повесить прибор, ввод кабелей и RS-485, заземление, РИП и первое включение", s:[["mntpor","Порядок монтажа"],["mntmesto","Где повесить"],["mntvvod","Кабели в корпус"],["mntrip","РИП и включение"]] },
+  { id:"m45", c:"Т4.5", n:"Оповещение (СОУЭ)", d:"Способы оповещения по СП 3.13130.2026, громкость и расчёт по паспорту, линия 100 В и усилитель, трансляция и профзвук", s:[["souespos","Способы оповещения"],["souegrom","Громкость"],["soue100","Линия 100 В"],["souezvuk","Трансляция, профзвук"]] },
   // ▲ Т4 · MODS
   // ▼ Т6 · MODS · поток Б (чаты 22–24)
   { id:"m61", c:"Т6.1", n:"Исполнительная документация", d:"Акт скрытых работ, кабельный журнал, протоколы изоляции и СКС, сдача и где искать нормы", s:[["ispdok","ИД и скрытые работы"],["kabzhur","Журнал, схемы, таблицы"],["protokol","Протоколы замеров"],["sdacha","Сдача и нормы"]] },
