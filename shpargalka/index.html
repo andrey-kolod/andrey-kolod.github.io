@@ -619,6 +619,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">tвкл = Y × CP</td><td><b>ШИМ</b>: время включения</td><td>CP — период; пускателю — больше, ТТР — 1–2 с</td><td class="ex">40 %, CP 10 с → 4 с вкл</td><td><button type="button" class="preset" data-zk="shimT">Посчитать</button></td></tr>
               <tr><td class="fm">Δ = X − Xэт;  γ = Δ ÷ XN × 100</td><td><b>погрешность</b>: абсолютная и приведённая</td><td>класс манометра — γ, от шкалы; δ — от показания</td><td class="ex">4,1 / 4,0 на 0…10 → γ 1 %</td><td><button type="button" class="preset" data-zk="errG">Посчитать</button></td></tr>
               <tr><td class="fm">θ1 + θ2;  1,1 · √Σθ²</td><td><b>погрешность канала</b></td><td>две составляющие — сумма, три и больше — «по корню» (ГОСТ Р 8.736)</td><td class="ex">0,5 + 0,25 → ±0,75 %</td><td><button type="button" class="preset" data-zk="errSum">Посчитать</button></td></tr>
+              <tr><td class="fm">tсв выше Tmax класса</td><td><b>T-класс</b> по газу</td><td>T1 450 · T2 300 · T3 200 · T4 135 · T5 100 · T6 85 °C</td><td class="ex">пропан 445 °C → T2…T6</td><td><button type="button" class="preset" data-zk="exT">Посчитать</button></td></tr>
+              <tr><td class="fm">Uo ≤ Ui;  Io ≤ Ii;  Ci + Cк·l < Co</td><td><b>искробезопасная цепь</b></td><td>барьер + датчик + кабель (ГОСТ IEC 60079-14, п. 16.2.4.2)</td><td class="ex">0,5 + 0,2 × 300 = 60,5 < 83 нФ</td><td><button type="button" class="preset" data-zk="exLoop">Посчитать</button></td></tr>
               <!-- ▲ Т8 · формулы -->
               <!-- ▼ Т5 · формулы · поток А -->
               <tr><td class="fm">n = Rт ÷ Rизм</td><td><b>линия RS-485</b>: сколько терминаторов</td><td>омы между A и B, все приборы выключены; Rт — паспорт (у «Болида» 620 Ом)</td><td class="ex">620 ÷ 310 = 2 — норма</td><td><button type="button" class="preset" data-zk="rsT">Посчитать</button></td></tr>
@@ -13342,6 +13344,184 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         </details>
       </section>
 
+      <section class="sec" id="schemy">
+        <details class="acc" data-acc="schemy">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.9 · разделы 1–2 из 4 · обозначения на схемах</span>
+          <h2>Схема автоматизации: кружки, буквы, номера</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Кружок без черты — прибор по месту, с чертой — на щите; буквы сверху, номер снизу.</b> Первая буква — что
+          меряем, дальше — уточнение и что прибор делает: PG — манометр (первичный показывающий), PT — датчик 4–20 мА, TI — показание сигнала на щите.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ГОСТ 21.208-2013</b></td><td>обозначения приборов и средств автоматизации на схемах (взамен ГОСТ 21.404-85)</td></tr>
+            <tr><td><b>Позиционное обозначение</b></td><td>номер прибора: «3-1» — по нему прибор ищут в спецификации</td></tr>
+            <tr><td><b>По месту / на щите</b></td><td>на трубе или оборудовании / в шкафу, на пульте</td></tr>
+            <tr><td><b>ПАЗ</b></td><td>противоаварийная автоматическая защита — на схеме ромб</td></tr>
+            <tr><td><b>H, L</b></td><td>верхний и нижний предел (high, low)</td></tr>
+            <tr><td><b>ТС, ИМ</b></td><td>термосопротивление (Т8.4); исполнительный механизм — клапан с приводом (Т8.6)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: как выглядит прибор</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Слева кружок без черты с буквами PT сверху и номером 3-1 снизу — прибор по месту, стоит на трубе. В центре кружок с горизонтальной чертой, TI и 3-2 — прибор на щите. Справа прямоугольник — контроллер, ромб — противоаварийная защита.">
+            <line x1="20" y1="170" x2="260" y2="170" stroke="var(--muted)" stroke-width="6"/><text class="t m mu" x="20" y="200">труба</text>
+            <line x1="140" y1="130" x2="140" y2="170" stroke="var(--muted)" stroke-width="2"/>
+            <circle class="box" cx="140" cy="90" r="40" style="stroke:var(--gold)"/><text class="t b" x="140" y="84" text-anchor="middle">PT</text><text class="t m" x="140" y="108" text-anchor="middle">3-1</text>
+            <text class="t m" x="140" y="30" text-anchor="middle" style="fill:var(--gold)">по месту: без черты</text>
+            <circle class="box" cx="390" cy="90" r="40" style="stroke:var(--ok)"/><line x1="350" y1="90" x2="430" y2="90" stroke="var(--ok)" stroke-width="2"/><text class="t b" x="390" y="80" text-anchor="middle">TI</text><text class="t m" x="390" y="114" text-anchor="middle">3-2</text>
+            <text class="t m" x="390" y="30" text-anchor="middle" style="fill:var(--ok)">на щите: с чертой</text>
+            <rect class="box" x="520" y="60" width="120" height="60" rx="4"/><text class="t m" x="580" y="95" text-anchor="middle">контроллер</text>
+            <path class="box" d="M720 50 L760 90 L720 130 L680 90 Z"/><text class="t m" x="720" y="95" text-anchor="middle">ПАЗ</text>
+            <text class="t m mu" x="300" y="170">буквы — сверху, номер — снизу (п. 5.4)</text>
+            <text class="t m mu" x="300" y="200">без питания: ↑ откроется, ↓ закроется, без стрелки — паспорт</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: прочитай обозначение</h4></summary>
+          <p class="note" style="margin:0 0 12px">Собери обозначение из букв и выбери, где прибор стоит, — увидишь знак, расшифровку и пример с объекта.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Что меряем (первая буква)</span><div class="seg" id="s9bV">
+                <button type="button" data-v="T" aria-pressed="true">T</button><button type="button" data-v="P" aria-pressed="false">P</button><button type="button" data-v="L" aria-pressed="false">L</button><button type="button" data-v="F" aria-pressed="false">F</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Уточнение</span><div class="seg" id="s9bU">
+                <button type="button" data-v="" aria-pressed="true">нет</button><button type="button" data-v="D" aria-pressed="false">D</button><button type="button" data-v="Q" aria-pressed="false">Q</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Что делает</span><div class="seg" id="s9bF">
+                <button type="button" data-v="E" aria-pressed="false">E</button><button type="button" data-v="T" aria-pressed="true">T</button><button type="button" data-v="G" aria-pressed="false">G</button><button type="button" data-v="I" aria-pressed="false">I</button><button type="button" data-v="S" aria-pressed="false">S</button><button type="button" data-v="SA" aria-pressed="false">SA</button><button type="button" data-v="C" aria-pressed="false">C</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Где стоит</span><div class="seg" id="s9bM">
+                <button type="button" data-v="m" aria-pressed="true">по месту</button><button type="button" data-v="s" aria-pressed="false">на щите</button></div></div>
+            </div>
+            <div>
+              <div id="s9bSvg" style="max-width:260px"></div>
+              <div class="readout" aria-live="polite">
+                <div><b id="s9bC"></b><span>обозначение</span></div>
+                <div><b id="s9bB"></b><span>в табл. Б.1</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="mm-msg" id="s9bMsg" aria-live="polite"></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Буквы: что значат</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Первая</b></td><td>T температура · P давление · L уровень · F расход · E напряжение · H ручное · S скорость, частота · A анализ (табл. 2)</td></tr>
+              <tr><td><b>Уточнение</b></td><td>D разность (PDT — перепад) · Q сумма за время (FQI — счётчик) · Z — ПАЗ (п. 5.9)</td></tr>
+              <tr><td><b>E</b></td><td>чувствительный элемент: TE — ТС в гильзе, сам 4–20 мА не даёт (п. 5.11.3)</td></tr>
+              <tr><td><b>T</b></td><td>бесшкальный прибор с передачей сигнала, обычно 4–20 мА: TT, PT (п. 5.11.5; Т8.2)</td></tr>
+              <tr><td><b>G / I</b></td><td>показывающий: G — первичный, сам меряет (PG — манометр); I — вторичный, по сигналу (TI). Где стоит — по черте; в старых проектах (ГОСТ 21.404-85) манометр — PI</td></tr>
+              <tr><td><b>S, A, C</b></td><td>контакт вкл/выкл (PS — реле давления, п. 5.11.4) · сигнализация · регулирование (TC — регулятор, Т8.7)</td></tr>
+              <tr><td><b>H, L</b></td><td>верхний, нижний предел; HH, LL — второй (п. 5.11.7): LSAH — «перелив»</td></tr>
+              <tr><td><b>Б.1</b></td><td>примеры: TE, TG, TI, TT, TC, TS, PG, PDG, PT, PS, PGS, FE, FT, FQI, LT, LSA(H)… TIC, PIC там нет — читай по буквам</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Место — по букве</b><span>G — первичный, I — вторичный; где стоит — по черте и спецификации</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«TE даёт 4–20 мА»</b><span>E — чувствительный элемент; сигнал выдаёт TT</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Черту не заметили</b><span>ищут на трубе прибор, который стоит в шкафу</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Стрелку привода не смотрят</b><span>обесточили шкаф — клапан открылся (Т8.6); без стрелки — неизвестно, смотри паспорт</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Номер «по порядку»</b><span>бирка кабеля — по позиционному обозначению из спецификации</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="exzona">
+        <details class="acc" data-acc="exzona">
+          <summary><span class="acc-t"><span class="eyebrow">Т8.9 · разделы 3–4 из 4 · зоны и Ex-маркировка</span>
+          <h2>Взрывоопасные зоны и Ex-маркировка</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Зона — из проекта; прибор годен, если подходят три вещи: EPL под зону, группа газа не ниже нужной, T-класс не
+          горячее нужного.</b> Барьер «[Ex ia]» — вне зоны. Монтаж и проверки в зоне — только обученные взрывозащите.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Ex</b></td><td>взрывозащищённое исполнение: прибор не подожжёт газ или пыль</td></tr>
+            <tr><td><b>123-ФЗ, ЕАЭС</b></td><td>технический регламент о пожарной безопасности; Евразийский экономический союз</td></tr>
+            <tr><td><b>X</b></td><td>в конце маркировки — особые условия применения: читай сертификат</td></tr>
+            <tr><td><b>Зона 0, 1, 2 / 20, 21, 22</b></td><td>газ / пыль: постоянно — при нормальной работе — при аварии (123-ФЗ, ст. 19)</td></tr>
+            <tr><td><b>EPL</b></td><td>уровень защиты оборудования: Ga, Gb, Gc (газ), Da, Db, Dc (пыль)</td></tr>
+            <tr><td><b>T1…T6</b></td><td>максимальная температура поверхности: 450 … 85 °C</td></tr>
+            <tr><td><b>ia, ib</b></td><td>искробезопасная цепь: безопасна при двух / при одном повреждении</td></tr>
+            <tr><td><b>[ ]</b></td><td>квадратные скобки — связанное оборудование (барьер), стоит вне зоны</td></tr>
+            <tr><td><b>ТР ТС 012, ATEX</b></td><td>регламент ЕАЭС (Ex в прямоугольнике) / европейская директива (шестиугольник)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: маркировка по частям</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Маркировка 1Ex db eb IIB T3 Gb по частям: 1 — уровень взрывозащиты, Ex — знак, db — взрывонепроницаемая оболочка, eb — повышенная надёжность, IIB — группа газа, T3 — поверхность не горячее 200 градусов, Gb — уровень защиты для зон 1 и 2.">
+            <text class="t b" x="40" y="50" style="font-size:30px">1Ex</text><text class="t b" x="160" y="50" style="font-size:30px;fill:var(--gold)">db eb</text><text class="t b" x="330" y="50" style="font-size:30px;fill:var(--ok)">IIB</text><text class="t b" x="440" y="50" style="font-size:30px;fill:var(--warn)">T3</text><text class="t b" x="530" y="50" style="font-size:30px;fill:var(--bad)">Gb</text>
+            <line x1="60" y1="62" x2="60" y2="95" stroke="var(--muted)"/><text class="t m" x="20" y="115">уровень: 0, 1, 2</text>
+            <line x1="200" y1="62" x2="200" y2="135" stroke="var(--gold)"/><text class="t m" x="150" y="155" style="fill:var(--gold)">вид защиты</text>
+            <line x1="355" y1="62" x2="355" y2="95" stroke="var(--ok)"/><text class="t m" x="310" y="115" style="fill:var(--ok)">группа газа</text>
+            <line x1="460" y1="62" x2="460" y2="135" stroke="var(--warn)"/><text class="t m" x="420" y="155" style="fill:var(--warn)">≤ 200 °C</text>
+            <line x1="550" y1="62" x2="550" y2="95" stroke="var(--bad)"/><text class="t m" x="530" y="115" style="fill:var(--bad)">EPL → зоны 1, 2</text>
+            <text class="t m mu" x="20" y="200">[Ex ia Ga] IIC — барьер: вне зоны, его цепь — в зону до 0</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: расшифруй Ex-маркировку</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери прибор и условия из проекта: зону, группу газа или пыли, нужный T-класс. Тренажёр разберёт маркировку и скажет, годен ли прибор.</p>
+          <div class="ctl">
+            <div><span class="lbl">Маркировка</span><div class="seg" id="s9xM">
+              <button type="button" data-v="a" aria-pressed="true">1Ex db eb IIB T3 Gb</button><button type="button" data-v="b" aria-pressed="false">0Ex ia IIC T4 Ga</button><button type="button" data-v="c" aria-pressed="false">2Ex ec IIC T4 Gc</button><button type="button" data-v="d" aria-pressed="false">[Ex ia Ga] IIC</button><button type="button" data-v="e" aria-pressed="false">1Ex db [ia Ga] IIC T4 Gb</button><button type="button" data-v="f" aria-pressed="false">Ex tb IIIC T90 °C Db</button></div></div>
+            <div style="margin-top:10px"><span class="lbl">Зона по проекту</span><div class="seg" id="s9xZ">
+              <button type="button" data-v="out" aria-pressed="false">вне зоны</button><button type="button" data-v="0" aria-pressed="false">0</button><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="20" aria-pressed="false">20</button><button type="button" data-v="21" aria-pressed="false">21</button><button type="button" data-v="22" aria-pressed="false">22</button></div></div>
+            <div style="margin-top:10px"><span class="lbl">Группа среды</span><div class="seg" id="s9xG">
+              <button type="button" data-v="1" aria-pressed="true">A</button><button type="button" data-v="2" aria-pressed="false">B</button><button type="button" data-v="3" aria-pressed="false">C</button></div></div>
+            <div style="margin-top:10px"><span class="lbl">Нужен T-класс (газ)</span><div class="seg" id="s9xT">
+              <button type="button" data-v="1" aria-pressed="false">T1</button><button type="button" data-v="2" aria-pressed="false">T2</button><button type="button" data-v="3" aria-pressed="true">T3</button><button type="button" data-v="4" aria-pressed="false">T4</button><button type="button" data-v="5" aria-pressed="false">T5</button><button type="button" data-v="6" aria-pressed="false">T6</button></div></div>
+          </div>
+          <div class="tbl"><table class="pick" id="s9xP"></table></div>
+          <div class="readout" aria-live="polite">
+            <div><b id="s9xE"></b><span>EPL под зону</span></div>
+            <div><b id="s9xR"></b><span>группа</span></div>
+            <div><b id="s9xK"></b><span>T-класс</span></div>
+          </div>
+          <div class="mm-msg" id="s9xMsg" aria-live="polite"></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: зоны и правила</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="s9qQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="s9qO"></div>
+          <div class="mm-msg" id="s9qMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="s9qNext">🎲 Следующий вопрос</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Зона → прибор: цифры</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Зона 0 / 20</b></td><td>смесь постоянно или долго → Ga / Da (ГОСТ IEC 60079-14-2013, п. 5.3, табл. 1)</td></tr>
+              <tr><td><b>Зона 1 / 21</b></td><td>вероятна при нормальной работе → Ga, Gb / Da, Db</td></tr>
+              <tr><td><b>Зона 2 / 22</b></td><td>при аварии, недолго → Ga, Gb, Gc / Da, Db, Dc</td></tr>
+              <tr><td><b>Группа</b></td><td>IIA пропан · IIB этилен · IIC водород, ацетилен; IIC годится для IIA и IIB (ГОСТ 31610.0-2019, пп. 4.2–4.4)</td></tr>
+              <tr><td><b>T-класс</b></td><td>T1 450 · T2 300 · T3 200 · T4 135 · T5 100 · T6 85 °C (табл. 2); T4 годится, где нужен T3; пропан 445 °C → T2 (ГОСТ 31610.20-1-2020)</td></tr>
+              <tr><td><b>Знак</b></td><td>Ex в прямоугольнике — ЕАЭС (ТР ТС 012/2011, прил. 2); сертификат обязателен (ст. 6)</td></tr>
+              <tr><td><b>Искробезопасные цепи</b></td><td>светло-синие (в переводах «голубой», «синий»: ГОСТ 31610.11-2014, п. 12.2; ГОСТ IEC 60079-14-2013, п. 16.2.2.6) — если выделяют цветом; барьер на стабилитронах — с искробезопасным заземлением (п. 16.2.3)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">T-класс по газу: <button type="button" class="preset" data-zk="exT">Посчитать</button> · Барьер + датчик + кабель: <button type="button" class="preset" data-zk="exLoop">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>В зоне: что можно</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Сверить маркировку с проектом</b><span>EPL, группа, T-класс; не совпало — не ставить, сообщить</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Подключить барьер в шкафу вне зоны</b><span>по наряду или распоряжению, с группой (ПОТЭЭ, п. 4.1)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Монтаж в зоне без обучения</b><span>только квалифицированный персонал (ГОСТ IEC 60079-14-2013, п. 4.5)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Вскрыть оболочку под напряжением</b><span>с обычными цепями в зоне — нельзя (ГОСТ IEC 60079-17-2013, п. 4.8.1)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Свой мультиметр, телефон</b><span>мультиметр — при гарантированном отсутствии среды (п. 4.12.8), телефон и инструмент — по установленному порядку (п. 4.11); подтверждает тот, кто отвечает за зону</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Обычный кабельный ввод, пустое отверстие</b><span>в Ex d / Ex e коробке — только Ex-вводы и Ex-заглушки; Ex d после отключения — выдержка по табличке</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Кабель «на запас»</b><span>длина добавляет ёмкость и индуктивность — пересчитай цепь</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т8 · разделы -->
       <!-- ▼ Т5 · разделы · поток А: разделы уроков Т5 -->
       <section class="sec" id="rs485">
@@ -14001,6 +14181,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Калибровка</b></td><td>сколько врёт; добровольная</td></tr>
               <tr><td><b>МПИ</b></td><td>межповерочный интервал: через сколько лет снова поверять</td></tr>
               <tr><td><b>Вариация</b></td><td>разница показаний при подъёме и сбросе давления в одной точке</td></tr>
+              <tr><td><b>По месту / на щите</b></td><td>на схеме кружок без черты / с горизонтальной чертой (ГОСТ 21.208-2013, Т8.9)</td></tr>
+              <tr><td><b>PG, PT, PI</b></td><td>манометр по месту; датчик с сигналом 4–20 мА; показание на щите</td></tr>
+              <tr><td><b>Взрывоопасная зона</b></td><td>0, 1, 2 — газ; 20, 21, 22 — пыль; определяет проект</td></tr>
+              <tr><td><b>EPL</b></td><td>уровень защиты прибора: Ga, Gb, Gc; Da, Db, Dc — под зону</td></tr>
+              <tr><td><b>T-класс</b></td><td>температура поверхности: T1 450 … T6 85 °C; больше цифра — холоднее</td></tr>
+              <tr><td><b>[Ex ia]</b></td><td>барьер искрозащиты: стоит вне зоны, ограничивает энергию в цепи датчика</td></tr>
               <!-- ▲ Т8 · словарь -->
               <!-- ▼ Т5 · словарь · поток А -->
               <tr><td><b>RS-485</b></td><td>интерфейс («дорога»): пара проводов A и B, сигнал — разница, говорит один (Т5.1)</td></tr>
@@ -15320,6 +15506,37 @@ const ZK = {
       return [...out, zkOk(true, "ГОСТ Р 8.736-2011, пп. 8.2, 8.4 (P = 0,95; 1,1 — для равномерного распределения); перенос на канал — прикидка", ""),
         zkU("% × бар ÷ 100 = бар")]; },
     err:"забывают вход контроллера; «усредняют» погрешности вместо сложения." },
+  // Т8.9, раздел 4: какой T-класс нужен по температуре самовоспламенения газа
+  exT: { q:"T-класс по газу", t:"Какие T-классы годятся, если газ самовоспламеняется при такой температуре", f:"годен T-класс, если tсв выше его Tmax:  T1 450 · T2 300 · T3 200 · T4 135 · T5 100 · T6 85 °C",
+    w:"температуру самовоспламенения газа или пара — из проекта или справочника", ex1:"пропан 445 °C → T2…T6 (T1 — до 450 °C, уже нет)",
+    when:"приёмка Ex-прибора: проект пишет газ — проверить, что T-класс на шильдике подходит.",
+    fields:[["t","Температура самовоспламенения","°C",445]],
+    ex:[["Пропан 445 °C",{t:445}],["Бензин 280 °C",{t:280}],["Водород 560 °C",{t:560}]],
+    calc:v => { if (!(v.t > 0)) return [`<div><span class="c">Температура больше нуля.</span></div>`];
+      const T = [0, 450, 300, 200, 135, 100, 85]; let n = 0;
+      for (let k = 1; k <= 6; k++) if (T[k] < v.t) { n = k; break; }
+      if (!n) return [zkL("1. Сравнить с T6", `T6 — до 85 °C, а газ — ${qn(v.t)} °C`), zkOk(false, "", "ни один T-класс не подходит — особый случай, решает проект"), zkU("°C с °C")];
+      return [zkL("1. Ищем первый класс холоднее газа", `T${n}: до ${T[n]} °C — ниже ${qn(v.t)} °C`),
+        zkL("2. Годятся", `<mark>T${n}${n < 6 ? "…T6" : ""}</mark>; ${n > 1 ? `T${n - 1} — до ${T[n - 1]} °C — уже нет` : "любой"}`),
+        zkOk(true, "ГОСТ IEC 60079-14-2013, пп. 5.6.1–5.6.2, табл. 4; температура газа — из проекта или ГОСТ 31610.20-1-2020, табл. B.1", ""),
+        zkU("°C с °C; чем больше цифра T — тем холоднее поверхность")]; },
+    err:"думают, что T1 «лучше» T6; сравнивают с рабочей температурой среды, а не с температурой самовоспламенения." },
+  // Т8.9, раздел 4: барьер + искробезопасный датчик + кабель (числа учебные — в жизни из паспортов)
+  exLoop: { q:"Барьер + датчик + кабель", t:"Годится ли пара «барьер — искробезопасный датчик» и какой длины может быть кабель", f:"Uo ≤ Ui;  Io ≤ Ii;  Ci + Cк · l < Co",
+    w:"из паспорта барьера Uo, Io, Co; из паспорта датчика Ui, Ii, Ci; ёмкость кабеля на метр и длину", ex1:"28 В ≤ 30, 93 мА ≤ 100, 0,5 + 0,2 × 300 = 60,5 нФ < 83 → годен",
+    when:"подключение датчика «ia» через барьер; удлинение кабеля искробезопасной цепи.",
+    fields:[["uo","Uo барьера","В",28],["ui","Ui датчика","В",30],["io","Io барьера","мА",93],["ii","Ii датчика","мА",100],["co","Co барьера","нФ",83],["ci","Ci датчика","нФ",0.5],["ck","Ёмкость кабеля","пФ/м",200],["l","Длина кабеля","м",300]],
+    ex:[["300 м — годен",{uo:28,ui:30,io:93,ii:100,co:83,ci:0.5,ck:200,l:300}],["450 м — длинно",{uo:28,ui:30,io:93,ii:100,co:83,ci:0.5,ck:200,l:450}],["Датчик на 24 В",{uo:28,ui:24,io:93,ii:100,co:83,ci:0.5,ck:200,l:100}]],
+    calc:v => { if (!(v.uo > 0 && v.ui > 0 && v.io > 0 && v.ii > 0 && v.co > 0 && v.ci >= 0 && v.ck > 0 && v.l >= 0)) return [`<div><span class="c">Все числа больше нуля (Ci и длина — не меньше нуля).</span></div>`];
+      const okU = v.uo <= v.ui, okI = v.io <= v.ii, cc = v.ck * v.l / 1000, ct = v.ci + cc, okC = ct < v.co, lmax = Math.max(0, (v.co - v.ci) * 1000 / v.ck);
+      return [zkL("1. Напряжение", `Uo ${qn(v.uo)} ${okU ? "≤" : ">"} Ui ${qn(v.ui)} В — ${okU ? "да" : "нет"}`),
+        zkL("2. Ток", `Io ${qn(v.io)} ${okI ? "≤" : ">"} Ii ${qn(v.ii)} мА — ${okI ? "да" : "нет"}`),
+        zkL("3. Ёмкость", `${qn(v.ci)} + ${qn(v.ck)} × ${qn(v.l)} ÷ 1000 = <mark>${f(ct, 1)} нФ</mark> ${okC ? "<" : "≥"} Co ${qn(v.co)}`),
+        zkL("4. Кабель не длиннее", `(${qn(v.co)} − ${qn(v.ci)}) × 1000 ÷ ${qn(v.ck)} → <mark>${f(Math.max(0, Math.ceil(lmax) - 1), 0)} м</mark> (сумма должна быть строго меньше Co)`),
+        ...(v.ci > v.co / 100 ? [zkL("⚠ Ci больше 1 % от Co", `если и Li датчика больше 1 % от Lo — Co и Lo берут вдвое меньше (п. 16.2.4.2): кабель не длиннее ${f(Math.max(0, Math.ceil((v.co / 2 - v.ci) * 1000 / v.ck) - 1), 0)} м`)] : []),
+        okU && okI && okC ? zkOk(true, "годен по U, I, C; так же проверяют мощность Po ≤ Pi и индуктивность Li + Lк · l ≤ Lo (ГОСТ IEC 60079-14-2013, п. 16.2.4.2); кабель без данных — 200 пФ/м и 1 мкГн/м (п. 16.2.2.2)", "") : zkOk(false, "", "не годен: замени барьер, датчик или укороти кабель — решает проектировщик"),
+        zkU("пФ/м × м ÷ 1000 = нФ")]; },
+    err:"удлиняют кабель искробезопасной цепи без пересчёта ёмкости; берут датчик с Ui меньше Uo барьера." },
   // ▲ Т8 · ZK
   // ▼ Т5 · ZK · поток А
   // Т5.1, раздел 2: сколько терминаторов на линии RS-485 — по омам между A и B (все приборы выключены)
@@ -15418,6 +15635,7 @@ const ZKM = [
   ["КИПиА: клапаны и приводы", [["kvV","Kv и Kvs клапана","правило 1,2"], ["tHod","Время хода привода","для контроллера"]]],
   ["КИПиА: регулирование", [["pidP","П-часть и Kp","Xp ОВЕН"], ["shimT","ШИМ: время включения","период CP"]]],
   ["КИПиА: метрология", [["errG","Δ, δ, γ","в классе ли"], ["errSum","Погрешность канала","2–3 звена"]]],
+  ["КИПиА: взрывозащита", [["exT","T-класс по газу","годится ли"], ["exLoop","Барьер + датчик + кабель","длина кабеля"]]],
   // ▲ Т8 · ZKM
   // ▼ Т5 · ZKM · поток А
   ["Автоматика: RS-485 и Modbus", [["rsT","Сколько терминаторов на линии","омы между A и B"], ["regV","Число из регистра Modbus","множитель, знак"], ["mbT","Сколько длится опрос линии","скорость, приборы, регистры"]]],
@@ -20250,6 +20468,126 @@ t33Quiz("m8q", [
     "Поправка в контроллере прячет неисправность датчика. Сначала причина (Т8.2, Т8.3)."],
 ]);
 
+// ===== Т8.9, разделы 1–2: прочитай обозначение (ГОСТ 21.208-2013, табл. 1, 2, прил. Б) =====
+const S9B_V = { T:["температура","Т8.4"], P:["давление","Т8.3"], L:["уровень","Т8.3"], F:["расход","Т8.5"] };
+const S9B_U = { "":"", D:"разность", Q:"сумма за время (интегрирование)" };
+const S9B_F = { E:"чувствительный элемент (сам 4–20 мА не даёт)", T:"бесшкальный прибор с передачей сигнала, обычно 4–20 мА", G:"первичный показывающий: сам меряет и показывает",
+  I:"вторичный показывающий: показывает пришедший сигнал", S:"контакт: включает, выключает", SA:"контакт + сигнализация", C:"регулирование" };
+const S9B_B1 = ["TE","TG","TI","TT","TC","TS","TRC","TY","PG","PDG","PT","PR","PS","PGS","PY","FE","FT","FQI","FQIS","LT","LSA","LCS","LIA","HS","LZA"];
+const S9B_EX = { TE:"термосопротивление в гильзе на подаче ИТП", TT:"датчик температуры с выходом 4–20 мА → AI контроллера", TG:"биметаллический термометр на трубе",
+  TI:"температура на панели или индикаторе в шкафу", TS:"термостат: защита калорифера от замерзания", TSA:"термостат с сигналом «авария»", TC:"регулятор температуры, например ТРМ (Т8.7)",
+  PT:"датчик давления 4–20 мА, как ПД100И (Т8.3)", PG:"манометр на трубе — им сверяют датчик (Т8.8)", PI:"давление на экране или индикаторе в шкафу", PS:"реле давления: «сухой ход» насоса",
+  PSA:"реле давления с сигналом «авария»", PC:"регулятор давления", PDT:"перепад давления на фильтре, 4–20 мА", PDG:"дифманометр по месту", PDS:"реле перепада: «фильтр забит»",
+  PDSA:"реле перепада с сигналом «фильтр забит»", LT:"гидростатический датчик уровня в баке (Т8.3)", LG:"указатель уровня на баке", LS:"поплавок «сухой ход»",
+  LSA:"поплавок «перелив» с сигнализацией", LI:"уровень на экране", LC:"регулятор уровня", FE:"первичный преобразователь расходомера на трубе (Т8.5)",
+  FT:"расходомер с выходом", FI:"расход на экране", FQI:"счётчик, тепловычислитель со счётом (Т8.5)", FS:"реле протока", FSA:"реле протока с сигналом «нет протока»" };
+const S9B = { v:"T", u:"", fn:"T", m:"m" };
+function s9bRender(){
+  setSeg("s9bV", S9B.v); setSeg("s9bU", S9B.u); setSeg("s9bF", S9B.fn); setSeg("s9bM", S9B.m);
+  const code = S9B.v + S9B.u + S9B.fn, sh = S9B.m === "s", inB1 = S9B_B1.includes(code);
+  // знак: кружок; на щите — горизонтальная черта (табл. 1); буквы сверху, номер снизу (п. 5.4)
+  $("s9bSvg").innerHTML = `<svg viewBox="0 0 260 150" style="width:100%;height:auto;color:var(--fg)" role="img" aria-label="${code}, ${sh ? "на щите — кружок с чертой" : "по месту — кружок без черты"}">
+    ${sh ? "" : `<line x1="20" y1="140" x2="240" y2="140" stroke="var(--muted)" stroke-width="6"/><line x1="130" y1="115" x2="130" y2="140" stroke="var(--muted)" stroke-width="2"/>`}
+    <circle class="box" cx="130" cy="70" r="45" style="stroke:var(--gold)"/>
+    ${sh ? `<line x1="85" y1="70" x2="175" y2="70" stroke="var(--gold)" stroke-width="2"/>` : ""}
+    <text class="t b" x="130" y="${sh ? 60 : 64}" text-anchor="middle" style="font-size:${code.length > 3 ? 18 : 22}px">${code}</text>
+    <text class="t m" x="130" y="${sh ? 94 : 92}" text-anchor="middle">1-1</text></svg>`;
+  $("s9bC").textContent = code; $("s9bB").textContent = inB1 ? "есть" : "нет";
+  const [vn, ref] = S9B_V[S9B.v];
+  const read = `${S9B.v} — ${vn}${S9B.u ? `, ${S9B.u} — ${S9B_U[S9B.u]}` : ""}, ${S9B.fn} — ${S9B_F[S9B.fn]}.`;
+  let cls = "ok", warn = "";
+  if (S9B.fn === "G" && sh) { cls = "warn"; warn = "G — первичный: сам меряет, поэтому обычно стоит <b>по месту</b>. На щите чаще вторичный — I."; }
+  else if (S9B.fn === "I" && !sh && S9B.u !== "Q") { cls = "warn"; warn = "I — вторичный: показывает пришедший сигнал, обычно <b>на щите</b>. Но по месту тоже бывает (индикатор у прибора), а в старых проектах (ГОСТ 21.404-85) манометр по месту — PI."; }
+  else if (S9B.fn === "E" && sh) { cls = "bad"; warn = "Чувствительный элемент стоит на трубе или в среде — <b>по месту</b>, не в шкафу."; }
+  else if (S9B.u === "Q" && S9B.v !== "F") { cls = "warn"; warn = "Интегрируют («сумма за время») обычно расход: FQ — счётчик. Для температуры и давления Q почти не встречается."; }
+  else if (S9B.u === "D" && S9B.v === "L") { cls = "warn"; warn = "Разность уровней встречается редко; чаще D — с давлением: PDT, PDG — перепад на фильтре."; }
+  else if (S9B.u === "Q" && !["I", "G", "T"].includes(S9B.fn)) { cls = "warn"; warn = "Счётчик обычно показывает сумму — FQI; FQIS — со счётом и контактом."; }
+  else if (S9B.fn === "T" && sh) { cls = "warn"; warn = "Преобразователь в шкафу бывает (нормирующий преобразователь), но датчик с выходом 4–20 мА обычно стоит по месту."; }
+  const ex = S9B_EX[code];
+  const where = ex ? ` Пример: ${ex}.` : "";
+  const b1 = inB1 ? " Есть в примерах табл. Б.1 ГОСТ 21.208-2013." : " В примерах табл. Б.1 его нет — читай по буквам табл. 2 (общая практика).";
+  $("s9bMsg").className = "mm-msg " + cls;
+  $("s9bMsg").innerHTML = `<p><b>${code}, ${sh ? "на щите" : "по месту"}:</b> ${read}${where}${b1} Подробнее о величине — ${ref}.${warn ? "</p><p>" + warn : ""}</p>`;
+}
+[["s9bV", "v"], ["s9bU", "u"], ["s9bF", "fn"], ["s9bM", "m"]].forEach(([id, k]) => document.querySelectorAll("#" + id + " button").forEach(bt => bt.addEventListener("click", () => { S9B[k] = bt.dataset.v; s9bRender(); })));
+s9bRender();
+
+// ===== Т8.9, разделы 3–4: расшифруй Ex-маркировку (ГОСТ 31610.0-2019, п. 29.4; ГОСТ IEC 60079-14-2013, п. 5.3) =====
+// d:"g" — газ, "d" — пыль; e — буква уровня EPL (a, b, c); g — группа 1..3 (A, B, C); t — T-класс 1..6 (для пыли — °C); assoc — связанное оборудование
+const S9X_M = {
+  a:{ d:"g", e:"b", g:2, t:3, parts:[["1","уровень взрывозащиты: взрывобезопасный"],["Ex","знак взрывозащиты"],["db","взрывонепроницаемая оболочка, уровень b"],["eb","повышенная надёжность против искр, уровень b"],["IIB","группа газа: IIA и IIB"],["T3","поверхность не горячее 200 °C"],["Gb","EPL: зоны 1 и 2"]] },
+  b:{ d:"g", e:"a", g:3, t:4, parts:[["0","уровень взрывозащиты: особо взрывобезопасный"],["Ex","знак взрывозащиты"],["ia","искробезопасная цепь: безопасна при двух повреждениях"],["IIC","группа газа: любая — IIA, IIB, IIC"],["T4","поверхность не горячее 135 °C"],["Ga","EPL: зоны 0, 1, 2"]] },
+  c:{ d:"g", e:"c", g:3, t:4, parts:[["2","уровень взрывозащиты: повышенная надёжность против взрыва"],["Ex","знак взрывозащиты"],["ec","повышенная надёжность, уровень c"],["IIC","группа газа: любая"],["T4","поверхность не горячее 135 °C"],["Gc","EPL: только зона 2"]] },
+  d:{ d:"g", e:"a", g:3, t:0, assoc:true, parts:[["[ ]","связанное оборудование: сам стоит вне зоны"],["Ex ia","его искробезопасная цепь — уровень ia"],["Ga","к нему можно подключить прибор в зоне до 0"],["IIC","цепь годится для любой группы газа"]] },
+  e:{ d:"g", e:"b", g:3, t:4, parts:[["1","уровень взрывозащиты: взрывобезопасный"],["Ex db","взрывонепроницаемая оболочка, уровень b"],["[ia Ga]","внутри — барьер: искробезопасный выход в зону до 0"],["IIC","группа газа: любая"],["T4","поверхность не горячее 135 °C"],["Gb","EPL самого прибора: зоны 1 и 2"]] },
+  f:{ d:"d", e:"b", g:3, t:90, parts:[["Ex","знак взрывозащиты"],["tb","защита оболочкой от пыли, уровень b"],["IIIC","группа пыли: любая — IIIA, IIIB, IIIC"],["T90 °C","поверхность не горячее 90 °C — сравнивают с температурами пыли из проекта"],["Db","EPL: зоны 21 и 22"]] } };
+const S9X_ZE = { "0":"a", "1":"ab", "2":"abc", "20":"a", "21":"ab", "22":"abc" };   // какие уровни EPL допускает зона (табл. 1 п. 5.3)
+const S9X_TT = [0, 450, 300, 200, 135, 100, 85];
+const S9X = { m:"a", z:"1", g:1, t:3 };
+function s9xRender(){
+  setSeg("s9xM", S9X.m); setSeg("s9xZ", S9X.z); setSeg("s9xG", String(S9X.g)); setSeg("s9xT", String(S9X.t));
+  const M = S9X_M[S9X.m], out = S9X.z === "out", dz = !out && +S9X.z >= 20, pre = dz ? "III" : "II", L = M.d === "g" ? "G" : "D";
+  document.querySelectorAll("#s9xG button").forEach(b => { b.textContent = pre + "ABC"[+b.dataset.v - 1]; });
+  document.querySelectorAll("#s9xT button").forEach(b => { b.disabled = dz || out; });
+  $("s9xP").innerHTML = M.parts.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join("");
+  let okE = true, okG = true, okT = true, why = [];
+  if (out) {
+    $("s9xE").textContent = "—"; $("s9xR").textContent = "—"; $("s9xK").textContent = "—";
+    $("s9xMsg").className = "mm-msg ok";
+    $("s9xMsg").innerHTML = M.assoc ? `<p><b>Вне зоны — его место.</b> Барьер ставят в шкафу вне взрывоопасной зоны; в зону идёт только его искробезопасная цепь к датчику с «ia» или «ib».</p>`
+      : `<p><b>Вне зоны можно любой прибор,</b> Ex не мешает. Но если прибор потом переставят в зону — маркировку сверяют заново.</p>`;
+    return;
+  }
+  if (M.assoc) {
+    $("s9xE").textContent = "✗"; $("s9xR").textContent = "—"; $("s9xK").textContent = "—";
+    $("s9xMsg").className = "mm-msg bad";
+    $("s9xMsg").innerHTML = `<p><b>Не ставить в зону:</b> квадратные скобки — связанное оборудование, сам барьер не взрывозащищён. Его место — шкаф вне зоны; в зону ${S9X.z} идёт только его цепь к искробезопасному датчику${dz ? " (для пыли нужен барьер с Da/Db, а не Ga)" : ""}.</p>`;
+    return;
+  }
+  if ((M.d === "g") === dz) {
+    $("s9xE").textContent = "✗"; $("s9xR").textContent = "—"; $("s9xK").textContent = "—";
+    $("s9xMsg").className = "mm-msg bad";
+    $("s9xMsg").innerHTML = `<p><b>Не годен:</b> прибор ${M.d === "g" ? "для газа (G), а зона " + S9X.z + " — пылевая" : "для пыли (D), а зона " + S9X.z + " — газовая"}. Нужна маркировка для своей среды.</p>`;
+    return;
+  }
+  okE = S9X_ZE[S9X.z].includes(M.e); okG = M.g >= S9X.g; okT = dz ? true : M.t >= S9X.t;
+  $("s9xE").textContent = (okE ? "✓ " : "✗ ") + L + M.e; $("s9xR").textContent = (okG ? "✓ " : "✗ ") + pre + "ABC"[M.g - 1];
+  $("s9xK").textContent = dz ? "T" + M.t + " °C" : (okT ? "✓ T" : "✗ T") + M.t;
+  if (!okE) why.push(`EPL ${L}${M.e} мало для зоны ${S9X.z}: там нужен ${S9X_ZE[S9X.z].split("").map(x => L + x).join(" или ")} (ГОСТ IEC 60079-14-2013, п. 5.3)`);
+  if (!okG) why.push(`группа ${pre}${"ABC"[M.g - 1]} ниже нужной ${pre}${"ABC"[S9X.g - 1]}: прибор ${pre}C годится везде, ${pre}B — для ${pre}A и ${pre}B`);
+  if (!okT) why.push(`T${M.t} — поверхность до ${S9X_TT[M.t]} °C, горячее, чем позволяет T${S9X.t} (до ${S9X_TT[S9X.t]} °C)`);
+  const good = okE && okG && okT;
+  const tNote = dz ? " Для пыли температура указана в °C: не выше 2/3 температуры самовоспламенения облака и на 75 °C ниже, чем у слоя до 5 мм (ГОСТ IEC 60079-14-2013, пп. 5.6.3.2–5.6.3.3) — числа пыли в проекте." : "";
+  $("s9xMsg").className = "mm-msg " + (good ? "ok" : "bad");
+  $("s9xMsg").innerHTML = `<p><b>${good ? "Годен" : "Не годен"}:</b> ${good ? `EPL ${L}${M.e} подходит для зоны ${S9X.z}, группа ${pre}${"ABC"[M.g - 1]} не ниже ${pre}${"ABC"[S9X.g - 1]}${dz ? "" : `, T${M.t} не горячее T${S9X.t}`}` : why.join("; ")}.${tNote} Сверяют ещё сертификат ЕАЭС (Ex в прямоугольнике) и знак «X» — особые условия.</p>`;
+}
+[["s9xM", "m", false], ["s9xZ", "z", false], ["s9xG", "g", true], ["s9xT", "t", true]].forEach(([id, k, num]) => document.querySelectorAll("#" + id + " button").forEach(bt => bt.addEventListener("click", () => { S9X[k] = num ? +bt.dataset.v : bt.dataset.v; s9xRender(); })));
+s9xRender();
+
+// ===== Т8.9, разделы 3–4: зоны и правила (общий t33Quiz) =====
+t33Quiz("s9q", [
+  ["Что нужно для взрыва и что убирает взрывозащита?", ["Горючее, воздух и источник зажигания; убирает источник — искру и нагрев", "Только газ; убирает газ", "Горючее и давление; убирает давление"], 0,
+    "Горючее и воздух в зоне есть; прибор не должен искрить и нагреваться до опасной температуры."],
+  ["Чем зона 0 отличается от зоны 2?", ["В зоне 0 смесь постоянно или долго, в зоне 2 — только при аварии и недолго", "Зона 0 — без газа", "Ничем, это одно и то же"], 0,
+    "123-ФЗ, ст. 19, ч. 1; ГОСТ 31610.10-1-2022, пп. 3.3.4–3.3.6."],
+  ["Какой EPL годится для зоны 1?", ["Ga или Gb", "Только Gc", "Любой с надписью Ex"], 0,
+    "ГОСТ IEC 60079-14-2013, п. 5.3, табл. 1. Gc — только зона 2."],
+  ["Кто определяет границы взрывоопасной зоны?", ["Компетентный персонал с технологами и электриками — зона в проекте", "Монтажник по запаху", "Тот, кто ставит датчик"], 0,
+    "ГОСТ 31610.10-1-2022, п. 4.6; монтажник зону не назначает."],
+  ["Можно ли взять свой мультиметр в зону 1?", ["Только при гарантированном отсутствии взрывоопасной среды — подтверждает тот, кто отвечает за зону", "Да, он же на батарейке", "Да, если быстро"], 0,
+    "ГОСТ IEC 60079-17-2013, п. 4.12.8; телефон и переносной инструмент — п. 4.11. Батарейка тоже даёт искру."],
+  ["Где ставят барьер «[Ex ia Ga] IIC»?", ["В шкафу вне зоны", "Рядом с датчиком в зоне 0", "Где угодно"], 0,
+    "Квадратные скобки — связанное оборудование: сам он не взрывозащищён, в зону идёт только его искробезопасная цепь."],
+  ["Проект требует T3. Годится ли прибор T4?", ["Да: T4 — до 135 °C, холоднее 200 °C", "Нет, нужен ровно T3", "Нет, T4 горячее"], 0,
+    "ГОСТ 31610.0-2019, табл. 2: чем больше цифра — тем холоднее поверхность."],
+  ["Пропан самовоспламеняется при 445 °C. Годится ли прибор T1?", ["Нет: T1 — до 450 °C, нужен T2 и холоднее", "Да, T1 — самый надёжный", "Да, 450 и 445 почти одно и то же"], 0,
+    "Поверхность не должна превышать температуру самовоспламенения (ГОСТ IEC 60079-14-2013, пп. 5.6.1–5.6.2); пропан — T2 (ГОСТ 31610.20-1-2020, табл. B.1)."],
+  ["Прибор IIB, а в зоне водород (IIC). Годен?", ["Нет: нужен IIC", "Да, группа не важна", "Да, если T6"], 0,
+    "IIC годится для IIA и IIB, но не наоборот (ГОСТ 31610.0-2019, пп. 4.2–4.4)."],
+  ["Как выглядит знак Ex по ТР ТС 012?", ["«Ex» в прямоугольнике", "«Ex» в шестиугольнике", "Любой"], 0,
+    "ТР ТС 012/2011, прил. 2. Шестиугольник — европейский ATEX; без сертификата ЕАЭС в России не ставят."],
+]);
+
 // ▲ Т8 · тренажёры
 // ▼ Т5 · тренажёры · поток А: тренажёры уроков Т5
 // ===== Т5.1, разделы 1–2: собери линию RS-485 («Болид»: терминаторы 620 Ом, длина, отвод, «0 В») =====
@@ -20592,6 +20930,7 @@ const MODS = [
   { id:"m86", c:"Т8.6", n:"Клапаны и приводы", d:"Задвижка, клапан, кран, Kvs; трёхпозиционный и аналоговый привод, привод задвижки; НО и НЗ, пружина, соленоид, пневмоклапан; проверка хода на ПНР", s:[["armatura","Арматура и приводы"],["nonz","НО, НЗ и проверка"]] },
   { id:"m87", c:"Т8.7", n:"Регулирование", d:"Вкл-выкл и гистерезис; ПИД: П, И, Д, перерегулирование, статическая ошибка; ШИМ, импульсы «больше — меньше»; автонастройка и ручная настройка", s:[["regul","Вкл-выкл и ПИД"],["pidnastr","Выход и настройка"]] },
   { id:"m88", c:"Т8.8", n:"Метрология", d:"Абсолютная, относительная, приведённая погрешность; класс точности; погрешность канала; поверка и калибровка по 102-ФЗ, «Аршин», МПИ; годен ли манометр", s:[["pogreshn","Погрешность и класс"],["poverka","Поверка и «годен ли»"]] },
+  { id:"m89", c:"Т8.9", n:"Схемы и Ex", d:"Обозначения приборов по ГОСТ 21.208: по месту и на щите, буквенные коды TE, PT, PG, LSA; взрывоопасные зоны, EPL, группы газа, T-классы, Ex-маркировка, искробезопасные цепи и барьеры", s:[["schemy","Обозначения на схемах"],["exzona","Зоны и Ex-маркировка"]] },
   // ▲ Т8 · MODS
   // ▼ Т5 · MODS · поток А (чаты 35–37)
   { id:"m51", c:"Т5.1", n:"RS-485 и Modbus", d:"Пара и разница, цепочка и терминаторы, адреса и опрос, регистры и функции 03, 06, 16, Modbus TCP и шлюз", s:[["rs485","RS-485: пара и линия"],["mbadr","Адреса и опрос"],["modbus","Modbus RTU: регистры"],["mbtcp","Modbus TCP и шлюз"]] },
