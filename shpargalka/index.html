@@ -586,6 +586,11 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">Uзамка = Uист − I × 0,0175 × 2L ÷ S ≥ Umin</td><td><b>замок СКУД</b>: хватит ли вольт</td><td>I — паспорт замка; Uист — худший случай (РИП-12 от сети 13,0); Umin — паспорт или −15 %: 10,2 В (ГОСТ Р 51241, п. 5.8.3)</td><td class="ex">13,0 − 0,5 × 1,4 = 12,3 ≥ 10,2</td><td><button type="button" class="preset" data-zk="skdU">Посчитать</button></td></tr>
               <tr><td class="fm">C = (Iзамков + Iконтр + Iсчит + Iрип) × ч × 1,25</td><td><b>РИП для СКУД</b>: какой АКБ</td><td>часы — по проекту, ориентир 1 ч (ГОСТ Р 51241, п. 5.8.4 — для приборов от сети); ток нагрузки × 1,25 ≤ номинал РИП (Т2.1)</td><td class="ex">0,945 × 1 × 1,25 ≈ 1,2 → 7 А·ч</td><td><button type="button" class="preset" data-zk="skdA">Посчитать</button></td></tr>
               <tr><td class="fm">26 бит = P + 8 + 16 + P</td><td><b>Wiegand</b>: номер карты в линии</td><td>код объекта 0–255, номер 0–65 535; P — чётность по битам 1–13, нечётность по 14–26</td><td class="ex">123,45678 → 7B B26E</td><td><button type="button" class="preset" data-zk="skdW">Посчитать</button></td></tr>
+              <tr><td class="fm">до 100 кв.: проводов = ⌈N ÷ 10⌉ + до 10; БК-4 = ⌈N ÷ 4⌉</td><td><b>домофон</b>: стояк подъезда</td><td>координатный — десятки и единицы, на каждые 100 квартир свой КМГ-100; цифровой VIZIT — блоки на 4 квартиры (БВД-М200: ≤ 200 абонентов, ≤ 50 БК-4)</td><td class="ex">80 кв.: 8 + 10 = 18; 72 кв.: 18 БК</td><td><button type="button" class="preset" data-zk="domK">Посчитать</button></td></tr>
+              <tr><td class="fm">L ≤ таблица паспорта; R = 0,0175 × 2L ÷ S</td><td><b>домофон</b>: длина линии</td><td>VIZIT: к трубке 75 / 200 / 300 м для 0,07 / 0,2 / 0,5 мм²; питание и замок — 20 / 30 м</td><td class="ex">150 м по 0,2 мм² ≤ 200 ✓</td><td><button type="button" class="preset" data-zk="domL">Посчитать</button></td></tr>
+              <tr><td class="fm">n = Iлинии ÷ (iчасов × 1,25)</td><td><b>часы</b>: сколько на линию</td><td>Iлинии — паспорт станции (ПИК-М-2100 — 0,5 А), iчасов — паспорт механизма для своего напряжения (NU 90 — 6 мА при 24 В); 1,25 — запас</td><td class="ex">0,5 ÷ 0,0075 ≈ 66</td><td><button type="button" class="preset" data-zk="chN">Посчитать</button></td></tr>
+              <tr><td class="fm">мин ≈ шагов ÷ (60 ÷ 4 − 1)</td><td><b>часы</b>: подгон после простоя</td><td>ПИК-М подгоняет 1 шаг в 4 с, а время идёт дальше; шагов — минут простоя, не больше 720 (12 часов циферблата)</td><td class="ex">2 ч: 120 ÷ 14 ≈ 8,6 мин</td><td><button type="button" class="preset" data-zk="chD">Посчитать</button></td></tr>
+              <tr><td class="fm">канал = n × 87,2 кбит/с</td><td><b>IP-телефония</b>: сколько канала</td><td>G.711 с заголовками (Cisco), в каждую сторону; сравнить со скоростью отдачи интернета</td><td class="ex">10 × 87,2 = 872 кбит/с</td><td><button type="button" class="preset" data-zk="voipB">Посчитать</button></td></tr>
               <!-- ▲ Т4 · формулы -->
               <!-- ▼ Т6 · формулы · поток Б -->
               <!-- ▲ Т6 · формулы -->
@@ -8854,6 +8859,469 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+      <section class="sec" id="domsost">
+        <details class="acc" data-acc="domsost">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.7 · раздел 1 из 3 · домофон</span>
+          <h2>Домофон: из чего состоит</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Вызывная панель у двери, блоки коммутации на этажах, трубка в квартире, блок питания и замок.</b> Набрали номер — панель шлёт его в стояк, откликается блок своей квартиры, в трубке звонок; «открыть» — панель снимает питание с магнитного замка на несколько секунд. Что домофон обязан уметь — СП 134, пп. 5.20.1–5.20.3.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>БВД, БУД</b></td><td>блок вызова (вызывная панель) и блок управления домофона VIZIT</td></tr>
+            <tr><td><b>БК</b></td><td>блок коммутации на этаже: БК-4MV — на 4 квартиры</td></tr>
+            <tr><td><b>УКП</b></td><td>устройство квартирное переговорное — трубка в квартире</td></tr>
+            <tr><td><b>БП (БПД)</b></td><td>блок питания домофона от 230 В</td></tr>
+            <tr><td><b>СП 134</b></td><td>СП 134.13330.2022 «Системы электросвязи зданий» с изменением № 1</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: домофон подъезда</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 260" role="img" aria-label="Слева вызывная панель на двери подъезда. От неё шина по стояку к блокам коммутации на этажах, от каждого блока по паре проводов в четыре квартиры к трубкам. Снизу блок питания от 230 вольт не дальше 30 метров от панели, через панель питает электромагнитный замок двери; рядом кнопка выхода изнутри.">
+            <rect class="box" x="20" y="30" width="170" height="70" rx="8"/><text class="t b" x="105" y="52" text-anchor="middle">Вызывная панель</text><text class="t mu" x="105" y="74" text-anchor="middle">кнопки, ключи</text>
+            <line x1="190" y1="65" x2="330" y2="65" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="260" y="55" text-anchor="middle">шина стояка</text>
+            <rect class="box" x="330" y="30" width="170" height="70" rx="8"/><text class="t b" x="415" y="52" text-anchor="middle">БК-4MV, этаж 4</text><text class="t mu" x="415" y="74" text-anchor="middle">кв. 69–72</text>
+            <line x1="500" y1="50" x2="620" y2="40" stroke="currentColor" marker-end="url(#ah)"/>
+            <line x1="500" y1="80" x2="620" y2="90" stroke="currentColor" marker-end="url(#ah)"/>
+            <rect class="box" x="620" y="20" width="190" height="40" rx="8"/><text class="t b" x="715" y="46" text-anchor="middle">трубка кв. 69</text>
+            <rect class="box" x="620" y="70" width="190" height="40" rx="8"/><text class="t b" x="715" y="96" text-anchor="middle">трубка кв. 70</text>
+            <text class="t mu" x="560" y="130" text-anchor="middle">по 2 провода, полярность</text>
+            <rect class="box" x="20" y="170" width="170" height="70" rx="8"/><text class="t b" x="105" y="192" text-anchor="middle">Блок питания</text><text class="t mu" x="105" y="214" text-anchor="middle">от 230 В</text>
+            <line x1="105" y1="170" x2="105" y2="102" stroke="var(--bad)" marker-end="url(#ah)"/>
+            <text class="t mu" x="250" y="160" text-anchor="middle">≤ 30 м до панели</text>
+            <rect class="box" x="330" y="170" width="170" height="70" rx="8"/><text class="t b" x="415" y="192" text-anchor="middle">Замок на двери</text><text class="t mu" x="415" y="214" text-anchor="middle">магнитный, Т4.6</text>
+            <line x1="190" y1="205" x2="330" y2="205" stroke="var(--bad)" marker-end="url(#ah)"/>
+            <text class="t mu" x="260" y="230" text-anchor="middle">12 В через панель</text>
+            <rect class="box" x="620" y="180" width="190" height="50" rx="8"/><text class="t b" x="715" y="211" text-anchor="middle">Кнопка выхода</text>
+            <text class="t mu" x="715" y="255" text-anchor="middle">изнутри, Т4.6</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: собери домофон подъезда</h4></summary>
+          <p class="note" style="margin:0 0 12px">Для каждого места выбери, что туда ставят, и нажми «Проверить». Почему — появится у каждого места.</p>
+          <div id="dkT"></div>
+          <div class="mm-msg" id="dkMsg" aria-live="polite"></div>
+          <div style="margin-top:12px" class="pd-pts"><button type="button" class="preset" id="dkGo">Проверить</button><button type="button" class="preset" id="dkNext">↺ Заново</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Звенья домофона — как в Т4.0</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Датчик</b></td><td>вызывная панель: кнопки, считыватель ключей, микрофон</td></tr>
+              <tr><td><b>Прибор</b></td><td>та же панель: ищет квартиру, сверяет ключ, считает время</td></tr>
+              <tr><td><b>Линия</b></td><td>шина стояка → блок коммутации → 2 провода до квартиры</td></tr>
+              <tr><td><b>Исполнительное</b></td><td>замок двери подъезда</td></tr>
+              <tr><td><b>Питание</b></td><td>блок питания от 230 В, ≤ 30 м от панели (паспорт БВД-М200)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Номер набран — что дальше</h4></summary>
+            <ol class="mistakes steps">
+              <li><span class="n">1</span><div><b>Панель</b><span>шлёт номер в стояк — слышат все блоки коммутации</span></div></li>
+              <li><span class="n">2</span><div><b>Свой БК</b><span>откликается тот, у кого перемычками выставлен этот номер (паспорт БК-4MV)</span></div></li>
+              <li><span class="n">3</span><div><b>Трубка</b><span>БК подключает 2 провода квартиры — звонок, разговор</span></div></li>
+              <li><span class="n">4</span><div><b>«Открыть»</b><span>панель снимает питание с магнитного замка на несколько секунд (CCD-2094 — 1–8 с)</span></div></li>
+              <li><span class="n">5</span><div><b>Отбой</b><span>линия свободна: одновременно говорит одна квартира (общая практика)</span></div></li>
+            </ol>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Замок и питание — правила</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Обмотка замка ≥ 20 Ом, с искрогашением и перемагничиванием</b><span>так требует паспорт панели БВД-М200; причину он не называет (реле панели — до 1,5 А), но запрещает — не ставим</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Замок VIZIT-ML400M</b><span>9–15 В, 400 ± 60 кг при 12 В, ≤ 7,2 Вт → 7,2 ÷ 12 = 0,6 А (паспорт)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Панель и замок — на второй двери, в тамбуре</b><span>меньше мороза и инея; дождь и снег на панель — нельзя (БВД-М200)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Монтаж — без питания, 230 В — электрик</b><span>паспорт БК-4MV; у блока управления внутри 220 В, вставку меняют после отключения от сети (БУД-302М); блок вызова VIZIT зануляют (БВД-М200); блок питания «Цифрал» — в розетку с заземляющим контактом, не на металлическую дверь (CCD-2094); стремянка — Т2.7</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Блок питания в подвале «где розетка», 50 м</b><span>по паспорту — не дальше 30 м от панели, иначе замок держит слабо</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="domvid">
+        <details class="acc" data-acc="domvid">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.7 · раздел 2 из 3 · виды и провода</span>
+          <h2>Домофон: координатный, цифровой, IP</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Координатный — номер квартиры это место трубки в «сетке» проводов, цифровой — номер записан перемычками, IP — панель в сети.</b> От блока до трубки почти всегда 2 провода, а докуда тянуть — только по таблице паспорта: у VIZIT 75 / 200 / 300 м для жилы 0,07 / 0,2 / 0,5 мм².</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>КМГ-100</b></td><td>коммутатор координатно-матричный «Цифрал»: 2 провода от панели → сетка на 100 квартир</td></tr>
+            <tr><td><b>БК-4MV</b></td><td>блок коммутации VIZIT на 4 квартиры, номера — перемычками</td></tr>
+            <tr><td><b>Линейная адресация</b></td><td>все трубки на одной паре, номер 1–255 перемычками в трубке (ДАКСИС, Laskomex, Keyman)</td></tr>
+            <tr><td><b>PoE, SIP</b></td><td>питание по витой паре (Т3.2); протокол IP-телефонии (Т4.9)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: три вида домофонов</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 280" role="img" aria-label="Сверху координатный: панель, 2 провода до коммутатора КМГ-100, от него сетка — 10 проводов десятков и 10 проводов единиц, квартира 37 — на пересечении провода D3 и провода E7. В середине цифровой: панель, шина по стояку, блоки коммутации на этажах, от блока 2 провода до трубки, номер — перемычками. Внизу IP: панель по витой паре с PoE в коммутатор и сеть, монитор или телефон по SIP.">
+            <text class="t b" x="20" y="24" text-anchor="start">КООРДИНАТНЫЙ</text>
+            <rect class="box" x="20" y="34" width="120" height="50" rx="8"/><text class="t b" x="80" y="65" text-anchor="middle">Панель</text>
+            <line x1="140" y1="59" x2="230" y2="59" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="185" y="50" text-anchor="middle">2 провода</text>
+            <rect class="box" x="230" y="34" width="150" height="50" rx="8"/><text class="t b" x="305" y="65" text-anchor="middle">КМГ-100</text>
+            <line x1="380" y1="50" x2="470" y2="50" stroke="currentColor" marker-end="url(#ah)"/>
+            <line x1="380" y1="70" x2="470" y2="70" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="560" y="46" text-anchor="middle">десятки D0…D9 (10)</text>
+            <text class="t mu" x="560" y="76" text-anchor="middle">единицы E0…E9 (10)</text>
+            <text class="t b" x="735" y="62" text-anchor="middle">кв. 37 = D3 + E7</text>
+            <text class="t b" x="20" y="120" text-anchor="start">ЦИФРОВОЙ (VIZIT)</text>
+            <rect class="box" x="20" y="130" width="120" height="50" rx="8"/><text class="t b" x="80" y="161" text-anchor="middle">Панель</text>
+            <line x1="140" y1="155" x2="230" y2="155" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="185" y="146" text-anchor="middle">шина</text>
+            <rect class="box" x="230" y="130" width="150" height="50" rx="8"/><text class="t b" x="305" y="161" text-anchor="middle">БК на этаже</text>
+            <line x1="380" y1="155" x2="470" y2="155" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="425" y="146" text-anchor="middle">2 пр.</text>
+            <rect class="box" x="470" y="130" width="140" height="50" rx="8"/><text class="t b" x="540" y="161" text-anchor="middle">трубка</text>
+            <text class="t mu" x="720" y="160" text-anchor="middle">номер — перемычками</text>
+            <text class="t b" x="20" y="216" text-anchor="start">IP-ДОМОФОН</text>
+            <rect class="box" x="20" y="226" width="120" height="46" rx="8"/><text class="t b" x="80" y="255" text-anchor="middle">Панель</text>
+            <line x1="140" y1="249" x2="230" y2="249" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="185" y="240" text-anchor="middle">PoE</text>
+            <rect class="box" x="230" y="226" width="150" height="46" rx="8"/><text class="t b" x="305" y="255" text-anchor="middle">Коммутатор</text>
+            <line x1="380" y1="249" x2="470" y2="249" stroke="currentColor" marker-end="url(#ah)"/>
+            <rect class="box" x="470" y="226" width="140" height="46" rx="8"/><text class="t b" x="540" y="255" text-anchor="middle">монитор, SIP</text>
+            <text class="t mu" x="720" y="254" text-anchor="middle">адрес, VLAN — Т3</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: какой домофон и сколько проводов</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация в подъезде — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="dmQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="dmO"></div>
+          <div class="mm-msg" id="dmMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="dmNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Три вида — коротко</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Координатный</b></td><td>панель → 2 провода → КМГ-100 (100 кв.) → сетка: десятки ⌈N ÷ 10⌉ + единицы до 10; на каждые 100 квартир — свой КМГ-100 и своя сетка; трубка без адреса</td></tr>
+              <tr><td><b>Цифровой VIZIT</b></td><td>шина LINE, GND, Ek, SEL по стояку → БК-4MV на 4 кв. → 2 провода с полярностью; БВД-М200 — до 200 абонентов, БК-4 — до 50 шт.</td></tr>
+              <tr><td><b>Линейная адресация</b></td><td>все трубки на одной паре, номер 1–255 перемычками в трубке; координатная трубка сюда не подойдёт</td></tr>
+              <tr><td><b>IP</b></td><td>PoE 802.3af или 12 В (BAS-IP AV-03BD — 6,5 Вт), SIP; замок — от своего РИП через реле панели</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="domK">Сколько проводов и блоков на подъезд</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Докуда тянуть (паспорт БВД-М200, табл. 2)</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Панель → БК → трубка</b></td><td>75 м (0,07 мм²) · 200 м (0,2) · 300 м (0,5)</td></tr>
+              <tr><td><b>Блок питания → панель</b></td><td>20 м (0,2 мм²) · 30 м (0,5); по 0,07 — нельзя</td></tr>
+              <tr><td><b>Блок питания → панель → замок</b></td><td>20 м (0,2 мм²) · 30 м (0,5)</td></tr>
+              <tr><td><b>Почему</b></td><td>R = 0,0175 × 2L ÷ S (Т1.1): тонкая жила съедает больше</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="domL">Хватит ли длины линии домофона</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Координатную трубку — в цифровую систему</b><span>у неё нет адреса — молчит; сначала узнать вид системы</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Пара к трубке VIZIT без полярности</b><span>«+» трубки — к LN, «−» — к FA…FD (паспорт БК-4MV)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>0,07 мм² на 150 м</b><span>по паспорту на такой жиле — только 75 м</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Замок IP-панели от PoE</b><span>порт — для панели; замок 0,6 А — от своего РИП (Т4.6)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="dispsv">
+        <details class="acc" data-acc="dispsv">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.7 · раздел 3 из 3 · лифт и экстренная связь</span>
+          <h2>Диспетчерская и экстренная связь</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Человек в беде нажимает одну кнопку — и его слышат.</b> Лифт: жёлтая кнопка на 850–1 200 мм, резерв связи ≥ 60 мин (ГОСТ 34441-2024). Пожар: абонентские устройства в пожаробезопасных зонах и в 3 м от выходов из залов на 50+ мест, пульт — на пожарном посту (СП 3.13130.2026, раздел 8).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>АУ</b></td><td>абонентское устройство экстренной связи: кнопка (или трубка), динамик, микрофон (СП 3, п. 3.1)</td></tr>
+            <tr><td><b>Диспетчерский пульт</b></td><td>принимает вызовы со всех АУ; стоит на пожарном посту (п. 8.4.1)</td></tr>
+            <tr><td><b>ГОСТ 34441</b></td><td>ГОСТ 34441-2024 «Лифты. Диспетчерский контроль» (с 1 января 2025 г.)</td></tr>
+            <tr><td><b>ТР ТС 011</b></td><td>технический регламент «Безопасность лифтов»</td></tr>
+            <tr><td><b>МГН</b></td><td>маломобильные группы населения: колясочники, пожилые, с детскими колясками</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: две «тревожные кнопки»</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Слева кабина лифта: жёлтая кнопка вызова на 850–1200 миллиметрах, связь идёт в диспетчерскую лифтов, резерв не меньше 60 минут. Справа пожаробезопасная зона и выход из зала на 50 мест: абонентское устройство, кнопка для колясочника на 0,85–1,1 метра, линия к диспетчерскому пульту на пожарном посту; пульт видит неисправность линии и принимает вызов не больше чем в два действия.">
+            <rect class="box" x="20" y="20" width="220" height="70" rx="8"/><text class="t b" x="130" y="42" text-anchor="middle">Кабина лифта</text><text class="t mu" x="130" y="64" text-anchor="middle">жёлтая кнопка 850–1200 мм</text>
+            <line x1="130" y1="90" x2="130" y2="160" stroke="currentColor" marker-end="url(#ah)"/>
+            <rect class="box" x="20" y="160" width="220" height="70" rx="8"/><text class="t b" x="130" y="182" text-anchor="middle">Диспетчерская лифтов</text><text class="t mu" x="130" y="204" text-anchor="middle">резерв ≥ 60 мин</text>
+            <text class="t mu" x="150" y="130" text-anchor="start">ГОСТ 34441, пп. 4.1.3, 4.2.3</text>
+            <rect class="box" x="440" y="20" width="370" height="70" rx="8"/><text class="t b" x="625" y="42" text-anchor="middle">Пожаробезопасная зона, выход из зала</text><text class="t mu" x="625" y="64" text-anchor="middle">АУ; кнопка 0,85–1,1 м (п. 8.3.5)</text>
+            <line x1="625" y1="90" x2="625" y2="160" stroke="var(--bad)" marker-end="url(#ah)"/>
+            <rect class="box" x="440" y="160" width="370" height="70" rx="8"/><text class="t b" x="625" y="182" text-anchor="middle">Пульт на пожарном посту</text><text class="t mu" x="625" y="204" text-anchor="middle">приём ≤ 2 действий, видна неисправность</text>
+            <text class="t mu" x="615" y="130" text-anchor="end">линия под контролем (п. 8.4.5)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: нужна ли здесь экстренная связь</h4></summary>
+          <p class="note" style="margin:0 0 12px">Место в здании или ситуация — выбери, как по норме. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="deQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="deO"></div>
+          <div class="mm-msg" id="deMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="deNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Лифт — ГОСТ 34441-2024</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Основание</b></td><td>ТР ТС 011/2011, прил. 1, п. 1.14: кабина — с двусторонней переговорной связью</td></tr>
+              <tr><td><b>Связь</b></td><td>всё время, пока лифт доступен (п. 4.1.1); проверка — не реже раза в день (п. 4.1.2)</td></tr>
+              <tr><td><b>Резерв</b></td><td>питание независимо от лифта, связь без сети ≥ 60 минут (п. 4.1.3)</td></tr>
+              <tr><td><b>Кнопка</b></td><td>на 850–1 200 мм, жёлтая (пп. 4.2.3, 4.2.7); после нажатия ничего делать не надо (п. 4.2.1)</td></tr>
+              <tr><td><b>Кто</b></td><td>оборудование в шахте и машинном — лифтовая организация (п. 4.1.8); слаботочник — до шкафа диспетчеризации</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Экстренная связь — СП 3, раздел 8</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Где АУ</b></td><td>все помещения пожаробезопасных зон (п. 8.3.3); ≤ 3 м от выходов из залов на 50+ мест (п. 8.3.4); насосные пожаротушения (п. 8.3.10)</td></tr>
+              <tr><td><b>Оповещают персонал</b></td><td>АУ на путях эвакуации, ≥ 1 на этаж, до АУ ≤ 60 м (п. 8.3.7)</td></tr>
+              <tr><td><b>Высота</b></td><td>в зоне для колясочника кнопка 0,85–1,1 м (п. 8.3.5); вне зон — около 1,4 м (п. 8.3.6)</td></tr>
+              <tr><td><b>Пульт</b></td><td>на пожарном посту (п. 8.4.1); каждое АУ отдельно; видно, откуда вызов и пропущенные; приём ≤ 2 действий (пп. 8.4.2–8.4.7)</td></tr>
+              <tr><td><b>Неисправность</b></td><td>одна ошибка пульта — не больше 256 АУ без связи (п. 8.2.1)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Связь для МГН</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>СП 59, п. 6.5.8</b></td><td>доступные уборные, душевые, лифт, примерочные, пожаробезопасные зоны — двусторонняя связь; над дверью — звук и свет</td></tr>
+              <tr><td><b>Высоты</b></td><td>кнопки 0,85–1,1 м (СП 59, п. 6.4.2); вызывная панель у входа — сбоку 0,3–1,4 м, спереди 0,4–1,2 м (п. 8.1.7)</td></tr>
+              <tr><td><b>Подъёмная платформа</b></td><td>связь с диспетчером с площадок и платформы, без сети ≥ 60 мин (СП 134, п. 5.19.2)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>АУ для колясочника на 1,5 м</b><span>не дотянуться: 0,85–1,1 м (СП 3, п. 8.3.5)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Пульт — у охраны на входе</b><span>по норме — на пожарном посту (п. 8.4.1)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Кнопка с фиксацией, «наберите 1»</b><span>наборные кнопки не рекомендуются (прил. Д, п. Д.3); кнопка вызова — одна, без фиксации (п. Д.4)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Кабель экстренной связи — огнестойкий</b><span>это пожарная автоматика (п. 3.1); линии СПЗ работают при пожаре (123-ФЗ, ст. 82, ч. 2): тип — по СП 6.13130.2025 и проекту, как у СОУЭ (Т4.5)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="edvrem">
+        <details class="acc" data-acc="edvrem">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.9 · раздел 1 из 3 · единое время</span>
+          <h2>Единое время: первичные и вторичные часы, NTP</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Одна часовая станция раздаёт время всем:</b> приборам — по сети (NTP, UDP 123), стрелочным часам — импульсами по паре проводов. Тогда журналы пожарной сигнализации, СКУД и видео сходятся, а ONVIF не ругается на часы (Т4.1).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>NTP</b></td><td>протокол точного времени по сети, UDP, порт 123 (RFC 5905)</td></tr>
+            <tr><td><b>Страта</b></td><td>ступень от источника: 1 — сервер с GPS, 2–15 — дальше, 16 — не синхронизирован</td></tr>
+            <tr><td><b>Первичные часы</b></td><td>часовая станция: время от GPS, ГЛОНАСС или NTP; раздаёт его</td></tr>
+            <tr><td><b>Вторичные часы</b></td><td>часы на стенах: шаг только по импульсу станции</td></tr>
+            <tr><td><b>ГОСТ 27576-87</b></td><td>сигналы хронометрических систем — на него ссылается руководство ПИК-М (статус не проверен)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: часовая станция раздаёт время</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Сверху GPS-приёмник или сигналы точного времени по радиотрансляционной сети. Под ними первичные часы — часовая станция ПИК-М-2105. Влево по локальной сети NTP, порт 123: регистратор, камеры, пульт пожарной сигнализации, СКУД, компьютеры. Вправо две линии стрелочных часов: разнополярные импульсы 12 вольт у ПИК-М-2105 или 24 вольта у ПИК-М-2100 по 2 секунды раз в минуту, все часы линии параллельно, до 0,6 или 0,5 ампера на линию.">
+            <rect class="box" x="250" y="10" width="330" height="46" rx="8"/><text class="t b" x="415" y="39" text-anchor="middle">GPS или радиотрансляционная сеть</text>
+            <line x1="415" y1="56" x2="415" y2="90" stroke="currentColor" marker-end="url(#ah)"/>
+            <rect class="box" x="250" y="90" width="330" height="60" rx="8"/><text class="t b" x="415" y="112" text-anchor="middle">Часовая станция (ПИК-М-2105)</text><text class="t mu" x="415" y="134" text-anchor="middle">первичные часы</text>
+            <line x1="250" y1="130" x2="120" y2="170" stroke="currentColor" marker-end="url(#ah)"/>
+            <rect class="box" x="10" y="170" width="260" height="66" rx="8"/><text class="t b" x="140" y="192" text-anchor="middle">Регистратор, камеры,</text><text class="t mu" x="140" y="214" text-anchor="middle">АПС, СКУД — NTP, UDP 123</text>
+            <line x1="580" y1="130" x2="700" y2="170" stroke="var(--bad)" marker-end="url(#ah)"/>
+            <rect class="box" x="560" y="170" width="260" height="66" rx="8"/><text class="t b" x="690" y="192" text-anchor="middle">Стрелочные часы ×N</text><text class="t mu" x="690" y="214" text-anchor="middle">±12 или ±24 В, 2 с, раз в мин</text>
+            <text class="t mu" x="415" y="190" text-anchor="middle">≤ 0,6 А (2105) / 0,5 А (2100)</text>
+            <text class="t mu" x="415" y="214" text-anchor="middle">подгон — 1 шаг в 4 с</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: что с часами</h4></summary>
+          <p class="note" style="margin:0 0 12px">Симптом на объекте — выбери причину или действие. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="evQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="evO"></div>
+          <div class="mm-msg" id="evMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="evNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Линия стрелочных часов</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Сигнал ПИК-М-2100</b></td><td>разнополярные импульсы 24 ± 3 В по 2 с (руководство, п. 2.1), 1 шаг в минуту (разд. 5); у ПИК-М-2105 — 12 ± 0,5 В</td></tr>
+              <tr><td><b>Линии</b></td><td>две, до 0,5 А каждая, защита от КЗ (пп. 2.2–2.4); у ПИК-М-2105 — 0,6 А</td></tr>
+              <tr><td><b>Подключение</b></td><td>все часы линии параллельно на одну пару, полярность одинаково; часы отстают на минуту — поменять полярность и подвести их на минуту вперёд (ПИК-М-2100, п. 5.7)</td></tr>
+              <tr><td><b>Сколько часов</b></td><td>ток линии ÷ (ток механизма × 1,25): 0,5 ÷ (0,006 × 1,25) ≈ 66 (NU 90 — 6 мА при 24 В; при 12 В — 12 мА)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="chN">Сколько часов на линию</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Пропало питание станции</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Что делает ПИК-М</b></td><td>помнит время и где стрелки; после включения подгоняет: 1 шаг в 4 с (руководство)</td></tr>
+              <tr><td><b>Цифры</b></td><td>стояли 2 ч → 120 шагов; за минуту подгона 15 шагов, время уходит на 1 — чистыми 14: 120 ÷ 14 ≈ 8,6 мин</td></tr>
+              <tr><td><b>Максимум</b></td><td>720 шагов (12 часов циферблата) ÷ 14 ≈ 51 мин (общая практика)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="chD">За сколько часы догонят</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Время всех приборов — от одного NTP</b><span>иначе журналы не сходятся, ONVIF даёт «неверный пароль» (Т4.1)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Брандмауэр закрыл UDP 123</b><span>регистратор не берёт время — открыть порт до NTP-сервера</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>120 часов на линию 0,5 А</b><span>120 × 6 мА = 0,72 А — больше предельной нагрузки (п. 2.3); что сделает станция, паспорт не пишет; две линии или усилитель</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Переводят стрелки руками во время автоподгона</b><span>станция тоже подгоняет — «убегают»; ждать подгона</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Вскрывают станцию — шнур из сети</b><span>внутри 220 В, станция коммутирует 220 В на звонки (руководство ПИК-М, разд. 4, п. 2.10); звонки подключает электрик; часы на стене — со стремянки, Т2.7</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="atsan">
+        <details class="acc" data-acc="atsan">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.9 · раздел 2 из 3 · офисная АТС</span>
+          <h2>Офисная АТС: аналоговые линии</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>К аналоговому телефону — одна пара: в покое у порта офисной АТС 20–72 В, на городской линии 48 или 60 В; звонок на городской — до 110 В переменного.</b> Городские линии — в порты FXO, телефоны — в FXS. Трубку сняли — пошёл ток 18–70 мА, станция это видит, как прибор видит ток шлейфа (Т1.3).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>АТС</b></td><td>автоматическая телефонная станция: внутренние номера, выход в город</td></tr>
+            <tr><td><b>FXS</b></td><td>порт, который «даёт» линию телефону: питание и звонок</td></tr>
+            <tr><td><b>FXO</b></td><td>порт, который «берёт» линию у станции оператора, как телефон</td></tr>
+            <tr><td><b>Мост питания</b></td><td>резисторы, через которые станция питает линию: 2 × 500 Ом при 60 В</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: офисная АТС</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 240" role="img" aria-label="Слева городские линии оператора приходят в порты FXO офисной АТС. Справа из портов FXS по одной паре к телефонам 101 и 102. В покое у порта АТС 20–72 вольта постоянного, на городской линии 48 или 60; звонок 25 или 50 герц, на городской линии до 110 вольт; при разговоре ток 18–70 миллиампер.">
+            <rect class="box" x="10" y="80" width="180" height="60" rx="8"/><text class="t b" x="100" y="102" text-anchor="middle">Город</text><text class="t mu" x="100" y="124" text-anchor="middle">оператор связи</text>
+            <line x1="190" y1="110" x2="300" y2="110" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="245" y="100" text-anchor="middle">→ FXO</text>
+            <rect class="box" x="300" y="50" width="230" height="120" rx="8"/><text class="t b" x="415" y="72" text-anchor="middle">Офисная АТС</text><text class="t mu" x="415" y="94" text-anchor="middle">101, 102, …</text>
+            <line x1="530" y1="80" x2="640" y2="50" stroke="currentColor" marker-end="url(#ah)"/>
+            <line x1="530" y1="140" x2="640" y2="170" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="585" y="110" text-anchor="middle">FXS, 1 пара</text>
+            <rect class="box" x="640" y="25" width="170" height="50" rx="8"/><text class="t b" x="725" y="56" text-anchor="middle">☎ 101</text>
+            <rect class="box" x="640" y="145" width="170" height="50" rx="8"/><text class="t b" x="725" y="176" text-anchor="middle">☎ 102</text>
+            <text class="t mu" x="415" y="210" text-anchor="middle">покой 20–72 В (город 48/60) · звонок 25/50 Гц · ток 18–70 мА</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: аналоговая линия и АТС</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация с телефоном — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="taQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="taO"></div>
+          <div class="mm-msg" id="taMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="taNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Напряжения линии — по правилам применения</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>В покое</b></td><td>60 В через 2 × 500 Ом или 48 В через 2 × 400 Ом (приказ № 102, п. 3)</td></tr>
+              <tr><td><b>Звонок</b></td><td>25 или 50 Гц, до 110 В действующего (п. 6.3); телефон звонит уже от (20 ± 5) В (п. 6.2)</td></tr>
+              <tr><td><b>Порт офисной АТС</b></td><td>20–72 В в покое, ток 18–70 мА при снятой трубке (приказ № 113, прил. 12)</td></tr>
+              <tr><td><b>Трубка лежит</b></td><td>аппарат ≥ 200 кОм — тока нет (приказ № 102, п. 9.2); сняли — ток пошёл</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Что тянет монтажник</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Аналоговый телефон</b></td><td>одна пара (общая практика)</td></tr>
+              <tr><td><b>Системный телефон АТС</b></td><td>по паспорту АТС: одна или две пары</td></tr>
+              <tr><td><b>Сопротивление пары</b></td><td>жила 0,4 мм, 200 м: 0,0175 × 400 ÷ 0,126 ≈ 56 Ом — мелочь рядом с 2 × 500 Ом</td></tr>
+              <tr><td><b>Кросс, розетки</b></td><td>это СКС — Т4.8</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасность и ошибки</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Подключаться при отключённом порте</b><span>при звонке до 110 В переменного — выше сверхнизких 50 В (Т1.2); снять напряжение (867н, п. 63), инструмент с изолирующими рукоятками (п. 564)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Держать зачищенную пару пальцами</b><span>в этот момент может прийти звонок</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Городскую линию — в FXS</b><span>две станции «давят» навстречу — не работает: город — в FXO</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>230 В к АТС — электрик</b><span>группа не ниже III (Т1.5); стремянка — Т2.7</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="atsip">
+        <details class="acc" data-acc="atsip">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.9 · раздел 3 из 3 · IP-АТС и SIP</span>
+          <h2>IP-АТС и SIP: телефон в сети</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>SIP-телефон — сетевое устройство: витая пара, PoE, IP-адрес, VLAN «голос».</b> SIP набирает и кладёт трубку (порт 5060, TLS — 5061), голос идёт отдельно по RTP. Разговор G.711 — 64 кбит/с, с заголовками ≈ 87,2 кбит/с в каждую сторону.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>IP-АТС</b></td><td>телефонная станция — программа на сервере</td></tr>
+            <tr><td><b>SIP</b></td><td>протокол звонка: набрать, ответить, положить (RFC 3261)</td></tr>
+            <tr><td><b>RTP</b></td><td>протокол, по которому идёт сам голос (RFC 3550)</td></tr>
+            <tr><td><b>G.711</b></td><td>кодек без сжатия: 8 000 × 8 бит = 64 кбит/с</td></tr>
+            <tr><td><b>Шлюз FXS / FXO</b></td><td>подключить старый аналоговый телефон / городскую пару к IP-АТС</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: IP-телефония</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="SIP-телефон и IP-домофон по витой паре с PoE подключены к коммутатору, голосу отдана отдельная VLAN. Коммутатор связан с IP-АТС на сервере: SIP порт 5060. От IP-АТС — SIP-оператор через интернет или шлюз FXO к городской паре, шлюз FXS для старых аналоговых телефонов и факса. Голос идёт по RTP, G.711 — около 87 килобит в секунду в каждую сторону.">
+            <rect class="box" x="10" y="20" width="170" height="50" rx="8"/><text class="t b" x="95" y="51" text-anchor="middle">SIP-телефон</text>
+            <rect class="box" x="10" y="100" width="170" height="50" rx="8"/><text class="t b" x="95" y="131" text-anchor="middle">IP-домофон</text>
+            <line x1="180" y1="45" x2="300" y2="80" stroke="currentColor" marker-end="url(#ah)"/>
+            <line x1="180" y1="125" x2="300" y2="100" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="240" y="160" text-anchor="middle">PoE, VLAN «голос»</text>
+            <rect class="box" x="300" y="60" width="190" height="60" rx="8"/><text class="t b" x="395" y="96" text-anchor="middle">Коммутатор PoE</text>
+            <line x1="490" y1="90" x2="600" y2="90" stroke="currentColor" marker-end="url(#ah)"/>
+            <rect class="box" x="600" y="50" width="210" height="80" rx="8"/><text class="t b" x="705" y="72" text-anchor="middle">IP-АТС</text><text class="t mu" x="705" y="94" text-anchor="middle">SIP 5060, RTP</text>
+            <rect class="box" x="600" y="160" width="210" height="50" rx="8"/><text class="t b" x="705" y="191" text-anchor="middle">шлюз FXS / FXO</text>
+            <line x1="705" y1="130" x2="705" y2="160" stroke="currentColor" marker-end="url(#ah)"/>
+            <text class="t mu" x="400" y="210" text-anchor="middle">G.711 ≈ 87,2 кбит/с в каждую сторону</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: IP-телефония</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация в офисе — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="twQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="twO"></div>
+          <div class="mm-msg" id="twMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="twNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Порты и числа</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>SIP</b></td><td>5060 — UDP и TCP, 5061 — TLS (RFC 3261, п. 18)</td></tr>
+              <tr><td><b>RTP</b></td><td>голос: чётный порт, следующий — RTCP; диапазон задаёт АТС (RFC 3550, п. 11)</td></tr>
+              <tr><td><b>G.711</b></td><td>8 000 × 8 = 64 кбит/с (RFC 3551); с IP, UDP, RTP и Ethernet — 87,2 кбит/с (Cisco)</td></tr>
+              <tr><td><b>Канал</b></td><td>разговоров × 87,2 кбит/с в каждую сторону: 10 → 0,87 Мбит/с</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="voipB">Сколько канала на разговоры</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Что меняется для монтажника</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Телефон</b></td><td>витая пара до коммутатора, PoE, IP-адрес (Т3.1–Т3.2)</td></tr>
+              <tr><td><b>Компьютер</b></td><td>часто через второе гнездо телефона: одна розетка на место (общая практика)</td></tr>
+              <tr><td><b>Голос</b></td><td>своя VLAN и приоритет в коммутаторе (общая практика)</td></tr>
+              <tr><td><b>Старые аппараты, факс</b></td><td>через шлюз FXS; городская пара — через шлюз FXO</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Открыли в роутере только 5060</b><span>звонок есть, голоса нет — нужны и порты RTP</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>IP-АТС «на 5060» в интернет</b><span>сканеры подбирают пароль и звонят за ваш счёт; через оператора, VPN или фильтр адресов</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Канал по 64 кбит/с</b><span>забыли заголовки: ≈ 87,2 кбит/с на разговор</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>IP-домофон звонит на ту же IP-АТС</b><span>отвечают с SIP-телефона (Т4.7)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т4 · разделы -->
       <!-- ▼ Т6 · разделы · поток Б: разделы уроков Т6 -->
       <section class="sec" id="ispdok">
@@ -12376,6 +12844,13 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Диод на катушке замка</b></td><td>встречно-параллельно на клеммах замка, ток ≥ тока замка: гасит всплеск при выключении (РЭ «С2000-2», п. 2.1.2)</td></tr>
               <tr><td><b>Wiegand-26</b></td><td>D0, D1, GND; чётность + 8 бит кода объекта + 16 бит номера + нечётность; длина — по паспорту («С2000-2» — до 100 м)</td></tr>
               <tr><td><b>СКУД при пожаре</b></td><td>замки эвакуационных дверей открываются автоматически за ≤ 10 с (СП 3.13130.2026, п. 7.2.9)</td></tr>
+              <tr><td><b>Домофон</b></td><td>панель у двери → шина стояка → блок коммутации на этаже → 2 провода → трубка; блок питания ≤ 30 м, замок как в СКУД</td></tr>
+              <tr><td><b>Координатный домофон</b></td><td>номер квартиры — место трубки в сетке «десятки × единицы» (КМГ-100 — на 100 квартир)</td></tr>
+              <tr><td><b>Экстренная связь (АУ)</b></td><td>кнопка и динамик в пожаробезопасной зоне, ≤ 3 м от выходов из залов на 50+ мест; пульт — на пожарном посту (СП 3, раздел 8)</td></tr>
+              <tr><td><b>Связь лифта</b></td><td>жёлтая кнопка 850–1 200 мм, резерв ≥ 60 мин, проверка раз в день (ГОСТ 34441-2024)</td></tr>
+              <tr><td><b>Единое время, NTP</b></td><td>часовая станция раздаёт время: приборам по NTP (UDP 123), стрелочным часам — разнополярными импульсами (ПИК-М-2100 — ±24 В, 2105 — ±12 В) раз в минуту</td></tr>
+              <tr><td><b>FXS, FXO</b></td><td>FXS даёт линию телефону, FXO берёт линию у оператора; порт АТС — 20–72 В, город — 48/60 В, звонок до 110 В ~</td></tr>
+              <tr><td><b>SIP, RTP</b></td><td>SIP — звонок (порт 5060, TLS 5061), RTP — голос; G.711 ≈ 87,2 кбит/с на разговор в каждую сторону</td></tr>
               <!-- ▲ Т4 · словарь -->
               <!-- ▼ Т6 · словарь · поток Б -->
               <tr><td><b>ИД</b></td><td>исполнительная документация: как сделано на самом деле. Ведут по ходу, хранят весь срок здания</td></tr>
@@ -13340,6 +13815,81 @@ const ZK = {
         zkL("6. В шестнадцатеричном (как у «С2000-2»)", `<mark>${hx}</mark>`),
         `<div><span class="c">Структура — формат H10301 (DMP LT-1915); какой бит чётный, какой нечётный — по описаниям HID и Allegion. Помеха перевернула один бит — контроллер посылку отбросит.</span></div>`]; },
     err:"путают номер карты с кодом объекта и вводят в программу «12345678» одним числом." },
+  // Т4.7: стояк домофона — координатный (десятки + единицы) и цифровой VIZIT (БК-4MV на 4 квартиры), паспорта КМГ-100, БУД-302К, БВД-М200
+  domK: { q:"Сколько проводов и блоков на подъезд", t:"Домофон: провода стояка координатного и блоки коммутации цифрового", f:"до 100 кв.: проводов = ⌈N ÷ 10⌉ + до 10; БК-4 = ⌈N ÷ 4⌉",
+    w:"сколько жил в стояке координатного домофона и сколько блоков БК-4MV у цифрового VIZIT", ex1:"80 кв.: 8 + 10 = 18 проводов; 72 кв.: 18 БК",
+    when:"считаешь кабель стояка и блоки на подъезд. Координатный: каждый провод «десятков» — на 10 квартир, проводов «единиц» — до 10 (E0…E9); один КМГ-100 — на 100 квартир, у каждого своя сетка; панель CCD-2094.3 — до 200 абонентов (два КМГ-100). Если квартиры 1…80, а панель нумерует 0…79, — «смещение» по паспорту (БУД-302К). Цифровой VIZIT: БК-4MV — на 4 квартиры; панель БВД-М200 держит до 200 абонентов и до 50 блоков БК-4 (паспорт). До каждой квартиры — 2 провода.",
+    fields:[["N","Квартир в подъезде","шт.",80]],
+    ex:[["80 квартир",{N:80}],["72 квартиры",{N:72}],["100 квартир",{N:100}],["180 квартир",{N:180}]],
+    calc:v => { const N = Math.round(v.N); if (!(N >= 1)) return [`<div><span class="c">Квартир — хотя бы одна.</span></div>`];
+      const km = Math.ceil(N / 100), grp = Array.from({ length: km }, (x, j) => Math.min(100, N - j * 100)),
+        wires = grp.map(g => Math.ceil(g / 10) + Math.min(g, 10)), bk = Math.ceil(N / 4), d = Math.ceil(grp[0] / 10), e = Math.min(grp[0], 10);
+      return [zkW("десятки", "1. Проводов «десятков» на первый КМГ-100: квартиры ÷ 10, вверх", `⌈${grp[0]} ÷ 10⌉ = <mark>${d}</mark>`),
+        zkW("единицы", "2. Проводов «единиц» (E0…E9)", `<mark>${e}</mark>`),
+        zkL("3. Координатный: жил в стояке", km > 1 ? `${km} КМГ-100, у каждого своя сетка: ${wires.join(" + ")} = <mark>${wires.reduce((a, b) => a + b, 0)}</mark>` + (N > 200 ? " — больше 200 абонентов: вторая панель (CCD-2094.3 — до 200)" : "") : `<mark>${d + e}</mark> — один КМГ-100`),
+        zkW("БК-4", "4. Цифровой VIZIT: блоков БК-4MV, N ÷ 4 вверх", `⌈${N} ÷ 4⌉ = <mark>${bk}</mark>`),
+        zkL("5. Потянет ли панель БВД-М200", zkOk(N <= 200 && bk <= 50, `${N} ≤ 200 абонентов, ${bk} ≤ 50 БК-4 — потянет`, `больше 200 абонентов или 50 БК-4 — вторая панель или другая система`)),
+        zkU("квартиры ÷ квартир на провод (на блок) = провода (блоки)")]; },
+    err:"считают «десятков» по последнему номеру квартиры и забывают округлить блоки вверх: 73 квартиры — 19 БК, а не 18." },
+  // Т4.7: длина линии домофона — таблица 2 паспорта БВД-М200 (VIZIT)
+  domL: { q:"Хватит ли длины линии домофона", t:"Длина линий домофона VIZIT по таблице паспорта", f:"L ≤ таблица паспорта; R = 0,0175 × 2L ÷ S",
+    w:"пройдёт ли линия к дальней трубке и к замку на этой жиле", ex1:"0,2 мм²: 150 м ≤ 200 ✓; замок 15 м ≤ 20 ✓",
+    when:"выбираешь кабель для подъезда. Таблица 2 паспорта БВД-М200: панель → БК → трубка — 75 / 200 / 300 м для 0,07 / 0,2 / 0,5 мм²; блок питания → панель → замок — 20 / 30 м для 0,2 / 0,5 мм², по 0,07 — нельзя. Другая система — свой паспорт.",
+    fields:[["S","Сечение жилы","мм²",0.2],["L","Панель → дальняя трубка","м",150],["Lp","Блок питания → панель → замок","м",15]],
+    ex:[["0,2 мм², 150 м и 15 м",{S:0.2,L:150,Lp:15}],["0,07 мм², 150 м",{S:0.07,L:150,Lp:15}],["0,5 мм², 280 м и 28 м",{S:0.5,L:280,Lp:28}]],
+    calc:v => { if (!(v.S > 0 && v.L >= 0 && v.Lp >= 0)) return [`<div><span class="c">Сечение — больше нуля, длины — не меньше нуля.</span></div>`];
+      const t = v.S >= 0.5 ? [0.5, 300, 30] : v.S >= 0.2 ? [0.2, 200, 20] : v.S >= 0.07 ? [0.07, 75, 0] : null;
+      if (!t) return [`<div><span class="c">Тоньше 0,07 мм² в таблице паспорта нет — такую жилу не берут.</span></div>`];
+      const R = 0.0175 * 2 * v.L / v.S;
+      return [zkW("таблица", "1. Столбец таблицы паспорта (не толще своей жилы)", `${qn(t[0])} мм²: к трубке до <mark>${t[1]} м</mark>, к замку ${t[2] ? `до <mark>${t[2]} м</mark>` : "<mark>нельзя</mark>"}`),
+        zkW("линия", "2. Сопротивление линии к трубке (Т1.1)", `0,0175 × ${qn(2 * v.L)} ÷ ${qn(v.S)} = <mark>${qn(R)} Ом</mark>`),
+        zkL("3. Линия к трубке", zkOk(v.L <= t[1], `${qn(v.L)} ≤ ${t[1]} м — пройдёт`, `${qn(v.L)} > ${t[1]} м — жила толще или панель ближе`)),
+        zkL("4. Питание и замок", t[2] ? zkOk(v.Lp <= t[2], `${qn(v.Lp)} ≤ ${t[2]} м — пройдёт`, `${qn(v.Lp)} > ${t[2]} м — блок питания ближе (≤ 30 м) или жила 0,5 мм²`) : zkOk(false, "", "по 0,07 мм² питание и замок не ведут — 0,2 или 0,5 мм²")),
+        zkU("Ом·мм²/м × м ÷ мм² = Ом")]; },
+    err:"берут длину «на глаз» и ведут замок по тонким жилам 0,07 мм² — по паспорту так нельзя." },
+  // Т4.9: сколько вторичных часов на линию — ток линии станции (ПИК-М 0,5 А) и механизма (NU 90 — 6 мА при 24 В); 1,25 — запас (общая практика)
+  chN: { q:"Сколько часов на линию", t:"Сколько вторичных стрелочных часов повесить на одну линию станции", f:"n = Iлинии ÷ (iчасов × 1,25)",
+    w:"не перегрузишь ли линию часовой станции", ex1:"0,5 ÷ (0,006 × 1,25) ≈ 66",
+    when:"проектируешь или проверяешь линию стрелочных часов. Iлинии — паспорт станции (ПИК-М-2100 — 0,5 А при 24 В, ПИК-М-2105 — 0,6 А при 12 В); iчасов — паспорт механизма для своего напряжения (Mobatime NU 90 — 6 мА при 24 В, 12 мА при 12 В); 1,25 — запас, как у РИП (общая практика). Длину и сечение линии производители считают сами.",
+    fields:[["I","Ток линии станции","А",0.5],["i","Ток одного механизма","мА",6],["n","Часов хочу повесить","шт.",40]],
+    ex:[["ПИК-М, NU 90, 40 часов",{I:0.5,i:6,n:40}],["ПИК-М, 120 часов",{I:0.5,i:6,n:120}],["ПИК-М-2105 (12 В), NU 90 — 12 мА",{I:0.6,i:12,n:40}]],
+    calc:v => { if (!(v.I > 0 && v.i > 0 && v.n >= 0)) return [`<div><span class="c">Токи — больше нуля.</span></div>`];
+      const a = v.i / 1000, raw = Math.floor(v.I / a), k = Math.floor(v.I / (a * 1.25)), sum = v.n * a;
+      return [zkW("механизм", "1. Ток механизма в амперах", `${qn(v.i)} мА = <mark>${qn(a)} А</mark>`),
+        zkW("без запаса", "2. Iлинии ÷ iчасов", `${qn(v.I)} ÷ ${qn(a)} = <mark>${raw}</mark>`),
+        zkW("с запасом", "3. Iлинии ÷ (iчасов × 1,25)", `${qn(v.I)} ÷ ${qn(a * 1.25)} = <mark>${k}</mark>`),
+        zkL("4. Твои часы", zkOk(v.n <= k, `${qn(v.n)} × ${qn(a)} = ${qn(sum)} А — ${qn(v.n)} ≤ ${k}, линия держит`, `${qn(v.n)} × ${qn(a)} = ${qn(sum)} А — больше ${k}: вторая линия или усилитель (сверх паспортной нагрузки — нельзя)`)),
+        zkU("А ÷ А = штуки")]; },
+    err:"вешают все часы здания на одну линию — защита станции её отключает, часы стоят." },
+  // Т4.9: подгон стрелок после простоя станции — ПИК-М: 1 шаг в 4 с; больше 720 шагов (12 ч циферблата) не бывает (общая практика)
+  chD: { q:"За сколько часы догонят", t:"Сколько станция будет подгонять стрелки после пропажи питания", f:"мин ≈ шагов ÷ (60 ÷ шаг − 1), шагов ≤ 720",
+    w:"когда стрелочные часы снова покажут точное время", ex1:"2 ч: 120 ÷ 14 ≈ 8,6 мин",
+    when:"после отключения питания часовой станции. ПИК-М хранит время и положение стрелок, после включения подгоняет их ускоренно — 1 шаг в 4 с (руководство). Руками стрелки в это время не переводить.",
+    fields:[["H","Сколько станция стояла","ч",2],["s","Подгон: секунд на шаг","с",4]],
+    ex:[["Стояла 2 часа",{H:2,s:4}],["Стояла 30 минут",{H:0.5,s:4}],["Стояла сутки",{H:24,s:4}]],
+    calc:v => { if (!(v.H >= 0 && v.s > 0)) return [`<div><span class="c">Время — не меньше нуля, шаг — больше нуля.</span></div>`];
+      const m = Math.round(v.H * 60), st = m % 720, net = 60 / v.s - 1;
+      if (!(net > 0)) return [`<div><span class="c">Шаг подгона должен быть меньше минуты, иначе стрелки не догонят.</span></div>`];
+      const t = st / net;
+      return [zkW("минуты", "1. Стрелки отстали на минут", `${qn(v.H)} × 60 = <mark>${m}</mark>`),
+        zkW("шаги", "2. Шагов (на циферблате 12 часов = 720)", m >= 720 ? `${m} − полные круги = <mark>${st}</mark>` : `<mark>${st}</mark>`),
+        zkW("в минуту", "3. За минуту подгона: шагов − 1 (время тоже идёт)", `60 ÷ ${qn(v.s)} − 1 = <mark>${qn(net)}</mark>`),
+        zkW("подгон", "4. Время подгона", `${st} ÷ ${qn(net)} ≈ <mark>${qn(t)} мин</mark> (грубо, без набегающих минут: ${qn(st * v.s / 60)} мин)`),
+        zkU("шаги ÷ (шагов в минуту) = минуты")]; },
+    err:"после включения переводят стрелки руками — станция тоже подгоняет, и стрелки «убегают»." },
+  // Т4.9: канал на разговоры G.711 — 87,2 кбит/с с заголовками Ethernet (Cisco «Voice Over IP – Per Call Bandwidth Consumption»)
+  voipB: { q:"Сколько канала на разговоры", t:"Сколько канала нужно IP-телефонии на одновременные разговоры", f:"канал = n × 87,2 кбит/с (в каждую сторону)",
+    w:"хватит ли канала в интернет на звонки через SIP-оператора", ex1:"10 × 87,2 = 872 кбит/с ≈ 0,87 Мбит/с",
+    when:"офис звонит через интернет (SIP-оператор). G.711: 8 000 × 8 = 64 кбит/с голоса (RFC 3551) + заголовки IP, UDP, RTP и Ethernet = 87,2 кбит/с (Cisco) в каждую сторону. Сравнивают с меньшей скоростью — обычно с отдачей. Больше половины канала под голос — впритык: файлы задавят звонки, нужен приоритет (общая практика).",
+    fields:[["n","Разговоров одновременно","шт.",10],["b","На один разговор","кбит/с",87.2],["up","Скорость отдачи","Мбит/с",1]],
+    ex:[["10 разговоров, отдача 1 Мбит/с",{n:10,b:87.2,up:1}],["4 разговора, 10 Мбит/с",{n:4,b:87.2,up:10}],["20 разговоров, 1 Мбит/с",{n:20,b:87.2,up:1}]],
+    calc:v => { if (!(v.n >= 0 && v.b > 0 && v.up > 0)) return [`<div><span class="c">Числа — больше нуля.</span></div>`];
+      const k = v.n * v.b, p = k / 10 / v.up;
+      return [zkW("канал", "1. Разговоры × кбит/с", `${qn(v.n)} × ${qn(v.b)} = <mark>${qn(k)} кбит/с ≈ ${qn(k / 1000)} Мбит/с</mark>`),
+        zkW("доля", "2. Доля от отдачи", `${qn(k / 1000)} ÷ ${qn(v.up)} = <mark>${qn(p)} %</mark>`),
+        zkL("3. Ответ", p > 100 ? zkOk(false, "", "не влезет: меньше разговоров, канал шире или кодек со сжатием") : p > 50 ? zkOk(false, "", `влезет впритык (${qn(p)} %): дать голосу приоритет (общая практика)`) : zkOk(true, `хватает: голос займёт ${qn(p)} % отдачи`, "")),
+        zkU("шт. × кбит/с = кбит/с; ÷ 1 000 = Мбит/с")]; },
+    err:"считают по 64 кбит/с и забывают про заголовки и про то, что голос идёт в обе стороны." },
   // ▲ Т4 · ZK
   // ▼ Т6 · ZK · поток Б
   // ▲ Т6 · ZK
@@ -13607,6 +14157,8 @@ const ZKM = [
   ["Монтаж приборов", [["mntW","Хватит ли стены под приборы","ширины и зазоры"]]],
   ["Оповещение (СОУЭ)", [["souL","Хватит ли громкости в дальней точке","паспорт, отвод, расстояние, шум"], ["souR","Докуда хватит одного оповещателя","обратный расчёт"], ["souP","Хватит ли усилителя и линии 100 В","мощность и просадка"]]],
   ["Контроль доступа (СКУД)", [["skdU","Сколько вольт дойдёт до замка","ток, длина, сечение"], ["skdA","Какой АКБ на резерв СКУД","замки, контроллер, 1 ч"], ["skdW","Номер карты в 26 бит Wiegand","код объекта и номер"]]],
+  ["Домофон", [["domK","Сколько проводов и блоков на подъезд","квартиры"], ["domL","Хватит ли длины линии домофона","сечение, метры"]]],
+  ["Единое время и АТС", [["chN","Сколько часов на линию","ток линии и механизма"], ["chD","За сколько часы догонят","сколько стояла станция"], ["voipB","Сколько канала на разговоры","G.711, отдача"]]],
   // ▲ Т4 · ZKM
   // ▼ Т6 · ZKM · поток Б
   // ▲ Т6 · ZKM
@@ -17114,6 +17666,126 @@ t33Quiz("ks", [
   ["Код объекта на картах «123». Зачем его настраивают в контроллере?", ["Принимать только свои карты", "Это пароль карты", "Ни зачем"], 0,
     "Номеров всего 65 536 — у других фирм такие же. Код объекта отличает «свои» (DMP LT-1915). Но он не секрет: 26 бит без шифрования копируются."],
 ]);
+// ===== Т4.7, раздел 1: собери домофон подъезда — для каждого места выбрать устройство =====
+const DK_DEV = ["— выбери —", "Вызывная панель", "Блок коммутации (БК)", "Трубка (УКП)", "Блок питания", "Электромагнитный замок", "Кнопка выхода", "Монитор консьержа"];
+const DK_SL = [
+  ["На двери подъезда снаружи: кнопки, динамик, считыватель ключей", 1, "вызывная панель: принимает номер или ключ, говорит с жильцом, управляет замком (СП 134, п. 5.20.2)."],
+  ["На этаже в слаботочном щитке: подключает к линии 4 квартиры", 2, "блок коммутации БК-4MV: номера квартир — перемычками (паспорт БК-4MV)."],
+  ["В квартире у входной двери: разговор и кнопка «открыть»", 3, "трубка (абонентское устройство): к блоку — 2 провода с соблюдением полярности."],
+  ["В нише у потолка подъезда, не дальше 30 м от панели, от 230 В", 4, "блок питания: дальше 30 м — по паспорту БВД-М200 нельзя; 230 В подключает электрик."],
+  ["Вверху на коробке двери, якорь — на полотне", 5, "электромагнитный замок: обмотка ≥ 20 Ом, с искрогашением и перемагничиванием (паспорт БВД-М200); подробно — Т4.6."],
+  ["Изнутри у двери: нажал — дверь открыта без ключа", 6, "кнопка выхода: EXIT 300М с аварийным управлением или любая с нормально разомкнутым контактом (паспорт БВД-М200)."],
+  ["В комнате дежурного у входа: видит и отвечает на вызовы", 7, "монитор (пульт) консьержа — часть домофона по СП 134, п. 5.20.2."],
+];
+let dkOrd = [];
+function dkReset(){
+  dkOrd = DK_SL.map((s, k) => k).sort(() => Math.random() - 0.5);
+  $("dkT").innerHTML = dkOrd.map((k, i) => `<div style="margin:0 0 14px"><label for="dkS${k}"><b>${i + 1}. ${DK_SL[k][0]}</b></label><select class="zk-sel" id="dkS${k}" style="width:100%;margin-top:6px">${DK_DEV.map((d, j) => `<option value="${j}">${d}</option>`).join("")}</select><div class="note" id="dkW${k}" style="margin-top:4px"></div></div>`).join("");
+  $("dkMsg").className = "mm-msg"; $("dkMsg").textContent = "Выбери устройство для каждого места.";
+}
+$("dkGo").addEventListener("click", () => {
+  let ok = 0, empty = 0;
+  DK_SL.forEach(([, right, why], k) => {
+    const v = Number($("dkS" + k).value), w = $("dkW" + k);
+    if (!v){ empty++; w.textContent = ""; return; }
+    if (v === right){ ok++; w.innerHTML = `<b style="color:var(--ok)">✓ Верно</b> — ${why}`; }
+    else w.innerHTML = `<b style="color:var(--bad)">✗ Нет</b> — здесь ${DK_DEV[right].toLowerCase()}: ${why}`;
+  });
+  const all = DK_SL.length;
+  $("dkMsg").className = "mm-msg " + (ok === all ? "ok" : empty ? "warn" : "bad");
+  $("dkMsg").textContent = ok === all ? "Домофон собран. Какой он — координатный, цифровой или IP, — раздел 2."
+    : `Верно ${ok} из ${all}${empty ? `, не выбрано ${empty}` : ""}. Почему — под каждым местом.`;
+});
+$("dkNext").addEventListener("click", dkReset);
+dkReset();
+
+// ===== Т4.7, раздел 2: какой домофон и сколько проводов (общий t33Quiz) =====
+t33Quiz("dm", [
+  ["От панели до коммутатора на первом этаже — 2 провода, от коммутатора по стояку — 20 жил. Какой домофон?", ["Координатный (КМГ-100: десятки + единицы)", "Цифровой VIZIT", "IP"], 0,
+    "КМГ-100 превращает 2 провода от панели в сетку: 10 проводов десятков + 10 единиц — на 100 квартир (паспорт КМГ-100)."],
+  ["Сколько проводов до одной квартиры у координатного и у цифрового VIZIT?", ["2 и 2", "20 и 4", "1 и 2"], 0,
+    "Координатный: один провод десятков + один единиц. VIZIT: пара от БК-4MV с соблюдением полярности (паспорт БК-4MV)."],
+  ["Жилец купил трубку от координатного домофона, а в подъезде — линейная адресация (ДАКСИС). Заработает?", ["Нет: у трубки нет адреса", "Да, трубки все одинаковые", "Да, если перевернуть пару"], 0,
+    "При линейной адресации номер 1–255 задают перемычками в самой трубке (руководство ДАКСИС МСЦ); у координатной трубки адреса нет."],
+  ["Подъезд 73 квартиры на БК-4MV. Сколько блоков?", ["19", "18", "73"], 0,
+    "73 ÷ 4 = 18,25 → вверх 19: каждая квартира должна куда-то подключиться."],
+  ["Линия к дальней трубке VIZIT — 150 м. Хватит жилы 0,07 мм²?", ["Нет: до 75 м, нужна 0,2 мм² (до 200 м)", "Да", "Да, если 12 В"], 0,
+    "Таблица 2 паспорта БВД-М200: 75 / 200 / 300 м для 0,07 / 0,2 / 0,5 мм²."],
+  ["IP-панель на PoE. Магнитный замок 0,6 А — откуда питать?", ["От своего РИП через реле панели", "От PoE-порта", "От трубки"], 0,
+    "PoE-порт рассчитан на панель (6,5 Вт у BAS-IP AV-03BD); замок — как в Т4.6, от РИП (общая практика)."],
+  ["Трубка VIZIT молчит, провода целы. Что проверить первым?", ["Полярность пары на БК: «+» к LN, «−» к FA…FD", "Сменить панель", "Сопротивление замка"], 0,
+    "Паспорт БК-4MV: каждая трубка — двухпроводной линией «с соблюдением полярности»."],
+], "Вид системы — по паспорту панели и коммутатора; длины — только по таблице своей системы.");
+
+// ===== Т4.7, раздел 3: нужна ли экстренная связь (общий t33Quiz) =====
+t33Quiz("de", [
+  ["Кинозал на 120 мест, три выхода. Где абонентские устройства экстренной связи?", ["В пределах 3 м от каждого выхода", "Одно у кассы", "Не нужны"], 0,
+    "СП 3.13130.2026, п. 8.3.4: залы на 50 мест и больше — АУ в пределах 3 м от каждого выхода."],
+  ["Пожаробезопасная зона для колясочников. На какой высоте кнопка вызова АУ?", ["0,85–1,1 м", "1,5 м", "2 м, чтобы не нажимали зря"], 0,
+    "СП 3, п. 8.3.5: колясочник сидя дотянется только на 0,85–1,1 м. Та же высота кнопок — СП 59, п. 6.4.2."],
+  ["Где ставят диспетчерский пульт экстренной связи?", ["На пожарном посту", "У охраны на входе", "В серверной"], 0,
+    "СП 3, п. 8.4.1: на пожарном посту, по тем же правилам, что ППКП."],
+  ["Пульт: сколько действий можно потратить на приём вызова?", ["Не больше двух", "Сколько угодно", "Одно, только с паролем"], 0,
+    "СП 3, п. 8.4.7: не больше двух действий, не считая входа в уровень доступа."],
+  ["Пропала сеть в доме. Сколько должна работать связь кабины лифта с диспетчером?", ["Не меньше 60 минут", "10 минут", "Не должна"], 0,
+    "ГОСТ 34441-2024, п. 4.1.3: питание независимо от лифта, резерв не меньше 60 минут."],
+  ["Какого цвета кнопка вызова в кабине и на какой высоте?", ["Жёлтая, 850–1 200 мм", "Красная, 1,5 м", "Любая, где удобно"], 0,
+    "ГОСТ 34441-2024, пп. 4.2.3, 4.2.7."],
+  ["АУ поставили с кнопкой «наберите 1, затем 2». Так можно?", ["Нет: набор не рекомендуется, кнопка — одна, без фиксации", "Да, так надёжнее", "Да, если есть инструкция"], 0,
+    "СП 3, прил. Д (рекомендуемое): наборные устройства не рекомендуются (п. Д.3), кнопка вызова — одна, без фиксации (п. Д.4)."],
+  ["Связь в кабине лифта не работает. Монтажнику слаботочки полезть в шахту?", ["Нет: шахта — лифтовая организация", "Да, если лифт стоит", "Да, со стремянкой"], 0,
+    "Лифтовое диспетчерское оборудование — в местах, недоступных пассажирам (ГОСТ 34441, п. 4.1.8); работы на лифте — по допуску лифтовой организации (общая практика)."],
+], "Нормы: СП 3.13130.2026, раздел 8 и прил. Д; ГОСТ 34441-2024; СП 59.13330.2020, п. 6.5.8.");
+
+// ===== Т4.9, раздел 1: что с часами (общий t33Quiz) =====
+t33Quiz("ev", [
+  ["Видео показывает вход в 14:09, а пожарный прибор записал «Пожар» в 14:02. Что, скорее всего, не так?", ["Часы приборов не от одного NTP", "Камера сломана", "Пожар был дважды"], 0,
+    "Без единого времени журналы не сопоставить; все приборы берут время у одного NTP-сервера (Т4.1, общая практика)."],
+  ["Регистратор не синхронизирует время с NTP-сервером объекта, сеть есть. Что проверить?", ["Не закрыт ли UDP-порт 123", "Порт 80", "Питание камер"], 0,
+    "NTP работает по UDP, порт 123 (RFC 5905)."],
+  ["У сервера времени страта 16. Брать у него время?", ["Нет: он не синхронизирован", "Да, чем больше, тем точнее", "Да, если рядом"], 0,
+    "RFC 5905: 1 — сервер с GPS, 2–15 — по цепочке, 16 — не синхронизирован."],
+  ["Одни часы в коридоре отстают на минуту от соседних, остальные идут. Вероятная причина?", ["Перепутана полярность у этих часов", "Сломалась станция", "Мало вольт на всей линии"], 0,
+    "Руководство ПИК-М-2100, п. 5.7: отстают на минуту — подключены в обратной полярности; поменять полярность и подвести их на минуту вперёд."],
+  ["Все часы одной линии встали, на второй линии идут. Что случилось?", ["Короткое замыкание на линии — сработала защита", "Сели спутники", "Нет NTP"], 0,
+    "У ПИК-М защита от КЗ на каждой линии (п. 2.4); после устранения станция сама подгонит стрелки. Перегруз сверх 0,5 А по паспорту тоже нельзя."],
+  ["Станцию выключали на час. Электрик хочет перевести все стрелки руками.", ["Не надо: станция подгонит сама, 1 шаг в 4 с", "Да, иначе не догонят", "Перевести на час назад"], 0,
+    "ПИК-М хранит положение стрелок и подгоняет их (руководство): 60 шагов, чистыми 14 в минуту — около 4,3 минуты."],
+  ["На линию 0,5 А хотят повесить 120 часов по 6 мА. Хватит?", ["Нет: 0,72 А > 0,5 А — две линии или усилитель", "Да", "Да, если тонкий провод"], 0,
+    "120 × 0,006 = 0,72 А; с запасом × 1,25 на линию 0,5 А — около 66 часов."],
+], "Сигнал ПИК-М-2100 — ±24 В по 2 с раз в минуту; подгон — 1 шаг в 4 с (руководство).");
+
+// ===== Т4.9, раздел 2: аналоговая линия и АТС (общий t33Quiz) =====
+t33Quiz("ta", [
+  ["Какое напряжение в городской аналоговой линии, пока трубка лежит?", ["48–60 В постоянного", "12 В", "230 В"], 0,
+    "Приказ Мининформсвязи № 102, п. 3: 60 В через 2 × 500 Ом или 48 В через 2 × 400 Ом."],
+  ["Почему пару телефона нельзя держать пальцами «пока проверю»?", ["При звонке до 110 В переменного", "Там 230 В всегда", "Порвёшь жилу"], 0,
+    "Вызов на городской линии — до 110 В действующего, 25 или 50 Гц (приказ № 102, п. 6.3). Подключаться при отключённом порте (867н, п. 63), инструментом с изолирующими рукоятками (п. 564)."],
+  ["Городскую линию оператора подключают в порт…", ["FXO", "FXS", "любой"], 0,
+    "FXO «берёт» линию у станции, как телефон; FXS «даёт» линию телефонам (общая практика)."],
+  ["Как станция узнаёт, что сняли трубку?", ["Пошёл ток в паре: 18–70 мА", "По голосу", "По Wi-Fi"], 0,
+    "Трубка лежит — ≥ 200 кОм, тока нет (приказ № 102, п. 9.2); сняли — ток 18–70 мА (приказ № 113, прил. 12). Как ток шлейфа в Т1.3."],
+  ["Сколько пар тянут к обычному аналоговому телефону?", ["Одну", "Две", "Четыре, как к камере"], 0,
+    "По одной паре — питание, голос и звонок (общая практика). Системному телефону АТС — по паспорту АТС."],
+  ["Телефон в 200 м от АТС по жиле 0,4 мм. Сопротивление пары помешает?", ["Нет: ≈ 56 Ом рядом с мостом 2 × 500 Ом", "Да, 560 Ом", "Да, нужна оптика"], 0,
+    "R = 0,0175 × 400 ÷ 0,126 ≈ 56 Ом (Т1.1) — мелочь для офисных длин (общая практика)."],
+], "Числа — из правил применения (приказы Мининформсвязи № 102 и № 113).");
+
+// ===== Т4.9, раздел 3: IP-телефония (общий t33Quiz) =====
+t33Quiz("tw", [
+  ["Через роутер звонок соединяется, но голоса нет. Что не открыли?", ["Порты RTP", "Порт 5060", "Порт 123"], 0,
+    "SIP (5060) звонок установил, а голос идёт по RTP на портах, которые задаёт АТС (RFC 3550)."],
+  ["Какой порт у SIP без шифрования и с TLS?", ["5060 и 5061", "80 и 443", "123 и 124"], 0,
+    "RFC 3261, п. 18: 5060 — UDP и TCP, 5061 — TLS."],
+  ["Сколько канала занимает один разговор G.711 с заголовками?", ["≈ 87,2 кбит/с в каждую сторону", "64 кбит/с всего", "1 Мбит/с"], 0,
+    "64 кбит/с голоса (RFC 3551) + заголовки IP, UDP, RTP, Ethernet = 87,2 кбит/с (Cisco)."],
+  ["IP-АТС хотят открыть в интернет на 5060, «чтобы с телефона звонить».", ["Нет: через VPN, оператора или фильтр адресов", "Да, это удобно", "Да, с паролем 1234"], 0,
+    "Открытую АТС находят сканеры и звонят за чужой счёт (общая практика) — как с пробросом портов камер (Т3.2)."],
+  ["Старый факс нужно подключить к IP-АТС. Чем?", ["Шлюз FXS", "Шлюз FXO", "Прямо в коммутатор"], 0,
+    "FXS «даёт» аналоговую линию аппарату; FXO нужен для городской пары."],
+  ["SIP-телефон и компьютер, одна розетка на месте. Как подключить?", ["Компьютер — во второе гнездо телефона", "Нужна вторая линия всегда", "Никак"], 0,
+    "У многих SIP-телефонов два гнезда: сеть и компьютер (общая практика); телефон берёт питание по PoE."],
+], "Голосу — своя VLAN и приоритет в коммутаторе (Т3.2, общая практика).");
 // ▲ Т4 · тренажёры
 // ▼ Т6 · тренажёры · поток Б: тренажёры уроков Т6
 // ===== Т6: тренажёр «шаги по порядку» — нажимаешь шаги, ошибёшься — скажет, какой нужен сейчас и почему =====
@@ -18247,6 +18919,8 @@ const MODS = [
   { id:"m44", c:"Т4.4", n:"Монтаж ППКП, модулей и РИП", d:"Порядок монтажа, где повесить прибор, ввод кабелей и RS-485, заземление, РИП и первое включение", s:[["mntpor","Порядок монтажа"],["mntmesto","Где повесить"],["mntvvod","Кабели в корпус"],["mntrip","РИП и включение"]] },
   { id:"m45", c:"Т4.5", n:"Оповещение (СОУЭ)", d:"Способы оповещения по СП 3.13130.2026, громкость и расчёт по паспорту, линия 100 В и усилитель, трансляция и профзвук", s:[["souespos","Способы оповещения"],["souegrom","Громкость"],["soue100","Линия 100 В"],["souezvuk","Трансляция, профзвук"]] },
   { id:"m46", c:"Т4.6", n:"Контроль доступа (СКУД)", d:"Точка прохода, замки НО и НЗ, диод на катушке, питание замка и резерв, Wiegand и пожар", s:[["skudtoch","Точка прохода"],["skudzam","Замок"],["skudpit","Питание замка"],["skudsvyaz","Связи и пожар"]] },
+  { id:"m47", c:"Т4.7", n:"Домофон и диспетчерская связь", d:"Панель, блоки коммутации, трубка, замок; координатный, цифровой, IP; лифт и экстренная связь при пожаре", s:[["domsost","Из чего состоит домофон"],["domvid","Виды и провода"],["dispsv","Лифт и экстренная связь"]] },
+  { id:"m49", c:"Т4.9", n:"Единое время и офисная АТС", d:"Часовая станция, NTP, стрелочные часы; аналоговые линии, FXS и FXO; IP-АТС, SIP и канал на разговоры", s:[["edvrem","Единое время"],["atsan","Офисная АТС"],["atsip","IP-АТС и SIP"]] },
   // ▲ Т4 · MODS
   // ▼ Т6 · MODS · поток Б (чаты 22–24)
   { id:"m61", c:"Т6.1", n:"Исполнительная документация", d:"Акт скрытых работ, кабельный журнал, протоколы изоляции и СКС, сдача и где искать нормы", s:[["ispdok","ИД и скрытые работы"],["kabzhur","Журнал, схемы, таблицы"],["protokol","Протоколы замеров"],["sdacha","Сдача и нормы"]] },
