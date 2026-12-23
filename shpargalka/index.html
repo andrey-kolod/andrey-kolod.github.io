@@ -547,7 +547,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">L = R × S ÷ 0,035</td><td>где КЗ на линии</td><td>прозвонка «+» и «−» показала омы, а не OL</td><td class="ex">0,4 Ом, 1 мм² → 11 м</td><td><button type="button" class="preset" data-zk="kzWhere">Посчитать</button></td></tr>
               <tr><td class="fm">C = (Iд × 24 + Iт × 1) × 1,25</td><td>аккумулятор АПС</td><td>подбор АКБ в РИП; в Iд и Iт — и ток самого РИП; ближайший больший</td><td class="ex">0,385 и 0,885 А → 17 А·ч</td><td><button type="button" class="preset" data-zk="akbC">Посчитать</button></td></tr>
               <tr><td class="fm">t = C ÷ I</td><td>аккумулятор</td><td>сколько часов продержится</td><td class="ex">7 А·ч ÷ 0,3 А ≈ 23 ч</td><td><button type="button" class="preset" data-zk="akbH">Посчитать</button></td></tr>
-              <tr><td class="fm">Iкз = U ÷ Rпетли ≥ 10 × Iном</td><td>автомат C при КЗ</td><td>отключит ли мгновенно</td><td class="ex">383 ≥ 160 А → C16 сразу</td><td><button type="button" class="preset" data-zk="kzA">Посчитать</button></td></tr>
+              <tr><td class="fm">Iкз = U ÷ Zпетли ≥ 10 × Iном; замер Zпетли ≤ 2/3 допустимого</td><td>автомат C при КЗ</td><td>отключит ли мгновенно</td><td class="ex">383 ≥ 160 А → C16 сразу</td><td><button type="button" class="preset" data-zk="kzA">Посчитать</button></td></tr>
               <tr><td class="fm">T = 1 ÷ f; вспышка = T ÷ 2</td><td>сеть и <b>лампы</b> (мерцание)</td><td>полосы на камере: кратна ли выдержка вспышке</td><td class="ex">50 Гц → 20 мс, вспышка 10 мс</td><td><button type="button" class="preset" data-zk="flick">Посчитать</button></td></tr>
               <tr><td class="fm">λ = 300 ÷ f (МГц)</td><td><b>радио</b>: датчик, Wi-Fi</td><td>прикинуть волну и антенну (λ ÷ 4)</td><td class="ex">868 МГц → 35 см</td><td><button type="button" class="preset" data-zk="lam">Посчитать</button></td></tr>
               <!-- Места блоков: строка формулы — над «▲» своего блока. ▼ и ▲ не править -->
@@ -583,6 +583,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">L = S + 10 lg P − 20 lg r ≥ шум + 15</td><td><b>оповещатель</b>: хватит ли громкости</td><td>S — паспорт (дБ на 1 Вт и 1 м; не больше паспортного максимума), P — отвод, r — до дальней точки на 1,5 м; не тише 65 дБА, квартира +10 и 55 (СП 3, п. 6.8.2)</td><td class="ex">min(95,8; 95) − 18,1 = 76,9 ≥ 65</td><td><button type="button" class="preset" data-zk="souL">Посчитать</button></td></tr>
               <tr><td class="fm">r = 10^((S + 10 lg P − нужно) ÷ 20)</td><td><b>оповещатель</b>: докуда хватит</td><td>самая дальняя точка — не дальше r; вдвое дальше — минус 6 дБ</td><td class="ex">кафе: 10^(15 ÷ 20) ≈ 5,6 м</td><td><button type="button" class="preset" data-zk="souR">Посчитать</button></td></tr>
               <tr><td class="fm">n × p ≤ Pус; ΔU = (Σ ÷ 100) × R ≤ 10 %</td><td><b>линия 100 В</b>: усилитель и кабель</td><td>p — потребляемая (нет данных — × 1,25); R = 0,0175 × 2L ÷ s, s — сечение (Т2.3); 10 % — ориентир СП 3, п. В.3.4</td><td class="ex">40 × 3,75 = 150 Вт; 7 В — 7 %</td><td><button type="button" class="preset" data-zk="souP">Посчитать</button></td></tr>
+              <tr><td class="fm">Uзамка = Uист − I × 0,0175 × 2L ÷ S ≥ Umin</td><td><b>замок СКУД</b>: хватит ли вольт</td><td>I — паспорт замка; Uист — худший случай (РИП-12 от сети 13,0); Umin — паспорт или −15 %: 10,2 В (ГОСТ Р 51241, п. 5.8.3)</td><td class="ex">13,0 − 0,5 × 1,4 = 12,3 ≥ 10,2</td><td><button type="button" class="preset" data-zk="skdU">Посчитать</button></td></tr>
+              <tr><td class="fm">C = (Iзамков + Iконтр + Iсчит + Iрип) × ч × 1,25</td><td><b>РИП для СКУД</b>: какой АКБ</td><td>часы — по проекту, ориентир 1 ч (ГОСТ Р 51241, п. 5.8.4 — для приборов от сети); ток нагрузки × 1,25 ≤ номинал РИП (Т2.1)</td><td class="ex">0,945 × 1 × 1,25 ≈ 1,2 → 7 А·ч</td><td><button type="button" class="preset" data-zk="skdA">Посчитать</button></td></tr>
+              <tr><td class="fm">26 бит = P + 8 + 16 + P</td><td><b>Wiegand</b>: номер карты в линии</td><td>код объекта 0–255, номер 0–65 535; P — чётность по битам 1–13, нечётность по 14–26</td><td class="ex">123,45678 → 7B B26E</td><td><button type="button" class="preset" data-zk="skdW">Посчитать</button></td></tr>
               <!-- ▲ Т4 · формулы -->
               <!-- ▼ Т6 · формулы · поток Б -->
               <!-- ▲ Т6 · формулы -->
@@ -1091,7 +1094,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           <div class="acc-b">
         <p class="lead"><b>Прибор не «видит» датчики — он меряет ток в шлейфе.</b> Охранные контакты стоят
           последовательно, в конце — оконечный резистор 4,7 кОм. Норма — ровно ~5 мА. Ток пропал — тревога (обрыв).
-          Ток вырос — неисправность (КЗ). <b>Это охранный шлейф.</b> У пожарного рост тока — это тревога: дымовой извещатель
+          Ток вырос — КЗ: «неисправность» или «тревога», по прибору и настройке (Т4.2). <b>Это охранный шлейф.</b> У пожарного рост тока — это тревога: дымовой извещатель
           сработал и берёт больше.</p>
         <details class="panel fold trn">
           <summary><h4>🎛 Тренажёр: открой дверь, перережь провод — что увидит прибор</h4></summary>
@@ -6820,7 +6823,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
             <div class="tbl"><table class="pick">
               <tr><td><b>Шлейф</b></td><td>ток через извещатели и ОР; знает только «сработал шлейф» (Т1.3)</td></tr>
               <tr><td><b>Адресная (ДПЛС)</b></td><td>у каждого извещателя номер; «С2000-КДЛ» — до 127 устройств; 160 м при 0,2 мм² … 1 200 м при 1,5 мм²</td></tr>
-              <tr><td><b>RS-485</b></td><td>между приборами; «С2000М» — до 3 000 м, до 127 блоков (паспорт). Обычно называют 1 200 м при ~100 кбит/с</td></tr>
+              <tr><td><b>RS-485</b></td><td>между приборами; «С2000М» — до 3 000 м при 0,5 мм² (при 0,2 мм² — до 1 200 м; ИМ, п. 4.1.3), до 127 блоков. Обычно называют 1 200 м при ~100 кбит/с</td></tr>
               <tr><td><b>Ethernet</b></td><td>камеры и регистраторы, канал до 100 м (Т3.2)</td></tr>
             </table></div>
             <p class="note" style="margin:8px 0 0">Длина зависит от сечения: тоньше жила — больше потеря вольт (Т2.3). Числа — из карточек изделий bolid.ru.</p>
@@ -8502,6 +8505,351 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+      <section class="sec" id="skudtoch">
+        <details class="acc" data-acc="skudtoch">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.6 · раздел 1 из 4 · точка прохода</span>
+          <h2>СКУД: из чего состоит дверь</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Точка прохода — это считыватель, контроллер, замок, кнопка выхода, датчик двери, доводчик и аварийная
+          разблокировка, а под ними — РИП с АКБ.</b> Считыватель читает карту, контроллер сверяет со своим списком и реле
+          отпирает замок; изнутри выходят по кнопке. Связь с пультом пропала — контроллер пускает своих сам.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>СКУД</b></td><td>система контроля и управления доступом: двери, турникеты, шлагбаумы с картами (Т4.0)</td></tr>
+            <tr><td><b>КД</b></td><td>контроллер доступа — «мозг» двери: список карт, решение, реле, журнал (ГОСТ Р 51241, п. 3.12)</td></tr>
+            <tr><td><b>УПУ</b></td><td>устройство преграждающее управляемое: дверь, турникет, ворота (п. 3.35)</td></tr>
+            <tr><td><b>УИ</b></td><td>устройство исполнительное: замок, защёлка, привод (п. 3.36)</td></tr>
+            <tr><td><b>Геркон</b></td><td>датчик двери: магнит на полотне, контакт на коробке (Т1.3)</td></tr>
+            <tr><td><b>РИП, АКБ</b></td><td>резервированный источник питания и его аккумулятор (Т2.1)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: точка прохода</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 300" role="img" aria-label="Дверь. Снаружи на стене — считыватель, по линии Wiegand до 100 метров он передаёт номер карты контроллеру. На коробке сверху — электромагнитный замок, якорь на полотне; на полотне — доводчик; на коробке — геркон, датчик двери. Внутри у двери — кнопка выхода и кнопка аварийной разблокировки, которая рвёт питание замка. Контроллер внутри: принимает номер, решает, реле подаёт или снимает питание замка от РИП с аккумулятором. Контроллер связан с пультом по RS-485 или Ethernet. Сигнал «Пожар» от пожарной сигнализации разблокирует дверь.">
+            <rect class="box" x="20" y="120" width="140" height="56" rx="8"/><text class="t b" x="90" y="144" text-anchor="middle">Считыватель</text><text class="t mu" x="90" y="164" text-anchor="middle">вход</text>
+            <rect x="200" y="40" width="90" height="230" fill="none" stroke="currentColor" stroke-width="3"/><text class="t mu" x="245" y="258" text-anchor="middle">дверь</text>
+            <rect x="196" y="40" width="98" height="20" fill="none" stroke="var(--bad)" stroke-width="2"/><text class="t b" x="245" y="80" text-anchor="middle">замок</text>
+            <text class="t" x="245" y="112" text-anchor="middle">доводчик</text><text class="t" x="245" y="140" text-anchor="middle">геркон</text>
+            <path d="M90 120 V28 H605 V54" fill="none" stroke="currentColor" marker-end="url(#ah)"/><text class="t mu" x="400" y="20" text-anchor="middle">Wiegand ≤ 100 м</text>
+            <rect class="box" x="330" y="56" width="150" height="44" rx="8"/><text class="t" x="405" y="83" text-anchor="middle">Кнопка выхода</text>
+            <line x1="480" y1="78" x2="518" y2="78" stroke="currentColor" marker-end="url(#ah)"/>
+            <rect x="330" y="116" width="150" height="44" rx="8" fill="none" stroke="var(--ok)" stroke-width="2"/><text class="t" x="405" y="143" text-anchor="middle">Аварийная</text>
+            <rect class="box" x="520" y="56" width="170" height="100" rx="8"/><text class="t b" x="605" y="84" text-anchor="middle">Контроллер</text><text class="t mu" x="605" y="106" text-anchor="middle">список карт,</text><text class="t mu" x="605" y="126" text-anchor="middle">решает, реле</text>
+            <rect class="box" x="520" y="196" width="170" height="56" rx="8"/><text class="t b" x="605" y="220" text-anchor="middle">РИП 12 В + АКБ</text><text class="t mu" x="605" y="240" text-anchor="middle">резерв ≥ 1 ч</text>
+            <path d="M605 196 V158 M520 138 H482 M330 138 H310 V50 H296" fill="none" stroke="var(--bad)" stroke-width="2"/>
+            <text class="t mu" x="405" y="186" text-anchor="middle">питание замка:</text><text class="t mu" x="405" y="206" text-anchor="middle">РИП → реле → аварийная → замок</text>
+            <line x1="690" y1="80" x2="820" y2="80" stroke="currentColor"/><text class="t mu" x="755" y="70" text-anchor="middle">RS-485, Ethernet</text><text class="t mu" x="755" y="100" text-anchor="middle">→ пульт</text>
+            <line x1="820" y1="130" x2="692" y2="130" stroke="var(--bad)" marker-end="url(#ah)"/><text class="t mu" x="755" y="152" text-anchor="middle">«Пожар» от СПС</text>
+            <text class="t mu" x="90" y="292" text-anchor="middle">СНАРУЖИ</text><text class="t mu" x="420" y="292" text-anchor="middle">ВНУТРИ</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: собери точку прохода</h4></summary>
+          <p class="note" style="margin:0 0 12px">Для каждого места выбери, что туда ставят, и нажми «Проверить». Почему — появится у каждого места.</p>
+          <div id="dtT"></div>
+          <div class="mm-msg" id="dtMsg" aria-live="polite"></div>
+          <div style="margin-top:12px" class="pd-pts"><button type="button" class="preset" id="dtGo">Проверить</button><button type="button" class="preset" id="dtNext">↺ Заново</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Звенья СКУД — как в Т4.0</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Датчик</b></td><td>считыватель (и кнопка выхода, геркон): «Proxy-3A», «С2000-Proxy» («Болид»)</td></tr>
+              <tr><td><b>Линия сбора</b></td><td>Wiegand или Touch Memory: до 100 м у «С2000-2» (РЭ, п. 1.2.5)</td></tr>
+              <tr><td><b>Прибор</b></td><td>контроллер доступа: «С2000-2» — 2 считывателя, до 32 768 карт (п. 1.2.6)</td></tr>
+              <tr><td><b>Исполнительные</b></td><td>замок через реле контроллера: до 7 А, 30 В (п. 1.2.7)</td></tr>
+              <tr><td><b>Канал на пульт</b></td><td>RS-485 к «С2000М» или Ethernet к компьютеру</td></tr>
+              <tr><td><b>Питание</b></td><td>РИП с АКБ; резерв — по проекту, ориентир 1 ч (ГОСТ Р 51241, п. 5.8.4)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Карта приложена — что дальше</h4></summary>
+            <ol class="mistakes steps">
+              <li><span class="n">1</span><div><b>Считыватель</b><span>прочитал карту, отправил номер — 26 бит по Wiegand</span></div></li>
+              <li><span class="n">2</span><div><b>Контроллер</b><span>нашёл номер в памяти, время разрешено — «пустить»</span></div></li>
+              <li><span class="n">3</span><div><b>Реле</b><span>на несколько секунд: магнитному замку — снять питание, защёлке — подать</span></div></li>
+              <li><span class="n">4</span><div><b>Геркон</b><span>«открыта» → «проход» в журнал; без карты — «взлом», долго открыта — «дверь не закрыта» (п. 1.14)</span></div></li>
+              <li><span class="n">5</span><div><b>Доводчик</b><span>закрыл дверь — замок снова заперт</span></div></li>
+            </ol>
+            <p class="note" style="margin:8px 0 0">Связь с пультом пропала — контроллер сам пускает карты из своей памяти (ГОСТ Р 51241, п. 5.3.3); карты только из базы пульта не пройдут, события он передаст потом (РЭ «С2000-2», пп. 1.11, 1.2.13).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Доводчик к магнитному замку</b><span>магнит держит только прижатый якорь (общая практика)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Геркон с резистором</b><span>у «С2000-2» — 8,2 кОм: обрыв или замыкание провода прибор видит как «дверь открыта» и даёт тревогу (п. 1.14; Т1.3)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Магнитный замок без кнопки выхода</b><span>гость без карты заперт; в режиме «две двери на вход» кнопка — единственный выход (п. 1.15.1)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Без геркона «и так работает»</b><span>нет проходов в журнале и тревоги «взлом»</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="skudzam">
+        <details class="acc" data-acc="skudzam">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.6 · раздел 2 из 4 · замок</span>
+          <h2>Замок: что будет без питания</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Электромагнитный замок без тока открыт (НО), защёлка НЗ без тока заперта.</b> Эвакуационный выход
+          изнутри открывается без ключа (ППР, п. 26) — туда магнитный замок с кнопкой выхода и аварийной разблокировкой в цепи
+          питания. На катушку — диод «против» питания на клеммах замка (РЭ «С2000-2», п. 2.1.2).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>НО</b></td><td>нормально открытый: без питания открыт (fail-safe — люди не заперты)</td></tr>
+            <tr><td><b>НЗ</b></td><td>нормально закрытый: без питания заперт (fail-secure — имущество под замком). Не путай с НЗ-контактом (Т1.8) — там «нормально замкнутый»</td></tr>
+            <tr><td><b>ЭДС</b></td><td>здесь — всплеск напряжения катушки замка в момент выключения</td></tr>
+            <tr><td><b>ППР</b></td><td>Правила противопожарного режима (постановление № 1479)</td></tr>
+            <tr><td><b>РЭ</b></td><td>руководство по эксплуатации прибора</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: два замка и диод</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 290" role="img" aria-label="Электромагнитный замок, нормально открытый: ток есть — заперто, тока нет — открыто, ток берёт всё время, реле — выключить на время. Электромеханическая защёлка нормально закрытая: ток есть — открыто, тока нет — заперто, ток только при открывании, реле — включить на время. Внизу: катушка замка, параллельно ей диод катодом к плюсу, прямо на клеммах замка.">
+            <rect class="box" x="10" y="10" width="395" height="150" rx="8"/><text class="t b" x="207" y="36" text-anchor="middle">Электромагнитный (НО)</text>
+            <text class="t" x="24" y="64">ток есть → магнит держит → заперто</text><text class="t" x="24" y="88">тока нет → <tspan style="fill:var(--ok);font-weight:600">дверь свободна</tspan></text>
+            <text class="t mu" x="24" y="114">ток всё время: ST-EL360L — 0,5 А</text><text class="t mu" x="24" y="138">реле: «выключить на время»</text>
+            <rect class="box" x="425" y="10" width="395" height="150" rx="8"/><text class="t b" x="622" y="36" text-anchor="middle">Защёлка НЗ</text>
+            <text class="t" x="439" y="64">ток есть → язычок свободен → открыто</text><text class="t" x="439" y="88">тока нет → <tspan style="fill:var(--bad);font-weight:600">заперто снаружи</tspan></text>
+            <text class="t mu" x="439" y="114">ток при открывании: ST-SL130NC — 0,45 А</text><text class="t mu" x="439" y="138">реле: «включить на время»</text>
+            <line x1="120" y1="200" x2="420" y2="200" stroke="currentColor"/><line x1="120" y1="260" x2="420" y2="260" stroke="currentColor"/>
+            <text class="t" x="70" y="205" text-anchor="middle">+12 В</text><text class="t" x="70" y="265" text-anchor="middle">−</text>
+            <rect x="230" y="212" width="60" height="36" fill="none" stroke="currentColor" stroke-width="2"/><text class="t mu" x="260" y="235" text-anchor="middle">катушка</text>
+            <path d="M260 200 V212 M260 248 V260" stroke="currentColor"/>
+            <path d="M360 200 V218 M360 242 V260" stroke="currentColor"/><path d="M346 242 L374 242 L360 220 Z" fill="none" stroke="var(--ok)" stroke-width="2"/><line x1="346" y1="219" x2="374" y2="219" stroke="var(--ok)" stroke-width="2"/>
+            <text class="t" x="450" y="210">диод катодом к «+», на клеммах замка</text><text class="t mu" x="450" y="236">ток диода ≥ тока замка («С2000-2», п. 2.1.2)</text><text class="t mu" x="450" y="262">без него — сотни вольт искрой в реле</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: какой замок и как подключить</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация на объекте — выбери, как правильно. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="zqQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="zqO"></div>
+          <div class="mm-msg" id="zqMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="zqNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Какой замок на какую дверь</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Эвакуационный выход без ручки изнутри</b></td><td>магнитный (НО) + кнопка выхода + аварийная разблокировка: изнутри без ключа (ППР, п. 26)</td></tr>
+              <tr><td><b>Кабинет, серверная, склад</b></td><td>защёлка НЗ с механическим замком: без питания снаружи заперто, изнутри — ручкой</td></tr>
+              <tr><td><b>Особый режим охраны</b></td><td>эвакуационные двери — автоматически по сигналу противопожарной защиты и (или) охранником дистанционно (ППР, п. 26)</td></tr>
+              <tr><td><b>Улица</b></td><td>по паспорту: ST-EL360L — от −10 °C, не для мороза</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Какой замок — решает проект; монтажник понимает почему (общая практика). Электромагнитные замки — ГОСТ Р 58822-2020: 12 или 24 В (п. 5.6), без питания держат не больше 1 % силы (п. 5.3.1).</p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Реле, диод, аварийная кнопка</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Реле — сухой контакт</b><span>«С2000-2»: до 7 А, 30 В, 100 Вт (п. 1.2.7); оно только разрывает провод от РИП к замку (Т1.8)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Диод на клеммах замка</b><span>катодом к «+», ток ≥ тока замка (п. 2.1.2); у «Proxy-3A» — ≥ 1 А (п. 4.4.3). Встроенная защита в паспорте — не нужен</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Аварийная кнопка — в цепь питания замка</b><span>открывает мимо контроллера (Parsec NC-2000-D, п. 3.2.2.3; ГОСТ Р 58822, п. 3.17)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Замок с клемм контроллера</b><span>питание — отдельной парой от РИП (п. 2.1.2; Parsec, п. 3.2.2)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Диод наоборот</b><span>катодом к «−» — короткое замыкание источника, пока подано питание: РИП в защите, диод сгорел</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Аварийная кнопка мимо контроллера — контроль взлома включён</b><span>ложные «взломы»: выключить контроль взлома и удержания у этой двери (РЭ «С2000-2», п. 2.1.2)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Защёлка НЗ на эвакуационном выходе без ручки</b><span>без питания люди заперты</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="skudpit">
+        <details class="acc" data-acc="skudpit">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.6 · раздел 3 из 4 · питание замка</span>
+          <h2>Питание замка: вольты и резерв</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Тот же расчёт, что у камеры на заборе: Uзамка = Uист − I × 0,0175 × 2L ÷ S ≥ Umin.</b> Ток — паспорт
+          замка, минимум — паспорт или −15 % по ГОСТ Р 51241 (10,2 В для 12 В). Замок — отдельной парой от РИП, резерв — по проекту
+          (ориентир 1 ч, п. 5.8.4). Подключают всё без питания.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ΔU</b></td><td>потеря напряжения в проводах: I × R (Т1.1)</td></tr>
+            <tr><td><b>ИЭПВР</b></td><td>источник электропитания вторичный с резервом — так РИП называет ГОСТ Р 51241</td></tr>
+            <tr><td><b>Umin</b></td><td>меньше всего, на чём замок работает: паспорт или −15 % (ГОСТ Р 51241, п. 5.8.3)</td></tr>
+            <tr><td><b>А·ч</b></td><td>ёмкость АКБ: ампер × час (Т2.1)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: РИП — провод — замок</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="РИП-12 от сети даёт не меньше 13,0 вольта. Две жилы по 30 метров сечением 0,75 мм²: сопротивление 1,4 ома, потеря 0,7 вольта при токе замка 0,5 ампера. На замке 12,3 вольта, нужно не меньше 10,2 — хватает. По жилам кабеля считывателя 0,2 мм²: 5,25 ома, потеря 2,6 вольта, на замке 10,4 — впритык, и так делать нельзя.">
+            <rect class="box" x="10" y="30" width="170" height="70" rx="8"/><text class="t b" x="95" y="58" text-anchor="middle">РИП-12</text><text class="t mu" x="95" y="80" text-anchor="middle">от сети ≥ 13,0 В</text>
+            <line x1="180" y1="50" x2="620" y2="50" stroke="currentColor" stroke-width="2"/><line x1="180" y1="80" x2="620" y2="80" stroke="currentColor" stroke-width="2"/>
+            <text class="t" x="400" y="40" text-anchor="middle">2 × 30 м, 0,75 мм²: R = 0,0175 × 60 ÷ 0,75 = 1,4 Ом</text>
+            <text class="t" x="400" y="104" text-anchor="middle">ΔU = 0,5 × 1,4 = 0,7 В</text>
+            <rect class="box" x="620" y="30" width="200" height="70" rx="8"/><text class="t b" x="720" y="58" text-anchor="middle">Замок 0,5 А</text><text class="t mu" x="720" y="80" text-anchor="middle">нужно ≥ 10,2 В</text>
+            <text class="t b" x="415" y="146" text-anchor="middle">на замке 13,0 − 0,7 = <tspan style="fill:var(--ok)">12,3 В ✓</tspan></text>
+            <text class="t mu" x="415" y="180" text-anchor="middle">по жилам считывателя 0,2 мм²: 5,25 Ом, ΔU 2,6 В → 10,4 В — впритык, и запрещено паспортами</text>
+            <text class="t mu" x="415" y="210" text-anchor="middle">как камера на заборе (Т1.1, Т2.3) — только ток замка не меняется днём и ночью</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: хватит ли замку вольт</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери замок, источник, сечение и двигай длину — как камеру на заборе в Т1.1.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><label for="zvLk">Замок (паспорт Smartec)</label><select class="zk-sel" id="zvLk">
+                <option value="0" selected>ST-EL360L магнитный — 0,5 А</option><option value="1">ST-EL140L магнитный — 0,4 А</option>
+                <option value="2">ST-SL130NC защёлка НЗ — 0,45 А</option><option value="3">ST-SL361NC защёлка НЗ — 0,3 А</option></select></div>
+              <div style="margin-top:10px"><label for="zvSr">Источник — худший случай</label><select class="zk-sel" id="zvSr">
+                <option value="0" selected>РИП-12 от сети — 13,0 В</option><option value="1">БП 12 В без АКБ — 12,0 В</option>
+                <option value="2">РИП-12 на АКБ, конец разряда — 9,5 В</option></select></div>
+              <div style="margin-top:10px"><label for="zvS">Сечение жилы</label><select class="zk-sel" id="zvS">
+                <option value="0.2">0,2 мм² (жилы кабеля считывателя)</option><option value="0.5">0,5 мм²</option><option value="0.75" selected>0,75 мм²</option>
+                <option value="1">1,0 мм²</option><option value="1.5">1,5 мм²</option></select></div>
+              <div style="margin-top:10px"><label class="lbl" for="zvL">До замка L: <b id="zvLv"></b></label><input id="zvL" type="range" min="1" max="100" step="1" value="30"></div>
+            </div>
+            <div>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="zvD"></b><span>потеря</span></div>
+                <div><b class="txt" id="zvU"></b><span>на замке</span></div>
+                <div><b><span class="pill" id="zvSt"></span></b><span>итог</span></div>
+              </div>
+              <div class="mm-msg" id="zvMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Откуда числа</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Ток замка</b></td><td>паспорт: ST-EL360L 0,5 А, ST-EL140L 0,4 А, ST-SL130NC 0,45 А, ST-SL361NC 0,3 А (Smartec)</td></tr>
+              <tr><td><b>Umin</b></td><td>диапазон из паспорта; нет — −15 % от номинала: 12 × 0,85 = 10,2 В (ГОСТ Р 51241, п. 5.8.3 — для питания от РИП; ориентир)</td></tr>
+              <tr><td><b>Сверху</b></td><td>+15 %: 13,8 В; РИП-12 от сети бывает до 14,2 — смотри паспорт замка (как в Т2.3)</td></tr>
+              <tr><td><b>Источник</b></td><td>РИП-12 исп. 50: от сети ≥ 13,0 В; на АКБ в конце разряда до 9,5 В (Т2.1, Т4.4)</td></tr>
+              <tr><td><b>Провод</b></td><td>R = 0,0175 × 2L ÷ S, ΔU = I × R (Т1.1); запас &lt; 0,3 В — сечение больше (Т2.3)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="skdU">Сколько дойдёт до замка</button>
+              <button type="button" class="preset" data-zk="Sneed">Какое сечение нужно</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Резерв: АКБ на 1 час</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Норма</b></td><td>≥ 1 ч для приборов от сети со встроенным резервом (ГОСТ Р 51241, изм. № 1, п. 5.8.4); для СКУД на РИП 1 ч — ориентир, точное время — проект (общая практика)</td></tr>
+              <tr><td><b>Формула</b></td><td>C = (Iзамков + Iконтроллера + Iсчитывателей + Iрип) × часы × 1,25 (запас на старение, Т2.1)</td></tr>
+              <tr><td><b>Пример</b></td><td>0,5 + 0,12 («С2000-2») + 2 × 0,12 («Proxy-3A») + 0,085 (РИП) = 0,945 А → × 1 × 1,25 ≈ 1,2 А·ч → 7 А·ч хватит</td></tr>
+              <tr><td><b>Сам РИП</b></td><td>ток нагрузки × 1,25 ≤ номинал (Т2.1): пять замков 2,5 × 1,25 ≈ 3,1 А &gt; 3 А РИП-12 исп. 50 — нужен мощнее</td></tr>
+              <tr><td><b>Магнит или защёлка</b></td><td>магнитный берёт ток всё время, защёлка НЗ — секунды при открывании (в прикидке часто не ставят — общая практика); в «свободном проходе» при пожаре защёлка под током постоянно (РЭ «С2000-2», п. 1.4.3)</td></tr>
+              <tr><td><b>Без резерва можно</b></td><td>УПУ 100 ВА и больше — турникеты, ворота (п. 5.8.8)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="skdA">Какой АКБ на резерв СКУД</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Ошибки">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Отдельная пара от РИП</b><span>«Болид»: замок отдельным проводом (Proxy-3A, п. 4.4.3; «С2000-2», п. 2.1.2)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Считыватель ≥ 1 м от магнитного замка</b><span>и ≥ 0,5 м от другого считывателя (Proxy-3A, п. 4.4.3)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Замок по жилам кабеля считывателя</b><span>тонко и запрещено (Parsec NC-2000-D, п. 3.2.1): ток замка сбивает сигнал</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Расчёт от «12 В»</b><span>к концу разряда РИП даёт до 9,5 В — замок держит слабее</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>БП без АКБ</b><span>пропала сеть — магнитные замки открыты всю ночь</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасность: всё — без питания</h4></summary>
+            <ul class="mistakes" aria-label="Безопасность">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Снять питание</b><span>считыватель — перед монтажом («Proxy-3A», п. 4.1); контроллер — перед подключением проводов («С2000-2», п. 3.1.3)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Группа (Т1.5)</b><span>монтаж считывателя — не ниже II; обслуживание считывателя и контроллера — не ниже III («Proxy-3A», пп. 4.1, 8.1; «С2000-2», п. 3.1.1)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>230 В к РИП — электрик</b><span>с группой не ниже III и допуском; АКБ и сеть — в порядке из РЭ (Т4.4)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Замок на верху коробки — стремянка</b><span>риск упасть с 1,8 м и выше — работа на высоте: обучение и допуск (782н, п. 3; Т2.7)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="skudsvyaz">
+        <details class="acc" data-acc="skudsvyaz">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.6 · раздел 4 из 4 · связи и пожар</span>
+          <h2>Wiegand, RS-485 и пожар</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Wiegand — 26 бит: чётность, 8 бит кода объекта, 16 бит номера, нечётность.</b> Длина линии — по
+          паспорту (у «С2000-2» до 100 м), контроля линии нет. К пульту — RS-485 или Ethernet. При пожаре замки эвакуационных
+          дверей открываются автоматически за ≤ 10 с (СП 3.13130.2026, п. 7.2.9).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>D0, D1, GND</b></td><td>провода Wiegand: импульс на D0 — «0», на D1 — «1»; GND — общий</td></tr>
+            <tr><td><b>P</b></td><td>бит чётности — проверка, что посылку не исказила помеха</td></tr>
+            <tr><td><b>Код объекта</b></td><td>facility code: 8 бит, 0–255 — «свои» карты</td></tr>
+            <tr><td><b>RS-485</b></td><td>линия «цепочкой» к пульту «С2000М», 620 Ом на крайних (Т4.4, Т5.1)</td></tr>
+            <tr><td><b>СПС, ППКП</b></td><td>пожарная сигнализация и её прибор (Т4.2)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: 26 бит и цепочка связи</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 260" role="img" aria-label="26 бит Wiegand: первый — бит чётности, затем 8 бит кода объекта, затем 16 бит номера карты, последний — бит нечётности. Карта 123,45678 — это 7B B26E. Считыватель по Wiegand до 100 метров соединён с контроллером, контроллер по RS-485 с пультом С2000М. Прибор пожарной сигнализации по «Пожару» через шлейф «Открыть доступ» разблокирует дверь не позже чем за 10 секунд.">
+            <rect x="10" y="20" width="40" height="44" fill="none" stroke="var(--bad)" stroke-width="2"/><text class="t b" x="30" y="48" text-anchor="middle">P</text>
+            <rect class="box" x="50" y="20" width="240" height="44"/><text class="t b" x="170" y="40" text-anchor="middle">код объекта · 8 бит</text><text class="t mu" x="170" y="58" text-anchor="middle">123 → 7B</text>
+            <rect class="box" x="290" y="20" width="480" height="44"/><text class="t b" x="530" y="40" text-anchor="middle">номер карты · 16 бит</text><text class="t mu" x="530" y="58" text-anchor="middle">45678 → B26E</text>
+            <rect x="770" y="20" width="40" height="44" fill="none" stroke="var(--bad)" stroke-width="2"/><text class="t b" x="790" y="48" text-anchor="middle">P</text>
+            <text class="t mu" x="415" y="88" text-anchor="middle">первый P — чётность по битам 1–13, последний — нечётность по битам 14–26</text>
+            <rect class="box" x="10" y="116" width="170" height="50" rx="8"/><text class="t b" x="95" y="146" text-anchor="middle">Считыватель</text>
+            <rect class="box" x="330" y="116" width="170" height="50" rx="8"/><text class="t b" x="415" y="146" text-anchor="middle">«С2000-2»</text>
+            <rect class="box" x="650" y="116" width="170" height="50" rx="8"/><text class="t b" x="735" y="146" text-anchor="middle">«С2000М»</text>
+            <line x1="180" y1="141" x2="328" y2="141" stroke="currentColor" marker-end="url(#ah)"/><text class="t mu" x="255" y="132" text-anchor="middle">Wiegand ≤ 100 м</text>
+            <line x1="500" y1="141" x2="648" y2="141" stroke="currentColor"/><text class="t mu" x="575" y="132" text-anchor="middle">RS-485</text>
+            <rect x="10" y="196" width="170" height="50" rx="8" fill="none" stroke="var(--bad)" stroke-width="2"/><text class="t b" x="95" y="226" text-anchor="middle">ППКП «Пожар»</text>
+            <path d="M180 221 H415 V168" fill="none" stroke="var(--bad)" marker-end="url(#ah)"/><text class="t mu" x="300" y="212" text-anchor="middle">шлейф «Открыть доступ»</text>
+            <text class="t b" x="620" y="226" text-anchor="middle">дверь свободна за ≤ 10 с (СП 3, п. 7.2.9)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: 26 бит Wiegand</h4></summary>
+          <p class="note" style="margin:0 0 12px">Двигай код объекта и номер карты — увидишь все 26 бит и биты чётности. «Помеха» переворачивает случайный бит.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><label class="lbl" for="wbF">Код объекта: <b id="wbFv"></b></label><input id="wbF" type="range" min="0" max="255" step="1" value="123"></div>
+              <div style="margin-top:10px"><label class="lbl" for="wbN">Номер карты: <b id="wbNv"></b></label><input id="wbN" type="range" min="0" max="65535" step="1" value="45678"></div>
+              <div style="margin-top:10px" class="pd-pts"><button type="button" class="preset" id="wbE">⚡ Помеха</button><button type="button" class="preset" id="wbR">↺ Без помехи</button></div>
+            </div>
+            <div>
+              <div class="mm-msg" id="wbB" style="font-family:var(--f-mono)" aria-live="polite"></div>
+              <div class="mm-msg" id="wbMsg" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: связь и пожар</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация на объекте — выбери, как правильно.</p>
+          <div class="mm-msg warn" id="ksQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="ksO"></div>
+          <div class="mm-msg" id="ksMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="ksNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Длина линии считывателя — по паспорту</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>«С2000-2»</b></td><td>≤ 100 м (п. 1.2.5); питать с клемм контроллера — если считыватель ≤ 100 мА и линия ≤ 50 м (п. 1.13)</td></tr>
+              <tr><td><b>Sigur</b></td><td>гарантированно 100 м, до 150 м; 50–100 м — 0,75–1,0 мм² хотя бы на питании (п. 6.3.2, прил. 4)</td></tr>
+              <tr><td><b>Parsec</b></td><td>50 м при 0,22 мм²; 100 м проверено на 4 × 2 × 0,5 (PNR-P26, п. 1.3)</td></tr>
+              <tr><td><b>Правило</b></td><td>паспорт контроллера и считывателя — берёшь меньшее</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Почему предел: сопротивление (питание просядет, Т2.3) и ёмкость проводов. Контроля линии у Wiegand нет — обрыв прибор не покажет (общая практика). Не рядом с силовыми 230 В (Т2.4).
+              <button type="button" class="preset" data-zk="skdW">Разложить номер карты</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Пожар: что обязана СКУД</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Сигнал от СПС</b><span>пожарная сигнализация выдаёт сигналы в СКУД (СП 484, п. 7.1.3)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>≤ 10 с</b><span>замки эвакуационных дверей СКУД, калитки, турникеты на путях эвакуации — открыть автоматически (СП 3.13130.2026, п. 7.2.9)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>«С2000-2»</b><span>шлейф «Открыть доступ» от выхода прибора или сценарий «С2000М»; пока шлейф в тревоге, режим не снять (п. 1.16.14)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Турникеты</b><span>вручную открыть и зафиксировать (СП 1.13130.2020, п. 4.2.28; ППР, п. 27 «а»)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Только программой на компьютере</b><span>компьютер выключен — двери заперты</span></div></li>
+            </ul>
+            <p class="note" style="margin:8px 0 0">Что ещё делает пожарка с дверями, лифтами, вентиляцией — Т4.10.</p>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т4 · разделы -->
       <!-- ▼ Т6 · разделы · поток Б: разделы уроков Т6 -->
       <section class="sec" id="ispdok">
@@ -9305,7 +9653,7 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
         <details class="panel fold">
           <summary><h4>Сокращения раздела</h4></summary>
           <div class="tbl"><table class="pick">
-            <tr><td><b>ТП</b></td><td>трансформаторная подстанция: 10 кВ → 400/230 В</td></tr>
+            <tr><td><b>ТП</b></td><td>трансформаторная подстанция: 10 кВ → 230/400 В</td></tr>
             <tr><td><b>ВУ, ВРУ</b></td><td>вводное устройство; вводно-распределительное — ВУ + отходящие линии (ПУЭ, п. 7.1.3)</td></tr>
             <tr><td><b>ГРЩ</b></td><td>главный распределительный щит здания; его роль может играть ВРУ (п. 7.1.4)</td></tr>
             <tr><td><b>QF, QS</b></td><td>автоматический выключатель; разъединитель, рубильник (ГОСТ 2.710)</td></tr>
@@ -11671,6 +12019,12 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Громкость оповещения</b></td><td>шум + 15 дБ, не тише 65 дБА в любой точке на 1,5 м (квартира +10 и 55); не громче 110 (СП 3, пп. 6.8.2, 6.8.4)</td></tr>
               <tr><td><b>Линия 100 В</b></td><td>усилитель → громкоговорители с трансформатором; малый ток — малые потери; уже не сверхнизкое напряжение — монтаж с отключённым блоком</td></tr>
               <tr><td><b>Аварийный микрофон</b></td><td>на пожарном посту, высший приоритет в линии оповещения (СП 3, пп. 6.12, 6.13.2)</td></tr>
+              <tr><td><b>Точка прохода СКУД</b></td><td>считыватель → контроллер → реле → замок; кнопка выхода, геркон, доводчик, аварийная разблокировка, РИП с АКБ</td></tr>
+              <tr><td><b>Электромагнитный замок (НО)</b></td><td>без питания открыт — дверь свободна; ток берёт всё время (ST-EL360L — 0,5 А)</td></tr>
+              <tr><td><b>Защёлка НЗ</b></td><td>без питания заперта снаружи, открывается током; изнутри выходят ручкой механического замка</td></tr>
+              <tr><td><b>Диод на катушке замка</b></td><td>встречно-параллельно на клеммах замка, ток ≥ тока замка: гасит всплеск при выключении (РЭ «С2000-2», п. 2.1.2)</td></tr>
+              <tr><td><b>Wiegand-26</b></td><td>D0, D1, GND; чётность + 8 бит кода объекта + 16 бит номера + нечётность; длина — по паспорту («С2000-2» — до 100 м)</td></tr>
+              <tr><td><b>СКУД при пожаре</b></td><td>замки эвакуационных дверей открываются автоматически за ≤ 10 с (СП 3.13130.2026, п. 7.2.9)</td></tr>
               <!-- ▲ Т4 · словарь -->
               <!-- ▼ Т6 · словарь · поток Б -->
               <tr><td><b>ИД</b></td><td>исполнительная документация: как сделано на самом деле. Ведут по ходу, хранят весь срок здания</td></tr>
@@ -12119,7 +12473,7 @@ const ZK = {
         zkL("2. Дежурство: ток × часы", `${qn(id)} А × ${qn(v.Hd)} ч = <mark>${qn(cd)} А·ч</mark>`),
         zkL("3. Тревога: ток × часы", `${qn(it)} А × ${qn(v.Ht)} ч = <mark>${qn(ct)} А·ч</mark>`),
         zkL("4. Сложить", `${qn(cd)} + ${qn(ct)} = <mark>${qn(sum)} А·ч</mark>`),
-        zkL("5. Запас на старение × 1,25 (в конце срока остаётся ~80 %: 100 ÷ 80)", `${qn(sum)} × 1,25 = <mark>${qn(need)} А·ч</mark>`),
+        zkL("5. Запас на старение × 1,25 (в конце срока ~80 %: 100 ÷ 80; по СП 6.13130.2025, прил. Б — коэффициент из документации на АКБ)", `${qn(sum)} × 1,25 = <mark>${qn(need)} А·ч</mark>`),
         zkL("6. Ближайший БОЛЬШИЙ из 7 · 12 · 17 · 26 · 40 · 65", rec ? `<mark>АКБ ${rec} А·ч</mark>${rec === 7 && need > 6 ? " — впритык: добавят сирену — уже 12" : ""}` : `<mark>больше 65 А·ч</mark> — два АКБ или выносной бокс`),
         zkU("А × ч = А·ч"),
         `<div><span class="c"><b>Это прикидка, итог считает проектировщик:</b> в норме есть ещё поправка на разряд большим током. Проверь, что АКБ влезает в РИП (паспорт) и что номинальный ток РИП ≥ ток тревоги × 1,25 (в паспорте «включая ток заряда АКБ» — прибавь и заряд).</span></div>`]; },
@@ -12136,15 +12490,16 @@ const ZK = {
         zkU("А·ч ÷ А = ч")];  },
     err:"делят на миллиамперы: 7 ÷ 300 = 0,02 ч — бессмыслица. И считают по надписи на старом АКБ: с годами он отдаёт заметно меньше." },
   // Т1.6 (11.12): характеристика автомата — хватит ли тока КЗ для мгновенного отключения
-  kzA: { q:"Отключит ли автомат КЗ сразу", t:"Хватит ли тока КЗ, чтобы автомат C отключил мгновенно", f:"Iкз = U ÷ Rпетли, сравнить с 10 × Iном",
+  kzA: { q:"Отключит ли автомат КЗ сразу", t:"Хватит ли тока КЗ, чтобы автомат C отключил мгновенно", f:"Iкз = U ÷ Zпетли, сравнить с 10 × Iном; замер ≤ 2/3 от U ÷ (10 × Iном)",
     w:"сопротивление петли и номинал автомата", ex1:"230 ÷ 0,6 ≈ 383 А ≥ 160 → C16 сразу",
     when:"хочешь понять, сработает ли автомат при КЗ или пробое на заземлённый корпус. Петля — весь путь тока: фаза туда + ноль или PE обратно. Её измеряет электрик.",
-    fields:[["U","Напряжение","В",230],["R","Сопротивление петли","Ом",0.6],["In","Номинал автомата (C)","А",16]],
+    fields:[["U","Напряжение","В",230],["R","Сопротивление петли Zпетли (замер электрика)","Ом",0.6],["In","Номинал автомата (C)","А",16]],
     ex:[["C16, петля 0,6 Ом",{U:230,R:0.6,In:16}],["C40, петля 0,6 Ом",{U:230,R:0.6,In:40}],["C16, человек 1000 Ом",{U:230,R:1000,In:16}]],
     calc:v => { const I = v.U / v.R, lo = v.In * 5, hi = v.In * 10;
       return [zkL("1. Ток аварии (закон Ома)", `${qn(v.U)} В ÷ ${qn(v.R)} Ом = <mark>${zkA(I)}</mark>`),
         zkL("2. Порог характеристики C: от 5 до 10 номиналов", `5 × ${qn(v.In)} = ${qn(lo)} А · 10 × ${qn(v.In)} = <mark>${qn(hi)} А</mark>`),
         zkL("3. Сравни", I >= hi ? zkOk(true, "сразу — ток выше верхнего порога", "") : I >= lo ? zkOk(false, "", "может сразу, а может с задержкой — ток между порогами") : I > v.In ? zkOk(false, "", "только с задержкой, по нагреву") : zkOk(false, "", "не отключит совсем — ток не больше номинала")),
+        zkL("4. Запас на нагрев проводов: замер ≤ 2/3 допустимой Zпетли (ГОСТ Р 50571.16-2019, прил. D)", `${qn(v.U)} ÷ ${qn(hi)} × 2/3 = <mark>${qn(v.U / hi * 2 / 3)} Ом</mark> · замер ${qn(v.R)} Ом — ${v.R <= v.U / hi * 2 / 3 ? "годится" : "больше: при нагреве может не отключить сразу"}`),
         zkU("В ÷ Ом = А"),
         `<div><span class="c">${I <= v.In ? "Человека автомат не видит. Для этого УЗО 10–30 мА." : "Для защиты людей берут верхний порог — 10 номиналов: ниже него мгновенное отключение не гарантировано."}</span></div>`]; },
     err:"сравнивают ток КЗ с номиналом (16 А), а не с 10 номиналами (160 А). Больше номинала — ещё не значит «сразу»." },
@@ -12571,6 +12926,54 @@ const ZK = {
         ...(v.L > 400 ? [`<div><span class="c">Длина больше 400 м — у «Рупор-300» сегмент линии до 400 м (РЭ, табл. 1.2.1).</span></div>`] : []),
         zkU("Вт ÷ В = А; Ом·мм²/м × м ÷ мм² = Ом; А × Ом = В")]; },
     err:"складывают акустические ватты (3 Вт) вместо потребляемых (3,75) и берут тонкий кабель «раз это слаботочка»." },
+  // Т4.6: сколько вольт дойдёт до замка — формулы Т1.1 и Т2.3; минимум −15 % — ГОСТ Р 51241 (изм. № 1), п. 5.8.3
+  skdU: { q:"Сколько вольт дойдёт до замка", t:"Напряжение на замке СКУД и хватит ли его", f:"Uзамка = Uист − I × 0,0175 × 2L ÷ S ≥ Umin",
+    w:"хватит ли замку напряжения в конце кабеля", ex1:"13,0 − 0,5 × 1,4 = 12,3 ≥ 10,2 В",
+    when:"прокладываешь питание к замку. I — ток замка из паспорта (ST-EL360L — 0,5 А); Uист — худший случай источника (РИП-12 от сети — 13,0 В, на АКБ в конце разряда — 9,5 В); Umin — диапазон из паспорта замка, нет — 12 × 0,85 = 10,2 В (ГОСТ Р 51241, п. 5.8.3). Замок — отдельной парой от РИП.",
+    fields:[["I","Ток замка (паспорт)","А",0.5],["L","Длина до замка (в одну сторону)","м",30],["S","Сечение жилы","мм²",0.75],["U","Источник, худший случай","В",13],["Um","Замку нужно не меньше","В",10.2]],
+    ex:[["Магнитный 0,5 А, 30 м, 0,75 мм²",{I:0.5,L:30,S:0.75,U:13,Um:10.2}],["То же по жилам считывателя 0,2 мм²",{I:0.5,L:30,S:0.2,U:13,Um:10.2}],["Защёлка 0,45 А, 60 м, 0,5 мм²",{I:0.45,L:60,S:0.5,U:13,Um:10.2}],["РИП на АКБ, конец разряда",{I:0.5,L:30,S:0.75,U:9.5,Um:10.2}]],
+    calc:v => { if (!(v.I > 0 && v.L > 0 && v.S > 0 && v.U > 0)) return [`<div><span class="c">Ток, длина, сечение и источник — больше нуля.</span></div>`];
+      const R = 0.0175 * 2 * v.L / v.S, d = v.I * R, U = v.U - d, m = U - v.Um;
+      return [zkW("провод", "1. Сопротивление туда и обратно (Т1.1)", `0,0175 × ${qn(2 * v.L)} ÷ ${qn(v.S)} = <mark>${qn(R)} Ом</mark>`),
+        zkW("потеря", "2. Потеря ΔU = I × R", `${qn(v.I)} × ${qn(R)} = <mark>${qn(d)} В</mark>`),
+        zkW("замок", "3. Дойдёт до замка", `${qn(v.U)} − ${qn(d)} = <mark>${qn(U)} В</mark>`),
+        zkL("4. Ответ", m < 0 ? zkOk(false, "", `не хватает ${qn(-m)} В: сечение больше, РИП ближе к двери или замок на 24 В`) : m < 0.3 ? zkOk(false, "", `впритык: запас ${qn(m)} В меньше 0,3 — бери сечение больше (Т2.3)`) : zkOk(true, `хватает: ${qn(U)} ≥ ${qn(v.Um)}, запас ${qn(m)} В`, "")),
+        ...(v.S < 0.3 ? [`<div><span class="c">Сечение как у жил кабеля считывателя — замок по ним вести нельзя (Parsec NC-2000-D, п. 3.2.1; «Болид» Proxy-3A, п. 4.4.3).</span></div>`] : []),
+        zkU("Ом·мм²/м × м ÷ мм² = Ом; А × Ом = В")]; },
+    err:"считают от «12 В», а РИП к концу разряда даёт до 9,5 В; ведут замок по тонким жилам кабеля считывателя." },
+  // Т4.6: АКБ на резерв СКУД — ГОСТ Р 51241 (изм. № 1), п. 5.8.4: не меньше 1 ч; запас 1,25 — как в Т2.1
+  skdA: { q:"Какой АКБ на резерв СКУД", t:"Ёмкость АКБ, чтобы СКУД прожила без сети заданное время", f:"C = (Iзамков + Iконтроллера + Iсчитывателей + Iрип) × часы × 1,25",
+    w:"сколько ампер-часов нужно, чтобы двери и контроллер работали без сети", ex1:"0,945 А × 1 ч × 1,25 ≈ 1,2 А·ч → 7 А·ч",
+    when:"подбираешь АКБ в РИП для СКУД. Токи — паспорта; магнитный замок берёт ток всё время, защёлку НЗ в прикидке часто не ставят — ток только при открывании (общая практика), но в «свободном проходе» при пожаре она под током постоянно (РЭ «С2000-2», п. 1.4.3). Iрип — сколько берёт от АКБ сам РИП (паспорт; 85 мА — как в Т2.1). Часы — по проекту, ориентир 1 ч (ГОСТ Р 51241, п. 5.8.4 — для приборов от сети со встроенным резервом).",
+    fields:[["n","Магнитных замков","шт.",1],["Il","Ток одного замка","А",0.5],["Ic","Контроллер(ы)","А",0.12],["Ir","Считыватели (сумма)","А",0.24],["Ip","Сам РИП берёт от АКБ","А",0.085],["h","Часов резерва","ч",1],["Pn","Номинальный ток РИП","А",3]],
+    ex:[["Одна дверь: замок, «С2000-2», 2 считывателя",{n:1,Il:0.5,Ic:0.12,Ir:0.24,Ip:0.085,h:1,Pn:3}],["Две двери на одном «С2000-2»",{n:2,Il:0.5,Ic:0.12,Ir:0.24,Ip:0.085,h:1,Pn:3}],["Пять дверей, 3 ч по проекту",{n:5,Il:0.5,Ic:0.36,Ir:0.6,Ip:0.085,h:3,Pn:3}]],
+    calc:v => { if (!(v.n >= 0 && v.Il >= 0 && v.Ic >= 0 && v.Ir >= 0 && v.Ip >= 0 && v.h > 0 && v.Pn > 0)) return [`<div><span class="c">Числа — не меньше нуля, часы и номинал РИП — больше нуля.</span></div>`];
+      const L = v.n * v.Il + v.Ic + v.Ir, I = L + v.Ip, c = I * v.h, need = c * 1.25, row = [7, 12, 17, 26, 40, 65], rec = row.find(r => r >= need);
+      return [zkW("ток", "1. Сумма токов с РИП", `${qn(v.n)} × ${qn(v.Il)} + ${qn(v.Ic)} + ${qn(v.Ir)} + ${qn(v.Ip)} = <mark>${qn(I)} А</mark>`),
+        zkW("ёмкость", "2. Ток × часы", `${qn(I)} × ${qn(v.h)} = <mark>${qn(c)} А·ч</mark>`),
+        zkW("запас", "3. Запас на старение × 1,25 (Т2.1)", `${qn(c)} × 1,25 = <mark>${qn(need)} А·ч</mark>`),
+        zkL("4. Ближайший БОЛЬШИЙ из 7 · 12 · 17 · 26 · 40 · 65", rec ? `<mark>АКБ ${rec} А·ч</mark>` : `<mark>больше 65 А·ч</mark> — два АКБ или выносной бокс`),
+        zkL("5. Хватит ли РИП: нагрузка × 1,25 ≤ номинал (Т2.1)", zkOk(L * 1.25 <= v.Pn, `${qn(L)} × 1,25 = ${qn(L * 1.25)} ≤ ${qn(v.Pn)} А — хватает`, `${qn(L)} × 1,25 = ${qn(L * 1.25)} > ${qn(v.Pn)} А — РИП мощнее или второй`)),
+        ...(v.h < 1 ? [`<div><span class="c">Меньше 1 ч — ниже ориентира (ГОСТ Р 51241, п. 5.8.4).</span></div>`] : []),
+        zkU("А × ч = А·ч")]; },
+    err:"забывают, что магнитный замок берёт ток круглосуточно, и ставят БП без АКБ; берут 0,5 ч из старой редакции ГОСТ." },
+  // Т4.6: разложить номер карты в 26 бит Wiegand (формат H10301: чётность по битам 1–13, нечётность по 14–26)
+  skdW: { q:"Номер карты в 26 бит Wiegand", t:"Что передаёт считыватель: код объекта, номер и биты чётности", f:"26 бит = P + 8 бит кода объекта + 16 бит номера + P",
+    w:"как выглядит номер карты в линии и что покажет контроллер", ex1:"123,45678 → 7B B26E",
+    when:"сверяешь номер на карте с номером в программе СКУД. Код объекта — 0–255, номер — 0–65 535 (на карте часто «123,45678»). У «С2000-2» значащая часть номера Wiegand-26 — шесть шестнадцатеричных цифр (РЭ, п. 1.13.4); номер хранится до 48 бит, поэтому впереди могут стоять нули (п. 1.19).",
+    fields:[["F","Код объекта (0–255)","",123],["N","Номер карты (0–65 535)","",45678]],
+    ex:[["Карта 123,45678",{F:123,N:45678}],["Карта 1,1",{F:1,N:1}],["Карта 255,65535",{F:255,N:65535}]],
+    calc:v => { const F = Math.round(v.F), N = Math.round(v.N);
+      if (!(F >= 0 && F <= 255 && N >= 0 && N <= 65535)) return [`<div><span class="c">Код объекта — от 0 до 255, номер — от 0 до 65 535: больше в 8 и 16 бит не влезает.</span></div>`];
+      const b = t46Wg(F, N), fb = b.slice(1, 9).join(""), nb = b.slice(9, 25).join(""), hx = (F.toString(16).padStart(2, "0") + " " + N.toString(16).padStart(4, "0")).toUpperCase();
+      return [zkW("код", "1. Код объекта — 8 бит", `${F} = <mark>${fb}</mark>`),
+        zkW("номер", "2. Номер карты — 16 бит", `${N} = <mark>${nb}</mark>`),
+        zkW("чётность", "3. Первый бит — единиц в битах 1–13 чётно", `<mark>${b[0]}</mark>`),
+        zkW("нечётность", "4. Последний бит — единиц в битах 14–26 нечётно", `<mark>${b[25]}</mark>`),
+        zkL("5. В линии — 26 бит", `<mark>${b[0]} ${fb} ${nb} ${b[25]}</mark>`),
+        zkL("6. В шестнадцатеричном (как у «С2000-2»)", `<mark>${hx}</mark>`),
+        `<div><span class="c">Структура — формат H10301 (DMP LT-1915); какой бит чётный, какой нечётный — по описаниям HID и Allegion. Помеха перевернула один бит — контроллер посылку отбросит.</span></div>`]; },
+    err:"путают номер карты с кодом объекта и вводят в программу «12345678» одним числом." },
   // ▲ Т4 · ZK
   // ▼ Т6 · ZK · поток Б
   // ▲ Т6 · ZK
@@ -12768,6 +13171,7 @@ const ZKM = [
   ["Пожарные извещатели", [["ipKol","Сколько извещателей в помещении","дымовой или тепловой, алгоритм"], ["iprN","Сколько ИПР в коридор","45 м между кнопками"]]],
   ["Монтаж приборов", [["mntW","Хватит ли стены под приборы","ширины и зазоры"]]],
   ["Оповещение (СОУЭ)", [["souL","Хватит ли громкости в дальней точке","паспорт, отвод, расстояние, шум"], ["souR","Докуда хватит одного оповещателя","обратный расчёт"], ["souP","Хватит ли усилителя и линии 100 В","мощность и просадка"]]],
+  ["Контроль доступа (СКУД)", [["skdU","Сколько вольт дойдёт до замка","ток, длина, сечение"], ["skdA","Какой АКБ на резерв СКУД","замки, контроллер, 1 ч"], ["skdW","Номер карты в 26 бит Wiegand","код объекта и номер"]]],
   // ▲ Т4 · ZKM
   // ▼ Т6 · ZKM · поток Б
   // ▲ Т6 · ZKM
@@ -14016,7 +14420,7 @@ function renderShl(){
   } else {
     st = "warn"; txt = "НЕИСПРАВНОСТЬ";
     if (SH.mode === "par") msg = "Контакты параллельно: замкнутые соединяют провода накоротко — это КЗ. Открой одну дверь — ток почти не изменится, тревоги не будет. Охранные контакты ставят только последовательно.";
-    else if (SH.jump && SH.res) msg = "Перемычка у прибора: ток идёт по ней, мимо датчиков, и он намного больше 5 мА. Прибор с резистором это видит — неисправность. Убери резистор и сравни.";
+    else if (SH.jump && SH.res) msg = "Перемычка у прибора: ток идёт по ней, мимо датчиков, и он намного больше 5 мА. Прибор с резистором это видит: «неисправность» или «тревога» — по прибору и настройке (ГОСТ Р 52436-2024, п. 5.1.3; у «Сигнал-20П» тип 4 — тревога; Т4.2). Убери резистор и сравни.";
     else if (SH.jump) msg = "Перемычка без резистора: ток такой же огромный, как когда всё закрыто, — прибор не отличит вора от нормы. Вот зачем резистор.";
     else msg = "Резистора нет: «всё закрыто» — голый провод, ток огромный. Прибор показывает КЗ и не отличит закрытую дверь от перемычки вора.";
   }
@@ -16140,6 +16544,139 @@ t6Order("oo", [
   ["Обычные микрофоны — объявления, ГГС", "«подойдите на склад 3» уступает любому оповещению."],
   ["Музыка и фоновое озвучивание", "всегда последняя; перед оповещением её выключают (п. 6.3.7)."],
 ], "Порядок — СП 3.13130.2026, п. 6.13.2. Контроль линии работает и во время музыки (п. 5.4.3).");
+// ===== Т4.6, раздел 1: собери точку прохода — для каждого места выбрать устройство =====
+const DT_DEV = ["— выбери —", "Считыватель", "Контроллер", "Электромагнитный замок", "Кнопка выхода", "Геркон (датчик двери)",
+  "Доводчик", "Аварийная разблокировка", "РИП с АКБ"];
+const DT_SL = [
+  ["Снаружи, на стене у двери, на уровне руки", 1, "считыватель входа: человек прикладывает карту до того, как войти; Wiegand до 100 м («С2000-2», п. 1.2.5)."],
+  ["Внутри, в защищённом месте (над дверью, в шкафу): хранит список карт, решает «пустить»", 2, "контроллер: снаружи его не вскрыть; реле, журнал, связь с пультом (ГОСТ Р 51241, п. 3.12)."],
+  ["Вверху на коробке, а стальной якорь — на полотне", 3, "электромагнитный замок: ток есть — держит якорь, тока нет — дверь свободна (НО)."],
+  ["Внутри у двери: нажал — открыто без карты", 4, "кнопка выхода: без неё из-под магнитного замка гость без карты не выйдет (РЭ «С2000-2», п. 1.15.1)."],
+  ["Магнит на полотне, контакт на коробке: «закрыта или открыта»", 5, "геркон: без него нет «прохода» в журнале и тревоги «взлом»; у «С2000-2» — с резистором 8,2 кОм, обрыв провода прибор видит как «дверь открыта» (п. 1.14)."],
+  ["На полотне вверху: сам закрывает дверь", 6, "доводчик: магнит держит, только если якорь прижат, — дверь должна закрываться сама (общая практика)."],
+  ["Внутри у выхода, зелёная, под крышкой: рвёт питание замка мимо контроллера", 7, "аварийная разблокировка: открывает, даже если контроллер сломан (Parsec NC-2000-D, п. 3.2.2.3)."],
+  ["В шкафу: от 230 В, с аккумулятором, питает контроллер и замок", 8, "РИП с АКБ: пропала сеть — СКУД работает от АКБ; резерв — по проекту, ориентир 1 ч (ГОСТ Р 51241, п. 5.8.4); 230 В подключает электрик."],
+];
+let dtOrd = [];
+function dtReset(){
+  dtOrd = DT_SL.map((s, k) => k).sort(() => Math.random() - 0.5);
+  $("dtT").innerHTML = dtOrd.map((k, i) => `<div style="margin:0 0 14px"><label for="dtS${k}"><b>${i + 1}. ${DT_SL[k][0]}</b></label><select class="zk-sel" id="dtS${k}" style="width:100%;margin-top:6px">${DT_DEV.map((d, j) => `<option value="${j}">${d}</option>`).join("")}</select><div class="note" id="dtW${k}" style="margin-top:4px"></div></div>`).join("");
+  $("dtMsg").className = "mm-msg"; $("dtMsg").textContent = "Выбери устройство для каждого места.";
+}
+$("dtGo").addEventListener("click", () => {
+  let ok = 0, empty = 0;
+  DT_SL.forEach(([, right, why], k) => {
+    const v = Number($("dtS" + k).value), w = $("dtW" + k);
+    if (!v){ empty++; w.textContent = ""; return; }
+    if (v === right){ ok++; w.innerHTML = `<b style="color:var(--ok)">✓ Верно</b> — ${why}`; }
+    else w.innerHTML = `<b style="color:var(--bad)">✗ Нет</b> — здесь ${DT_DEV[right].toLowerCase()}: ${why}`;
+  });
+  const all = DT_SL.length;
+  $("dtMsg").className = "mm-msg " + (ok === all ? "ok" : empty ? "warn" : "bad");
+  $("dtMsg").textContent = ok === all ? "Точка прохода собрана. Под всем — РИП с АКБ, а при пожаре дверь разблокирует сигнал пожарной сигнализации (раздел 4)."
+    : `Верно ${ok} из ${all}${empty ? `, не выбрано ${empty}` : ""}. Почему — под каждым местом.`;
+});
+$("dtNext").addEventListener("click", dtReset);
+dtReset();
+
+// ===== Т4.6, раздел 2: какой замок и как подключить (общий t33Quiz) =====
+t33Quiz("zq", [
+  ["Эвакуационный выход из офиса в коридор, механической ручки изнутри нет. Какой замок?", ["Электромагнитный (НО) + кнопка выхода + аварийная разблокировка", "Защёлка НЗ", "Механический замок на ключ"], 0,
+    "Изнутри — без ключа (ППР, п. 26). Магнитный без питания открыт: пропало питание или пожар — дверь свободна."],
+  ["Серверная: дверь с механическим замком и ручкой изнутри; при пропадании питания снаружи должно быть заперто.", ["Защёлка НЗ", "Электромагнитный замок", "Никакого — хватит механики"], 0,
+    "Защёлка НЗ «блокируется при отключении питания» (паспорт ST-SL130NC): снаружи заперто, изнутри выходят ручкой механического замка."],
+  ["Пропало питание. Что с дверью на электромагнитном замке?", ["Открыта: магнита нет", "Заперта", "Держит половину силы"], 0,
+    "Электромагнитный — нормально открытый: без тока остаётся не больше 1 % силы (ГОСТ Р 58822, п. 5.3.1)."],
+  ["Кнопку аварийной разблокировки хотят подключить ко входу контроллера — «так программа увидит».", ["Нет: в цепь питания замка, мимо контроллера", "Да, так правильно", "Без разницы"], 0,
+    "Сломался или завис контроллер — кнопка на его входе не поможет. В цепи питания замка она открывает дверь независимо от системы (Parsec NC-2000-D, п. 3.2.2.3)."],
+  ["У замка в паспорте нет защиты от всплесков. Что поставить и где?", ["Диод встречно-параллельно на клеммах замка", "Диод у контроллера", "Ничего — реле на 7 А выдержит"], 0,
+    "РЭ «С2000-2», п. 2.1.2: диод на клеммах замка, катодом к «+», допустимый ток не меньше тока замка. Иначе — сотни вольт искрой на реле."],
+  ["Диод на замок поставили катодом к «−».", ["Ошибка: это короткое замыкание источника", "Так и надо", "Работает так же"], 0,
+    "Диод должен стоять «против» питания: в работе ток не пропускать. Катодом к «−» он открыт — источник замкнут через диод."],
+  ["Магнитный замок 0,5 А хотят питать прямо с клемм питания контроллера.", ["Нет: отдельной парой от РИП", "Да, контроллер выдержит", "Да, если провод толстый"], 0,
+    "«С2000-2», п. 2.1.2: замок — от РИП отдельной парой проводов. Parsec: «питание замков от отдельного источника, не от контактов контроллера» (п. 3.2.2)."],
+  ["Реле «С2000-2» — до 7 А и 30 В. Замок 12 В, 0,5 А — можно?", ["Да: 0,5 ≤ 7 А, 12 ≤ 30 В", "Нет, нужно промежуточное реле", "Нет, реле только для сирен"], 0,
+    "РЭ, п. 1.2.7. Реле — сухой контакт (Т1.8): только разрывает провод от РИП к замку."],
+  ["Как настроить реле «С2000-2» для электромагнитного замка?", ["«Выключить на время»: в покое реле включено", "«Включить на время»", "Не важно"], 0,
+    "Магнитный замок заперт, пока под током: карта приложена — реле на время снимает питание. «Включить на время» — для защёлок."],
+]);
+
+// ===== Т4.6, раздел 3: хватит ли замку вольт (как камера на заборе, Т1.1) =====
+const ZV = { lk:0, sr:0, s:0.75, L:30 };
+const ZV_LK = [["ST-EL360L", 0.5, "m"], ["ST-EL140L", 0.4, "m"], ["ST-SL130NC", 0.45, "z"], ["ST-SL361NC", 0.3, "z"]];   // паспорта Smartec
+const ZV_SR = [["РИП-12 от сети", 13.0], ["БП 12 В без АКБ", 12.0], ["РИП-12 на АКБ, конец разряда", 9.5]];          // Т2.1, Т2.3, Т4.4
+function zvRender(){
+  const [nm, I, t] = ZV_LK[ZV.lk], [snm, Us] = ZV_SR[ZV.sr], R = 0.0175 * 2 * ZV.L / ZV.s, dU = I * R, U = Us - dU, need = 10.2;
+  let k, st, msg = `${nm}: ${f(I, 2)} А. R = 0,0175 × ${2 * ZV.L} ÷ ${f(ZV.s, 2)} = ${f(R, 2)} Ом; ΔU = ${f(I, 2)} × ${f(R, 2)} = ${f(dU, 2)} В. ${snm}: ${f(Us, 1)} − ${f(dU, 2)} = ${f(U, 2)} В, нужно ≥ 10,2 В (−15 %, ГОСТ Р 51241, п. 5.8.3).`;
+  if (U < need){ k = "bad"; st = "не хватит"; msg += t === "m" ? " Магнитный замок будет держать слабее." : " Защёлка может не открыться."; }
+  else if (U - need < 0.3){ k = "warn"; st = "впритык"; msg += ` Запас ${f(U - need, 2)} В — меньше 0,3: бери сечение больше (Т2.3).`; }
+  else { k = "ok"; st = "хватит"; msg += ` Запас ${f(U - need, 2)} В.`; }
+  if (ZV.s < 0.3) msg += " Жилы кабеля считывателя под замок — запрещено паспортами (Parsec NC-2000-D, п. 3.2.1; Proxy-3A, п. 4.4.3): отдельная пара.";
+  if (ZV.sr === 1) msg += t === "m" ? " Без АКБ: пропала сеть — магнитный замок открыт, дверь свободна всю ночь." : " Без АКБ: пропала сеть — защёлка НЗ заперта, снаружи не войти.";
+  if (ZV.sr === 2) msg += " Конец разряда — меньше 10,2 даже у самого РИП: АКБ берут с запасом, чтобы за резерв до этого не доходить (общая практика).";
+  $("zvLv").textContent = ZV.L + " м";
+  $("zvD").textContent = f(dU, 2) + " В"; $("zvU").textContent = f(U, 2) + " В";
+  $("zvSt").className = "pill " + k; $("zvSt").textContent = st;
+  $("zvMsg").className = "mm-msg " + k; $("zvMsg").textContent = msg;
+}
+$("zvL").addEventListener("input", e => { ZV.L = +e.target.value; zvRender(); });
+$("zvLk").addEventListener("change", e => { ZV.lk = +e.target.value; zvRender(); });
+$("zvSr").addEventListener("change", e => { ZV.sr = +e.target.value; zvRender(); });
+$("zvS").addEventListener("change", e => { ZV.s = +e.target.value; zvRender(); });
+zvRender();
+
+// ===== Т4.6, раздел 4: 26 бит Wiegand — код объекта, номер, биты чётности, помеха =====
+// первый бит — чётность по битам 1–13, последний — нечётность по битам 14–26 (формат H10301)
+function t46Wg(F, N){
+  const d = [...F.toString(2).padStart(8, "0") + N.toString(2).padStart(16, "0")].map(Number);
+  const a = d.slice(0, 12).reduce((s, x) => s + x, 0), b = d.slice(12).reduce((s, x) => s + x, 0);
+  return [a % 2, ...d, b % 2 ? 0 : 1];
+}
+const WB = { F:123, N:45678, e:-1 };
+function wbRender(){
+  const sent = t46Wg(WB.F, WB.N), got = sent.slice();
+  if (WB.e >= 0) got[WB.e] = 1 - got[WB.e];
+  const ones = (a, i, j) => a.slice(i, j).reduce((s, x) => s + x, 0), okE = ones(got, 0, 13) % 2 === 0, okO = ones(got, 13, 26) % 2 === 1;
+  const show = got.map((x, i) => { const c = i === 0 || i === 25 ? "var(--bad)" : i <= 8 ? "var(--ok)" : "currentColor";
+    const v = `<span style="color:${c};font-weight:600">${x}</span>`; return (i === WB.e ? `<mark>${v}</mark>` : v) + (i === 0 || i === 8 || i === 24 ? " | " : i > 8 && i < 24 && (i - 8) % 4 === 0 ? " " : ""); }).join("");
+  const hx = (WB.F.toString(16).padStart(2, "0") + WB.N.toString(16).padStart(4, "0")).toUpperCase();
+  $("wbFv").textContent = WB.F; $("wbNv").textContent = WB.N.toLocaleString("ru-RU");
+  $("wbB").innerHTML = show;
+  const good = okE && okO;
+  $("wbMsg").className = "mm-msg " + (good ? "ok" : "bad");
+  $("wbMsg").innerHTML = WB.e < 0
+    ? `<p><b>Карта ${WB.F},${WB.N}</b>: первый бит ${sent[0]} — единиц в битах 1–13 стало чётное число; последний ${sent[25]} — в битах 14–26 нечётное. У «С2000-2» значащая часть номера — <b>${hx}</b>, впереди могут стоять нули (РЭ, пп. 1.13.4, 1.19).</p>`
+    : `<p><b>Помеха перевернула бит ${WB.e + 1}</b> — ${!okE ? "в первой половине стало нечётное число единиц" : "во второй половине стало чётное число единиц"}. Контроллер посылку отбросит, человек приложит карту ещё раз. Два перевёрнутых бита в одной половине проверка уже не заметит.</p>`;
+}
+$("wbF").addEventListener("input", e => { WB.F = +e.target.value; WB.e = -1; wbRender(); });
+$("wbN").addEventListener("input", e => { WB.N = +e.target.value; WB.e = -1; wbRender(); });
+$("wbE").addEventListener("click", () => { WB.e = Math.floor(Math.random() * 26); wbRender(); });
+$("wbR").addEventListener("click", () => { WB.e = -1; wbRender(); });
+wbRender();
+
+// ===== Т4.6, раздел 4: связь и пожар (общий t33Quiz) =====
+t33Quiz("ks", [
+  ["Считыватель хотят поставить в 120 м от «С2000-2» по Wiegand.", ["Нельзя: до 100 м по РЭ — контроллер ближе", "Можно, в интернете пишут 150 м", "Можно, если кабель экранированный"], 0,
+    "РЭ «С2000-2», п. 1.2.5: не больше 100 м. Правило — паспорт контроллера и считывателя, меньшее из двух."],
+  ["Что внутри 26 бит Wiegand?", ["Чётность + 8 бит кода объекта + 16 бит номера + нечётность", "26 цифр номера карты", "Номер и пароль карты"], 0,
+    "Формат H10301 (DMP LT-1915): код объекта 0–255, номер 0–65 535; крайние биты — проверка на помеху."],
+  ["В линии Wiegand оборвался провод D1. Что покажет контроллер?", ["Ничего про обрыв — карты читаются с ошибкой", "«Обрыв линии считывателя»", "«Пожар»"], 0,
+    "У Wiegand нет контроля линии, как у шлейфа с резистором (Т1.3) — общая практика. Обрыв ищут мультиметром."],
+  ["Сработала пожарная сигнализация. За сколько должны открыться замки эвакуационных дверей СКУД?", ["Не больше чем за 10 с, автоматически", "За минуту, вручную охраной", "Когда приедут пожарные"], 0,
+    "СП 3.13130.2026, п. 7.2.9: автоматическое открывание за время не больше 10 с."],
+  ["Как на «Болиде» передать «Пожар» в «С2000-2»?", ["Выход прибора — в шлейф «Открыть доступ» или сценарий «С2000М»", "Кнопкой на считывателе", "Никак — СКУД не связана с пожаркой"], 0,
+    "РЭ «С2000-2», п. 1.16.14. Пока шлейф в тревоге, свободный проход не снять ни картой, ни командой. СПС выдаёт сигналы в СКУД — СП 484, п. 7.1.3."],
+  ["Разблокировку при пожаре сделали только кнопкой в программе на компьютере охраны.", ["Мало: нужна связь прибор → контроллер или разрыв питания замка", "Достаточно", "Так и требует СП"], 0,
+    "Компьютер выключен или охранник отошёл — двери заперты. Нужно автоматически за ≤ 10 с (СП 3, п. 7.2.9)."],
+  ["Пропала связь RS-485 между «С2000-2» и пультом «С2000М». Свои пройдут?", ["Да, если карты записаны в память контроллера", "Нет, все двери заперты", "Да, все подряд"], 0,
+    "Автономная работа при отказе связи (ГОСТ Р 51241, п. 5.3.3). Незнакомые карты и карты только из базы пульта — отказ (РЭ, пп. 1.11, 1.20); события копятся в памяти и уйдут потом (п. 1.2.13)."],
+  ["На линии RS-485 пять контроллеров «С2000-2». Где перемычка резистора 620 Ом?", ["Только у двух крайних приборов линии", "У каждого", "Нигде"], 0,
+    "Резистор гасит «эхо» на концах линии; лишние посередине нагружают линию (Т4.4, Т5.1)."],
+  ["Турникет на пути эвакуации. Что обязательно?", ["Возможность вручную открыть и зафиксировать открытым", "Ничего, турникет — не дверь", "Только автоматика"], 0,
+    "СП 1.13130.2020, п. 4.2.28; ППР, п. 27 «а»: вручную открыть и заблокировать открытым; автоматика — в дополнение."],
+  ["Код объекта на картах «123». Зачем его настраивают в контроллере?", ["Принимать только свои карты", "Это пароль карты", "Ни зачем"], 0,
+    "Номеров всего 65 536 — у других фирм такие же. Код объекта отличает «свои» (DMP LT-1915). Но он не секрет: 26 бит без шифрования копируются."],
+]);
 // ▲ Т4 · тренажёры
 // ▼ Т6 · тренажёры · поток Б: тренажёры уроков Т6
 // ===== Т6: тренажёр «шаги по порядку» — нажимаешь шаги, ошибёшься — скажет, какой нужен сейчас и почему =====
@@ -16593,7 +17130,7 @@ t33Quiz("ip", [
     "Порог — от 0,5 × IΔn до IΔn (меряют растущим током), время при IΔn ≤ 0,3 с у общего типа (ГОСТ IEC 61008-1-2020)."],
   ["УЗО 30 мА сработало при 34 мА. Годится?", ["Нет: больше IΔn — неисправно", "Да: почти 30", "Да: если кнопка «Т» работает"], 0,
     "Должно отключить не позже IΔn. Кнопка «Т» проверяет только механику, не порог."],
-  ["ЗУ подстанции в сети 380/220: замеры 3,6 / 3,8 / 3,7 Ом.", ["Годится: среднее 3,7 ≤ 4 Ом", "Не годится: нужно ≤ 0,5 Ом", "Не годится: замеры разные"], 0,
+  ["ЗУ подстанции в сети 230/400 В: замеры 3,6 / 3,8 / 3,7 Ом.", ["Годится: среднее 3,7 ≤ 4 Ом", "Не годится: нужно ≤ 0,5 Ом", "Не годится: замеры разные"], 0,
     "ЗУ нейтрали трансформатора — 4 Ом с повторными (ПУЭ, п. 1.7.101); три замера близки — среднее (ГОСТ Р 50571.16, прил. С). У повторного заземления здания число — из проекта (п. 1.7.61)."],
   ["В протоколе нет данных о поверке мегаомметра.", ["Протокол не принимать: результат не подтверждён", "Не важно, если числа хорошие", "Дописать самому"], 0,
     "Без поверки (102-ФЗ, ст. 13) нет доказательства, что прибор показывает верно. Поверку проверяют по записи в ФГИС «Аршин»."],
@@ -17162,6 +17699,7 @@ const MODS = [
   { id:"m43", c:"Т4.3", n:"Пожарные извещатели: какой и сколько", d:"Дымовой, тепловой, пламени, ручной; круг зоны контроля, алгоритмы A, B, C, сколько ставить; кнопки и зоны", s:[["izvtip","Какой извещатель"],["izvrazm","Где и сколько"],["iprzona","Ручные и зона"]] },
   { id:"m44", c:"Т4.4", n:"Монтаж ППКП, модулей и РИП", d:"Порядок монтажа, где повесить прибор, ввод кабелей и RS-485, заземление, РИП и первое включение", s:[["mntpor","Порядок монтажа"],["mntmesto","Где повесить"],["mntvvod","Кабели в корпус"],["mntrip","РИП и включение"]] },
   { id:"m45", c:"Т4.5", n:"Оповещение (СОУЭ)", d:"Способы оповещения по СП 3.13130.2026, громкость и расчёт по паспорту, линия 100 В и усилитель, трансляция и профзвук", s:[["souespos","Способы оповещения"],["souegrom","Громкость"],["soue100","Линия 100 В"],["souezvuk","Трансляция, профзвук"]] },
+  { id:"m46", c:"Т4.6", n:"Контроль доступа (СКУД)", d:"Точка прохода, замки НО и НЗ, диод на катушке, питание замка и резерв, Wiegand и пожар", s:[["skudtoch","Точка прохода"],["skudzam","Замок"],["skudpit","Питание замка"],["skudsvyaz","Связи и пожар"]] },
   // ▲ Т4 · MODS
   // ▼ Т6 · MODS · поток Б (чаты 22–24)
   { id:"m61", c:"Т6.1", n:"Исполнительная документация", d:"Акт скрытых работ, кабельный журнал, протоколы изоляции и СКС, сдача и где искать нормы", s:[["ispdok","ИД и скрытые работы"],["kabzhur","Журнал, схемы, таблицы"],["protokol","Протоколы замеров"],["sdacha","Сдача и нормы"]] },
