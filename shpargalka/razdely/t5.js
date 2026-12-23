@@ -17,6 +17,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
             <tr><td><b>RS-485</b></td><td>интерфейс: как передавать данные по паре проводов (вольты, длина, сколько приборов)</td></tr>
             <tr><td><b>A, B</b></td><td>провода одной пары; сигнал — разница между ними. Названия у производителей бывают наоборот</td></tr>
             <tr><td><b>«0 В»</b></td><td>общий провод — минус питания приборов (Т2.4)</td></tr>
+            <tr><td><b>РИП, АКБ</b></td><td>резервированный источник питания и его аккумулятор (Т2.1)</td></tr>
             <tr><td><b>Т, терминатор</b></td><td>согласующий резистор на конце линии: гасит «эхо»</td></tr>
             <tr><td><b>«С2000-ПИ»</b></td><td>повторитель «Болида»: продлевает линию, за ним — новая со своими концами</td></tr>
             <tr><td><b>РИП, ПНР</b></td><td>резервированный источник питания; пусконаладочные работы</td></tr>
@@ -106,7 +107,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
             <summary><h4>Можно и нельзя</h4></summary>
             <ul class="mistakes" aria-label="Правила">
               <li><span class="n yes" aria-hidden="true">✓</span><div><b>A и B — одна пара</b><span>иначе помеха не вычитается (Т1.7, Т2.4)</span></div></li>
-              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Разные РИП — «0 В» соединить</b><span>свободной парой или незаземлённым экраном (ИМ «С2000М», п. 4.1.5); сам «0 В» не заземлять, в крайнем случае — в одной точке (Т2.4)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Разные РИП — «0 В» соединить</b><span>свободной парой или незаземлённым экраном (ИМ «С2000М», п. 4.1.5); сам «0 В» не заземлять, в крайнем случае — в одной точке (Т2.4). У Modbus общий провод Common — с землёй в одной точке, обычно у мастера (V1.02, п. 3.4.4); у своих приборов — по паспорту</span></div></li>
               <li><span class="n yes" aria-hidden="true">✓</span><div><b>Перепутал A и B — не страшно</b><span>прибор просто молчит; при снятом питании поменять местами (РЭ «С2000-Ethernet», табл. 14)</span></div></li>
               <li><span class="n no" aria-hidden="true">✗</span><div><b>Терминатор на каждом приборе</b><span>омы делятся (Т1.3), передатчик не вытягивает</span></div></li>
               <li><span class="n no" aria-hidden="true">✗</span><div><b>«Звезда» от пульта</b><span>много концов — эхо; только через «С2000-ПИ»</span></div></li>
@@ -374,7 +375,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
         </details>
         <details class="panel fold">
           <summary><h4>Схема: от датчика до экрана</h4></summary>
-          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Слева поле: датчики, насосы, клапаны. Они подключены к контроллерам в щитах ИТП и вентиляции через входы и выходы DI, DO, AI, AO. Счётчики — по RS-485. Контроллеры через шлюз и сеть Modbus TCP связаны с компьютером диспетчера, где SCADA рисует мнемосхему, аварии и тренды.">
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Слева поле: датчики, насосы, клапаны. Они подключены к контроллерам в щитах ИТП и вентиляции через входы и выходы DI, DO, AI, AO. Счётчики — по RS-485. Контроллеры через шлюз и сеть Modbus TCP связаны с компьютером диспетчера, где SCADA рисует мнемосхему, аварии и тренды.">
             <rect class="box" x="20" y="30" width="180" height="150" rx="6"/><text class="t b" x="110" y="58" text-anchor="middle">ПОЛЕ</text>
             <text class="t m mu" x="35" y="88">датчики → AI</text><text class="t m mu" x="35" y="112">контакты → DI</text><text class="t m mu" x="35" y="136">← DO пуск</text><text class="t m mu" x="35" y="160">← AO клапан, ПЧ</text>
             <line x1="200" y1="105" x2="260" y2="105" stroke="var(--muted)" stroke-width="3"/>
@@ -383,7 +384,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
             <line x1="450" y1="105" x2="530" y2="105" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 4"/><text class="t m mu" x="455" y="95">Modbus</text>
             <rect class="box" x="530" y="30" width="250" height="150" rx="6" style="stroke:var(--ok)"/><text class="t b" x="655" y="58" text-anchor="middle">SCADA (АРМ)</text>
             <text class="t m mu" x="545" y="88">мнемосхема, аварии,</text><text class="t m mu" x="545" y="112">тренды, журнал</text><text class="t m" x="545" y="146" style="fill:var(--ok)">смотрит, командует</text>
-            <text class="t m mu" x="20" y="215">пожарная автоматика — своя, посторонних функций не выполняет (СП 484.1311500.2020, п. 5.21)</text>
+            <text class="t m mu" x="20" y="212">пожарная автоматика — своя, посторонних функций не выполняет (СП 484.1311500.2020, п. 5.21),</text><text class="t m mu" x="20" y="236">кроме управления через общие исполнительные устройства: водоснабжение, проветривание</text>
           </svg></div>
         </details>
         <details class="panel fold trn">
@@ -433,6 +434,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
         <details class="panel fold">
           <summary><h4>Сокращения раздела</h4></summary>
           <div class="tbl"><table class="pick">
+            <tr><td><b>ИТП</b></td><td>индивидуальный тепловой пункт: готовит отопление и горячую воду для дома (Т8.1)</td></tr>
             <tr><td><b>Мнемосхема</b></td><td>картинка объекта на экране с текущими значениями и состоянием</td></tr>
             <tr><td><b>Квитировать</b></td><td>подтвердить аварию: «увидел, принял»</td></tr>
             <tr><td><b>Тренд</b></td><td>график значения во времени из архива</td></tr>
@@ -586,7 +588,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
           <summary><span class="acc-t"><span class="eyebrow">Т5.3 · разделы 3–4 из 4 · LD, ST и пуск — стоп</span>
           <h2>Языки LD и ST: пуск — стоп с самоподхватом</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
           <div class="acc-b">
-        <p class="lead"><b>LD — релейная схема Т7.8, повёрнутая набок.</b> Слева шина «плюс», справа — «минус», между ними контакты и
+        <p class="lead"><b>LD — релейная схема Т7.8, повёрнутая набок.</b> Слева и справа — шины питания (как L и N в Т7.8), между ними контакты и
           катушка. ST — то же текстом: <span style="font-family:var(--f-mono)">Motor := Stop AND (Start OR Motor);</span>. «Стоп» в поле — НЗ,
           а в программе — контакт, который проверяет «1»: обрыв провода = стоп.</p>
         <details class="panel fold">
@@ -594,12 +596,14 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
           <div class="tbl"><table class="pick">
             <tr><td><b>LD</b></td><td>язык релейных схем (Ladder Diagram, «лестница»)</td></tr>
             <tr><td><b>ST</b></td><td>структурированный текст (Structured Text), похож на Паскаль</td></tr>
-            <tr><td><b>FBD, SFC, IL</b></td><td>функциональные блоки; последовательность шагов; список инструкций — IL устарел (ГОСТ Р МЭК 61131-3-2016, п. 7.2.1)</td></tr>
+            <tr><td><b>FBD, SFC, IL</b></td><td>функциональные блоки; шаги и переходы; список инструкций — IL устарел (ГОСТ Р МЭК 61131-3-2016, п. 7.2.1)</td></tr>
             <tr><td><b>--| |--, --|/|--</b></td><td>контакт, проводит при «1» / при «0» (НР / НЗ в программе)</td></tr>
             <tr><td><b>--( )--, (S), (R)</b></td><td>катушка; установить; сбросить</td></tr>
             <tr><td><b>TON</b></td><td>таймер задержки включения</td></tr>
             <tr><td><b>НЗ, НР</b></td><td>нормально замкнутый, нормально разомкнутый контакт (Т1.8)</td></tr>
             <tr><td><b>ПЛК, KM, SB1, SB2</b></td><td>программируемый логический контроллер; контактор и кнопки (Т7.8)</td></tr>
+            <tr><td><b>KK, RETAIN</b></td><td>тепловое реле (Т7.8); энергонезависимая переменная — сохраняет значение после пропадания питания</td></tr>
+            <tr><td><b>ПОТЭЭ</b></td><td>Правила по охране труда при эксплуатации электроустановок (Т8.1)</td></tr>
             <tr><td><b>I0.0, Q0.0, PT</b></td><td>адреса входа и выхода ПЛК (у производителей запись разная); уставка времени таймера</td></tr>
           </table></div>
         </details>
