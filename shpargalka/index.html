@@ -591,6 +591,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">n = Iлинии ÷ (iчасов × 1,25)</td><td><b>часы</b>: сколько на линию</td><td>Iлинии — паспорт станции (ПИК-М-2100 — 0,5 А), iчасов — паспорт механизма для своего напряжения (NU 90 — 6 мА при 24 В); 1,25 — запас</td><td class="ex">0,5 ÷ 0,0075 ≈ 66</td><td><button type="button" class="preset" data-zk="chN">Посчитать</button></td></tr>
               <tr><td class="fm">мин ≈ шагов ÷ (60 ÷ 4 − 1)</td><td><b>часы</b>: подгон после простоя</td><td>ПИК-М подгоняет 1 шаг в 4 с, а время идёт дальше; шагов — минут простоя, не больше 720 (12 часов циферблата)</td><td class="ex">2 ч: 120 ÷ 14 ≈ 8,6 мин</td><td><button type="button" class="preset" data-zk="chD">Посчитать</button></td></tr>
               <tr><td class="fm">канал = n × 87,2 кбит/с</td><td><b>IP-телефония</b>: сколько канала</td><td>G.711 с заголовками (Cisco), в каждую сторону; сравнить со скоростью отдачи интернета</td><td class="ex">10 × 87,2 = 872 кбит/с</td><td><button type="button" class="preset" data-zk="voipB">Посчитать</button></td></tr>
+              <tr><td class="fm">линия ≤ 90 × (1 − поправка); шнуры ≤ 10; канал ≤ 100 м</td><td><b>СКС</b>: пройдёт ли линия по длине</td><td>поправка выше 20 °C: U/UTP 0,4 %/°C до 40, 0,6 — до 60, экран 0,2 (ГОСТ Р 53246-2025, табл. 68; ISO/IEC 11801); 90 + 10 — ГОСТ Р 53245-2008, п. 3.1.2.1; раскрутка ≤ 13 мм (TIA-568)</td><td class="ex">40 °C: 90 × 0,92 = 82,8 м</td><td><button type="button" class="preset" data-zk="sksL">Посчитать</button></td></tr>
+              <tr><td class="fm">МГц → класс: 100 → D, 250 → E, 500 → EA</td><td><b>СКС</b>: потянет ли скорость</td><td>1 Гбит/с и PoE — D (5e); 10 Гбит/с на 100 м — EA (6A); на 6 — не обещано (ГОСТ Р 53246-2025, табл. Д.1)</td><td class="ex">6A, 95 м, 10 Гбит/с ✓</td><td><button type="button" class="preset" data-zk="sksV">Посчитать</button></td></tr>
+              <tr><td class="fm">U = панели + организаторы + коммутаторы + прочее; × запас</td><td><b>шкаф СКС</b>: сколько юнитов</td><td>1U = 44,45 мм; панель 24 порта — 1U; запас и размеры шкафов — общая практика</td><td class="ex">48 линий: 9U × 1,5 → 15U</td><td><button type="button" class="preset" data-zk="sksU">Посчитать</button></td></tr>
               <!-- ▲ Т4 · формулы -->
               <!-- ▼ Т6 · формулы · поток Б -->
               <!-- ▲ Т6 · формулы -->
@@ -9328,6 +9331,338 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+      <section class="sec" id="sksstr">
+        <details class="acc" data-acc="sksstr">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.8 · раздел 1 из 4 · состав СКС</span>
+          <h2>Из чего состоит СКС: розетка, кабель, кросс</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>СКС — проводка для данных: кабель в стене от розетки до патч-панели в шкафу кладут на годы, а приборы включают шнуром.</b> Любую розетку подключают к любому порту шнуром в шкафу — стену не трогают. Прибор — только в розетку, не в точку консолидации (ГОСТ Р 53246-2025, п. 5.2).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>СКС</b></td><td>структурированная кабельная система: витая пара и оптика здания от шкафа до розеток</td></tr>
+            <tr><td><b>ИР</b></td><td>информационная розетка RJ45 на рабочем месте</td></tr>
+            <tr><td><b>Кросс</b></td><td>коммутационный узел: шкаф с патч-панелями, где кабели соединяют шнурами (п. 3.1.30)</td></tr>
+            <tr><td><b>Горизонталь, магистраль</b></td><td>кабели от этажного шкафа до розеток; кабели между шкафами и зданиями</td></tr>
+            <tr><td><b>U (юнит)</b></td><td>единица высоты в шкафу 19″: 44,45 мм</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: розетка → кабель → кросс</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 260" role="img" aria-label="Слева рабочее место: компьютер или камера, шнур до 5 метров к информационной розетке. От розетки горизонтальный кабель в стене до 90 метров идёт в этажный шкаф. В шкафу патч-панель и коммутатор соединены коротким шнуром. Из шкафа вниз магистраль к кроссовой здания, куда приходит ввод оператора связи.">
+            <rect class="box" x="10" y="60" width="130" height="60" rx="8"/><text class="t b" x="75" y="86" text-anchor="middle">ПК, камера</text><text class="t mu" x="75" y="108" text-anchor="middle">рабочее место</text>
+            <line x1="140" y1="90" x2="190" y2="90" stroke="currentColor"/><text class="t mu" x="165" y="78" text-anchor="middle">шнур</text>
+            <rect class="box" x="190" y="65" width="80" height="50" rx="8"/><text class="t b" x="230" y="96" text-anchor="middle">ИР</text>
+            <line x1="270" y1="90" x2="440" y2="90" stroke="currentColor" stroke-width="4" marker-end="url(#ah)"/>
+            <text class="t mu" x="355" y="78" text-anchor="middle">горизонталь ≤ 90 м</text><text class="t mu" x="355" y="114" text-anchor="middle">кабель в стене</text>
+            <rect class="box" x="440" y="20" width="380" height="140" rx="8"/><text class="t b" x="630" y="42" text-anchor="middle">Этажный шкаф (кросс)</text>
+            <rect class="box" x="460" y="60" width="340" height="32" rx="4"/><text class="t" x="630" y="81" text-anchor="middle">патч-панель 24 порта · 1U</text>
+            <rect class="box" x="460" y="112" width="340" height="32" rx="4"/><text class="t" x="630" y="133" text-anchor="middle">коммутатор · 1U</text>
+            <line x1="520" y1="92" x2="520" y2="112" stroke="currentColor"/><text class="t mu" x="560" y="106" text-anchor="middle">шнур</text>
+            <line x1="630" y1="160" x2="630" y2="200" stroke="currentColor" marker-end="url(#ah)"/><text class="t mu" x="640" y="186">магистраль</text>
+            <rect class="box" x="440" y="200" width="380" height="50" rx="8"/><text class="t b" x="630" y="231" text-anchor="middle">Кроссовая здания</text>
+            <line x1="260" y1="225" x2="440" y2="225" stroke="currentColor" marker-end="url(#ah)"/><text class="t mu" x="250" y="230" text-anchor="end">ввод оператора</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: что где в СКС</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация на объекте — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="ssQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="ssO"></div>
+          <div class="mm-msg" id="ssMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="ssNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Звенья по ГОСТ Р 53246-2025</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Горизонталь</b></td><td>кабель от этажного кросса до розетки, розетки, панели, шнуры в кроссе, точка консолидации (п. 5.3.1)</td></tr>
+              <tr><td><b>Магистраль</b></td><td>здания — между кроссами этажей и кроссовой здания; кампуса — между зданиями (пп. 5.3.2, 5.3.3)</td></tr>
+              <tr><td><b>Шнур к прибору</b></td><td>в подсистему не входит: его выбирают под прибор (п. 5.3.1)</td></tr>
+              <tr><td><b>Точка консолидации</b></td><td>коробка в потолке или полу между длинным кабелем и розетками; прибор в неё нельзя (п. 5.2)</td></tr>
+              <tr><td><b>Интерконнект, кросс-коннект</b></td><td>шнур из коммутатора прямо в панель; или порты коммутатора на своей панели и шнур между панелями (п. 5.1)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Шкаф: сколько юнитов</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>1U</b></td><td>44,45 мм (стойки 19″, IEC 60297)</td></tr>
+              <tr><td><b>Панель 24 порта</b></td><td>1U; организатор шнуров — 1U; коммутатор — по паспорту, часто 1U</td></tr>
+              <tr><td><b>Порядок</b></td><td>панель — организатор — коммутатор; шнуры короткие, без петель (общая практика)</td></tr>
+              <tr><td><b>Пример</b></td><td>48 линий: 2 + 2 + 2 + ИБП и полка 3 = 9U; запас половина → 13,5 → шкаф 15U</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="sksU">Сколько юнитов в шкаф</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Кабель в стене — в модуль</b><span>одножильный заделывают ножом в розетку и панель, к прибору — шнур (Т3.3)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Вилка на кабеле из стены прямо в коммутатор</b><span>жёсткая жила в вилке держится плохо, линию не сдать как постоянную</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Камера в точку консолидации</b><span>она не интерфейс (ГОСТ Р 53246-2025, п. 5.2) — только в розетку</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Шкаф «в притык»</b><span>новые линии ставить некуда; запас на рост — общая практика</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="skskat">
+        <details class="acc" data-acc="skskat">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.8 · раздел 2 из 4 · длины и категории</span>
+          <h2>Длины и категории: 90 + 10 = 100 м</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Постоянная линия — до 90 м, шнуры в сумме — до 10 м, канал — до 100 м (ГОСТ Р 53245-2008, п. 3.1.2.1).</b> Выше 20 °C предел короче: U/UTP — минус 0,4 % на градус (ГОСТ Р 53246-2025, табл. 68; ISO/IEC 11801). Категория 5e — 1 Гбит/с и PoE, 6A — 10 Гбит/с на 100 м; линия — по самому слабому звену.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Постоянная линия</b></td><td>Permanent Link: от панели до розетки без шнуров, до 90 м</td></tr>
+            <tr><td><b>Канал</b></td><td>Channel, в ГОСТ — тракт: от коммутатора до прибора со шнурами, до 100 м</td></tr>
+            <tr><td><b>Категория, класс</b></td><td>5e, 6, 6A — у компонентов; D, E, EA — у линии: 100, 250, 500 МГц</td></tr>
+            <tr><td><b>U/UTP</b></td><td>витая пара без экрана (Т2.2)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: линия и канал</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Канал от коммутатора до прибора не длиннее 100 метров. Внутри: шнур в шкафу до 5 метров, постоянная линия от панели до розетки до 90 метров, шнур к прибору до 5 метров. Шнуры в сумме не больше 10 метров. Выше 20 градусов предел линии короче.">
+            <rect class="box" x="10" y="80" width="110" height="50" rx="8"/><text class="t b" x="65" y="111" text-anchor="middle">коммутатор</text>
+            <line x1="120" y1="105" x2="170" y2="105" stroke="currentColor"/><text class="t mu" x="145" y="150" text-anchor="middle">≤ 5 м</text>
+            <rect class="box" x="170" y="80" width="80" height="50" rx="8"/><text class="t b" x="210" y="111" text-anchor="middle">панель</text>
+            <line x1="250" y1="105" x2="580" y2="105" stroke="currentColor" stroke-width="4"/>
+            <text class="t b" x="415" y="95" text-anchor="middle">постоянная линия ≤ 90 м</text><text class="t mu" x="415" y="128" text-anchor="middle">её сдают тестом</text>
+            <rect class="box" x="580" y="80" width="80" height="50" rx="8"/><text class="t b" x="620" y="111" text-anchor="middle">розетка</text>
+            <line x1="660" y1="105" x2="710" y2="105" stroke="currentColor"/><text class="t mu" x="685" y="150" text-anchor="middle">≤ 5 м</text>
+            <rect class="box" x="710" y="80" width="110" height="50" rx="8"/><text class="t b" x="765" y="111" text-anchor="middle">прибор</text>
+            <line x1="10" y1="40" x2="820" y2="40" stroke="currentColor" marker-start="url(#ah)" marker-end="url(#ah)"/>
+            <text class="t b" x="415" y="30" text-anchor="middle">канал ≤ 100 м · шнуры в сумме ≤ 10 м</text>
+            <text class="t mu" x="415" y="190" text-anchor="middle">жара: U/UTP −0,4 % на °C выше 20 (до 40), −0,6 % от 40 до 60; экран −0,2 %</text>
+            <text class="t mu" x="415" y="212" text-anchor="middle">40 °C: 90 × 0,92 = 82,8 м</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: длина и категория</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация с линией — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="cgQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="cgO"></div>
+          <div class="mm-msg" id="cgMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="cgNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Длины — по ГОСТ</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Линия</b></td><td>до 90 м, без шнуров (ГОСТ Р 53245-2008, п. 3.1.2.1; TIA-568)</td></tr>
+              <tr><td><b>Шнуры</b></td><td>в сумме до 10 м: в шкафу до 5 м (TIA-568); экранированные и тонкие 26 AWG — до 8 м (п. 3.1.3.4)</td></tr>
+              <tr><td><b>Канал</b></td><td>до 100 м (ГОСТ Р 53245-2008, пп. 3.1.2.1, 3.1.3.3); многопользовательская розетка — шнуры до 27 м, только по проекту</td></tr>
+              <tr><td><b>Почему шнурам мало</b></td><td>гибкий шнур теряет больше: UTP на 20 %, экранированный на 50 % (п. 3.1.3.4)</td></tr>
+              <tr><td><b>Жара</b></td><td>U/UTP −0,4 %/°C до 40 °C, дальше −0,6 %/°C до 60; экран −0,2 %/°C (ГОСТ Р 53246-2025, табл. 68, прим. 2 — магистраль; горизонталь — ISO/IEC 11801)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="sksL">Пройдёт ли линия по длине</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Категории: что потянут</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>5e → класс D</b></td><td>100 МГц: 1 Гбит/с на 100 м, PoE всех типов (ГОСТ Р 53246-2025, табл. Д.1)</td></tr>
+              <tr><td><b>6 → класс E</b></td><td>250 МГц: 1 Гбит/с с запасом; 10 Гбит/с не обещан: по TSB-155 до 37 м обычно работает, 37–55 м — после проверки наводок</td></tr>
+              <tr><td><b>6A → класс EA</b></td><td>500 МГц: 10 Гбит/с на 100 м; ГОСТ рекомендует для новых установок</td></tr>
+              <tr><td><b>Линия</b></td><td>по самому слабому звену: кабель 6 в розетках 5e — линия 5e (TIA-568-B.1, п. 10.2.3)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="sksV">Потянет ли кабель скорость</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Канал 96 м — меньше 100»</b><span>а линия 93 м — больше 90: не по норме</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Шнур 15 м до камеры</b><span>шнуры в сумме больше 10 м — сигнал теряется сильнее</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>10 Гбит/с по категории 6 на 80 м</b><span>не обещано — нужна 6A</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Горячий чердак — считать поправку</b><span>40 °C: предел линии 82,8 м, не 90</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="sksmont">
+        <details class="acc" data-acc="sksmont">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.8 · раздел 3 из 4 · монтаж и маркировка</span>
+          <h2>Монтаж, чтобы линия прошла тест, и маркировка</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Раскрутка пар — не больше 13 мм, изгиб — по паспорту, стяжки не перетягивать, все компоненты одной категории.</b> Кабели горизонтали маркируют с двух концов биркой, каждый порт панели — тем же именем (ГОСТ Р 58468-2019, пп. 8.2.2, 8.3.2).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>NEXT</b></td><td>наводка с пары на соседнюю у ближнего конца — растёт от раскрутки</td></tr>
+            <tr><td><b>RL</b></td><td>обратные потери: эхо от смятого или перегнутого кабеля</td></tr>
+            <tr><td><b>D</b></td><td>диаметр кабеля: «8 D» — восемь диаметров радиуса изгиба (Т2.5)</td></tr>
+            <tr><td><b>Идентификатор</b></td><td>имя линии, розетки, порта: Р-214-02 — вторая розетка кабинета 214 (ГОСТ Р 58469-2019)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: заделка и одно имя на обоих концах</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Слева заделка в модуль: оболочка доведена почти до контактов, пары раскручены не больше чем на 13 миллиметров. Справа маркировка: на розетке кабинета 214 имя Р-214-02, на бирке кабеля и на порте патч-панели то же имя.">
+            <text class="t b" x="10" y="24">Заделка в модуль</text>
+            <rect class="box" x="10" y="50" width="220" height="40" rx="6"/><text class="t" x="120" y="75" text-anchor="middle">оболочка кабеля</text>
+            <line x1="230" y1="58" x2="290" y2="58" stroke="currentColor"/><line x1="230" y1="70" x2="290" y2="70" stroke="currentColor"/><line x1="230" y1="82" x2="290" y2="82" stroke="currentColor"/>
+            <rect class="box" x="290" y="40" width="70" height="60" rx="6"/><text class="t b" x="325" y="75" text-anchor="middle">модуль</text>
+            <text class="t mu" x="260" y="125" text-anchor="middle">≤ 13 мм</text>
+            <text class="t mu" x="10" y="160">больше — растёт NEXT</text><text class="t mu" x="10" y="184">изгиб — по паспорту (Cabeus 8 D)</text><text class="t mu" x="10" y="208">стяжки не перетягивать — эхо (RL)</text>
+            <text class="t b" x="430" y="24">Одно имя на обоих концах</text>
+            <rect class="box" x="430" y="50" width="160" height="50" rx="8"/><text class="t b" x="510" y="72" text-anchor="middle">Р-214-02</text><text class="t mu" x="510" y="92" text-anchor="middle">розетка, каб. 214</text>
+            <line x1="590" y1="75" x2="650" y2="75" stroke="currentColor" stroke-width="4"/>
+            <rect class="box" x="650" y="50" width="170" height="50" rx="8"/><text class="t b" x="735" y="72" text-anchor="middle">Р-214-02</text><text class="t mu" x="735" y="92" text-anchor="middle">порт панели</text>
+            <text class="t mu" x="620" y="140" text-anchor="middle">бирка на кабеле — с двух концов (ГОСТ Р 58468, п. 8.2.2)</text>
+            <text class="t mu" x="620" y="166" text-anchor="middle">каждый порт панели (п. 8.3.2); шнуры — не нужно (п. 8.2.1)</text>
+            <text class="t mu" x="620" y="192" text-anchor="middle">голубой — горизонталь, жёлтый — системы безопасности</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: монтаж и бирки</h4></summary>
+          <p class="note" style="margin:0 0 12px">Что сделал монтажник — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="smQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="smO"></div>
+          <div class="mm-msg" id="smMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="smNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Руками: чтобы прошла тест</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Раскрутка</b></td><td>≤ 13 мм (TIA-568; ГОСТ Р 53246-2025, п. 10.2.1 — «минимальная»; Т3.3)</td></tr>
+              <tr><td><b>Изгиб</b></td><td>не меньше паспорта (СП 76, п. 6.3.1.11; Cabeus — 8 D при монтаже, Т2.5); TIA без нагрузки: U/UTP — 4 D, экран — 8 D</td></tr>
+              <tr><td><b>Протяжка</b></td><td>≤ 110 Н (паспорт Cabeus, Т2.5)</td></tr>
+              <tr><td><b>Стяжки</b></td><td>без напряжений от натяжения, изгиба, жгутирования (п. 10.1.6); липучки — общая практика</td></tr>
+              <tr><td><b>Разнос, экран</b></td><td>от силовых — Т2.4 (200 мм без перегородки); экран F/UTP: горизонталь — в этажном шкафу, магистраль — с обоих концов (ГОСТ Р 70303, пп. 9.3, 9.4)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Маркировка по ГОСТ</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Кабель</b></td><td>с двух концов, лучше биркой (ГОСТ Р 58468-2019, п. 8.2.2)</td></tr>
+              <tr><td><b>Порт панели, розетка</b></td><td>каждый порт (п. 8.3.2); гнёзда розеток (ГОСТ Р 58469-2019, п. 6.2)</td></tr>
+              <tr><td><b>Шнуры</b></td><td>не администрируют (ГОСТ Р 58468-2019, п. 8.2.1)</td></tr>
+              <tr><td><b>Имя</b></td><td>А-Б-В, опорный элемент — номер помещения: Р-214-02, КБ-…, К-… (ГОСТ Р 58469-2019, разд. 5, прил. А)</td></tr>
+              <tr><td><b>Цвета</b></td><td>голубой — горизонталь, жёлтый — безопасность, оранжевый — ввод оператора (п. 6.1)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Где ошибаются</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Раскрутили 3 см «чтобы удобно»</b><span>провал NEXT у этого конца</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Стяжки «до хруста»</b><span>обратные потери на грани</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Маркер на оболочке, бирка с одной стороны</b><span>через год линию не найти</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Одно имя везде</b><span>розетка, бирка, порт панели, кабельный журнал (Т6.1)</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="skstest">
+        <details class="acc" data-acc="skstest">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.8 · раздел 4 из 4 · тестирование</span>
+          <h2>Тестирование: прозвонка или сертификация</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Простой тестер видит только, куда пришли жилы. Сдают СКС сертифицирующим: схема, длина, затухание, NEXT, обратные потери, задержка — на 100 % линий (ГОСТ Р 53245-2008).</b> PASS со звёздочкой по ГОСТ Р 53245-2008, п. 4.2.2.1 — линия не прошла.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>IL</b></td><td>затухание (вносимые потери), дБ: растёт с длиной, частотой и жарой</td></tr>
+            <tr><td><b>NEXT, PSNEXT</b></td><td>наводка с пары на пару у ближнего конца; то же от трёх пар сразу</td></tr>
+            <tr><td><b>RL</b></td><td>обратные потери — эхо</td></tr>
+            <tr><td><b>NVP</b></td><td>скорость сигнала в кабеле в долях скорости света — из паспорта кабеля</td></tr>
+            <tr><td><b>PASS*</b></td><td>результат внутри погрешности прибора</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: два тестера</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Слева простой тестер: главная и ответная коробки, огоньки с первого по восьмой; видит обрыв, короткое замыкание, перепутанные жилы, не видит разбитую пару, длину и затухание. Справа сертифицирующий тестер: основной и удалённый блоки на концах постоянной линии, меряет схему, длину, затухание, NEXT, обратные потери и задержку, пишет PASS или FAIL.">
+            <text class="t b" x="10" y="24">Простой тестер (Т3.3)</text>
+            <rect class="box" x="10" y="40" width="110" height="44" rx="6"/><text class="t" x="65" y="67" text-anchor="middle">главная</text>
+            <line x1="120" y1="62" x2="250" y2="62" stroke="currentColor"/>
+            <rect class="box" x="250" y="40" width="110" height="44" rx="6"/><text class="t" x="305" y="67" text-anchor="middle">ответная</text>
+            <text class="t mu" x="10" y="114">видит: обрыв, КЗ, перепутанные жилы</text>
+            <text class="t mu" x="10" y="138">не видит: разбитую пару, длину, IL</text>
+            <text class="t b" x="430" y="24">Сертифицирующий</text>
+            <rect class="box" x="430" y="40" width="110" height="44" rx="6"/><text class="t" x="485" y="67" text-anchor="middle">основной</text>
+            <line x1="540" y1="62" x2="710" y2="62" stroke="currentColor" stroke-width="4"/><text class="t mu" x="625" y="54" text-anchor="middle">линия ≤ 90 м</text>
+            <rect class="box" x="710" y="40" width="110" height="44" rx="6"/><text class="t" x="765" y="67" text-anchor="middle">удалённый</text>
+            <text class="t mu" x="430" y="114">схема и экран · длина · IL · NEXT</text>
+            <text class="t mu" x="430" y="138">RL · задержка ≤ 498 нс, разброс ≤ 44 нс</text>
+            <text class="t b" x="430" y="170">PASS / FAIL / PASS* + запас, дБ</text>
+            <text class="t mu" x="415" y="214" text-anchor="middle">режим теста — по категории и модели (например, Cat 6 Permanent Link) до замера</text>
+          </svg></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что меряет анализатор</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Схема</b></td><td>обрыв, КЗ, перевёрнутая, перекрещённая, разбитая пара (п. 3.1.3.2)</td></tr>
+              <tr><td><b>Длина</b></td><td>по времени и NVP; допуск 10 %: FAIL линии — после 99 м; для сдачи — по меткам на оболочке (п. 3.1.3.3)</td></tr>
+              <tr><td><b>IL на 100 МГц</b></td><td>канал 5e ≤ 24,0 дБ, 6 ≤ 21,3; линия 5e ≤ 21,0, 6 ≤ 18,6 (табл. 1)</td></tr>
+              <tr><td><b>NEXT, ELFEXT</b></td><td>наводки на ближнем и дальнем конце; NEXT — 12 значений: 6 сочетаний пар × 2 конца (п. 3.1.3.5); провал — раскрутка, разбитая пара</td></tr>
+              <tr><td><b>Тестер</b></td><td>норма и NVP до замера, заводские настройки, калибровка не просрочена — иначе результат недействителен (пп. 3.1.4.2, 3.1.4.3)</td></tr>
+              <tr><td><b>Задержка</b></td><td>канал ≤ 555 нс, линия ≤ 498; разброс ≤ 50 и 44 нс (пп. 3.1.3.10, 3.1.3.11)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>PASS, FAIL и звёздочка</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>PASS*, FAIL*</b></td><td>внутри погрешности прибора (ГОСТ Р 53245-2008, п. 3.1.5.1)</td></tr>
+              <tr><td><b>По ГОСТ</b></td><td>прошла только чистый PASS; PASS* — исправить и перетестировать (п. 4.2.2.1)</td></tr>
+              <tr><td><b>По TIA-1152</b></td><td>PASS* — прошла, если договор не требует иного (Fluke)</td></tr>
+              <tr><td><b>На объекте</b></td><td>как в договоре и у производителя; обычно: перемерить, опять на грани — переделать заделку (Т6.1)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасность и ошибки</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Линия отключена от коммутатора</b><span>тестер — не в работающий порт PoE (инструкция тестера, Т3.3)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>230 В в шкафу — электрик</b><span>группа не ниже III и допуск (Т1.5); от 1,8 м — работа на высоте с обучением и допуском (Т2.7)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Прозвонили — сдали»</b><span>разбитая пара и затухание не видны</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Тестер на 5e, сдают 6; NVP чужого кабеля</b><span>отчёт не годится, длина врёт</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: что показал анализатор</h4></summary>
+          <p class="note" style="margin:0 0 12px">Отчёт тестера — выбери, что делать. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="txQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="txO"></div>
+          <div class="mm-msg" id="txMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="txNext">🎲 Следующий отчёт</button></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: пройдёт ли линия тест</h4></summary>
+          <p class="note" style="margin:0 0 12px">Собери линию и выбери, по какой норме тестируем. Тестер покажет каждый параметр и итог.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Что тестируем</span><div class="seg" id="ltM">
+                <button type="button" data-v="pl" aria-pressed="true">Постоянная линия</button><button type="button" data-v="ch" aria-pressed="false">Канал</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Норма в тестере</span><div class="seg" id="ltK">
+                <button type="button" data-v="0" aria-pressed="false">Cat 5e</button><button type="button" data-v="1" aria-pressed="true">Cat 6</button><button type="button" data-v="2" aria-pressed="false">Cat 6A</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Кабель и розетки (самое слабое звено)</span><div class="seg" id="ltC">
+                <button type="button" data-v="0" aria-pressed="false">5e</button><button type="button" data-v="1" aria-pressed="true">6</button><button type="button" data-v="2" aria-pressed="false">6A</button></div></div>
+              <div style="margin-top:10px"><label class="lbl" for="ltL">Линия по меткам на оболочке: <b id="ltLv"></b></label><input id="ltL" type="range" min="10" max="110" step="1" value="85"></div>
+              <div style="margin-top:10px"><label class="lbl" for="ltS">Шнуры в сумме (для канала): <b id="ltSv"></b></label><input id="ltS" type="range" min="0" max="20" step="1" value="5"></div>
+              <div style="margin-top:10px"><label class="lbl" for="ltT">Температура на трассе: <b id="ltTv"></b></label><input id="ltT" type="range" min="20" max="60" step="1" value="20"></div>
+              <div style="margin-top:10px"><label class="lbl" for="ltU">Раскрутка у разъёма: <b id="ltUv"></b></label><input id="ltU" type="range" min="0" max="50" step="1" value="10"></div>
+              <div style="margin-top:10px"><span class="lbl">Ошибки монтажа (нажимай — включить и выключить)</span>
+                <div class="seg tg" id="ltF">
+                  <button type="button" data-k="split" aria-pressed="false">Разбитая пара</button><button type="button" data-k="tie" aria-pressed="false">Стяжки перетянуты</button></div></div>
+            </div>
+            <div>
+              <div class="tbl"><table class="pick" id="ltR"></table></div>
+              <div class="readout" aria-live="polite">
+                <div><b><span class="pill" id="ltP"></span></b><span>итог тестера</span></div>
+                <div><b class="txt" id="ltLen"></b><span>длина на экране</span></div>
+              </div>
+              <div class="mm-msg" id="ltMsg" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="note">Модель для тренировки: пороги звёздочек по раскрутке и стяжкам придуманы, чтобы показать связь «причина → параметр»; настоящий тестер считает по частотам; кабель в модели — U/UTP. Нормы: 90 / 100 м, шнуры 10 м и допуск длины 10 % — ГОСТ Р 53245-2008; жара — ГОСТ Р 53246-2025, табл. 68; 13 мм — TIA-568.</p>
+        </details>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т4 · разделы -->
       <!-- ▼ Т6 · разделы · поток Б: разделы уроков Т6 -->
       <section class="sec" id="ispdok">
@@ -13380,6 +13715,11 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Единое время, NTP</b></td><td>часовая станция раздаёт время: приборам по NTP (UDP 123), стрелочным часам — разнополярными импульсами (ПИК-М-2100 — ±24 В, 2105 — ±12 В) раз в минуту</td></tr>
               <tr><td><b>FXS, FXO</b></td><td>FXS даёт линию телефону, FXO берёт линию у оператора; порт АТС — 20–72 В, город — 48/60 В, звонок до 110 В ~</td></tr>
               <tr><td><b>SIP, RTP</b></td><td>SIP — звонок (порт 5060, TLS 5061), RTP — голос; G.711 ≈ 87,2 кбит/с на разговор в каждую сторону</td></tr>
+              <tr><td><b>СКС</b></td><td>проводка для данных: розетка → кабель в стене ≤ 90 м → патч-панель в этажном шкафу (кросс); прибор — шнуром, только в розетку</td></tr>
+              <tr><td><b>Постоянная линия, канал</b></td><td>линия — панель → розетка без шнуров, ≤ 90 м; канал — со шнурами, шнуры ≤ 10 м, всего ≤ 100 м (ГОСТ Р 53245-2008, п. 3.1.2.1)</td></tr>
+              <tr><td><b>Категория 5e, 6, 6A</b></td><td>100, 250, 500 МГц — классы D, E, EA; 1 Гбит/с и PoE — 5e, 10 Гбит/с на 100 м — 6A; линия — по слабому звену</td></tr>
+              <tr><td><b>Маркировка СКС</b></td><td>кабель — биркой с двух концов, каждый порт панели, одно имя: Р-214-02 (ГОСТ Р 58468-2019, ГОСТ Р 58469-2019)</td></tr>
+              <tr><td><b>Сертифицирующий тестер</b></td><td>схема, длина, затухание, NEXT, обратные потери, задержка; PASS* по ГОСТ Р 53245-2008 — не прошла</td></tr>
               <!-- ▲ Т4 · словарь -->
               <!-- ▼ Т6 · словарь · поток Б -->
               <tr><td><b>ИД</b></td><td>исполнительная документация: как сделано на самом деле. Ведут по ходу, хранят весь срок здания</td></tr>
@@ -14440,6 +14780,64 @@ const ZK = {
         zkL("3. Ответ", p > 100 ? zkOk(false, "", "не влезет: меньше разговоров, канал шире или кодек со сжатием") : p > 50 ? zkOk(false, "", `влезет впритык (${qn(p)} %): дать голосу приоритет (общая практика)`) : zkOk(true, `хватает: голос займёт ${qn(p)} % отдачи`, "")),
         zkU("шт. × кбит/с = кбит/с; ÷ 1 000 = Мбит/с")]; },
     err:"считают по 64 кбит/с и забывают про заголовки и про то, что голос идёт в обе стороны." },
+  // Т4.8: пройдёт ли линия по длине — 90 + 10 = 100 (ГОСТ Р 53245-2008, п. 3.1.2.1), жара (ГОСТ Р 53246-2025, табл. 68, прим. 2), раскрутка 13 мм (TIA-568)
+  sksL: { q:"Пройдёт ли линия по длине", t:"Пройдёт ли линия СКС по длине: постоянная линия, шнуры, канал, жара, раскрутка", f:"линия ≤ 90 × (1 − поправка); шнуры ≤ 10; канал ≤ 100 м",
+    w:"не нарушена ли норма длины до монтажа или по меткам после", ex1:"40 °C: 90 × (1 − 0,08) = 82,8 м",
+    when:"проектируешь трассу или сдаёшь линию. Длина линии — по меткам на оболочке (ГОСТ Р 53245-2008, п. 3.1.3.3). Поправка выше 20 °C (ГОСТ Р 53246-2025, табл. 68 — для магистрали; для горизонтали то же — ISO/IEC 11801): U/UTP — 0,4 % на градус до 40 °C и 0,6 % от 40 до 60 (выше 40 — первые 20 градусов по 0,4 %, дальше по 0,6 %: трактовка, общая практика); экранированный — 0,2 % на градус; выше 60 °C — по данным производителя. Шнуры: обычные UTP — в сумме до 10 м, экранированные и тонкие 26 AWG — до 8 м (ГОСТ Р 53245-2008, п. 3.1.3.4). Раскрутка у разъёма ≤ 13 мм — TIA-568.",
+    fields:[["L","Постоянная линия (по меткам)","м",85],["c1","Шнур в шкафу","м",2],["c2","Шнур у прибора","м",3],["T","Температура на трассе","°C",20],["s","Кабель: 1 — U/UTP, 2 — F/UTP (экран)","1 / 2",1],["k","Шнуры: 1 — UTP, 2 — экран или 26 AWG","1 / 2",1],["u","Раскрутка у разъёма","мм",10]],
+    ex:[["Камера: 85 + 2 + 3, 20 °C",{L:85,c1:2,c2:3,T:20,s:1,k:1,u:10}],["Чердак 40 °C, линия 85 м",{L:85,c1:2,c2:3,T:40,s:1,k:1,u:10}],["Линия 93 м, шнуры 1 + 2",{L:93,c1:1,c2:2,T:20,s:1,k:1,u:10}],["Шнур 15 м до камеры",{L:80,c1:2,c2:15,T:20,s:1,k:1,u:10}]],
+    calc:v => { if (!(v.L >= 0 && v.c1 >= 0 && v.c2 >= 0 && v.u >= 0)) return [`<div><span class="c">Длины и раскрутка — не меньше нуля.</span></div>`];
+      if (v.T > 60) return [`<div><span class="c">Выше 60 °C поправку берут только из данных производителя кабеля (ГОСТ Р 53246-2025, табл. 68, прим. 2).</span></div>`];
+      const dT = Math.max(0, v.T - 20), d = v.s >= 2 ? 0.002 * dT : v.T <= 40 ? 0.004 * dT : 0.08 + 0.006 * (v.T - 40);
+      const lim = 90 * (1 - d), cords = v.c1 + v.c2, ch = v.L + cords;
+      const cl = v.k >= 2 ? 8 : 10, okL = v.L <= lim, okC = cords <= cl, okK = ch <= 100, okU = v.u <= 13;
+      return [zkW("жара", "1. Поправка на температуру", dT === 0 ? `20 °C и ниже — <mark>без поправки</mark>` : v.s >= 2 ? `0,2 % × ${qn(dT)} = <mark>${qn(d * 100)} %</mark>` : v.T <= 40 ? `0,4 % × ${qn(dT)} = <mark>${qn(d * 100)} %</mark>` : `0,4 % × 20 + 0,6 % × ${qn(v.T - 40)} = <mark>${qn(d * 100)} %</mark>`),
+        zkW("линия", "2. Предел постоянной линии", `90 × (1 − ${qn(d)}) = <mark>${qn(lim)} м</mark>; у тебя ${qn(v.L)} м — ${zkOk(okL, "в норме", "больше предела")}`),
+        zkW("шнуры", `3. Шнуры в сумме ≤ ${cl} м`, `${qn(v.c1)} + ${qn(v.c2)} = <mark>${qn(cords)} м</mark> — ${zkOk(okC, "в норме", `больше ${cl} м`)}`),
+        zkW("канал", "4. Канал ≤ 100 м", `${qn(v.L)} + ${qn(cords)} = <mark>${qn(ch)} м</mark> — ${zkOk(okK, "в норме", "больше 100 м")}`),
+        zkW("раскрутка", "5. Раскрутка ≤ 13 мм (TIA-568)", `${qn(v.u)} мм — ${zkOk(okU, "в норме", "больше: провалится NEXT")}`),
+        zkL("6. Ответ", zkOk(okL && okC && okK && okU, "по длине и заделке линия пройдёт — дальше тест анализатором", "не по норме: укоротить трассу, перенести шкаф ближе или переделать заделку")),
+        zkU("м × (1 − доля) = м; м + м = м")]; },
+    err:"смотрят только на «канал меньше 100 м», а линия больше 90 м или шнуры длиннее 10 м; на горячем чердаке забывают поправку." },
+  // Т4.8: потянет ли кабель скорость — класс по полосе (ГОСТ Р 53246-2025, п. 6.3.1, п. 8.2.1, табл. Д.1 и примечания)
+  sksV: { q:"Потянет ли кабель скорость", t:"Потянет ли линия СКС нужную скорость Ethernet", f:"класс по МГц: 100 → D (5e), 250 → E (6), 500 → EA (6A)",
+    w:"хватит ли категории кабеля под 1, 2,5, 5 или 10 Гбит/с", ex1:"6A, 95 м, 10 Гбит/с — да",
+    when:"выбираешь кабель или отвечаешь заказчику, пойдёт ли 10 Гбит/с. Полоса — по категории на оболочке и в паспорте: 5e — 100 МГц, 6 — 250, 6A — 500. 1 Гбит/с и PoE всех типов — класс D; 2,5, 5 и 10 Гбит/с — класс EA; на более низких — только при дополнительных требованиях и, может быть, короче 100 м (ГОСТ Р 53246-2025, табл. Д.1 и примечания).",
+    fields:[["f","Полоса кабеля (категория)","МГц",250],["L","Длина канала","м",80],["v","Нужная скорость","Гбит/с",10]],
+    ex:[["Камера 1 Гбит/с, 5e, 90 м",{f:100,L:90,v:1}],["10 Гбит/с по категории 6, 80 м",{f:250,L:80,v:10}],["10 Гбит/с по 6A, 95 м",{f:500,L:95,v:10}],["Точка доступа 2,5 Гбит/с, 5e",{f:100,L:60,v:2.5}]],
+    calc:v => { if (!(v.f > 0 && v.L > 0 && v.v > 0)) return [`<div><span class="c">Числа — больше нуля.</span></div>`];
+      const cls = v.f >= 500 ? "EA (категория 6A)" : v.f >= 250 ? "E (категория 6)" : v.f >= 100 ? "D (категория 5e)" : null;
+      if (!cls) return [zkW("класс", "1. Класс по полосе", `${qn(v.f)} МГц — ниже 100: <mark>класс C и ниже</mark>`), zkL("2. Ответ", zkOk(false, "", "для гигабита не годится — нужна категория 5e и выше"))];
+      const n = v.f >= 500 ? 2 : v.f >= 250 ? 1 : 0;
+      let ans;
+      if (v.L > 100) ans = zkOk(false, "", `канал ${qn(v.L)} м больше 100 м — не по норме при любой категории`);
+      else if (v.v <= 1) ans = zkOk(true, "1 Гбит/с и PoE всех типов — класс D хватает (табл. Д.1)", "");
+      else if (v.v <= 10 && n === 2) ans = zkOk(true, `${qn(v.v)} Гбит/с — класс EA, до 100 м (табл. Д.1)`, "");
+      else if (v.v <= 2.5 && n === 1) ans = `<b style="color:var(--ok)">2,5 Гбит/с на классе E прямо не ограничен (табл. Д.1, примечания); IEEE 802.3bz рассчитан на 5e и 6 до 100 м — проверить линию тестером. Для новых — EA</b>`;
+      else if (v.v <= 5 || (v.v <= 10 && n === 1)) ans = `<b style="color:var(--warn)">${qn(v.v)} Гбит/с не обещано: только при дополнительных требованиях и проверке, может быть короче 100 м (табл. Д.1, примечания)${v.v > 5 ? (v.L <= 37 ? "; по TIA TSB-155 до 37 м обычно работает" : v.L <= 55 ? "; по TIA TSB-155 37–55 м — только после проверки наводок между кабелями" : "; длиннее 55 м по TSB-155 — нужны особые меры") : ""}. Надёжно — 6A</b>`;
+      else ans = zkOk(false, "", v.v > 10 ? "больше 10 Гбит/с — нужны классы I и II, это не обычная СКС" : `${qn(v.v)} Гбит/с на классе D — нет: нужна 6A`);
+      return [zkW("класс", "1. Класс по полосе (п. 6.3.1, п. 8.2.1)", `${qn(v.f)} МГц → <mark>${cls}</mark>`),
+        zkW("длина", "2. Канал ≤ 100 м", `${qn(v.L)} м — ${zkOk(v.L <= 100, "в норме", "больше 100")}`),
+        zkL("3. Ответ", ans),
+        zkU("МГц → класс; м ≤ 100")]; },
+    err:"обещают 10 Гбит/с по категории 6 на любой длине — ГОСТ этого не обещает, нужна 6A." },
+  // Т4.8: сколько юнитов в шкаф — 1U = 44,45 мм (IEC 60297); организатор на панель и запас — общая практика
+  sksU: { q:"Сколько юнитов в шкаф", t:"Сколько юнитов нужно в шкафу СКС", f:"U = панели + организаторы + коммутаторы + прочее; × (1 + запас)",
+    w:"какой шкаф заказать под линии объекта", ex1:"48 линий: 9U × 1,5 = 13,5 → 15U",
+    when:"подбираешь шкаф. Порты панели и коммутатора — по паспортам (панель 24 порта — 1U, коммутатор — часто 1U); организатор шнуров — по одному на панель; прочее — ИБП, полка, по паспортам. Запас на рост и размеры шкафов — общая практика (по каталогам).",
+    fields:[["n","Линий (розеток)","шт.",48],["pp","Портов на панели","шт.",24],["sp","Портов на коммутаторе (1U)","шт.",24],["o","Прочее: ИБП, полка","U",3],["z","Запас на рост","%",50]],
+    ex:[["Офис: 48 линий",{n:48,pp:24,sp:24,o:3,z:50}],["Магазин: 16 линий",{n:16,pp:24,sp:24,o:2,z:50}],["Этаж: 96 линий, коммутаторы 48",{n:96,pp:24,sp:48,o:4,z:50}]],
+    calc:v => { if (!(v.n > 0 && v.pp > 0 && v.sp > 0 && v.o >= 0 && v.z >= 0)) return [`<div><span class="c">Линии и порты — больше нуля.</span></div>`];
+      const P = Math.ceil(v.n / v.pp), S = Math.ceil(v.n / v.sp), U = P + P + S + v.o, Uz = U * (1 + v.z / 100);
+      const box = [6, 9, 12, 15, 18, 22, 24, 27, 33, 38, 42, 47].find(x => x >= Uz);
+      return [zkW("панели", "1. Панелей", `${qn(v.n)} ÷ ${qn(v.pp)} → <mark>${P}</mark> (${P}U)`),
+        zkW("организаторы", "2. Организаторов — по одному на панель", `<mark>${P}</mark> (${P}U)`),
+        zkW("коммутаторы", "3. Коммутаторов", `${qn(v.n)} ÷ ${qn(v.sp)} → <mark>${S}</mark> (${S}U)`),
+        zkW("всего", "4. Юнитов", `${P} + ${P} + ${S} + ${qn(v.o)} = <mark>${qn(U)}U</mark>`),
+        zkW("запас", "5. С запасом", `${qn(U)} × ${qn(1 + v.z / 100)} = <mark>${qn(Uz)}U</mark>`),
+        zkL("6. Шкаф", box ? `<b>${box}U</b> — ближайший больший типовой (общая практика)` : `<b style="color:var(--warn)">больше 47U — два шкафа</b>`),
+        zkU("шт. × U = U")]; },
+    err:"берут шкаф «впритык»: через год новые линии ставить некуда, шнуры висят через весь шкаф." },
   // ▲ Т4 · ZK
   // ▼ Т6 · ZK · поток Б
   // ▲ Т6 · ZK
@@ -14793,6 +15191,7 @@ const ZKM = [
   ["Контроль доступа (СКУД)", [["skdU","Сколько вольт дойдёт до замка","ток, длина, сечение"], ["skdA","Какой АКБ на резерв СКУД","замки, контроллер, 1 ч"], ["skdW","Номер карты в 26 бит Wiegand","код объекта и номер"]]],
   ["Домофон", [["domK","Сколько проводов и блоков на подъезд","квартиры"], ["domL","Хватит ли длины линии домофона","сечение, метры"]]],
   ["Единое время и АТС", [["chN","Сколько часов на линию","ток линии и механизма"], ["chD","За сколько часы догонят","сколько стояла станция"], ["voipB","Сколько канала на разговоры","G.711, отдача"]]],
+  ["СКС: линии и шкаф", [["sksL","Пройдёт ли линия по длине","90 + 10, жара, раскрутка"], ["sksV","Потянет ли кабель скорость","категория и метры"], ["sksU","Сколько юнитов в шкаф","панели, коммутаторы, запас"]]],
   // ▲ Т4 · ZKM
   // ▼ Т6 · ZKM · поток Б
   // ▲ Т6 · ZKM
@@ -18352,7 +18751,7 @@ t33Quiz("dm", [
     "PoE-порт рассчитан на панель (6,5 Вт у BAS-IP AV-03BD); замок — как в Т4.6, от РИП (общая практика)."],
   ["Трубка VIZIT молчит, провода целы. Что проверить первым?", ["Полярность пары на БК: «+» к LN, «−» к FA…FD", "Сменить панель", "Сопротивление замка"], 0,
     "Паспорт БК-4MV: каждая трубка — двухпроводной линией «с соблюдением полярности»."],
-], "Вид системы — по паспорту панели и коммутатора; длины — только по таблице своей системы.");
+]);   // Вид системы — по паспорту панели и коммутатора; длины — только по таблице своей системы.
 
 // ===== Т4.7, раздел 3: нужна ли экстренная связь (общий t33Quiz) =====
 t33Quiz("de", [
@@ -18372,7 +18771,7 @@ t33Quiz("de", [
     "СП 3, прил. Д (рекомендуемое): наборные устройства не рекомендуются (п. Д.3), кнопка вызова — одна, без фиксации (п. Д.4)."],
   ["Связь в кабине лифта не работает. Монтажнику слаботочки полезть в шахту?", ["Нет: шахта — лифтовая организация", "Да, если лифт стоит", "Да, со стремянкой"], 0,
     "Лифтовое диспетчерское оборудование — в местах, недоступных пассажирам (ГОСТ 34441, п. 4.1.8); работы на лифте — по допуску лифтовой организации (общая практика)."],
-], "Нормы: СП 3.13130.2026, раздел 8 и прил. Д; ГОСТ 34441-2024; СП 59.13330.2020, п. 6.5.8.");
+]);   // Нормы: СП 3.13130.2026, раздел 8 и прил. Д; ГОСТ 34441-2024; СП 59.13330.2020, п. 6.5.8.
 
 // ===== Т4.9, раздел 1: что с часами (общий t33Quiz) =====
 t33Quiz("ev", [
@@ -18390,7 +18789,7 @@ t33Quiz("ev", [
     "ПИК-М хранит положение стрелок и подгоняет их (руководство): 60 шагов, чистыми 14 в минуту — около 4,3 минуты."],
   ["На линию 0,5 А хотят повесить 120 часов по 6 мА. Хватит?", ["Нет: 0,72 А > 0,5 А — две линии или усилитель", "Да", "Да, если тонкий провод"], 0,
     "120 × 0,006 = 0,72 А; с запасом × 1,25 на линию 0,5 А — около 66 часов."],
-], "Сигнал ПИК-М-2100 — ±24 В по 2 с раз в минуту; подгон — 1 шаг в 4 с (руководство).");
+]);   // Сигнал ПИК-М-2100 — ±24 В по 2 с раз в минуту; подгон — 1 шаг в 4 с (руководство).
 
 // ===== Т4.9, раздел 2: аналоговая линия и АТС (общий t33Quiz) =====
 t33Quiz("ta", [
@@ -18406,7 +18805,7 @@ t33Quiz("ta", [
     "По одной паре — питание, голос и звонок (общая практика). Системному телефону АТС — по паспорту АТС."],
   ["Телефон в 200 м от АТС по жиле 0,4 мм. Сопротивление пары помешает?", ["Нет: ≈ 56 Ом рядом с мостом 2 × 500 Ом", "Да, 560 Ом", "Да, нужна оптика"], 0,
     "R = 0,0175 × 400 ÷ 0,126 ≈ 56 Ом (Т1.1) — мелочь для офисных длин (общая практика)."],
-], "Числа — из правил применения (приказы Мининформсвязи № 102 и № 113).");
+]);   // Числа — из правил применения (приказы Мининформсвязи № 102 и № 113).
 
 // ===== Т4.9, раздел 3: IP-телефония (общий t33Quiz) =====
 t33Quiz("tw", [
@@ -18422,7 +18821,121 @@ t33Quiz("tw", [
     "FXS «даёт» аналоговую линию аппарату; FXO нужен для городской пары."],
   ["SIP-телефон и компьютер, одна розетка на месте. Как подключить?", ["Компьютер — во второе гнездо телефона", "Нужна вторая линия всегда", "Никак"], 0,
     "У многих SIP-телефонов два гнезда: сеть и компьютер (общая практика); телефон берёт питание по PoE."],
-], "Голосу — своя VLAN и приоритет в коммутаторе (Т3.2, общая практика).");
+]);   // Голосу — своя VLAN и приоритет в коммутаторе (Т3.2, общая практика).
+
+// ===== Т4.8, раздел 1: что где в СКС (общий t33Quiz) =====
+t33Quiz("ss", [
+  ["Кабель от розетки в кабинете до патч-панели этажного шкафа — это…", ["Горизонтальная подсистема", "Магистраль здания", "Аппаратный шнур"], 0,
+    "Горизонталь — от этажного кросса до розетки (ГОСТ Р 53246-2025, п. 5.3.1). Магистраль — между шкафами и зданиями."],
+  ["Камеру в потолке хотят включить прямо в точку консолидации — «там же гнёзда».", ["Нельзя: прибор только в розетку", "Можно, это быстрее", "Можно, если шнур короткий"], 0,
+    "Точка консолидации не интерфейс, подключать через неё активное оборудование не разрешается (ГОСТ Р 53246-2025, п. 5.2)."],
+  ["Кабель из стены одножильный. Что с ним в шкафу?", ["Заделать в патч-панель, к коммутатору — шнур", "Обжать вилку и в коммутатор", "Скрутить с шнуром"], 0,
+    "Одножильный кабель заделывают ножом в модуль панели и розетки; вилку обжимают на гибком шнуре (Т3.3). Тогда линию можно сдать тестом."],
+  ["Телефон с места 214 переносят на место 305. Что трогают?", ["Шнур в шкафу: порт панели «305» — к порту АТС или коммутатора", "Перекладывают кабель в стене", "Ставят новую розетку"], 0,
+    "В этом и смысл СКС: любую розетку подключают к любому порту шнуром в шкафу (Т4.9 — телефонный кросс)."],
+  ["Шнур от прибора к розетке — часть горизонтальной подсистемы?", ["Нет: аппаратные шнуры не входят", "Да, всегда", "Только если он длиннее 5 м"], 0,
+    "ГОСТ Р 53246-2025, п. 5.3.1: аппаратные шнуры не часть подсистемы — их выбирают под прибор."],
+  ["48 линий, панели и коммутаторы по 24 порта, ИБП и полка 3U. Сколько юнитов без запаса?", ["9U", "6U", "48U"], 0,
+    "Панели 2U + организаторы 2U + коммутаторы 2U + 3U = 9U; с запасом половина — 13,5U, шкаф 15U (запас — общая практика)."],
+]);   // 1U = 44,45 мм. Прибор — в розетку, кабель из стены — в панель.
+
+// ===== Т4.8, раздел 2: длина и категория (общий t33Quiz) =====
+t33Quiz("cg", [
+  ["Линия 93 м, шнуры 1 + 2 м — канал 96 м. По норме?", ["Нет: линия больше 90 м", "Да: меньше 100 м", "Да, если категория 6"], 0,
+    "Три предела сразу: линия ≤ 90, шнуры ≤ 10, канал ≤ 100 (ГОСТ Р 53245-2008, п. 3.1.2.1). «Меньше 100» линию не спасает."],
+  ["Линия 85 м, шнур в шкафу 2 м, шнур до камеры 15 м.", ["Не по норме: шнуры 17 м больше 10", "Норма: канал 102 м почти 100", "Норма: линия меньше 90"], 0,
+    "Шнуры в сумме ≤ 10 м: гибкий шнур теряет сигнал сильнее кабеля в стене (ГОСТ Р 53245-2008, п. 3.1.3.4)."],
+  ["Кабель U/UTP по чердаку, где летом 40 °C. Предел линии?", ["≈ 82,8 м", "90 м, как всегда", "100 м"], 0,
+    "Выше 20 °C — минус 0,4 % на градус: 20 × 0,4 % = 8 %; 90 × 0,92 = 82,8 м (ГОСТ Р 53246-2025, табл. 68, прим. 2)."],
+  ["Заказчик хочет 10 Гбит/с на 80 м. Какая категория?", ["6A", "6", "5e"], 0,
+    "10 Гбит/с на 100 м — класс EA, категория 6A (ГОСТ Р 53246-2025, табл. Д.1). На 6 — не обещано, может быть короче 100 м."],
+  ["Кабель категории 6, розетки и панель 5e. Категория линии?", ["5e", "6", "среднее — «5,5»"], 0,
+    "Линия — по самому слабому звену (TIA-568-B.1, п. 10.2.3). Категорию смотрят на корпусе (ГОСТ Р 53246-2025, п. 10.2.2)."],
+  ["Камера с PoE 802.3bt и 100 Мбит/с. Хватит ли категории 5e?", ["Да: PoE всех типов — класс D", "Нет, только 6A", "Нет, PoE нужна оптика"], 0,
+    "ГОСТ Р 53246-2025, табл. Д.1: PoE типов 1–4 — класс D, это 5e. В толстом пучке кабели с PoE греются — учитывают жару."],
+]);   // Линия ≤ 90, шнуры ≤ 10, канал ≤ 100 м; 5e — D, 6 — E, 6A — EA.
+
+// ===== Т4.8, раздел 3: монтаж и бирки (общий t33Quiz) =====
+t33Quiz("sm", [
+  ["Монтажник раскрутил пары на 3 см «чтобы удобно разложить». Что покажет тест?", ["Провал NEXT у этого конца", "Провал длины", "Ничего, всё в норме"], 0,
+    "Раскрутка ≤ 13 мм (TIA-568; Т3.3): раскрученные пары «слышат» друг друга — растёт наводка NEXT."],
+  ["Пучок стянули пластиковыми стяжками «до хруста».", ["Обратные потери на грани: кабель смят", "Только красиво", "Растёт длина"], 0,
+    "Смятый кабель меняет волновое сопротивление — сигнал отражается эхом (общая практика); ГОСТ Р 53246-2025, п. 10.1.6 — без напряжений от жгутирования."],
+  ["Кабель подписали маркером на оболочке у панели, у розетки — ничего.", ["Не по ГОСТ: с двух концов, лучше биркой", "Хватит одной надписи", "Подписывают только шнуры"], 0,
+    "ГОСТ Р 58468-2019, п. 8.2.2: кабели горизонтали и магистрали маркируют с двух концов, рекомендуется биркой."],
+  ["Вторая розетка в кабинете 214. Какое имя по ГОСТ Р 58469-2019?", ["Р-214-02", "Розетка вторая", "№ 7"], 0,
+    "Код А-Б-В: префикс, опорный элемент (номер помещения), суффикс (разд. 5, прил. А). То же имя — на бирке кабеля и на порте панели."],
+  ["Нужно ли подписывать патч-корды в шкафу по ГОСТ?", ["Не нужно: шнуры не администрируют", "Да, каждый с двух концов", "Да, номером коммутатора"], 0,
+    "ГОСТ Р 58468-2019, п. 8.2.1: коммутационные и аппаратные шнуры не требуют администрирования — их меняют."],
+  ["Витая пара Ø 5 мм, по паспорту радиус при монтаже 8 D. Минимальный радиус?", ["40 мм", "20 мм", "5 мм"], 0,
+    "8 × 5 = 40 мм (паспорт Cabeus, Т2.5). TIA-568 без нагрузки: U/UTP — от 4 D, экранированный — от 8 D; паспорт строже — берут паспорт."],
+]);   // Раскрутка ≤ 13 мм, изгиб по паспорту, бирки с двух концов, одно имя везде.
+
+// ===== Т4.8, раздел 4: что показал анализатор (общий t33Quiz) =====
+t33Quiz("tx", [
+  ["FAIL по NEXT у ближнего конца, длина 60 м, затухание в норме. Что делать?", ["Переделать заделку у ближнего конца", "Заменить весь кабель", "Укоротить шнур"], 0,
+    "NEXT почти всегда — раскрутка, разбитая пара или компонент ниже категории у того конца (общая практика). Переделать и перетестировать."],
+  ["Режим постоянной линии: тестер показал 95 м и PASS по длине. По меткам на оболочке — 94 м.", ["Не по норме: физически больше 90 м", "Норма: тестер сказал PASS", "Норма: до 100 м можно"], 0,
+    "У длины допуск 10 % (FAIL после 99 м), но при сертификации длину считают по меткам на оболочке (ГОСТ Р 53245-2008, п. 3.1.3.3)."],
+  ["Результат PASS*, договор ссылается на ГОСТ Р 53245-2008.", ["Линия не прошла: исправить и перетестировать", "Прошла — звёздочка не важна", "Записать как FAIL и не трогать"], 0,
+    "ГОСТ Р 53245-2008, п. 4.2.2.1: прошли только линии с чистым PASS; PASS*, FAIL* и FAIL — исправить и перетестировать."],
+  ["Простой тестер: огоньки 1…8 по порядку. Анализатор: «разделённая пара». Кто прав?", ["Анализатор: простой разбитую пару не видит", "Простой: огоньки не врут", "Оба ошиблись"], 0,
+    "Разбитая (в ГОСТ — разделённая) пара даёт огоньки по порядку, но жилы взяты из разных пар (п. 3.1.3.2; Т3.3)."],
+  ["Сдают СКС категории 6, а тестер настроен на Cat 5e.", ["Перенастроить на Cat 6 и перемерить", "Годится: 5e строже", "Неважно, PASS же"], 0,
+    "Норма 5e мягче 6 — PASS по 5e ничего не говорит о 6. Режим и NVP — до замера; программа тестера — последняя (пп. 3.1.4.1, 4.2.2.1)."],
+  ["FAIL по затуханию: линия 88 м под горячей кровлей, кабель подозрительно лёгкий.", ["Жара и, возможно, CCA — проверить кабель", "Раскрутка у розетки", "Перевёрнутая пара"], 0,
+    "Затухание растёт с длиной и температурой (0,4 %/°C); алюминий под медью (CCA, Т2.2) даёт больше сопротивления и затухания."],
+]);   // Сдают постоянную линию, отчёт — на каждую линию (Т6.1).
+
+// ===== Т4.8, раздел 4: пройдёт ли линия тест — модель тестера =====
+const LT = { m:"pl", k:1, c:1, L:85, S:5, T:20, U:10, f:{ split:false, tie:false } };
+function ltRender(){
+  const CAT = ["5e", "6", "6A"], st = { PASS:"ok", "PASS*":"warn", FAIL:"bad" };
+  // U/UTP: ГОСТ Р 53246-2025, табл. 68, прим. 2 (горизонталь — ISO/IEC 11801); выше 40 °C — 0,4 % × 20 + 0,6 % дальше (трактовка, общая практика)
+  const der = LT.T <= 40 ? 0.004 * (LT.T - 20) : 0.08 + 0.006 * (LT.T - 40);
+  const ch = LT.m === "ch", lim = ch ? 100 : 90, len = LT.L + (ch ? LT.S : 0);
+  const rows = [], why = [];
+  // схема разводки
+  rows.push(["Схема разводки", LT.f.split ? "FAIL" : "PASS", LT.f.split ? "разделённая (разбитая) пара" : "все жилы на местах"]);
+  if (LT.f.split) why.push("Разбитая пара: огоньки простого тестера были бы по порядку, а анализатор видит (ГОСТ Р 53245-2008, п. 3.1.3.2).");
+  // длина: допуск 10 % (п. 3.1.3.3)
+  const lenR = len > lim * 1.1 ? "FAIL" : "PASS";
+  rows.push(["Длина", lenR, `${len} м, предел ${lim} м (+10 % допуск)`]);
+  if (lenR === "FAIL") why.push(`Длина ${len} м больше ${qn(lim * 1.1)} м — FAIL даже с допуском 10 %.`);
+  else if (LT.L > 90 || len > lim) why.push(`Тестер дал PASS по длине (допуск 10 %), но по меткам ${ch ? "канал или линия" : "линия"} длиннее нормы — для сдачи не годится (п. 3.1.3.3).`);
+  if (ch && LT.S > 10) why.push(`Шнуры ${LT.S} м — больше 10 м: в норме канала так нельзя (п. 3.1.2.1).`);
+  // затухание: линия + шнуры × 1,2 (гибкий теряет на 20 % больше), с поправкой на жару
+  const eq = (LT.L + (ch ? LT.S * 1.2 : 0)) / (1 - der), base = ch ? 102 : 90, r = eq / base;   // как в sksL: предел × (1 − поправка)
+  const ilR = r <= 1 ? "PASS" : r <= 1.05 ? "PASS*" : "FAIL";
+  rows.push(["Затухание (IL)", ilR, `как ${qn(eq)} м кабеля при 20 °C${der > 0 ? ` (жара +${qn(der * 100)} %)` : ""}`]);
+  if (ilR !== "PASS") why.push(`Затухание: длина${der > 0 ? " и жара" : ""} съели запас${ch && LT.S > 0 ? "; шнуры теряют на 20 % больше кабеля" : ""}.`);
+  // NEXT: категория компонентов и раскрутка (пороги звёздочки — модель)
+  const s2 = [25, 19, 15][LT.k];
+  let nx = LT.c < LT.k || LT.f.split ? "FAIL" : LT.U <= 13 ? "PASS" : LT.U <= s2 ? "PASS*" : "FAIL";
+  rows.push(["NEXT", nx, LT.c < LT.k ? `компоненты ${CAT[LT.c]} ниже нормы Cat ${CAT[LT.k]}` : `раскрутка ${LT.U} мм`]);
+  if (LT.c < LT.k) why.push(`Компоненты категории ${CAT[LT.c]} не дадут класс Cat ${CAT[LT.k]}: линия — по самому слабому звену.`);
+  else if (nx !== "PASS" && !LT.f.split) why.push(`Раскрутка ${LT.U} мм больше 13 мм (TIA-568) — растёт наводка между парами.`);
+  // обратные потери
+  const rl = LT.f.tie ? "PASS*" : "PASS";
+  rows.push(["Обратные потери (RL)", rl, LT.f.tie ? "эхо от смятого кабеля" : "норма"]);
+  if (LT.f.tie) why.push("Смятый стяжками кабель отражает сигнал — обратные потери на грани (общая практика).");
+  const all = rows.map(x => x[1]), res = all.includes("FAIL") ? "FAIL" : all.includes("PASS*") ? "PASS*" : "PASS";
+  $("ltR").innerHTML = rows.map(([n, v, d]) => `<tr><td><b>${n}</b></td><td><span class="pill ${st[v]}">${v}</span> ${d}</td></tr>`).join("");
+  setSeg("ltM", LT.m); setSeg("ltK", String(LT.k)); setSeg("ltC", String(LT.c));
+  document.querySelectorAll("#ltF button").forEach(b => b.setAttribute("aria-pressed", String(LT.f[b.dataset.k])));
+  $("ltLv").textContent = LT.L + " м"; $("ltSv").textContent = LT.S + " м" + (ch ? "" : " (в линию не входят)");
+  $("ltTv").textContent = LT.T + " °C"; $("ltUv").textContent = LT.U + " мм";
+  $("ltP").className = "pill " + st[res]; $("ltP").textContent = res; $("ltLen").textContent = len + " м";
+  const bad = LT.L > 90 || len > lim || (ch && LT.S > 10);   // физическая длина — для сдачи (ГОСТ Р 53245-2008, п. 3.1.3.3)
+  const head = res === "PASS" && bad ? "Тестер: PASS, но не по норме длины — не сдавать." : res === "PASS" ? "Линия прошла: можно в отчёт." : res === "PASS*" ? "На грани: по ГОСТ Р 53245-2008, п. 4.2.2.1 — не прошла, исправить и перетестировать." : "Не прошла: найти причину, исправить, перетестировать.";
+  $("ltMsg").className = "mm-msg " + (res === "PASS" && bad ? "warn" : st[res]); $("ltMsg").innerHTML = `<p><b>${head}</b> ${why.join(" ")}</p>`;
+}
+document.querySelectorAll("#ltM button").forEach(b => b.addEventListener("click", () => { LT.m = b.dataset.v; ltRender(); }));
+document.querySelectorAll("#ltK button").forEach(b => b.addEventListener("click", () => { LT.k = +b.dataset.v; ltRender(); }));
+document.querySelectorAll("#ltC button").forEach(b => b.addEventListener("click", () => { LT.c = +b.dataset.v; ltRender(); }));
+$("ltF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LT.f[b.dataset.k] = !LT.f[b.dataset.k]; ltRender(); });
+[["ltL", "L"], ["ltS", "S"], ["ltT", "T"], ["ltU", "U"]].forEach(([id, k]) => $(id).addEventListener("input", e => { LT[k] = +e.target.value; ltRender(); }));
+ltRender();
 // ▲ Т4 · тренажёры
 // ▼ Т6 · тренажёры · поток Б: тренажёры уроков Т6
 // ===== Т6: тренажёр «шаги по порядку» — нажимаешь шаги, ошибёшься — скажет, какой нужен сейчас и почему =====
@@ -19773,6 +20286,7 @@ const MODS = [
   { id:"m45", c:"Т4.5", n:"Оповещение (СОУЭ)", d:"Способы оповещения по СП 3.13130.2026, громкость и расчёт по паспорту, линия 100 В и усилитель, трансляция и профзвук", s:[["souespos","Способы оповещения"],["souegrom","Громкость"],["soue100","Линия 100 В"],["souezvuk","Трансляция, профзвук"]] },
   { id:"m46", c:"Т4.6", n:"Контроль доступа (СКУД)", d:"Точка прохода, замки НО и НЗ, диод на катушке, питание замка и резерв, Wiegand и пожар", s:[["skudtoch","Точка прохода"],["skudzam","Замок"],["skudpit","Питание замка"],["skudsvyaz","Связи и пожар"]] },
   { id:"m47", c:"Т4.7", n:"Домофон и диспетчерская связь", d:"Панель, блоки коммутации, трубка, замок; координатный, цифровой, IP; лифт и экстренная связь при пожаре", s:[["domsost","Из чего состоит домофон"],["domvid","Виды и провода"],["dispsv","Лифт и экстренная связь"]] },
+  { id:"m48", c:"Т4.8", n:"СКС: кроссы, длины, тест", d:"Розетка, кабель и кросс, шкаф; 90 + 10 м, жара, категории 5e, 6, 6A; раскрутка и маркировка; сертифицирующий тестер", s:[["sksstr","Из чего состоит СКС"],["skskat","Длины и категории"],["sksmont","Монтаж и маркировка"],["skstest","Тестирование линии"]] },
   { id:"m49", c:"Т4.9", n:"Единое время и офисная АТС", d:"Часовая станция, NTP, стрелочные часы; аналоговые линии, FXS и FXO; IP-АТС, SIP и канал на разговоры", s:[["edvrem","Единое время"],["atsan","Офисная АТС"],["atsip","IP-АТС и SIP"]] },
   // ▲ Т4 · MODS
   // ▼ Т6 · MODS · поток Б (чаты 22–24)
