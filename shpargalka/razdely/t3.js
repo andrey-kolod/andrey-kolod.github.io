@@ -1080,7 +1080,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
             <summary><h4>Изгибы и укладка</h4></summary>
             <ul class="mistakes" aria-label="Изгибы">
               <li><span class="n ok" aria-hidden="true">✓</span><div><b>Волокно в кассете — кольцами</b><span>на крутом изгибе свет выходит из сердцевины, надлом трескается</span></div></li>
-              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Радиус изгиба — по ГОСТ и паспорту кабеля</b><span>наружный кабель: 20 диаметров при монтаже, 10 — после укладки (ГОСТ Р 53246-2008, п. 8.2.2, — заменён с 01.02.2026; держатся паспорта кабеля)</span></div></li>
+              <li><span class="n ok" aria-hidden="true">✓</span><div><b>Радиус изгиба — по паспорту кабеля</b><span>обычно 20 диаметров при монтаже, 10 — после укладки (так было в ГОСТ Р 53246-2008, п. 8.2.2; в редакции 2025 числа для оптического кабеля нет — механика по ГОСТ Р 52266, п. 9.2.1)</span></div></li>
               <li><span class="n ok" aria-hidden="true">✓</span><div><b>Внутри зданий — G.657</b><span>волокно, стойкое к изгибу: G.657.A1 — до 10 мм (ITU-T G.657)</span></div></li>
             </ul>
           </details>
@@ -1173,7 +1173,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", String.raw`
               <tr><td><b>Сварка</b></td><td>0,3 дБ (аппарат обычно даёт ≈ 0,02)</td></tr>
               <tr><td><b>Запас</b></td><td>3 дБ — старение, грязь, ремонт (общая практика)</td></tr>
             </table></div>
-            <p class="note" style="margin:8px 0 0">Максимумы ANSI/TIA-568.3-D: реальные потери обычно меньше. ГОСТ Р 53246-2008 (заменён с 01.02.2026) требовал от самого коннектора ≤ 0,5 дБ. Бюджет модуля — из паспорта: у LX (Cisco GLC-LH-SMD) −9,5 − (−20) = 10,5 дБ, у SX — 7,5.</p>
+            <p class="note" style="margin:8px 0 0">Максимумы ANSI/TIA-568.3-D: реальные потери обычно меньше. ГОСТ Р 53246-2025: разъём ≤ 0,75, сварка ≤ 0,3 дБ (табл. 110); одномод по классу кабеля (ISO/IEC 11801) — OS1 1,0, OS2 0,4 дБ/км (табл. 72). Бюджет модуля — из паспорта: у LX (Cisco GLC-LH-SMD) −9,5 − (−20) = 10,5 дБ, у SX — 7,5.</p>
           </details>
           <details class="panel fold">
             <summary><h4>Тестер мощности и рефлектометр</h4></summary>
