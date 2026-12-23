@@ -1129,17 +1129,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
   </main>
 </div>
 
-<!-- Учебный материал: material.js — вопросы и карта, material/t<N>.js — тексты уроков по блокам (собирает build-material.js).
-     Новый блок Т<N> — добавить строку; check.cjs сверяет строки с файлами в material/. -->
+<!-- Учебный материал: material.js — вопросы, карта, названия тем (собирает build-material.js). Тексты уроков —
+     material/t<N>.js: их грузит код страницы при первом открытии «Учебного материала» (loadMat), здесь не подключать. -->
 <script src="material.js"></script>
-<script src="material/t1.js"></script>
-<script src="material/t2.js"></script>
-<script src="material/t3.js"></script>
-<script src="material/t4.js"></script>
-<script src="material/t5.js"></script>
-<script src="material/t6.js"></script>
-<script src="material/t7.js"></script>
-<script src="material/t8.js"></script>
 <script>
 // Состояние тренажёра
 const S = { mode:"day", U:12, L:100, s:0.5, view:"elec" };
@@ -8374,13 +8366,30 @@ function checkUi(box, ids, tf, onEnd){
 
 // --- в каждый раздел: сверху «Учебный материал», снизу «Проверь себя»; содержимое — при первом открытии
 const lazy = (d, fill) => d.addEventListener("toggle", () => { if (d.open && !d.dataset.full){ d.dataset.full = "1"; fill(); } });
+// тексты уроков — material/t<N>.js своего блока, грузим один раз при первом открытии «Учебного материала» (23.12):
+// страница открывается без 2 МБ текстов. Не загрузилось — обещание забываем, следующее открытие попробует снова.
+const matLoad = {};
+const loadMat = b => matLoad[b] = matLoad[b] || new Promise((ok, no) => {
+  const sc = document.createElement("script");
+  sc.src = `material/t${b}.js`;
+  sc.onload = ok;
+  sc.onerror = () => { delete matLoad[b]; sc.remove(); no(); };
+  document.head.appendChild(sc);
+});
 for (const [id, s] of Object.entries(MAT.secs)){
   const body = document.querySelector(`#${id} .acc-b`); if (!body) continue;
   const min = s.mat.reduce((a, k) => a + MAT.parts[k].m, 0);
   body.insertAdjacentHTML("afterbegin", `<details class="panel fold mat"><summary><h4>Учебный материал<small>${s.mat.length} ${plural(s.mat.length, "тема", "темы", "тем")} · читать ~${min} мин</small></h4></summary><div></div></details>`);
   const m = body.firstChild;
   lazy(m, () => {
-    m.lastChild.innerHTML = s.mat.map(k => `<details class="mat-p"${s.mat.length === 1 ? " open" : ""}><summary><span><span class="pl-k">${k.split("/")[0]}</span>${MAT.parts[k].t}</span></summary><div class="txt">${MAT.parts[k].h}</div></details>`).join("");
+    const box = m.lastChild;
+    const draw = () => { box.innerHTML = s.mat.map(k => `<details class="mat-p"${s.mat.length === 1 ? " open" : ""}><summary><span><span class="pl-k">${k.split("/")[0]}</span>${MAT.parts[k].t}</span></summary><div class="txt">${MAT.parts[k].h}</div></details>`).join(""); };
+    if (s.mat.every(k => MAT.parts[k].h)) return draw();
+    box.innerHTML = `<p class="note">Загружаю текст урока…</p>`;
+    Promise.all(uniq(s.mat.map(k => k.match(/^Т(\d+)\./)[1])).map(loadMat)).then(draw, () => {
+      box.innerHTML = `<div class="mm-msg bad"><p>Текст урока не загрузился. Проверь интернет, сверни и открой «Учебный материал» ещё раз.</p></div>`;
+      delete m.dataset.full;
+    });
   });
   body.insertAdjacentHTML("beforeend", `<details class="panel fold chkp"><summary><h4>Проверь себя<small>${s.q.length} ${plural(s.q.length, "вопрос", "вопроса", "вопросов")} и ${s.tf.length} «Верно — неверно»</small></h4></summary><div></div></details>`);
   const c = body.lastChild;
