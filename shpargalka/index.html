@@ -594,6 +594,8 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td class="fm">линия ≤ 90 × (1 − поправка); шнуры ≤ 10; канал ≤ 100 м</td><td><b>СКС</b>: пройдёт ли линия по длине</td><td>поправка выше 20 °C: U/UTP 0,4 %/°C до 40, 0,6 — до 60, экран 0,2 (ГОСТ Р 53246-2025, табл. 68; ISO/IEC 11801); 90 + 10 — ГОСТ Р 53245-2008, п. 3.1.2.1; раскрутка ≤ 13 мм (TIA-568)</td><td class="ex">40 °C: 90 × 0,92 = 82,8 м</td><td><button type="button" class="preset" data-zk="sksL">Посчитать</button></td></tr>
               <tr><td class="fm">МГц → класс: 100 → D, 250 → E, 500 → EA</td><td><b>СКС</b>: потянет ли скорость</td><td>1 Гбит/с и PoE — D (5e); 10 Гбит/с на 100 м — EA (6A); на 6 — не обещано (ГОСТ Р 53246-2025, табл. Д.1)</td><td class="ex">6A, 95 м, 10 Гбит/с ✓</td><td><button type="button" class="preset" data-zk="sksV">Посчитать</button></td></tr>
               <tr><td class="fm">U = панели + организаторы + коммутаторы + прочее; × запас</td><td><b>шкаф СКС</b>: сколько юнитов</td><td>1U = 44,45 мм; панель 24 порта — 1U; запас и размеры шкафов — общая практика</td><td class="ex">48 линий: 9U × 1,5 → 15U</td><td><button type="button" class="preset" data-zk="sksU">Посчитать</button></td></tr>
+              <tr><td class="fm">ППУ ≤ 3 с; СОУЭ, двери ≤ 10 с; подпор = вытяжка + 20…30 с</td><td><b>пожар</b>: что и когда включится</td><td>реакция ППУ — ГОСТ Р 53325, п. 7.4.4; СОУЭ — СП 3.13130.2026, п. 6.3.2; двери СКУД — п. 7.2.9; вытяжка раньше подпора — СП 7.13130, п. 7.20</td><td class="ex">вытяжка 6 с → подпор 31 с</td><td><button type="button" class="preset" data-zk="upzT">Посчитать</button></td></tr>
+              <tr><td class="fm">задержка = max(10; эвакуация; клапаны) → вверх до шага</td><td><b>газовое тушение</b>: задержка выпуска</td><td>эвакуация — проект, закрытие клапанов — паспорт привода (СП 485, п. 9.7.1); шаг и предел — паспорт прибора, не меньше 30 с (ГОСТ Р 53325, п. 7.4.2 б)</td><td class="ex">max(10; 15; 25) → 30 с</td><td><button type="button" class="preset" data-zk="upzG">Посчитать</button></td></tr>
               <!-- ▲ Т4 · формулы -->
               <!-- ▼ Т6 · формулы · поток Б -->
               <!-- ▲ Т6 · формулы -->
@@ -9667,6 +9669,401 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
           </div>
         </details>
       </section>
+      <section class="sec" id="upzcep">
+        <details class="acc" data-acc="upzcep">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.10 · раздел 1 из 5 · цепочка</span>
+          <h2>Пожар — кто кого включает</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Извещатели → прибор решает «Пожар» → прибор управления по алгоритму проекта командует оповещением, вентиляцией, дымоудалением, лифтами, дверями и тушением.</b> Сами вентиляторы, лифты и баллоны — чужие системы: слаботочник ведёт сигнал до их клемм и проверяет, что команда дошла (СП 484.1311500.2020 с изм. № 1, раздел 7).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>ППКП, ППУ</b></td><td>прибор приёмно-контрольный (решает «пожар»); прибор управления (включает и следит за линией, ГОСТ Р 53325-2012, п. 3.48)</td></tr>
+            <tr><td><b>ЗКСПС, ЗПЗ</b></td><td>зона контроля сигнализации («пожар здесь»); зона защиты — оповещения, ДУ, тушения, включается целиком</td></tr>
+            <tr><td><b>ИПР, УДП</b></td><td>ручной извещатель «Пожар» (красный, домик); кнопка пуска одной системы — «Пуск дымоудаления», не красная</td></tr>
+            <tr><td><b>СОУЭ, АУП, СКУД, СПИ</b></td><td>оповещение; установка тушения; контроль доступа; передача извещений на пульт</td></tr>
+            <tr><td><b>ПАЗ</b></td><td>противоаварийная защита: автоматика, которая останавливает опасное производство</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: от извещателя до команд</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 270" role="img" aria-label="Извещатели и ручные извещатели по линии в прибор приёмно-контрольный, он по алгоритму A, B или C решает Пожар. Дальше прибор управления не позже 3 секунд выдаёт команды: оповещение, вентиляция стоп, дымоудаление и подпор, лифты на основной этаж, двери открыть, тушение по алгоритму C. Наружу — система передачи извещений на пульт. Под всеми линиями — контроль обрыва и короткого замыкания.">
+            <rect class="box" x="10" y="40" width="130" height="70" rx="6"/><text class="t b" x="75" y="70" text-anchor="middle">ИП, ИПР</text><text class="t mu" x="75" y="94" text-anchor="middle">видят дым</text>
+            <line x1="140" y1="75" x2="190" y2="75" stroke="currentColor" stroke-width="3"/>
+            <rect class="box" x="190" y="40" width="170" height="70" rx="6"/><text class="t b" x="275" y="70" text-anchor="middle">ППКП</text><text class="t mu" x="275" y="94" text-anchor="middle">A, B, C → «Пожар»</text>
+            <line x1="360" y1="75" x2="410" y2="75" stroke="currentColor" stroke-width="3"/>
+            <rect class="box" x="410" y="40" width="150" height="70" rx="6"/><text class="t b" x="485" y="70" text-anchor="middle">ППУ</text><text class="t mu" x="485" y="94" text-anchor="middle">реакция ≤ 3 с</text>
+            <line x1="560" y1="75" x2="590" y2="75" stroke="currentColor"/>
+            <text class="t" x="596" y="30">СОУЭ: говорит</text>
+            <text class="t" x="596" y="56">вентиляция: СТОП</text>
+            <text class="t" x="596" y="82">ДУ, через 20–30 с подпор</text>
+            <text class="t" x="596" y="108">лифты: на основной этаж</text>
+            <text class="t" x="596" y="134">двери: открыть ≤ 10 с</text>
+            <text class="t" x="596" y="160">тушение: только по C</text>
+            <line x1="275" y1="110" x2="275" y2="160" stroke="currentColor"/><text class="t mu" x="275" y="182" text-anchor="middle">СПИ → пульт (приказ № 1173)</text>
+            <text class="t b" x="10" y="226">«Внимание» (один ИП при C) — стартовый сигнал ППУ запрещён (ГОСТ Р 53325, п. 7.3.3)</text>
+            <text class="t mu" x="10" y="254">каждая линия к исполнительному — под контролем: обрыв, КЗ → «Неисправность» (раздел 5)</text>
+          </svg></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Куда уходят сигналы (п. 7.1.3)</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Кто решает</b></td><td>прибор по алгоритму A, B или C из проекта (СП 484, п. 6.4; Т4.3); в «Внимании» системы не пускают</td></tr>
+              <tr><td><b>Куда</b></td><td>СОУЭ, АУП, противодымная защита, СПИ, СКУД, инженерные системы (вентиляция, лифты), АСУ ТП и ПАЗ</td></tr>
+              <tr><td><b>И от тушения</b></td><td>сработал спринклер — по сигналу СПЖ тоже включаются оповещение и ДУ (пп. 7.1.4, 7.2.1, 7.7.1)</td></tr>
+              <tr><td><b>Зоны</b></td><td>зона контроля лежит целиком в своей зоне защиты и не командует двумя однотипными (п. 7.1.5)</td></tr>
+              <tr><td><b>Логика</b></td><td>что, где и в каком порядке — в проекте (п. 7.1.13); наладчик не придумывает (Т6.4)</td></tr>
+              <tr><td><b>Сроки прибора</b></td><td>ППУ — ≤ 3 с (ГОСТ Р 53325, п. 7.4.4); выходы «Пуск», «Неисправность» — ≤ 10 с (п. 7.4.5)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>ИПР и УДП</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>ИПР — «пожар здесь»</b><span>но нажать могли не там, где горит (п. 7.1.14)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Тушение от ИПР</b><span>нельзя, кроме модульных водяных по заданию (п. 7.1.15)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>ИПР на лестнице</b><span>только сигналы, которые по проекту и так идут от любой зоны отсека: например, вентиляция стоп, лифты; оповещение — по сценарию, зонную ДУ — нет (п. 7.1.16)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>УДП — одна система, одна зона</b><span>«Пуск дымоудаления» (п. 7.1.9); не красный, с надписью (ГОСТ Р 53325, п. 7.4.6); вне шкафов кранов — как ИПР, 1,5 ± 0,1 м (п. 7.1.10); для ВПВ — в шкафу крана или ≤ 0,5 м от него (п. 7.5.1)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Логика «как удобнее» на ПНР</b><span>система не по проекту — комиссия не примет (Т6.4)</span></div></li>
+            </ul>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Пример: офис, алгоритм C</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>10:00:00</b></td><td>первый дымовой — «Внимание»: ничего не пускается</td></tr>
+              <tr><td><b>10:00:40</b></td><td>второй дымовой того же помещения — «Пожар»</td></tr>
+              <tr><td><b>≤ 10:00:43</b></td><td>ППУ отработал (≤ 3 с)</td></tr>
+              <tr><td><b>≤ 10 с</b></td><td>СОУЭ (СП 3.13130.2026, п. 6.3.2), двери СКУД (п. 7.2.9)</td></tr>
+              <tr><td><b>ДУ</b></td><td>вытяжка коридора этажа, через 20–30 с подпор (раздел 2)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="upzT">Хронометраж «Пожара»</button></p>
+          </details>
+        </div>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: пожар — что сработает</h4></summary>
+          <p class="note" style="margin:0 0 12px">Выбери помещение, что случилось и какие системы есть в здании. Справа — что сработает, что ждёт и что не сработает, с пунктом нормы.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Где</span><div class="seg" id="fwP">
+                <button type="button" data-v="of" aria-pressed="true">Офис 3-го этажа</button><button type="button" data-v="srv" aria-pressed="false">Серверная с газом</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Что случилось</span><div class="seg" id="fwE">
+                <button type="button" data-v="a1" aria-pressed="false">Один дымовой, алгоритм A</button><button type="button" data-v="c1" aria-pressed="false">Один дымовой, алгоритм C</button><button type="button" data-v="c2" aria-pressed="true">Второй дымовой (C)</button><button type="button" data-v="ipr" aria-pressed="false">ИПР в коридоре</button><button type="button" data-v="iprl" aria-pressed="false">ИПР на лестнице</button><button type="button" data-v="spr" aria-pressed="false">Сработал спринклер</button><button type="button" data-v="door" aria-pressed="false">Открыли дверь серверной</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Что есть в здании (нажимай — включить и выключить)</span>
+                <div class="seg tg" id="fwS">
+                  <button type="button" data-k="soue" aria-pressed="true">СОУЭ</button><button type="button" data-k="ven" aria-pressed="true">Общеобменная вентиляция</button><button type="button" data-k="du" aria-pressed="true">ДУ и подпор</button><button type="button" data-k="duN" aria-pressed="false">Несколько зон ДУ в отсеке</button><button type="button" data-k="lift" aria-pressed="true">Лифты</button><button type="button" data-k="skud" aria-pressed="true">СКУД</button></div></div>
+            </div>
+            <div>
+              <div class="tbl"><table class="pick" id="fwR"></table></div>
+              <div class="mm-msg" id="fwMsg" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="note">Модель для тренировки: на объекте всё решает таблица алгоритма в проекте (СП 484, п. 7.1.13). Нормы — СП 484 с изм. № 1, раздел 7; ГОСТ Р 53325-2012, пп. 7.3.3, 7.4.4; СП 7.13130.2013, пп. 6.24, 7.20; СП 3.13130.2026, пп. 6.3.2, 7.2.4, 7.2.9; ГОСТ 34442-2018; СП 485, п. 9.7.1.</p>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: кто кого включает</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация на объекте — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="fcQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="fcO"></div>
+          <div class="mm-msg" id="fcMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="fcNext">🎲 Следующая ситуация</button></div>
+        </details>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="upzdym">
+        <details class="acc" data-acc="upzdym">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.10 · раздел 2 из 5 · вентиляция</span>
+          <h2>Вентиляция и дымоудаление</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>По «Пожару» общеобменная вентиляция выключается и нормально открытые клапаны закрываются; дымоудаление включается раньше подпора на 20–30 с.</b> СП 7.13130.2013 с изм. № 3, пп. 6.24, 7.20. Шкаф вентилятора с 400 В — электрик (Т7.8).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Общеобменная</b></td><td>обычная вентиляция и кондиционирование: свежий воздух людям</td></tr>
+            <tr><td><b>ПДВ, ДУ, подпор</b></td><td>противодымная вентиляция: вытяжная — дымоудаление, приточная — подпор воздуха</td></tr>
+            <tr><td><b>Клапан НО</b></td><td>нормально открытый, огнезадерживающий: в дежурном режиме открыт, при пожаре закрывается (СП 7.13130, п. 3.8)</td></tr>
+            <tr><td><b>НО, НЗ — не как в Т8.6</b></td><td>у противопожарного клапана это положение без пожара, а не без питания: смотри паспорт привода и проект</td></tr>
+            <tr><td><b>Клапан НЗ, дымовой</b></td><td>нормально закрытый: при пожаре открывается, через него тянут дым (п. 3.9)</td></tr>
+            <tr><td><b>Н2, тамбур-шлюз</b></td><td>незадымляемая лестница с подпором; маленький тамбур перед лестницей или лифтом</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: что и когда</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Шкала времени. Ноль секунд: общеобменная вентиляция стоп, нормально открытые клапаны закрыты, дымовой нормально закрытый клапан этажа открыт, вытяжной вентилятор пущен. Через 20–30 секунд пущен подпор: лифтовые шахты, лестница Н2, тамбур-шлюзы.">
+            <line x1="40" y1="130" x2="800" y2="130" stroke="currentColor" stroke-width="2"/>
+            <line x1="60" y1="118" x2="60" y2="142" stroke="currentColor" stroke-width="3"/><text class="t b" x="60" y="164" text-anchor="middle">0 с</text>
+            <line x1="420" y1="118" x2="420" y2="142" stroke="currentColor" stroke-width="3"/><text class="t b" x="420" y="164" text-anchor="middle">+20–30 с</text>
+            <text class="t" x="60" y="30">общеобменная — СТОП, НО клапаны — закрыть</text>
+            <text class="t" x="60" y="56">НЗ дымовой клапан этажа — открыть</text>
+            <text class="t" x="60" y="82">вытяжной вентилятор ДУ — пуск</text>
+            <text class="t" x="420" y="196">подпор: шахты лифтов, лестница Н2,</text>
+            <text class="t" x="420" y="220">тамбур-шлюзы, безопасные зоны (п. 7.14)</text>
+            <text class="t mu" x="440" y="110">СП 7.13130, п. 7.20</text>
+          </svg></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Общеобменная и клапаны НО</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Выключить</b></td><td>при пожаре — автоматически, по сигналу сигнализации или тушения; НО клапаны — закрыть (п. 6.24)</td></tr>
+              <tr><td><b>Почему</b></td><td>иначе подаёт воздух огню и разносит дым по воздуховодам всего здания</td></tr>
+              <tr><td><b>Весь объект</b></td><td>проект не решил частично — выключают всё от «Пожара» из любой зоны (СП 484, п. 7.7.4)</td></tr>
+              <tr><td><b>Клапан с пружиной</b></td><td>питание держит открытым, сняли питание — закрылся (общая практика; Т8.6); положение прибор видит по концевикам (СП 484, п. 7.7.7). Частный случай: у венткамеры с общим с подпором воздухозабором — закрытие обесточиванием, контроль линий и положения обязателен (СП 7.13130, п. 6.4)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Дымоудаление и подпор</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Порядок</b></td><td>вытяжка раньше подпора на 20–30 с (п. 7.20): сначала тянет дым в шахту, потом подпор (объяснение — общая практика)</td></tr>
+              <tr><td><b>Пуск</b></td><td>автоматически — от сигнализации или тушения; дистанционно — с пульта и от УДП у эвакуационных выходов или в пожарных шкафах (п. 7.20)</td></tr>
+              <tr><td><b>Где ДУ</b></td><td>коридоры без проветривания длиннее 15 м, коридоры зданий выше 28 м, у незадымляемых лестниц, атриумы (п. 7.2)</td></tr>
+              <tr><td><b>Где подпор</b></td><td>шахты лифтов — в зданиях с незадымляемыми лестницами; шахты лифтов для пожарных — всегда; лестницы Н2, тамбур-шлюзы (п. 7.14); лифты 20–70 Па, Н2 20–150 Па (п. 7.16 б)</td></tr>
+              <tr><td><b>НЗ клапаны</b></td><td>без питания остаются в положении «пожар» (п. 7.19)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="upzT">Хронометраж «Пожара»</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Зоны ДУ и безопасность</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>ДУ — по первому сигналу</b><span>вторая зона сама — только если так в проекте, зоны независимы или вентиляторов хватает на обе и это не разнесёт дым; иначе — вручную или после сброса (СП 484, п. 7.7.6)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>ДУ от ИПР при нескольких зонах ДУ</b><span>нельзя (п. 7.7.9): кнопку нажали не там — откроется чужой клапан</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Обрыв одной линии</b><span>отказ не больше одного клапана, люка или вентилятора (п. 7.7.8)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Подпор вместе с вытяжкой</b><span>опережение вытяжки 20–30 с (п. 7.20)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Шкаф 400 В — электрик</b><span>группа не ниже III; слаботочник — сигнал 24 В на клеммы «Автомат», события на приборе (Т7.8); тепловые расцепители в ПДВ нельзя (п. 7.22)</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: вентиляция при пожаре</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация на наладке — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="fvQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="fvO"></div>
+          <div class="mm-msg" id="fvMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="fvNext">🎲 Следующая ситуация</button></div>
+        </details>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="upzlift">
+        <details class="acc" data-acc="upzlift">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.10 · раздел 3 из 5 · лифты и двери</span>
+          <h2>Лифты, двери, свет</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Лифт по «Пожару» едет на основной этаж, открывает двери и стоит; двери СКУД и турникеты открываются не дольше 10 с; эвакуационный свет включается.</b> ГОСТ 34442-2018; СП 3.13130.2026, пп. 7.2.4, 7.2.9. В станцию лифта — только лифтовая организация.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>«Пожарная опасность»</b></td><td>режим лифта: на основной назначенный этаж (обычно этаж главного входа; из подземной парковки — вверх), двери открыть, вызовы не принимать (ГОСТ 34442-2018)</td></tr>
+            <tr><td><b>Основной посадочный этаж</b></td><td>этаж главного входа в здание (ГОСТ 34305-2017, п. 3.5); не всегда нижний — из подземной парковки лифт едет вверх</td></tr>
+            <tr><td><b>Лифт для пожарных</b></td><td>фаза 1 — на основной этаж по сигналу, фаза 2 — пожарный управляет ключом из кабины (ГОСТ 34305-2017)</td></tr>
+            <tr><td><b>СКУД, ППР</b></td><td>контроль доступа (Т4.6); Правила противопожарного режима (постановление № 1479)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: лифт по сигналу пожара</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Прибор выдаёт сухой контакт на клеммы станции управления лифтом. Лифт сбрасывает вызовы, без остановок едет на основной назначенный этаж, открывает двери и стоит. Обрыв провода тоже включает этот режим. Ехавший вверх лифт останавливается на ближайшем этаже, не открывая двери, и едет обратно к основному этажу.">
+            <rect class="box" x="10" y="30" width="150" height="60" rx="6"/><text class="t b" x="85" y="57" text-anchor="middle">прибор</text><text class="t mu" x="85" y="80" text-anchor="middle">сухой контакт</text>
+            <line x1="160" y1="60" x2="300" y2="60" stroke="currentColor" stroke-width="3"/><text class="t mu" x="230" y="50" text-anchor="middle">до клемм</text>
+            <rect class="box" x="300" y="30" width="200" height="60" rx="6"/><text class="t b" x="400" y="57" text-anchor="middle">станция лифта</text><text class="t mu" x="400" y="80" text-anchor="middle">лифтовая организация</text>
+            <rect class="box" x="600" y="20" width="60" height="200" rx="4"/>
+            <rect class="box" x="610" y="180" width="40" height="34" rx="3"/><text class="t b" x="630" y="203" text-anchor="middle">1</text>
+            <text class="t" x="690" y="200">основной этаж:</text><text class="t" x="690" y="222">двери открыты</text>
+            <text class="t" x="10" y="140">вызовы и приказы — сброшены (п. 5.3.2)</text>
+            <text class="t" x="10" y="166">едет без остановок на основной этаж; ехал вверх — встал, двери не открыл</text>
+            <text class="t" x="10" y="192">на месте — двери открыты, команд не принимает (п. 5.3.6)</text>
+            <text class="t b" x="10" y="226">обрыв провода = тоже «Пожарная опасность» (п. 5.2)</text>
+          </svg></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Лифт: ГОСТ 34442-2018</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Сигнал</b></td><td>сигнализация здания даёт электрический сигнал в систему управления лифта (п. 5.1.1); можно и ключом (пп. 5.1.3, 5.1.4)</td></tr>
+              <tr><td><b>Куда</b></td><td>основной назначенный этаж, обычно посадочный; пожар на нём — альтернативный (п. 5.1.2)</td></tr>
+              <tr><td><b>Обрыв</b></td><td>тоже включает режим (п. 5.2) — поэтому линия к лифту может быть без контроля (СП 484, п. 5.17)</td></tr>
+              <tr><td><b>Вернуть</b></td><td>сняли сигнал пожара, лифтовая организация убедилась в исправности (п. 5.3.8)</td></tr>
+              <tr><td><b>Почему на основной</b></td><td>шахта тянет дым, может пропасть питание — застрять в дыму; на основном этаже — выход наружу (общая практика; ТР ТС 011/2011, прил. 1, п. 1.31)</td></tr>
+              <tr><td><b>Для пожарных</b></td><td>фаза 1 — на основной этаж, двери открыты; фаза 2 — ключ в кабине (ГОСТ 34305-2017, пп. 5.6.1, 5.6.2); подпор шахты (СП 7.13130, п. 7.14 б); линии — 2 ч в огне (СП 6.13130.2025, табл. 6.2)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Двери и свет</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Двери СКУД</b></td><td>открыть автоматически не дольше 10 с: эвакуационные двери, калитки, турникеты (СП 3.13130.2026, п. 7.2.9)</td></tr>
+              <tr><td><b>Особый режим</b></td><td>разблокировка с пожарного поста не больше чем в два действия (п. 7.2.10)</td></tr>
+              <tr><td><b>Изнутри без ключа</b></td><td>ППР, п. 26; турникеты, если нет другого пути, — с ручным открытием и фиксацией открытыми (п. 27 «а»; Т4.6)</td></tr>
+              <tr><td><b>Противопожарные двери</b></td><td>держатель отпускает — доводчик закрывает (общая практика); линия без контроля, если обрыв закрывает (п. 5.17)</td></tr>
+              <tr><td><b>Свет</b></td><td>эвакуационное включается само, рабочее не выключать (СП 3, п. 7.2.4)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Кто что делает</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Слаботочник — до клемм</b><span>сухой контакт прибора до клемм, указанных лифтовой организацией (общая практика)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>В станцию, шахту, машинное</b><span>только лифтовая организация: сигнализация — не её зона, а лифт — не твоя (ГОСТ 34442, сноска к п. 5.1.1; Т4.7)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Лифт пусть стоит, где был»</b><span>едет на назначенный этаж (п. 5.1.2)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Проверка дверей</b><span>вместе с охраной: от «Пожара» дверь открылась за ≤ 10 с, без «Пожара» — снова на замке (Т4.6)</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: лифты и двери</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="fdQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="fdO"></div>
+          <div class="mm-msg" id="fdMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="fdNext">🎲 Следующая ситуация</button></div>
+        </details>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="upztush">
+        <details class="acc" data-acc="upztush">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.10 · раздел 4 из 5 · тушение</span>
+          <h2>Пуск тушения — обзорно</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Спринклер срабатывает сам, сигнализация ему для пуска не нужна. Газ, порошок, аэрозоль — только после алгоритма C, с табло «Газ — уходи!» и задержкой не меньше 10 с.</b> СП 484, раздел 7.6; СП 485.1311500.2020, п. 9.7.1. Баллоны и пусковые цепи — только обслуживающая организация.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>АУП</b></td><td>автоматическая установка пожаротушения</td></tr>
+            <tr><td><b>Спринклер, дренчер</b></td><td>ороситель с тепловым замком — вскрывается сам; дренчер — открыт всегда, воду пускает прибор</td></tr>
+            <tr><td><b>СПЖ</b></td><td>сигнализатор потока жидкости: пошла вода по трубе</td></tr>
+            <tr><td><b>ГОТВ</b></td><td>газовое огнетушащее вещество</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: газ в серверной</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Первый извещатель — Внимание, ничего. Второй извещатель того же помещения — Пожар по алгоритму C. Включаются оповещение, табло Газ уходи, вентиляция стоп, клапаны закрыть. Задержка не меньше 10 секунд, потом выпуск газа. Если дверь открыта — Автоматика отключена, автоматического пуска нет.">
+            <rect class="box" x="10" y="30" width="150" height="56" rx="6"/><text class="t b" x="85" y="54" text-anchor="middle">1-й ИП</text><text class="t mu" x="85" y="76" text-anchor="middle">«Внимание»</text>
+            <rect class="box" x="190" y="30" width="150" height="56" rx="6"/><text class="t b" x="265" y="54" text-anchor="middle">2-й ИП</text><text class="t mu" x="265" y="76" text-anchor="middle">«Пожар» (C)</text>
+            <line x1="340" y1="58" x2="370" y2="58" stroke="currentColor" stroke-width="3"/>
+            <rect class="box" x="370" y="30" width="230" height="56" rx="6"/><text class="t b" x="485" y="54" text-anchor="middle">«Газ — уходи!»</text><text class="t mu" x="485" y="76" text-anchor="middle">СОУЭ, вентиляция стоп</text>
+            <line x1="600" y1="58" x2="630" y2="58" stroke="currentColor" stroke-width="3"/>
+            <rect class="box" x="630" y="30" width="190" height="56" rx="6"/><text class="t b" x="725" y="54" text-anchor="middle">задержка ≥ 10 с</text><text class="t mu" x="725" y="76" text-anchor="middle">→ выпуск</text>
+            <text class="t b" x="10" y="140">дверь открыта → «Автоматика отключена»: автоматического пуска нет (СП 484, п. 7.6.3)</text>
+            <text class="t" x="10" y="172">задержка = не меньше 10 с, эвакуации и закрытия клапанов (СП 485, п. 9.7.1)</text>
+            <text class="t mu" x="10" y="204">от ИПР газ не пускают (п. 7.1.15); на ТО — блокировка пуска и имитаторы (Т6.4)</text>
+            <text class="t mu" x="10" y="232">спринклер: тепловой замок вскрылся → вода → давление, СПЖ → насос (сигнализация не нужна)</text>
+          </svg></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Вода: спринклер и дренчер</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Спринклер</b></td><td>срабатывает от тепла сам (СП 485, пп. 3.77, 3.88); сигналы сигнализации для пуска не нужны (СП 484, п. 7.3.1)</td></tr>
+              <tr><td><b>Насос</b></td><td>перед пуском проверяет давление; достаточное — пуск отменяется (СП 485, п. 6.10.33); СПЖ — с задержкой, две контактные группы (п. 6.8.6)</td></tr>
+              <tr><td><b>Сигнал от АУП</b></td><td>включает оповещение и ДУ (СП 484, пп. 7.1.4, 7.2.1, 7.7.1), открывает обводную задвижку (п. 7.3.3)</td></tr>
+              <tr><td><b>Дренчер</b></td><td>пуск прибором — после алгоритма C или от своих средств обнаружения установки (пп. 7.4.1, 7.4.5)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Газ, порошок, аэрозоль</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Пуск</b></td><td>по зоне внутри зоны тушения, после алгоритма C (СП 484, пп. 7.6.1, 7.6.2); от ИПР — нет (п. 7.1.15)</td></tr>
+              <tr><td><b>Дверь открыта</b></td><td>«Автоматика отключена» + табло над входом (п. 7.6.3); у модульных водяных и пенных табло только рекомендуются (п. 7.6.12)</td></tr>
+              <tr><td><b>Табло</b></td><td>снаружи «Автоматика отключена», «Газ — не входить!»; изнутри «Газ — уходи!» (п. 7.6.5); СОУЭ здания нужна всё равно (п. 7.6.8)</td></tr>
+              <tr><td><b>УДП</b></td><td>у каждого входа (п. 7.6.13); после нажатия — пуск после задержки (п. 7.6.14)</td></tr>
+              <tr><td><b>Задержка</b></td><td>≥ 10 с от включения оповещения, на эвакуацию, вентиляцию, клапаны (СП 485, п. 9.7.1); прибор умеет ≥ 30 с шагом ≤ 10 с (ГОСТ Р 53325, п. 7.4.2 б)</td></tr>
+              <tr><td><b>Режимы</b></td><td>автоматический, ручной, блокировка — по каждому направлению (п. 7.4.2 а)</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0"><button type="button" class="preset" data-zk="upzG">Задержка пуска газа</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Безопасность</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Баллоны, модули, пиропатроны</b><span>только обслуживающая организация (лицензия МЧС, Т6.4)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Проверки — на имитаторах</b><span>пуск заблокирован прибором, пусковые цепи отсоединены (Т6.4)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Ручной» насовсем</b><span>только на время ТО и ремонта, с мерами защиты (ППР, п. 55; Т6.2)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Задержка 10 с при клапанах 25 с</b><span>газ уйдёт в воздуховод: задержка не меньше закрытия клапанов (СП 485, п. 9.7.1)</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: пуск тушения</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ситуация — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="fuQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="fuO"></div>
+          <div class="mm-msg" id="fuMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="fuNext">🎲 Следующая ситуация</button></div>
+        </details>
+          </div>
+        </details>
+      </section>
+      <section class="sec" id="upzlin">
+        <details class="acc" data-acc="upzlin">
+          <summary><span class="acc-t"><span class="eyebrow">Т4.10 · раздел 5 из 5 · контроль линий</span>
+          <h2>Контроль линий и огнестойкость</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Каждую линию к исполнительному устройству прибор проверяет на обрыв и КЗ — «Неисправность» не дольше 100 с. Без контроля можно только линии, обрыв которых сам даёт безопасное состояние.</b> СП 484, п. 5.17 (изм. № 1); ГОСТ Р 53325-2012, п. 7.4.1 в; время в огне — СП 6.13130.2025, табл. 6.2.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Контроль линии</b></td><td>прибор всё время меряет ток через оконечный элемент: пропал — обрыв, большой — КЗ</td></tr>
+            <tr><td><b>Оконечный элемент</b></td><td>резистор, диод или модуль в конце линии (у «Сигнал-20П» — 4,7 кОм и диод; у «С2000-КПБ» — модуль МПН)</td></tr>
+            <tr><td><b>FR</b></td><td>огнестойкий кабель; время работы линии с крепежом — по ГОСТ Р 53316 (Т2.2)</td></tr>
+            <tr><td><b>МПН, РЭ</b></td><td>модуль подключения нагрузки «Болида» (Т7.8); руководство по эксплуатации прибора</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: контроль и исключения</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 260" role="img" aria-label="Прибор управления, линия, исполнительное устройство и оконечный элемент. Обрыв или короткое замыкание — Неисправность не дольше 100 секунд, по радио 300 секунд. Без контроля можно: линии к нормально открытым клапанам, воротам и держателям дверей, если обрыв их закрывает; отключение вентиляции, музыки, бытового водоснабжения и энергоснабжения, если обрыв их выключает; сигнал лифтам, если обрыв переводит их в режим пожарной опасности. Пиропатроны — допускается контроль только на обрыв.">
+            <rect class="box" x="10" y="30" width="110" height="56" rx="6"/><text class="t b" x="65" y="64" text-anchor="middle">ППУ</text>
+            <line x1="120" y1="45" x2="560" y2="45" stroke="currentColor" stroke-width="2"/><line x1="120" y1="72" x2="560" y2="72" stroke="currentColor" stroke-width="2"/>
+            <rect class="box" x="560" y="30" width="150" height="56" rx="6"/><text class="t" x="635" y="64" text-anchor="middle">нагрузка</text>
+            <rect class="box" x="730" y="40" width="80" height="36" rx="4"/><text class="t b" x="770" y="64" text-anchor="middle">ОЭ</text>
+            <text class="t mu" x="340" y="104" text-anchor="middle">обрыв ✂ или КЗ ═ → «Неисправность» ≤ 100 с (радио ≤ 300 с)</text>
+            <text class="t b" x="10" y="146">Без контроля — только если обрыв сам даёт безопасное (СП 484, п. 5.17):</text>
+            <text class="t" x="10" y="174">НО клапан, ворота, держатель двери → закрылись</text>
+            <text class="t" x="10" y="200">отключение вентиляции, кондиционера, музыки, бытовой воды, энергоснабжения → выключились</text>
+            <text class="t" x="10" y="226">сигнал лифтам, эскалаторам → «Пожарная опасность»</text>
+            <text class="t mu" x="10" y="252">пиропатроны — допускается только на обрыв; пуск ДУ — всегда с контролем</text>
+          </svg></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что требует норма</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>СП 484, п. 5.17</b></td><td>линии между приборами, к исполнительным и к инженерным системам — с автоматическим контролем; исключения — три случая со схемы</td></tr>
+              <tr><td><b>Старая редакция</b></td><td>до 1 сентября 2025 г. без контроля можно было любые «нормально-замкнутые» линии управления — теперь нет</td></tr>
+              <tr><td><b>ГОСТ Р 53325, п. 7.4.1 в</b></td><td>провод — обрыв и КЗ, радио и цифра — пропадание связи; ≤ 100 с, радио ≤ 300 с; пиропатроны и выше 150 В — можно только обрыв</td></tr>
+              <tr><td><b>Единичная неисправность</b></td><td>пост не теряет контроль и ручное управление (п. 5.3); отказать может автоматическое или ручное управление только одной однотипной зоны, ручной пуск с прибора и УДП остаётся (п. 5.4)</td></tr>
+              <tr><td><b>Как проверяют</b></td><td>у «Сигнал-20П» выключенную линию — малым током обратной полярности через 4,7 кОм (РЭ, п. 4.2.3); положение клапанов вентиляции — концевиками (СП 484, п. 7.7.7), задвижек тушения — п. 7.3.4</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Сколько работать в огне (табл. 6.2)</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>СОУЭ</b></td><td>1,0 ч (меньше — не меньше расчётного времени эвакуации)</td></tr>
+              <tr><td><b>Клапан, дымовой люк</b></td><td>0,25 ч</td></tr>
+              <tr><td><b>Вентиляторы ДУ, подпора</b></td><td>как предел огнестойкости воздуховода (СП 7.13130)</td></tr>
+              <tr><td><b>Лифты для пожарных</b></td><td>2,0 ч</td></tr>
+              <tr><td><b>Эвакуационное освещение</b></td><td>1,0 ч — встроенная АКБ; проводка — не меньше предела огнестойкости конструкций (сноска 2)</td></tr>
+              <tr><td><b>Без FR (п. 6.3)</b></td><td>безадресный шлейф; кольцо с ИКЗ; цепи НО клапанов с возвратной пружиной (г); питание приборов со своей АКБ</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Ошибки</h4></summary>
+            <ul class="mistakes" aria-label="Правила и ошибки">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Пуск ДУ без контроля</b><span>обрыв — вентилятор не пустится: опасное состояние (п. 5.17; Т7.8)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Без оконечного элемента</b><span>прибор видит «обрыв» или ничего (РЭ прибора; Т4.2)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>FR на пластиковых дюбелях</b><span>линия по ГОСТ Р 53316 не огнестойкая (Т2.2, Т2.5)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>На ПНР — обрыв и КЗ руками</b><span>только линии прибора 12–24 В, вдвоём со связью, пульт предупреждён (Т6.4); 230/400 В — электротехнический персонал (Т1.5, Т7.9); пуск тушения — на имитаторах</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>НО клапан без контроля линии</b><span>положение заслонки прибор всё равно видит по концевикам (СП 484, п. 7.7.7)</span></div></li>
+            </ul>
+          </details>
+        </div>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: нужен ли контроль и FR</h4></summary>
+          <p class="note" style="margin:0 0 12px">Линия из проекта — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="fkQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="fkO"></div>
+          <div class="mm-msg" id="fkMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="fkNext">🎲 Следующая линия</button></div>
+        </details>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т4 · разделы -->
       <!-- ▼ Т6 · разделы · поток Б: разделы уроков Т6 -->
       <section class="sec" id="ispdok">
@@ -14074,6 +14471,13 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <tr><td><b>Категория 5e, 6, 6A</b></td><td>100, 250, 500 МГц — классы D, E, EA; 1 Гбит/с и PoE — 5e, 10 Гбит/с на 100 м — 6A; линия — по слабому звену</td></tr>
               <tr><td><b>Маркировка СКС</b></td><td>кабель — биркой с двух концов, каждый порт панели, одно имя: Р-214-02 (ГОСТ Р 58468-2019, ГОСТ Р 58469-2019)</td></tr>
               <tr><td><b>Сертифицирующий тестер</b></td><td>схема, длина, затухание, NEXT, обратные потери, задержка; PASS* по ГОСТ Р 53245-2008 — не прошла</td></tr>
+              <tr><td><b>ППУ</b></td><td>прибор пожарный управления: включает исполнительные устройства и следит за линиями к ним; реакция ≤ 3 с (ГОСТ Р 53325, пп. 3.48, 7.4.4)</td></tr>
+              <tr><td><b>УДП</b></td><td>кнопка пуска одной системы одной зоны: «Пуск дымоудаления»; не красная, высота как у ИПР (СП 484, пп. 7.1.9, 7.1.10)</td></tr>
+              <tr><td><b>Общеобменная при пожаре</b></td><td>выключается, НО клапаны закрываются (СП 7.13130, п. 6.24); вытяжка ДУ раньше подпора на 20–30 с (п. 7.20)</td></tr>
+              <tr><td><b>Клапан НО, НЗ</b></td><td>положение без пожара: нормально открытый (огнезадерживающий) при пожаре закрывается; нормально закрытый (дымовой) открывается (СП 7.13130, пп. 3.8, 3.9); не путать с «куда встанет без питания» (Т8.6)</td></tr>
+              <tr><td><b>«Пожарная опасность»</b></td><td>режим лифта: на основной назначенный этаж (обычно этаж входа), двери открыть, вызовы не принимать; обрыв линии — тоже этот режим (ГОСТ 34442-2018)</td></tr>
+              <tr><td><b>«Автоматика отключена»</b></td><td>дверь помещения с газом открыта — автоматического пуска нет; задержка выпуска ≥ 10 с (СП 484, п. 7.6.3; СП 485, п. 9.7.1)</td></tr>
+              <tr><td><b>Контроль линий (п. 5.17)</b></td><td>обрыв и КЗ ≤ 100 с; без контроля — только если обрыв сам даёт безопасное: клапан закрыт, вентиляция стоп, лифт на основной этаж; пиропатроны — допускается только обрыв</td></tr>
               <!-- ▲ Т4 · словарь -->
               <!-- ▼ Т6 · словарь · поток Б -->
               <tr><td><b>ИД</b></td><td>исполнительная документация: как сделано на самом деле. Ведут по ходу, хранят весь срок здания</td></tr>
@@ -15204,6 +15608,38 @@ const ZK = {
         zkL("6. Шкаф", box ? `<b>${box}U</b> — ближайший больший типовой (общая практика)` : `<b style="color:var(--warn)">больше 47U — два шкафа</b>`),
         zkU("шт. × U = U")]; },
     err:"берут шкаф «впритык»: через год новые линии ставить некуда, шнуры висят через весь шкаф." },
+  // Т4.10: хронометраж «Пожара» — ГОСТ Р 53325-2012, п. 7.4.4; СП 3.13130.2026, пп. 6.3.2, 7.2.9; СП 7.13130.2013, п. 7.20
+  upzT: { q:"Хронометраж «Пожара»", t:"Что и когда включится после «Пожара»: прибор управления, СОУЭ, двери, вытяжка ДУ, подпор", f:"ППУ ≤ 3 с; СОУЭ ≤ 10 с; двери ≤ 10 с; подпор = вытяжка + 20…30 с",
+    w:"уложились ли команды в нормы на наладке или по проекту", ex1:"вытяжка 1 + 5 = 6 с, подпор +25 → 31 с от «Пожара»",
+    when:"проверяешь на ПНР по секундомеру или читаешь таблицу алгоритма проекта. Время реакции ППУ — паспорт прибора (не больше 3 с, ГОСТ Р 53325-2012, п. 7.4.4). СОУЭ — не дольше 10 с после сигнала на её прибор (СП 3.13130.2026, п. 6.3.2). Двери СКУД и турникеты — не дольше 10 с (п. 7.2.9). Время пуска вытяжки — шкаф и привод клапана (паспорта, проект). Подпор — позже вытяжки на 20–30 с (СП 7.13130.2013, п. 7.20).",
+    fields:[["r","Реакция прибора управления","с",1],["s","Включение СОУЭ после сигнала","с",4],["d","Двери СКУД открылись (от «Пожара»)","с",3],["v","Пуск вытяжки ДУ после команды","с",5],["p","Задержка подпора после вытяжки","с",25]],
+    ex:[["Офис: всё по норме",{r:1,s:4,d:3,v:5,p:25}],["Подпор без задержки",{r:1,s:4,d:3,v:5,p:1}],["Замки отпускают за 15 с",{r:1,s:4,d:15,v:5,p:25}],["Подпор через 45 с",{r:2,s:6,d:3,v:8,p:45}]],
+    calc:v => { if (!(v.r > 0 && v.s > 0 && v.d > 0 && v.v > 0 && v.p > 0)) return [`<div><span class="c">Времена — больше нуля.</span></div>`];
+      const okR = v.r <= 3, okS = v.s <= 10, okD = v.d <= 10, okP = v.p >= 20 && v.p <= 30, tv = v.r + v.v, tp = tv + v.p;
+      return [zkW("ППУ", "1. Реакция прибора ≤ 3 с (ГОСТ Р 53325, п. 7.4.4)", `${qn(v.r)} с — ${zkOk(okR, "в норме", "дольше 3 с")}`),
+        zkW("СОУЭ", "2. Оповещение ≤ 10 с (СП 3, п. 6.3.2)", `${qn(v.s)} с — ${zkOk(okS, "в норме", "дольше 10 с")}; от «Пожара» ≈ ${qn(v.r + v.s)} с`),
+        zkW("двери", "3. Двери СКУД ≤ 10 с (СП 3, п. 7.2.9)", `${qn(v.d)} с — ${zkOk(okD, "в норме", "дольше 10 с")}`),
+        zkW("вытяжка", "4. Пуск вытяжки ДУ", `${qn(v.r)} + ${qn(v.v)} = <mark>${qn(tv)} с</mark> от «Пожара»`),
+        zkW("подпор", "5. Подпор позже вытяжки на 20–30 с (СП 7.13130, п. 7.20)", `${qn(tv)} + ${qn(v.p)} = <mark>${qn(tp)} с</mark> — ${zkOk(okP, "в окне 20–30 с", v.p < 20 ? "слишком рано: подпор прижмёт дым к людям" : "позже 30 с")}`),
+        zkL("6. Ответ", zkOk(okR && okS && okD && okP, "по времени всё по норме", "есть нарушение: настроить задержку в приборе или найти медленное звено (привод, шкаф, замок)")),
+        zkU("с + с = с")]; },
+    err:"пускают подпор вместе с вытяжкой «чтобы быстрее» или меряют двери от нажатия кнопки, а не от «Пожара»." },
+  // Т4.10: задержка выпуска газа — СП 485.1311500.2020, п. 9.7.1; ГОСТ Р 53325-2012, п. 7.4.2 б; СП 484, п. 7.6.11
+  upzG: { q:"Задержка пуска газа", t:"Какую задержку выпуска газа поставить в приборе управления тушением", f:"задержка = max(10 с; эвакуация; закрытие клапанов) → вверх до шага прибора",
+    w:"сколько секунд прибор ждёт между «Газ — уходи!» и выпуском", ex1:"max(10; 15; 25) = 25 → шаг 10 → 30 с",
+    when:"настраиваешь прибор газового, порошкового или аэрозольного тушения по проекту. Время эвакуации из помещения — из проекта; время закрытия клапанов вентиляции — паспорт привода клапана. Задержка — не меньше 10 с от включения оповещения и не меньше времени эвакуации, отключения вентиляции и закрытия клапанов (СП 485, п. 9.7.1; так же пп. 10.4.3, 11.2.9). Шаг и наибольшая задержка — паспорт прибора; по ГОСТ Р 53325-2012, п. 7.4.2 б прибор умеет не меньше 30 с шагом не больше 10 с. С речевым сообщением задержку можно увеличить на его длину (СП 484, п. 7.6.11).",
+    fields:[["e","Эвакуация из помещения (проект)","с",15],["k","Закрытие клапанов и остановка вентиляции (паспорт)","с",25],["st","Шаг задержки в приборе","с",10],["mx","Наибольшая задержка прибора (паспорт)","с",30]],
+    ex:[["Серверная: 15 и 25 с",{e:15,k:25,st:10,mx:30}],["Маленький архив: 5 и 8 с",{e:5,k:8,st:10,mx:30}],["Большой зал: 40 с",{e:40,k:20,st:10,mx:30}],["Шаг 5 с",{e:12,k:18,st:5,mx:60}]],
+    calc:v => { if (!(v.e > 0 && v.k > 0 && v.st > 0 && v.mx > 0)) return [`<div><span class="c">Времена — больше нуля.</span></div>`];
+      const need = Math.max(10, v.e, v.k), set = Math.ceil(need / v.st - 1e-9) * v.st, ok = set <= v.mx;
+      const why = need === 10 ? "минимум 10 с" : need === v.k ? "закрытие клапанов" : "эвакуация";
+      return [zkW("минимум", "1. Не меньше 10 с от включения оповещения (СП 485, п. 9.7.1)", `10 с`),
+        zkW("люди и клапаны", "2. Эвакуация и закрытие клапанов (клапаны — не дольше задержки)", `${qn(v.e)} с и ${qn(v.k)} с`),
+        zkW("нужно", "3. Наибольшее из трёх", `max(10; ${qn(v.e)}; ${qn(v.k)}) = <mark>${qn(need)} с</mark> — решает ${why}`),
+        zkW("в приборе", `4. Вверх до шага ${qn(v.st)} с`, `⌈${qn(need)} ÷ ${qn(v.st)}⌉ × ${qn(v.st)} = <mark>${qn(set)} с</mark>` + (v.st > 10 || v.mx < 30 ? ` — ${zkOk(false, "", "прибор хуже ГОСТ Р 53325, п. 7.4.2 б (≥ 30 с, шаг ≤ 10 с): проверь паспорт")}` : "")),
+        zkL("5. Ответ", zkOk(ok, `ставим ${qn(set)} с — прибор умеет до ${qn(v.mx)} с`, `${qn(set)} с больше, чем умеет прибор (${qn(v.mx)} с): нужен другой прибор или решение проектировщика`)),
+        zkU("с ÷ с × с = с")]; },
+    err:"ставят «минимальные 10 с», а клапан вентиляции закрывается дольше — газ уходит в воздуховод (СП 485, п. 9.7.1)." },
   // ▲ Т4 · ZK
   // ▼ Т6 · ZK · поток Б
   // ▲ Т6 · ZK
@@ -15619,6 +16055,7 @@ const ZKM = [
   ["Домофон", [["domK","Сколько проводов и блоков на подъезд","квартиры"], ["domL","Хватит ли длины линии домофона","сечение, метры"]]],
   ["Единое время и АТС", [["chN","Сколько часов на линию","ток линии и механизма"], ["chD","За сколько часы догонят","сколько стояла станция"], ["voipB","Сколько канала на разговоры","G.711, отдача"]]],
   ["СКС: линии и шкаф", [["sksL","Пройдёт ли линия по длине","90 + 10, жара, раскрутка"], ["sksV","Потянет ли кабель скорость","категория и метры"], ["sksU","Сколько юнитов в шкаф","панели, коммутаторы, запас"]]],
+  ["Управление при пожаре", [["upzT","Хронометраж «Пожара»","СОУЭ, двери, ДУ, подпор"], ["upzG","Задержка пуска газа","эвакуация, клапаны, шаг"]]],
   // ▲ Т4 · ZKM
   // ▼ Т6 · ZKM · поток Б
   // ▲ Т6 · ZKM
@@ -19365,6 +19802,141 @@ document.querySelectorAll("#ltC button").forEach(b => b.addEventListener("click"
 $("ltF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LT.f[b.dataset.k] = !LT.f[b.dataset.k]; ltRender(); });
 [["ltL", "L"], ["ltS", "S"], ["ltT", "T"], ["ltU", "U"]].forEach(([id, k]) => $(id).addEventListener("input", e => { LT[k] = +e.target.value; ltRender(); }));
 ltRender();
+
+// ===== Т4.10, раздел 1: пожар — что сработает (модель по СП 484, раздел 7; ГОСТ Р 53325, п. 7.3.3) =====
+const FW = { p:"of", e:"c2", s:{ soue:true, ven:true, du:true, duN:false, lift:true, skud:true } };
+function fwRender(){
+  const P = FW.p, E = FW.e, S = FW.s, srv = P === "srv";
+  const att = E === "c1", door = E === "door", fire = !att && !door, rows = [];
+  // ok — сработает, warn — ждёт или по проекту, bad — не сработает
+  const add = (n, st, t) => rows.push([n, st, t]);
+  if (door && !srv){
+    $("fwR").innerHTML = ""; $("fwMsg").className = "mm-msg warn";
+    $("fwMsg").innerHTML = "<p><b>Дверь серверной — выбери «Серверная с газом».</b> В офисе газового тушения нет.</p>";
+    setSeg("fwP", P); setSeg("fwE", E); document.querySelectorAll("#fwS button").forEach(b => b.setAttribute("aria-pressed", String(S[b.dataset.k]))); return;
+  }
+  const iprl = E === "iprl", ipr = E === "ipr" || iprl, spr = E === "spr";
+  if (att){
+    ["soue", "ven", "du", "lift", "skud"].filter(k => S[k]).forEach(k => add({ soue:"СОУЭ", ven:"Общеобменная вентиляция", du:"ДУ и подпор", lift:"Лифты", skud:"Двери СКУД" }[k], "warn",
+      "ждёт: «Внимание» — стартовый сигнал ППУ запрещён (ГОСТ Р 53325, п. 7.3.3)"));
+    if (srv) add("Газовое тушение", "warn", "ждёт второй извещатель помещения — алгоритм C (СП 484, п. 7.6.2)");
+  } else if (door){
+    add("Газовое тушение", "warn", "«Автоматика отключена» — табло над входом, автоматического пуска нет (СП 484, п. 7.6.3)");
+    add("Остальное", "warn", "не затронуто: это не пожар, а состояние установки тушения");
+  } else {
+    if (S.soue) add("СОУЭ", iprl ? "warn" : "ok", iprl ? "по сценарию проекта: если оповещение отсека идёт от любой зоны — да; по зонам — от лестницы нет (СП 484, п. 7.1.16)" : spr ? "по сигналу из зоны АУП (СП 484, п. 7.2.1); ≤ 10 с (СП 3, п. 6.3.2)" : "по сценарию проекта (СП 484, пп. 7.2.1, 7.2.2); ≤ 10 с (СП 3, п. 6.3.2)");
+    if (S.ven) add("Общеобменная вентиляция", "ok", "СТОП, нормально открытые клапаны — закрыть (СП 7.13130, п. 6.24)" + (iprl ? "; от лестницы — если проект не делит её по зонам (СП 484, пп. 7.1.16, 7.7.4)" : ""));
+    if (S.du){
+      if (srv && !ipr && !spr) add("ДУ и подпор", "warn", "серверную с газом не продувают: вентиляцию и клапаны закрывают до выпуска (СП 485, п. 9.7.1); ДУ коридора — по проекту");
+      else if (ipr && S.duN) add("ДУ и подпор", "bad", iprl ? "от ИПР лестницы — только то, что включается от любой зоны отсека (п. 7.1.16), а ДУ зонная; и п. 7.7.9" : "в отсеке несколько зон ДУ — от ИПР дымоудалением не управляют (СП 484, п. 7.7.9)");
+      else if (iprl) add("ДУ и подпор", "warn", "только если в проекте эта ДУ включается от любой зоны отсека (п. 7.1.16)");
+      else if (ipr) add("ДУ и подпор", "warn", "одна зона ДУ в отсеке — можно, если так в проекте (п. 7.1.14); при нескольких зонах — нельзя (п. 7.7.9)");
+      else if (spr) add("ДУ и подпор", "ok", "ДУ зоны, где сработал спринклер, — по сигналу АУП (СП 484, п. 7.7.1); вытяжка раньше подпора на 20–30 с (СП 7.13130, п. 7.20)");
+      else add("ДУ и подпор", "ok", "вытяжка, через 20–30 с подпор (СП 7.13130, п. 7.20); по первому сигналу зоны (СП 484, п. 7.7.6)");
+    }
+    if (S.lift) add("Лифты", iprl ? "warn" : "ok", (iprl ? "если по проекту лифты переводятся от любой зоны (п. 7.1.16) — " : "") + "«Пожарная опасность»: на основной назначенный этаж, двери открыть (ГОСТ 34442-2018, пп. 5.1.2, 5.3.6)");
+    if (S.skud) add("Двери СКУД, турникеты", "ok", "открыть не дольше 10 с (СП 3.13130.2026, п. 7.2.9)");
+    add("Эвакуационное освещение", "ok", "включить, рабочее не выключать (СП 3, п. 7.2.4)");
+    add("СПИ", "ok", "«Пожар» на пульт пожарной охраны (приказ МЧС № 1173; Т4.0)");
+    if (spr) add("Насос спринклера", "ok", "пускается сам по давлению или СПЖ; сигнализация для пуска не нужна (СП 484, п. 7.3.1; СП 485, п. 6.10.33)");
+    if (srv){
+      if (E === "a1") add("Газовое тушение", "bad", "по одному извещателю — нет: в зоне с тушением только алгоритм C (СП 484, пп. 6.4.5, 7.6.2)");
+      else if (ipr) add("Газовое тушение", "bad", "от ИПР пуск тушения запрещён (СП 484, п. 7.1.15)");
+      else if (spr) add("Газовое тушение", "bad", "спринклер в другой зоне: газ пускает только своя зона (СП 484, п. 7.1.5)");
+      else add("Газовое тушение", "ok", "«Газ — уходи!», задержка ≥ 10 с и не меньше закрытия клапанов → выпуск (СП 484, п. 7.6.5; СП 485, п. 9.7.1)");
+    }
+  }
+  const lbl = { ok:"сработает", warn:"ждёт / по проекту", bad:"не сработает" };
+  $("fwR").innerHTML = rows.map(([n, st, t]) => `<tr><td><b>${n}</b></td><td><span class="pill ${st}">${lbl[st]}</span> ${t}</td></tr>`).join("");
+  const head = att ? "«Внимание»: ничего не пускается, дежурный идёт смотреть." : door ? "Дверь открыта — газ сам не выйдет." : E === "a1" ? "«Пожар» по алгоритму A — от одного извещателя." : ipr ? "«Пожар» от ИПР — с ограничениями: кнопку могли нажать не там, где горит (п. 7.1.14)." : spr ? "Сработал спринклер — сигнал от установки тушения тоже включает системы (п. 7.1.4)." : "«Пожар» по алгоритму C — два извещателя одного помещения.";
+  $("fwMsg").className = "mm-msg " + (att || door ? "warn" : "ok"); $("fwMsg").innerHTML = `<p><b>${head}</b> Порядок и состав команд на объекте — из таблицы алгоритма в проекте (СП 484, п. 7.1.13).</p>`;
+  setSeg("fwP", P); setSeg("fwE", E);
+  document.querySelectorAll("#fwS button").forEach(b => b.setAttribute("aria-pressed", String(S[b.dataset.k])));
+}
+document.querySelectorAll("#fwP button").forEach(b => b.addEventListener("click", () => { FW.p = b.dataset.v; fwRender(); }));
+document.querySelectorAll("#fwE button").forEach(b => b.addEventListener("click", () => { FW.e = b.dataset.v; fwRender(); }));
+$("fwS").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; FW.s[b.dataset.k] = !FW.s[b.dataset.k]; fwRender(); });
+fwRender();
+
+// ===== Т4.10, раздел 1: кто кого включает (общий t33Quiz) =====
+t33Quiz("fc", [
+  ["Сработал один дымовой в зоне с алгоритмом C. Включать дымоудаление?", ["Нет: «Внимание», ждём второй", "Да, сразу", "Да, но без подпора"], 0,
+    "В «Внимании» стартовый сигнал ППУ запрещён (ГОСТ Р 53325-2012, п. 7.3.3). «Пожар» — после второго извещателя того же помещения (СП 484, п. 6.4.4)."],
+  ["Заказчик просит: «Пусть газ в серверной пускается от кнопки ИПР у двери».", ["Нельзя: от ИПР тушение не пускают", "Можно, если кнопка рядом", "Можно с задержкой"], 0,
+    "СП 484, п. 7.1.15: пуск АУП от ИПР не допускается (кроме модульных водяных по заданию). Для ручного пуска у входа — УДП «Пуск пожаротушения» (п. 7.6.13)."],
+  ["Нажали ИПР на лестничной клетке. Что можно включить?", ["Только то, что по проекту и так включается от любой зоны отсека", "ДУ того этажа, где кнопка", "Ничего"], 0,
+    "СП 484, п. 7.1.16: лестница общая для всех этажей — по ней не понять, где пожар. Например, вентиляция стоп, лифты — да; зонная ДУ и оповещение по зонам — нет."],
+  ["Чем УДП отличается от ИПР?", ["УДП пускает одну систему одной зоны, он не красный", "Ничем, это одна кнопка", "УДП красный с домиком"], 0,
+    "УДП — «Пуск дымоудаления», «Пуск пожаротушения» (СП 484, п. 7.1.9), цвет не красный, вместо домика надпись (ГОСТ Р 53325, п. 7.4.6). ИПР говорит «пожар здесь»."],
+  ["За сколько прибор управления обязан отреагировать на стартовый сигнал?", ["Не дольше 3 с", "Не дольше 30 с", "Как получится"], 0,
+    "ГОСТ Р 53325-2012, п. 7.4.4. Выходы «Пуск» и «Неисправность» для передачи дальше — не дольше 10 с (п. 7.4.5)."],
+  ["На ПНР хочется, чтобы лифты уходили на основной этаж от любого «Внимания» — «так надёжнее».", ["Нельзя: логика — по проекту, и во «Внимании» команд нет", "Можно, это безопаснее", "Можно, если предупредить лифтёров"], 0,
+    "Алгоритм определяет проект (СП 484, п. 7.1.13); изменил — система не по проекту, комиссия не примет (Т6.4). И старт по «Вниманию» запрещён (ГОСТ Р 53325, п. 7.3.3)."],
+]);   // «Внимание» — без команд; от ИПР — не тушение; лестница — только общее для отсека.
+
+// ===== Т4.10, раздел 2: вентиляция при пожаре (общий t33Quiz) =====
+t33Quiz("fv", [
+  ["Пожар на 3-м этаже. Что делает приточно-вытяжная установка офиса?", ["Выключается, НО клапаны закрываются", "Работает на полную — проветрить", "Работает, но только на вытяжку"], 0,
+    "СП 7.13130.2013, п. 6.24: автоматическое отключение при пожаре и закрытие нормально открытых клапанов. Иначе она подаёт воздух огню и разносит дым."],
+  ["В каком порядке пускают вытяжку ДУ и подпор?", ["Вытяжка раньше подпора на 20–30 с", "Подпор раньше вытяжки", "Одновременно"], 0,
+    "СП 7.13130, п. 7.20. Вытяжка сначала тянет дым в шахту; подпор раньше прижал бы дым к людям (объяснение — общая практика)."],
+  ["Огнезадерживающий клапан с возвратной пружиной. Как его закрывают по «Пожару»?", ["Снимают питание с привода — закрывает пружина", "Подают 230 В на «закрыть»", "Вручную"], 0,
+    "Питание держит заслонку открытой; обесточили — пружина закрыла (общая практика). СП 7.13130, п. 6.4 прямо требует закрытие обесточиванием в частном случае — у венткамеры с общим с подпором воздухозабором. Помнишь Т8.6: куда встанет клапан без питания."],
+  ["Дымовой клапан (НЗ) при пожаре…", ["Открывается: через него тянут дым", "Закрывается", "Не двигается"], 0,
+    "СП 7.13130, пп. 3.8, 3.9: нормально закрытый — открываемый при пожаре; при пропаже питания привода остаётся в положении «пожар» (п. 7.19)."],
+  ["В отсеке четыре зоны ДУ. Можно ли пускать ДУ от ИПР коридора?", ["Нет: п. 7.7.9", "Да, от ближайшей зоны", "Да, все четыре сразу"], 0,
+    "СП 484, п. 7.7.9: при нескольких зонах ДУ в отсеке от ручных извещателей ДУ не управляют — кнопку могли нажать не там, где горит (п. 7.1.14)."],
+  ["Откуда ещё, кроме сигнализации, можно пустить дымоудаление?", ["С пульта и от УДП у выходов или в пожарных шкафах", "Только с прибора", "Только кнопкой «Пуск» на шкафе"], 0,
+    "СП 7.13130, п. 7.20: автоматически — от сигнализации или тушения; дистанционно — с пульта дежурной смены и от устройств дистанционного пуска."],
+]);   // Общеобменная — стоп; вытяжка раньше подпора на 20–30 с; НО — закрыть, НЗ — открыть.
+
+// ===== Т4.10, раздел 3: лифты и двери (общий t33Quiz) =====
+t33Quiz("fd", [
+  ["Лифт с людьми едет вверх, пришёл «Пожар». Что он сделает?", ["Встанет на ближайшем, не открывая двери, и поедет на основной этаж", "Довезёт людей до их этажа", "Встанет и откроет двери"], 0,
+    "ГОСТ 34442-2018, п. 5.3.2 e: остановиться на ближайшем возможном этаже и без открывания дверей ехать на назначенный этаж; там открыть двери (п. 5.3.6)."],
+  ["Оборвался провод «Пожар» от прибора к лифту. Что будет?", ["Лифт перейдёт в «Пожарную опасность»", "Ничего, пока нет пожара", "Лифт встанет между этажами"], 0,
+    "ГОСТ 34442, п. 5.2: разрыв связи переводит лифт в этот режим. Поэтому СП 484, п. 5.17 разрешает линию к лифтам без автоматического контроля."],
+  ["Куда едет лифт в режиме «Пожарная опасность»?", ["На основной назначенный этаж — обычно этаж главного входа", "На верхний этаж", "На ближайший"], 0,
+    "ГОСТ 34442, п. 5.1.2; основной посадочный этаж — этаж главного входа (ГОСТ 34305-2017, п. 3.5). Пожар на нём самом — альтернативный этаж."],
+  ["За сколько должны открыться турникеты в холле после обнаружения пожара?", ["Не дольше 10 с", "Не дольше 60 с", "Когда охранник нажмёт"], 0,
+    "СП 3.13130.2026, п. 7.2.9: автоматически, за время не больше 10 с — эвакуационные двери СКУД, калитки, турникеты на путях эвакуации."],
+  ["Кто подключает сигнал «Пожар» внутри станции управления лифтом?", ["Лифтовая организация", "Слаботочник", "Электрик ТСЖ"], 0,
+    "Сигнализация — не зона лифтовой организации (ГОСТ 34442, сноска к п. 5.1.1), а станция лифта — не твоя: слаботочник ведёт линию до указанных клемм (общая практика; Т4.7)."],
+  ["По «Пожару» включили аварийное освещение и выключили рабочее «чтобы не перегружать». Верно?", ["Нет: рабочее выключать нельзя", "Да, так экономнее", "Да, так требует СП"], 0,
+    "СП 3.13130.2026, п. 7.2.4: включение эвакуационного освещения не должно приводить к отключению рабочего."],
+]);   // Лифт — на основной этаж, двери открыть; обрыв = «Пожарная опасность»; двери СКУД — ≤ 10 с.
+
+// ===== Т4.10, раздел 4: пуск тушения (общий t33Quiz) =====
+t33Quiz("fu", [
+  ["Нужна ли пожарная сигнализация, чтобы спринклер начал лить воду?", ["Нет: тепловой замок вскрывается сам", "Да, нужен «Пожар» по C", "Да, нужен ИПР"], 0,
+    "СП 485, пп. 3.77, 3.88: ороситель срабатывает от тепла; СП 484, п. 7.3.1 — сигналов из зон сигнализации не требуется. Сигнал установки (СПЖ) сам включает СОУЭ и ДУ."],
+  ["Открыли дверь серверной с газовым тушением. Что с установкой?", ["«Автоматика отключена», табло над входом", "Газ выйдет быстрее", "Ничего"], 0,
+    "СП 484, п. 7.6.3: при открытии дверей — «Автоматика отключена» с табло над входом. Человек внутри — газ не должен выйти на него."],
+  ["Люди выходят за 15 с, клапан вентиляции закрывается за 25 с. Задержка выпуска газа?", ["Не меньше 25 с", "10 с — минимум", "15 с"], 0,
+    "СП 485, п. 9.7.1: на эвакуацию и закрытие клапанов, но не меньше 10 с; время закрытия клапанов не больше задержки. Наибольшее — 25 с; с шагом 10 с прибор ставит 30."],
+  ["Какие надписи над дверью газовой серверной?", ["Снаружи «Автоматика отключена», «Газ — не входить!»; изнутри «Газ — уходи!»", "Только «Выход»", "«Пожар» и «Тревога»"], 0,
+    "СП 484, п. 7.6.5. Своя сигнализация установки СОУЭ здания не заменяет (п. 7.6.8)."],
+  ["Как проверяют пуск газового тушения на комплексных испытаниях?", ["На имитаторах, пуск заблокирован", "Настоящим баллоном", "Не проверяют"], 0,
+    "Пусковые цепи отключают и подключают имитаторы (ГОСТ Р 59638, Б.4.8; Т6.4). Баллоны и пиропатроны — только обслуживающая организация."],
+  ["Какие режимы обязан уметь прибор управления газом?", ["Автоматический, ручной, блокировка — по каждому направлению", "Только автоматический", "Только ручной"], 0,
+    "ГОСТ Р 53325-2012, п. 7.4.2 а; там же — задержка не меньше 30 с с шагом не больше 10 с, пауза, досрочный пуск и отмена (пп. 7.4.2 б, в)."],
+]);   // Спринклер — сам; газ — по C, табло, задержка ≥ 10 с; проверки — на имитаторах.
+
+// ===== Т4.10, раздел 5: нужен ли контроль и FR (общий t33Quiz) =====
+t33Quiz("fk", [
+  ["Линия пуска вентилятора дымоудаления. Нужен ли контроль?", ["Да, обрыв и КЗ", "Нет, если линия короткая", "Только обрыв"], 0,
+    "СП 484, п. 5.17: обрыв — вентилятор не пустится, это опасное состояние; исключения его не касаются. ГОСТ Р 53325, п. 7.4.1 в — обрыв и КЗ ≤ 100 с."],
+  ["Линия «отключить приточную установку»: при обрыве установка выключается. Контроль?", ["Можно без контроля", "Обязателен", "Только радио"], 0,
+    "СП 484, п. 5.17: линии отключения инженерных систем — без контроля, если при неисправности системы будут отключены."],
+  ["Линия к НО огнезадерживающему клапану с возвратной пружиной. Нужен ли FR?", ["Можно без FR", "Только FR 2 ч", "Только FR 1 ч"], 0,
+    "СП 6.13130.2025, п. 6.3 г: пережгло кабель — пропало питание — пружина закрыла клапан. Кроме реверсивных приводов, которые закрываются подачей питания."],
+  ["Сколько должна работать в огне линия к дымовому (НЗ) клапану?", ["0,25 ч", "2 ч", "Не нормируется"], 0,
+    "СП 6.13130.2025, п. 6.17, табл. 6.2: противопожарный клапан и дымовой люк — 0,25 ч. Лифты для пожарных — 2 ч, СОУЭ — 1 ч."],
+  ["Как контролируют линию к пиропатрону?", ["Минимум на обрыв: норма допускает только обрыв", "Никак", "Только на КЗ"], 0,
+    "СП 484, п. 5.17 и ГОСТ Р 53325, п. 7.4.1 в (примечание): для пиропатронов допускается контроль только на обрыв (обрыв и КЗ — тоже можно); так же у устройств с питанием выше 150 В."],
+  ["Сигнал «Пожар» в станцию лифта. Контроль?", ["Можно без, если обрыв переводит лифт в «Пожарную опасность»", "Обязателен всегда", "Нужен FR 2 ч"], 0,
+    "СП 484, п. 5.17; ГОСТ 34442, п. 5.2 — обрыв включает режим. FR 2 ч — у лифтов для пожарных (табл. 6.2)."],
+]);   // Без контроля — только если обрыв сам даёт безопасное; без FR — по п. 6.3.
 // ▲ Т4 · тренажёры
 // ▼ Т6 · тренажёры · поток Б: тренажёры уроков Т6
 // ===== Т6: тренажёр «шаги по порядку» — нажимаешь шаги, ошибёшься — скажет, какой нужен сейчас и почему =====
@@ -20901,6 +21473,7 @@ const MODS = [
   { id:"m47", c:"Т4.7", n:"Домофон и диспетчерская связь", d:"Панель, блоки коммутации, трубка, замок; координатный, цифровой, IP; лифт и экстренная связь при пожаре", s:[["domsost","Из чего состоит домофон"],["domvid","Виды и провода"],["dispsv","Лифт и экстренная связь"]] },
   { id:"m48", c:"Т4.8", n:"СКС: кроссы, длины, тест", d:"Розетка, кабель и кросс, шкаф; 90 + 10 м, жара, категории 5e, 6, 6A; раскрутка и маркировка; сертифицирующий тестер", s:[["sksstr","Из чего состоит СКС"],["skskat","Длины и категории"],["sksmont","Монтаж и маркировка"],["skstest","Тестирование линии"]] },
   { id:"m49", c:"Т4.9", n:"Единое время и офисная АТС", d:"Часовая станция, NTP, стрелочные часы; аналоговые линии, FXS и FXO; IP-АТС, SIP и канал на разговоры", s:[["edvrem","Единое время"],["atsan","Офисная АТС"],["atsip","IP-АТС и SIP"]] },
+  { id:"m410", c:"Т4.10", n:"Управление при пожаре", d:"Кто кого включает по «Пожару»: вентиляция стоп, дымоудаление и подпор, лифты вниз, двери СКУД, пуск тушения; контроль линий и огнестойкость", s:[["upzcep","Цепочка и кнопки"],["upzdym","Вентиляция и дымоудаление"],["upzlift","Лифты, двери, свет"],["upztush","Пуск тушения"],["upzlin","Контроль линий"]] },
   // ▲ Т4 · MODS
   // ▼ Т6 · MODS · поток Б (чаты 22–24)
   { id:"m61", c:"Т6.1", n:"Исполнительная документация", d:"Акт скрытых работ, кабельный журнал, протоколы изоляции и СКС, сдача и где искать нормы", s:[["ispdok","ИД и скрытые работы"],["kabzhur","Журнал, схемы, таблицы"],["protokol","Протоколы замеров"],["sdacha","Сдача и нормы"]] },
