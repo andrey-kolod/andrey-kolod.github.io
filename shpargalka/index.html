@@ -591,6 +591,9 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <!-- ▼ Т8 · формулы · поток А -->
               <!-- ▲ Т8 · формулы -->
               <!-- ▼ Т5 · формулы · поток А -->
+              <tr><td class="fm">n = Rт ÷ Rизм</td><td><b>линия RS-485</b>: сколько терминаторов</td><td>омы между A и B, все приборы выключены; Rт — паспорт (у «Болида» 620 Ом)</td><td class="ex">620 ÷ 310 = 2 — норма</td><td><button type="button" class="preset" data-zk="rsT">Посчитать</button></td></tr>
+              <tr><td class="fm">(регистр − 65 536, если со знаком и > 32 767) × множитель</td><td><b>Modbus</b>: число из регистра</td><td>множитель и знак — карта регистров в паспорте</td><td class="ex">65 526 → −10 × 0,1 = −1,0 °C</td><td><button type="button" class="preset" data-zk="regV">Посчитать</button></td></tr>
+              <tr><td class="fm">круг = N × ((20 + 2r) × 11 ÷ скорость + ответ прибора)</td><td><b>Modbus RTU</b>: опрос линии</td><td>как быстро диспетчер увидит изменение; 11 бит на символ</td><td class="ex">10 приборов, 9 600 → ≈ 0,38 с</td><td><button type="button" class="preset" data-zk="mbT">Посчитать</button></td></tr>
               <!-- ▲ Т5 · формулы -->
             </tbody>
           </table>
@@ -10042,6 +10045,352 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
       <!-- ▼ Т8 · разделы · поток А: разделы уроков Т8 -->
       <!-- ▲ Т8 · разделы -->
       <!-- ▼ Т5 · разделы · поток А: разделы уроков Т5 -->
+      <section class="sec" id="rs485">
+        <details class="acc" data-acc="rs485">
+          <summary><span class="acc-t"><span class="eyebrow">Т5.1 · разделы 1–2 из 5 · пара и линия</span>
+          <h2>RS-485: два провода, цепочка и терминаторы</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>RS-485 — дорога, не язык.</b> Одна витая пара на всех, сигнал — разница между A и B, говорит один.
+          Линия — цепочкой, терминаторы только на двух концах: у большинства приборов «Болида» 620 Ом, между A и B при выключенных приборах — 310 Ом.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>RS-485</b></td><td>интерфейс: как передавать данные по паре проводов (вольты, длина, сколько приборов)</td></tr>
+            <tr><td><b>A, B</b></td><td>провода одной пары; сигнал — разница между ними. Названия у производителей бывают наоборот</td></tr>
+            <tr><td><b>«0 В»</b></td><td>общий провод — минус питания приборов (Т2.4)</td></tr>
+            <tr><td><b>Т, терминатор</b></td><td>согласующий резистор на конце линии: гасит «эхо»</td></tr>
+            <tr><td><b>«С2000-ПИ»</b></td><td>повторитель «Болида»: продлевает линию, за ним — новая со своими концами</td></tr>
+            <tr><td><b>РИП, ПНР</b></td><td>резервированный источник питания; пусконаладочные работы</td></tr>
+            <tr><td><b>ИМ, РЭ</b></td><td>инструкция по монтажу; руководство по эксплуатации прибора</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: цепочка, звезда, отвод</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 250" role="img" aria-label="Правильно: цепочка. Терминатор на пульте С2000М, кабель идёт через блоки 1, 2, 3, второй терминатор на блоке 3. Неправильно: звезда — от пульта три луча к трём блокам, у линии четыре конца. Отвод от магистрали к блоку — у Болида не длиннее 50 метров, по Modbus не длиннее 20 метров.">
+            <text class="t b" x="10" y="24" style="fill:var(--ok)">ПРАВИЛЬНО — цепочка: кабель заходит в прибор и выходит к следующему</text>
+            <line x1="60" y1="70" x2="740" y2="70" stroke="var(--fg)" stroke-width="3"/>
+            <rect class="box" x="20" y="52" width="100" height="36" rx="6"/><text class="t m" x="70" y="75" text-anchor="middle">«С2000М»</text>
+            <rect class="box" x="220" y="52" width="90" height="36" rx="6"/><text class="t m" x="265" y="75" text-anchor="middle">блок 1</text>
+            <rect class="box" x="410" y="52" width="90" height="36" rx="6"/><text class="t m" x="455" y="75" text-anchor="middle">блок 2</text>
+            <rect class="box" x="640" y="52" width="90" height="36" rx="6"/><text class="t m" x="685" y="75" text-anchor="middle">блок 3</text>
+            <rect x="58" y="30" width="24" height="18" rx="3" fill="var(--gold)"/><text class="t m" x="70" y="44" text-anchor="middle" style="fill:var(--on-gold)">Т</text>
+            <rect x="673" y="30" width="24" height="18" rx="3" fill="var(--gold)"/><text class="t m" x="685" y="44" text-anchor="middle" style="fill:var(--on-gold)">Т</text>
+            <text class="t m mu" x="96" y="44">← Т: 620 Ом, только на двух концах</text>
+            <line x1="560" y1="70" x2="560" y2="110" stroke="var(--fg)" stroke-width="3"/><rect class="box" x="520" y="110" width="80" height="30" rx="6"/><text class="t m" x="560" y="130" text-anchor="middle">блок 4</text>
+            <text class="t m mu" x="510" y="132" text-anchor="end">отвод: «Болид» ≤ 50 м, Modbus ≤ 20 м, без Т</text>
+            <text class="t b" x="10" y="172" style="fill:var(--bad)">НЕПРАВИЛЬНО — звезда</text>
+            <rect class="box" x="20" y="190" width="100" height="32" rx="6"/><text class="t m" x="70" y="211" text-anchor="middle">«С2000М»</text>
+            <line x1="120" y1="206" x2="200" y2="206" stroke="var(--fg)" stroke-width="3"/>
+            <line x1="200" y1="206" x2="300" y2="182" stroke="var(--fg)" stroke-width="3"/><line x1="200" y1="206" x2="300" y2="206" stroke="var(--fg)" stroke-width="3"/><line x1="200" y1="206" x2="300" y2="232" stroke="var(--fg)" stroke-width="3"/>
+            <text class="t m" x="310" y="187">блок 1</text><text class="t m" x="310" y="211">блок 2</text><text class="t m" x="310" y="237">блок 3</text>
+            <text class="t" x="400" y="200">четыре конца — эхо с каждого, а Т ставят два</text>
+            <text class="t mu" x="400" y="226">у «Болида» — только через «С2000-ПИ» (ИМ, п. 4.1.2)</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: собери линию RS-485</h4></summary>
+          <p class="note" style="margin:0 0 12px">Линия «Болида»: пульт и три блока. Ставь терминаторы, меняй длину, отвод и питание — увидишь, кто отвечает,
+            что покажет мультиметр между A и B (всё выключено) и почему.</p>
+          <div class="psu-grid">
+            <div class="ctl">
+              <div><span class="lbl">Как проложена</span><div class="seg" id="rlTopo">
+                <button type="button" data-v="c" aria-pressed="true">Цепочка</button><button type="button" data-v="s" aria-pressed="false">Звезда</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Перемычка терминатора (нажми, чтобы поставить или снять)</span><div class="seg" id="rlT">
+                <button type="button" data-v="0" aria-pressed="true">«С2000М»</button><button type="button" data-v="1" aria-pressed="false">блок 1</button><button type="button" data-v="2" aria-pressed="false">блок 2</button><button type="button" data-v="3" aria-pressed="true">блок 3</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Питание</span><div class="seg" id="rlPsu">
+                <button type="button" data-v="1" aria-pressed="true">Один РИП на всех</button><button type="button" data-v="2" aria-pressed="false">Блок 3 — свой РИП</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Провода между приборами</span><div class="seg" id="rl0">
+                <button type="button" data-v="1" aria-pressed="true">A, B и «0 В»</button><button type="button" data-v="0" aria-pressed="false">Только A и B</button></div></div>
+              <div style="margin-top:10px"><span class="lbl">Блок 2</span><div class="seg" id="rlAB">
+                <button type="button" data-v="0" aria-pressed="true">A и B как надо</button><button type="button" data-v="1" aria-pressed="false">A и B перепутаны</button></div></div>
+              <div style="margin-top:10px"><label class="lbl" for="rlL">Длина линии: <b id="rlLv"></b></label><input id="rlL" type="range" min="100" max="4000" step="100" value="1200"></div>
+              <div style="margin-top:10px" id="rlBrW"><label class="lbl" for="rlBr">Отвод к блоку 2: <b id="rlBrv"></b></label><input id="rlBr" type="range" min="0" max="100" step="5" value="0"></div>
+            </div>
+            <div>
+              <svg class="mini" style="margin-top:0" viewBox="0 0 340 200" role="img" aria-label="Линия: пульт С2000М и три блока; золотые метки Т — терминаторы; рамка блока зелёная — отвечает, жёлтая — сбоит, красная — молчит."><g id="rlG"></g></svg>
+              <div class="readout" aria-live="polite">
+                <div><b class="txt" id="rlR"></b><span>между A и B, всё выключено</span></div>
+                <div><b class="txt" id="rlN"></b><span>терминаторов</span></div>
+                <div><b class="txt" id="rlS"></b><span>связь</span></div>
+              </div>
+              <div class="mm-msg" id="rlMsg" aria-live="polite"></div>
+              <div style="margin-top:12px"><button type="button" class="preset" id="rlRnd">🎲 Линия с ошибкой — найди её</button> <button type="button" class="preset" id="rlOk">↺ Как надо</button></div>
+            </div>
+          </div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Числа линии</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Сигнал</b></td><td>передатчик ≥ 1,5 В разницы на 54 Ом, приёмнику хватает 0,2 В; общий сдвиг −7…+12 В (TI SLLA272)</td></tr>
+              <tr><td><b>Длина</b></td><td>«Болид» — до 3 000 м при 0,5 мм², при 0,2 мм² — до 1 200 м (ИМ «С2000М», п. 4.1.3); ориентир стандарта ~1 200 м при 100 кбит/с; Modbus — 1 000 м до 9 600 бит/с</td></tr>
+              <tr><td><b>Провод</b></td><td>«Болид»: каждый провод от пульта до дальнего прибора ≤ 200 Ом (руководство «С2000М», п. 2.1.2)</td></tr>
+              <tr><td><b>Приборов</b></td><td>«С2000М» — до 127; стандарт — 32 единичные нагрузки (Modbus — 32 без повторителя)</td></tr>
+              <tr><td><b>Отвод</b></td><td>«Болид» ≤ 50 м, длиннее и «звезда» — через «С2000-ПИ»; Modbus ≤ 20 м; на отводе Т нет</td></tr>
+              <tr><td><b>Терминатор</b></td><td>у большинства приборов «Болида» 620 Ом (у блоков — перемычка у A, B), у «С2000-Ethernet» — 150 Ом; автоматика обычно 120 Ом; Modbus — 150 Ом или 120 Ом + 1 нФ</td></tr>
+              <tr><td><b>Экран</b></td><td>«Болид» — при сильных помехах (Т2.4); Modbus — обязателен, заземлён на одном конце (V1.02, п. 3.6)</td></tr>
+              <tr><td><b>Кабель</b></td><td>витая пара, у «Болида» с 100 м — обязательно (ИМ, п. 4.1.1); 300 мм от силовых (СП 6.13130.2025, п. 6.4)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Проверка мультиметром на ПНР</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Все приборы выключены</b></td><td>иначе прибор покажет их вольты, а не омы. На ПНР — до постановки на дежурство</td></tr>
+              <tr><td><b>Работающий объект</b></td><td>не сам: по согласованию с ответственным, предупредив пульт; выключать штатно — выключатель РИП и его АКБ; 230 В не трогать (Т2.1); группа не ниже II (РЭ «Сигнал-20П», п. 5.1.1)</td></tr>
+              <tr><td><b>310 Ом</b></td><td>два по 620 — норма («Болид»); у 120 Ом норма ≈ 60 Ом</td></tr>
+              <tr><td><b>620 Ом</b></td><td>терминатор один — на втором конце забыли перемычку</td></tr>
+              <tr><td><b>≈ 207 Ом</b></td><td>три — лишний у прибора не на конце</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Сколько терминаторов по омам: <button type="button" class="preset" data-zk="rsT">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>A и B — одна пара</b><span>иначе помеха не вычитается (Т1.7, Т2.4)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Разные РИП — «0 В» соединить</b><span>свободной парой или незаземлённым экраном (ИМ «С2000М», п. 4.1.5); сам «0 В» не заземлять, в крайнем случае — в одной точке (Т2.4)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Перепутал A и B — не страшно</b><span>прибор просто молчит; при снятом питании поменять местами (РЭ «С2000-Ethernet», табл. 14)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Терминатор на каждом приборе</b><span>омы делятся (Т1.3), передатчик не вытягивает</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«Звезда» от пульта</b><span>много концов — эхо; только через «С2000-ПИ»</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="mbadr">
+        <details class="acc" data-acc="mbadr">
+          <summary><span class="acc-t"><span class="eyebrow">Т5.1 · раздел 3 из 5 · адреса и опрос</span>
+          <h2>Адреса, скорость, опрос: один мастер, один язык</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Мастер спрашивает по очереди, отвечает тот, чей адрес.</b> Скорость, формат и протокол — одинаковые
+          у всех, адрес — у каждого свой. Новые приборы — по одному: с завода адрес у всех один (у «Болида» 127).</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>Мастер, ведомый</b></td><td>кто спрашивает (пульт, контроллер, SCADA) и кто только отвечает</td></tr>
+            <tr><td><b>бит/с</b></td><td>скорость: битов в секунду — 9 600, 19 200</td></tr>
+            <tr><td><b>8N1, 8E1</b></td><td>8 бит данных, без чётности / с проверкой на чётность, 1 стоп-бит</td></tr>
+            <tr><td><b>Протокол</b></td><td>язык линии: «Орион» у «Болида», Modbus у автоматики, свой у ОВЕН с завода</td></tr>
+            <tr><td><b>SCADA</b></td><td>программа диспетчера (Т5.2)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: мастер опрашивает</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 220" role="img" aria-label="Мастер спрашивает прибор 3 — слышат все, отвечает только прибор 3. Мастер спрашивает прибор 4 — тишина, ждёт таймаут, спрашивает ещё раз и сообщает потерю связи. Одинаково у всех: скорость, формат, протокол. Разное: адрес.">
+            <text class="t" x="10" y="30">мастер ──▶ «Прибор 3, что у тебя?»</text><text class="t m mu" x="440" y="30">слышат все, отвечает только адрес 3</text>
+            <text class="t" x="10" y="58">прибор 3 ──▶ «Я 3: всё в норме»</text>
+            <text class="t" x="10" y="86">мастер ──▶ «Прибор 4, что у тебя?»   … тишина … таймаут … ещё раз</text>
+            <text class="t b" x="10" y="114" style="fill:var(--bad)">«потеря связи с прибором 4»</text><text class="t m mu" x="300" y="114">так «С2000М» сообщает о блоке (Т4.0)</text>
+            <text class="t b" x="10" y="160" style="fill:var(--ok)">ОДИНАКОВО у всех:</text><text class="t" x="200" y="160">скорость · формат (8N1, 8E1) · протокол · один мастер</text>
+            <text class="t b" x="10" y="190" style="fill:var(--warn)">РАЗНОЕ:</text><text class="t" x="200" y="190">адрес — «Болид» 1–127 (с завода 127), Modbus 1–247, 0 — «всем»</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: нет связи — что проверить</h4></summary>
+          <p class="note" style="margin:0 0 12px">Что случилось на линии — выбери, где искать. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="mbqQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="mbqO"></div>
+          <div class="mm-msg" id="mbqMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="mbqNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Пропала связь — где искать</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>У всех</b></td><td>общее: кабель у мастера, настройки его порта, питание, «0 В»</td></tr>
+              <tr><td><b>У одного</b></td><td>его адрес, скорость, клеммы, отвод</td></tr>
+              <tr><td><b>После нового прибора</b></td><td>одинаковый адрес или лишний терминатор на новом</td></tr>
+              <tr><td><b>То есть, то нет</b></td><td>два прибора с одним адресом, помеха, терминаторы</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Заводские настройки — примеры</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>«Болид», «Орион»</b></td><td>классический — 9 600 бит/с, без чётности, новые версии быстрее (РЭ прибора); адрес 127 (РЭ «С2000-ПП», п. 2.3; РЭ «Сигнал-20П», табл. 5.1)</td></tr>
+              <tr><td><b>Modbus RTU по спецификации</b></td><td>19 200 бит/с, 8E1; обязательны 9 600 и 19 200 (V1.02, пп. 2.5.1, 3.2)</td></tr>
+              <tr><td><b>ОВЕН МВ110-224.2А</b></td><td>9 600, 8N1, адрес 16, протокол ОВЕН — Modbus включают в настройках (РЭ, табл. 7.1)</td></tr>
+              <tr><td><b>Твой прибор</b></td><td>только паспорт и меню; записать в таблицу линии: прибор — адрес — скорость — формат</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Новые приборы — по одному</b><span>«другие приборы … отключены от интерфейса» (РЭ «Сигнал-20П», п. 5.1.4)</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Одна линия — один мастер, один протокол</b><span>события «Болида» в Modbus — через «С2000-ПП»</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Modbus-счётчик на линию «Болида»</b><span>«раз там RS-485» — языки разные, мастеров два</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Сменить скорость только мастеру</b><span>приборы перестанут понимать — выглядит как обрыв</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="modbus">
+        <details class="acc" data-acc="modbus">
+          <summary><span class="acc-t"><span class="eyebrow">Т5.1 · раздел 4 из 5 · Modbus RTU</span>
+          <h2>Modbus RTU: регистры, функции, кадр</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>Регистр — ячейка с номером, в ней число 0–65 535.</b> Что это за число — карта регистров в паспорте:
+          множитель и знак. 03 — прочитать, 06 и 16 — записать. Ответ-ошибка — связь есть; тишина — линия или настройки.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>RTU</b></td><td>Modbus по RS-485: адрес, функция, данные, CRC</td></tr>
+            <tr><td><b>CRC</b></td><td>контрольная сумма — 2 байта в конце кадра, младший первым</td></tr>
+            <tr><td><b>0x, hex</b></td><td>шестнадцатеричная запись: 0–9 и A–F; байт 00…FF (0…255)</td></tr>
+            <tr><td><b>int16, uint16</b></td><td>целое со знаком (−32 768…32 767) / без знака (0…65 535)</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: запрос 03 и ответ</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Запрос мастера: адрес 05, функция 03, с какого регистра 00 00, сколько 00 02, CRC. Ответ прибора: 05, 03, 04 байта, регистр 0 равен 00 E6, то есть 230, по паспорту умножить на 0,1 — 23,0 градуса; регистр 1 равен 01 2C, то есть 300 — 30,0 процента; CRC.">
+            <text class="t b" x="10" y="26">ЗАПРОС мастера: прочитай у прибора 5 два регистра с 0</text>
+            <rect class="box" x="10" y="38" width="90" height="34" rx="4"/><text class="t m" x="55" y="60" text-anchor="middle">05 адрес</text>
+            <rect class="box" x="104" y="38" width="110" height="34" rx="4"/><text class="t m" x="159" y="60" text-anchor="middle">03 функция</text>
+            <rect class="box" x="218" y="38" width="160" height="34" rx="4"/><text class="t m" x="298" y="60" text-anchor="middle">00 00 с какого</text>
+            <rect class="box" x="382" y="38" width="160" height="34" rx="4"/><text class="t m" x="462" y="60" text-anchor="middle">00 02 сколько</text>
+            <rect class="box" x="546" y="38" width="90" height="34" rx="4"/><text class="t m" x="591" y="60" text-anchor="middle">CRC</text>
+            <text class="t b" x="10" y="108">ОТВЕТ прибора 5</text>
+            <rect class="box" x="10" y="120" width="90" height="34" rx="4"/><text class="t m" x="55" y="142" text-anchor="middle">05</text>
+            <rect class="box" x="104" y="120" width="110" height="34" rx="4"/><text class="t m" x="159" y="142" text-anchor="middle">03</text>
+            <rect class="box" x="218" y="120" width="100" height="34" rx="4"/><text class="t m" x="268" y="142" text-anchor="middle">04 байта</text>
+            <rect class="box" x="322" y="120" width="160" height="34" rx="4" style="stroke:var(--ok)"/><text class="t m" x="402" y="142" text-anchor="middle">00 E6 регистр 0</text>
+            <rect class="box" x="486" y="120" width="160" height="34" rx="4" style="stroke:var(--warn)"/><text class="t m" x="566" y="142" text-anchor="middle">01 2C регистр 1</text>
+            <rect class="box" x="650" y="120" width="90" height="34" rx="4"/><text class="t m" x="695" y="142" text-anchor="middle">CRC</text>
+            <text class="t" x="10" y="190" style="fill:var(--ok)">00 E6 = 0 × 256 + 230 = 230 → паспорт «× 0,1 °C» → 23,0 °C</text>
+            <text class="t" x="10" y="216" style="fill:var(--warn)">01 2C = 1 × 256 + 44 = 300 → «× 0,1 %» → 30,0 %</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: прочитай ответ Modbus</h4></summary>
+          <p class="note" style="margin:0 0 12px">Настоящие кадры с контрольной суммой: что ответил прибор? Почему — появится сразу. Каждый раз — новые числа.</p>
+          <div class="mm-msg warn" id="mbrQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="mbrO"></div>
+          <div class="mm-msg" id="mbrMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="mbrNext">🎲 Следующий кадр</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Таблицы и функции</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>Holding registers</b></td><td>числа: читать <b>03</b> (до 125), писать <b>06</b> — один, <b>16</b> — до 123</td></tr>
+              <tr><td><b>Input registers</b></td><td>числа, только читать — <b>04</b></td></tr>
+              <tr><td><b>Coils</b></td><td>биты выходов: читать 01, писать 05, 15</td></tr>
+              <tr><td><b>Discrete inputs</b></td><td>биты входов: только читать 02</td></tr>
+              <tr><td><b>«40001»</b></td><td>= регистр хранения 0 в кадре; в спецификации — «элемент X по адресу X − 1» (V1.1b3, п. 4.4)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Ответ-ошибка или тишина</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>83 01</b></td><td>функции нет — 03 или 04 по паспорту</td></tr>
+              <tr><td><b>83 02</b></td><td>регистра нет — «0» или «40001», карта регистров</td></tr>
+              <tr><td><b>83 03 / 04</b></td><td>недопустимое значение / сбой прибора</td></tr>
+              <tr><td><b>83 0A / 0B</b></td><td>отвечает шлюз: нет пути / прибор за шлюзом не ответил — линия RS-485 за шлюзом</td></tr>
+              <tr><td><b>Тишина</b></td><td>линия, адрес, скорость, формат; испорченную CRC прибор молча выбрасывает (V1.02, п. 2.6)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Число из регистра и время опроса</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>hex → число</b></td><td>старший байт × 256 + младший: 01 2C = 300</td></tr>
+              <tr><td><b>Со знаком</b></td><td>больше 32 767 → минус 65 536: FF F6 = 65 526 → −10</td></tr>
+              <tr><td><b>Множитель</b></td><td>× 0,1 — одна цифра после запятой; у ОВЕН МВ110 — делить на 10^dP, dP — в соседнем регистре (РЭ, п. 8.3)</td></tr>
+              <tr><td><b>Символ</b></td><td>11 бит (8N1 — 10, бывает часто); пауза между кадрами 3,5 символа, быстрее 19 200 — 1,75 мс</td></tr>
+            </table></div>
+            <p class="note" style="margin:8px 0 0">Число из регистра: <button type="button" class="preset" data-zk="regV">Посчитать</button> · Круг опроса: <button type="button" class="preset" data-zk="mbT">Посчитать</button></p>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>Читать (03, 04) — безопасно</b><span>ничего не меняет</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Писать (06, 16) на работающем объекте «проверить»</b><span>только по согласованию с ответственным и по карте регистров</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Число без паспорта</b><span>230 — это 23,0 °C, 230 В или 230 часов?</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Ошибка 02 — «обрыв»</b><span>ответ пришёл — значит, связь есть</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="mbtcp">
+        <details class="acc" data-acc="mbtcp">
+          <summary><span class="acc-t"><span class="eyebrow">Т5.1 · раздел 5 из 5 · Modbus TCP</span>
+          <h2>Modbus TCP: тот же Modbus по сети, шлюз к RS-485</h2></span><span class="acc-i" aria-hidden="true"></span></summary>
+          <div class="acc-b">
+        <p class="lead"><b>IP-адрес + порт 502 + Unit ID.</b> Регистры и функции те же, вместо адреса и CRC — заголовок из 7 байт.
+          За шлюзом — обычный RS-485 со всеми его правилами. Паролей нет: 502 в интернет не выставляют.</p>
+        <details class="panel fold">
+          <summary><h4>Сокращения раздела</h4></summary>
+          <div class="tbl"><table class="pick">
+            <tr><td><b>TCP</b></td><td>правила доставки данных в сети: сама следит, чтобы ничего не потерялось</td></tr>
+            <tr><td><b>IP-адрес, порт</b></td><td>номер прибора в сети (Т3.1); номер «службы» на нём: 80, 554 (Т3.2), Modbus — 502</td></tr>
+            <tr><td><b>Unit ID</b></td><td>номер прибора за шлюзом = его адрес на RS-485</td></tr>
+            <tr><td><b>MBAP</b></td><td>Modbus Application Protocol header — заголовок Modbus TCP, 7 байт</td></tr>
+            <tr><td><b>UDP, VLAN</b></td><td>доставка «без проверки» (быстрее, потерю никто не заметит); виртуальная сеть в коммутаторе (Т3.2)</td></tr>
+            <tr><td><b>Шлюз</b></td><td>переводчик Modbus TCP ↔ RTU: в сети со своим IP, за ним — линия RS-485</td></tr>
+          </table></div>
+        </details>
+        <details class="panel fold">
+          <summary><h4>Схема: прибор в сети и шлюз</h4></summary>
+          <div class="tbl"><svg class="sch" viewBox="0 0 830 230" role="img" aria-label="Ноутбук или SCADA 192.168.1.10 через коммутатор связан со счётчиком Modbus TCP 192.168.1.50 порт 502 и со шлюзом 192.168.1.60 порт 502. За шлюзом линия RS-485 с терминаторами и приборами 1, 2, 3 — их Unit ID равны адресам на линии. Кадр TCP: заголовок 7 байт с Unit ID, функция, данные, CRC нет.">
+            <rect class="box" x="10" y="30" width="150" height="44" rx="6"/><text class="t m" x="85" y="50" text-anchor="middle">ноутбук / SCADA</text><text class="t m mu" x="85" y="68" text-anchor="middle">192.168.1.10</text>
+            <line x1="160" y1="52" x2="260" y2="52" stroke="var(--fg)" stroke-width="3"/>
+            <rect class="box" x="260" y="30" width="110" height="44" rx="6"/><text class="t m" x="315" y="57" text-anchor="middle">коммутатор</text>
+            <line x1="370" y1="42" x2="470" y2="30" stroke="var(--fg)" stroke-width="3"/><line x1="370" y1="64" x2="470" y2="96" stroke="var(--fg)" stroke-width="3"/>
+            <rect class="box" x="470" y="10" width="340" height="40" rx="6"/><text class="t m" x="640" y="35" text-anchor="middle">счётчик Modbus TCP 192.168.1.50 : 502</text>
+            <rect class="box" x="470" y="76" width="340" height="40" rx="6"/><text class="t m" x="640" y="101" text-anchor="middle">шлюз TCP ↔ RTU 192.168.1.60 : 502</text>
+            <line x1="640" y1="116" x2="640" y2="150" stroke="var(--fg)" stroke-width="3" stroke-dasharray="6 4"/><text class="t m mu" x="650" y="138">RS-485</text>
+            <line x1="250" y1="160" x2="810" y2="160" stroke="var(--fg)" stroke-width="3"/>
+            <text class="t m" x="270" y="185">прибор 1 · Unit ID 1</text><text class="t m" x="450" y="185">прибор 2 · Unit ID 2</text><text class="t m" x="630" y="185">прибор 3 · Unit ID 3</text>
+            <text class="t" x="10" y="160">за шлюзом — RS-485:</text>
+            <text class="t m" x="10" y="218">TCP: [заголовок 7 байт, Unit ID] [функция] [данные] — CRC нет · RTU: [адрес] [функция] [данные] [CRC]</text>
+          </svg></div>
+        </details>
+        <details class="panel fold trn">
+          <summary><h4>🎛 Тренажёр: подключись по сети</h4></summary>
+          <p class="note" style="margin:0 0 12px">Ноутбук, программа-мастер и прибор в сети — выбери ответ. Почему — появится сразу.</p>
+          <div class="mm-msg warn" id="mtQ" style="margin:0 0 12px" aria-live="polite"></div>
+          <div class="pd-pts" id="mtO"></div>
+          <div class="mm-msg" id="mtMsg" aria-live="polite"></div>
+          <div style="margin-top:12px"><button type="button" class="preset" id="mtNext">🎲 Следующая ситуация</button></div>
+        </details>
+        <div class="cards">
+          <details class="panel fold">
+            <summary><h4>Что вписать в программу-мастер</h4></summary>
+            <div class="tbl"><table class="pick">
+              <tr><td><b>IP</b></td><td>прибора или шлюза; ноутбук — в той же подсети (Т3.1)</td></tr>
+              <tr><td><b>Порт</b></td><td>502 (Modbus TCP V1.0b, п. 3.1.3), другой — только по паспорту</td></tr>
+              <tr><td><b>Unit ID</b></td><td>за шлюзом — адрес на RS-485; прибор прямо в сети — 255 (0xFF) или 0 по спецификации (п. 4.4.1), точнее — паспорт</td></tr>
+              <tr><td><b>Функция, регистр</b></td><td>из карты регистров (раздел 4)</td></tr>
+            </table></div>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Проверка снизу вверх</h4></summary>
+            <ol class="mistakes steps">
+              <li><span class="n">1</span><div><b>Огонёк порта</b><span>нет — кабель, разъём (Т3.3)</span></div></li>
+              <li><span class="n">2</span><div><b>Свой IP в той же подсети</b><span>Т3.1</span></div></li>
+              <li><span class="n">3</span><div><b>ping прибора</b><span>нет — адрес, маска, VLAN (Т3.2, Т3.4)</span></div></li>
+              <li><span class="n">4</span><div><b>Подключение к :502</b><span>нет — Modbus TCP в приборе выключен или другой порт</span></div></li>
+              <li><span class="n">5</span><div><b>Запрос 03</b><span>ошибка — функция, регистр, Unit ID; ошибка 0B, 0A или тишина за шлюзом — линия RS-485</span></div></li>
+            </ol>
+          </details>
+          <details class="panel fold">
+            <summary><h4>Можно и нельзя</h4></summary>
+            <ul class="mistakes" aria-label="Правила">
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Порт 502 в интернет</b><span>паролей нет — кто достучался, тот и запишет; доступ — как решат проект и владелец сети</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>Сканировать чужую сеть</b><span>только свою и с разрешения (Т3.4)</span></div></li>
+              <li><span class="n no" aria-hidden="true">✗</span><div><b>«С2000-Ethernet» — это Modbus TCP»</b><span>нет: TCP и порта 502 нет, он прозрачно возит байты RS-485 по UDP (РЭ, п. 1.1, табл. 1); Modbus для SCADA — «С2000-ПП»</span></div></li>
+              <li><span class="n yes" aria-hidden="true">✓</span><div><b>За шлюзом — обычный RS-485</b><span>цепочка, терминаторы, адреса, одна скорость</span></div></li>
+            </ul>
+          </details>
+        </div>
+          </div>
+        </details>
+      </section>
       <!-- ▲ Т5 · разделы -->
 
       <!-- ===== Словарь ===== -->
@@ -10274,6 +10623,16 @@ a.preset{text-decoration:none;display:inline-flex;align-items:center}
               <!-- ▼ Т8 · словарь · поток А -->
               <!-- ▲ Т8 · словарь -->
               <!-- ▼ Т5 · словарь · поток А -->
+              <tr><td><b>RS-485</b></td><td>интерфейс («дорога»): пара проводов A и B, сигнал — разница, говорит один (Т5.1)</td></tr>
+              <tr><td><b>Протокол</b></td><td>«язык» линии: «Орион» у «Болида», Modbus у автоматики</td></tr>
+              <tr><td><b>Терминатор</b></td><td>резистор на конце линии RS-485, гасит эхо; только на двух концах; «Болид» 620 Ом</td></tr>
+              <tr><td><b>Мастер, ведомый</b></td><td>кто спрашивает и кто отвечает; на линии один мастер</td></tr>
+              <tr><td><b>Регистр</b></td><td>ячейка прибора Modbus: число 0–65 535; что в ней — карта регистров</td></tr>
+              <tr><td><b>Функции 03, 06, 16</b></td><td>прочитать регистры; записать один; записать несколько</td></tr>
+              <tr><td><b>CRC</b></td><td>контрольная сумма кадра RTU; испорчена — прибор молчит</td></tr>
+              <tr><td><b>Ответ-ошибка</b></td><td>функция + 0x80 и код 01–04: связь есть, вопрос неверный</td></tr>
+              <tr><td><b>Modbus TCP, порт 502</b></td><td>Modbus по сети; адрес — IP + 502 + Unit ID</td></tr>
+              <tr><td><b>Шлюз Modbus</b></td><td>переводчик TCP ↔ RTU; Unit ID = адрес прибора на RS-485</td></tr>
               <!-- ▲ Т5 · словарь -->
             </tbody>
           </table>
@@ -11109,6 +11468,51 @@ const ZK = {
   // ▼ Т8 · ZK · поток А
   // ▲ Т8 · ZK
   // ▼ Т5 · ZK · поток А
+  // Т5.1, раздел 2: сколько терминаторов на линии RS-485 — по омам между A и B (все приборы выключены)
+  rsT: { q:"Сколько терминаторов на линии", t:"Мультиметр между A и B показал омы — сколько стоит терминаторов", f:"n = Rт ÷ Rизм (терминаторы параллельно)",
+    w:"линия RS-485, все приборы выключены; номинал терминатора — паспорт (у «Болида» 620 Ом)", ex1:"620 ÷ 310 = 2 — норма",
+    when:"на ПНР перед включением линии: проверить, что перемычки терминаторов стоят ровно на двух концах. Приборы выключены — иначе мультиметр покажет их вольты, а не омы. На работающем объекте пожарку сам не выключаешь: только по согласованию, предупредив пульт, штатно (выключатель РИП и его АКБ), 230 В не трогать. Внутри приборов есть ещё резисторы, поэтому число чуть ниже расчётного (общая практика).",
+    fields:[["R","Мультиметр показал","Ом",310],["t","Номинал терминатора (паспорт)","Ом",620]],
+    ex:[["«Болид»: 310 Ом",{R:310,t:620}],["«Болид»: 620 Ом",{R:620,t:620}],["Автоматика: 40 Ом при 120",{R:40,t:120}]],
+    calc:v => { if (!(v.R > 0 && v.t > 0)) return [`<div><span class="c">Омы больше нуля.</span></div>`];
+      const n = v.t / v.R, k = Math.round(n);
+      const say = n < 0.6 ? zkOk(false, "", "меньше одного: терминаторов нет или линия оборвана до мультиметра")
+        : k === 2 ? zkOk(true, "2 — на двух концах, норма", "") : k === 1 ? zkOk(false, "", "1 — на втором конце нет перемычки")
+        : zkOk(false, "", `${k} — лишние: сними перемычки у приборов не на концах`);
+      return [zkL("1. Терминаторы стоят параллельно между A и B — омы делятся (Т1.3)", `R = Rт ÷ n → n = Rт ÷ Rизм`),
+        zkL("2. Сколько их", `${qn(v.t)} ÷ ${qn(v.R)} = <mark>${qn(n)}</mark> ≈ ${k}`),
+        zkL("3. Норма — два, на концах линии", say),
+        zkU("Ом ÷ Ом = штук")]; },
+    err:"меряют при включённых приборах или забывают, что мультиметр между A и B видит все терминаторы сразу, где бы ни стоял." },
+  // Т5.1, раздел 4: число из регистра Modbus — знак и множитель из карты регистров
+  regV: { q:"Число из регистра Modbus", t:"Что значит число, которое прибор отдал в регистре", f:"значение = (регистр, а если «со знаком» и > 32 767 — регистр − 65 536) × множитель",
+    w:"регистр от 0 до 65 535 и карта регистров из паспорта: множитель, со знаком или без", ex1:"65 526 со знаком → −10 × 0,1 = −1,0 °C",
+    when:"программа-мастер показала «сырое» число регистра, а что это в градусах, вольтах, процентах — в паспорте: множитель (× 0,1 — одна цифра после запятой) и тип (int16 — со знаком, uint16 — без). Из hex: старший байт × 256 + младший.",
+    fields:[["x","Число в регистре (0–65 535)","",65526],["k","Множитель (паспорт)","",0.1],["s","Со знаком? 1 — да, 0 — нет","",1]],
+    ex:[["Улица зимой: 65 526, × 0,1, со знаком",{x:65526,k:0.1,s:1}],["Комната: 230, × 0,1",{x:230,k:0.1,s:0}],["Напряжение: 2 300, × 0,1",{x:2300,k:0.1,s:0}]],
+    calc:v => { if (!(v.x >= 0 && v.x <= 65535 && Number.isInteger(v.x))) return [`<div><span class="c">Регистр — целое от 0 до 65 535.</span></div>`];
+      const h = v.x.toString(16).toUpperCase().padStart(4, "0"), neg = v.s === 1 && v.x > 32767, y = neg ? v.x - 65536 : v.x, r = y * v.k;
+      return [zkL("1. Как это видно в кадре (hex)", `${qn(v.x)} = ${h.slice(0, 2)} ${h.slice(2)}: ${parseInt(h.slice(0, 2), 16)} × 256 + ${parseInt(h.slice(2), 16)}`),
+        zkL("2. Знак", v.s === 1 ? (neg ? `со знаком и больше 32 767 → минус: ${qn(v.x)} − 65 536 = <mark>${y.toLocaleString("ru-RU")}</mark>` : `со знаком, но не больше 32 767 → плюс: <mark>${qn(y)}</mark>`) : `без знака → <mark>${qn(y)}</mark>`),
+        zkL("3. Множитель из паспорта", `${y.toLocaleString("ru-RU")} × ${qn(v.k)} = <mark>${r.toLocaleString("ru-RU", { maximumFractionDigits:3 })}</mark>`),
+        zkU("число × множитель = величина в единицах паспорта")]; },
+    err:"забывают знак (зимой «6 552,6 °C») или множитель («230 °C в кабинете»)." },
+  // Т5.1, раздел 4: сколько длится круг опроса Modbus RTU (11 бит на символ, пауза 3,5 символа)
+  mbT: { q:"Сколько длится опрос линии", t:"За сколько мастер обходит все приборы линии Modbus RTU", f:"круг = N × ((8 + 5 + 2r + 7) × 11 ÷ скорость + думает прибор)",
+    w:"скорость линии, сколько приборов и регистров у каждого; время ответа прибора — паспорт", ex1:"10 приборов, 2 регистра, 9 600 → ≈ 0,38 с",
+    when:"диспетчер спрашивает, почему изменение видно не сразу, или решаешь, хватит ли скорости линии на все приборы. Мёртвый прибор добавляет к кругу весь таймаут мастера.",
+    fields:[["b","Скорость","бит/с",9600],["N","Приборов","шт",10],["r","Регистров у каждого","шт",2],["d","Думает прибор (паспорт)","мс",10]],
+    ex:[["10 приборов, 9 600",{b:9600,N:10,r:2,d:10}],["10 приборов, 19 200",{b:19200,N:10,r:2,d:10}],["30 счётчиков по 10 регистров, 9 600",{b:9600,N:30,r:10,d:10}]],
+    calc:v => { if (!(v.b > 0 && v.N > 0 && v.r >= 1 && v.r <= 125 && v.d >= 0)) return [`<div><span class="c">Скорость и приборы больше нуля, регистров от 1 до 125 за раз.</span></div>`];
+      const ch = 11 / v.b * 1000, ans = 5 + 2 * v.r, gap = v.b > 19200 ? 2 * 1.75 : 7 * ch, one = (8 + ans) * ch + gap + v.d, all = v.N * one;   // быстрее 19 200 пауза — 1,75 мс (V1.02, п. 2.5.1.1)
+      return [zkL("1. Один символ: 11 бит ÷ скорость", `11 ÷ ${qn(v.b)} = <mark>${f(ch, 2)} мс</mark>`),
+        zkL("2. Запрос 8 байт и ответ 5 + 2 × регистров", `8 + ${ans} = ${8 + ans} символов × ${f(ch, 2)} = <mark>${f((8 + ans) * ch, 1)} мс</mark>`),
+        zkL(v.b > 19200 ? "3. Паузы: быстрее 19 200 бит/с — по 1,75 мс после кадра (V1.02, п. 2.5.1.1)" : "3. Паузы: после каждого кадра 3,5 символа", `${v.b > 19200 ? "2 × 1,75" : "2 × 3,5 × " + f(ch, 2)} = <mark>${f(gap, 1)} мс</mark>`),
+        zkL("4. Плюс прибор думает", `${f((8 + ans) * ch, 1)} + ${f(gap, 1)} + ${qn(v.d)} = <mark>${f(one, 1)} мс</mark> на прибор`),
+        zkL("5. Круг: × приборов", `${qn(v.N)} × ${f(one, 1)} = <mark>${all >= 1000 ? f(all / 1000, 2) + " с" : f(all, 0) + " мс"}</mark>`),
+        zkU("бит ÷ (бит/с) = с"),
+        `<div><span class="c">Один молчащий прибор добавляет к каждому кругу таймаут мастера × число попыток (таймаут по спецификации — от 1 с до нескольких секунд на 9 600, V1.02, п. 2.4.1). Вдвое быстрее линия — короче передача, но «думает» прибор столько же.</span></div>`]; },
+    err:"считают 8 бит на символ вместо 11 и забывают паузы и время ответа прибора — выходит в полтора-два раза быстрее, чем на деле." },
   // ▲ Т5 · ZK
 };
 const ZKM = [
@@ -11150,6 +11554,7 @@ const ZKM = [
   // ▼ Т8 · ZKM · поток А
   // ▲ Т8 · ZKM
   // ▼ Т5 · ZKM · поток А
+  ["Автоматика: RS-485 и Modbus", [["rsT","Сколько терминаторов на линии","омы между A и B"], ["regV","Число из регистра Modbus","множитель, знак"], ["mbT","Сколько длится опрос линии","скорость, приборы, регистры"]]],
   // ▲ Т5 · ZKM
 ];
 let zkCur = "camW";
@@ -14915,6 +15320,170 @@ t33Quiz("pfa", [
 // ▼ Т8 · тренажёры · поток А: тренажёры уроков Т8
 // ▲ Т8 · тренажёры
 // ▼ Т5 · тренажёры · поток А: тренажёры уроков Т5
+// ===== Т5.1, разделы 1–2: собери линию RS-485 («Болид»: терминаторы 620 Ом, длина, отвод, «0 В») =====
+const RL_N = ["«С2000М»", "блок 1", "блок 2", "блок 3"];
+const RL = { topo:"c", T:[1, 0, 0, 1], psu:1, z:1, ab:0, L:1200, br:0 };
+const RL_BAD = [
+  { topo:"c", T:[1, 1, 0, 1], psu:1, z:1, ab:0, L:1200, br:0 },     // лишний терминатор в середине
+  { topo:"c", T:[1, 0, 0, 0], psu:1, z:1, ab:0, L:1500, br:0 },     // забыли на конце
+  { topo:"s", T:[1, 0, 0, 1], psu:1, z:1, ab:0, L:900, br:0 },      // звезда
+  { topo:"c", T:[1, 0, 0, 1], psu:2, z:0, ab:0, L:600, br:0 },      // разные РИП, «0 В» не соединён
+  { topo:"c", T:[1, 0, 0, 1], psu:1, z:1, ab:1, L:400, br:0 },      // A и B перепутаны
+  { topo:"c", T:[1, 0, 0, 1], psu:1, z:1, ab:0, L:1800, br:80 },    // длинный отвод
+  { topo:"c", T:[1, 0, 0, 1], psu:1, z:1, ab:0, L:3600, br:0 },     // длиннее 3 000 м
+  { topo:"c", T:[1, 1, 1, 1], psu:1, z:1, ab:0, L:1000, br:0 },     // перемычки на всех
+];
+function rlCheck(){
+  const n = RL.T.reduce((a, b) => a + b, 0), out = [], st = [0, 0, 0, 0];   // st: 0 — норма, 1 — сбоит, 2 — молчит
+  if (RL.topo === "s"){
+    out.push(["bad", "Звезда: у линии четыре конца, эхо идёт с каждого, а терминаторов ставят два. Переложи цепочкой: кабель заходит в прибор и выходит к следующему. «Звезду» «Болид» разрешает только через повторители «С2000-ПИ» (п. 4.1.2 инструкции)."]);
+    st[1] = st[2] = st[3] = 1;
+  } else {
+    if (!RL.T[0] || !RL.T[3]) { out.push(["bad", `Нет терминатора на конце: ${!RL.T[0] ? RL_N[0] : ""}${!RL.T[0] && !RL.T[3] ? " и " : ""}${!RL.T[3] ? RL_N[3] : ""}. Эхо от конца портит биты — сбоит у дальних, на длинной линии и при помехах.`]); st[3] = Math.max(st[3], 1); st[2] = Math.max(st[2], 1); }
+    [1, 2].forEach(k => { if (RL.T[k]) out.push(["bad", `Терминатор у ${RL_N[k].replace("блок", "блока")} — он в середине линии. Сними перемычку: терминатор только на двух концах.`]); });
+  }
+  if (n > 2) { out.push(["bad", `Терминаторов ${n}: 620 ÷ ${n} ≈ ${Math.round(620 / n)} Ом — передатчик тянет лишнюю нагрузку, разница падает.`]); st[1] = Math.max(st[1], 1); st[2] = Math.max(st[2], 1); st[3] = Math.max(st[3], 1); }
+  if (RL.L > 3000) { out.push(["bad", `Линия ${f(RL.L, 0)} м — длиннее 3 000 м (при 0,5 мм²; инструкция по монтажу «С2000М», п. 4.1.3). Нужен повторитель «С2000-ПИ»: за ним новая линия со своими терминаторами.`]); st[3] = Math.max(st[3], 1); }
+  if (RL.topo === "c" && RL.br > 50) { out.push(["bad", `Отвод к блоку 2 — ${RL.br} м, а «Болид» разрешает до 50 м (инструкция по монтажу «С2000М», п. 4.1.2). Заведи кабель в блок и выведи обратно или поставь «С2000-ПИ».`]); st[2] = Math.max(st[2], 1); }
+  if (RL.psu === 2 && !RL.z) { out.push(["bad", "Блок 3 питается от своего РИП, а «0 В» не соединён: между минусами может набежать до десятков вольт — больше, чем терпит приёмник (−7…+12 В). Соедини «0 В» свободной парой, не заземляй его (Т2.4)."]); st[3] = 2; }
+  if (RL.ab) { out.push(["bad", "У блока 2 перепутаны A и B: он слышит всё наоборот и молчит. Поменяй провода местами — это не опасно."]); st[2] = 2; }
+  return { n, out, st };
+}
+function rlRender(){
+  setSeg("rlTopo", RL.topo); setSeg("rlPsu", String(RL.psu)); setSeg("rl0", String(RL.z)); setSeg("rlAB", String(RL.ab));
+  document.querySelectorAll("#rlT button").forEach(b => b.setAttribute("aria-pressed", String(!!RL.T[+b.dataset.v])));
+  $("rlL").value = RL.L; $("rlBr").value = RL.br; $("rlLv").textContent = f(RL.L, 0) + " м"; $("rlBrv").textContent = RL.br + " м";
+  $("rlBrW").style.opacity = RL.topo === "c" ? "1" : ".4"; $("rlBr").disabled = RL.topo !== "c";
+  const c = rlCheck(), col = s => ["var(--ok)", "var(--warn)", "var(--bad)"][s];
+  const box = (x, y, k, side) => `<rect x="${x}" y="${y}" width="66" height="30" rx="6" fill="var(--bg)" stroke="${k ? col(c.st[k]) : "var(--fg)"}" stroke-width="2"/>`
+    + `<text class="t m" x="${x + 33}" y="${y + 20}" text-anchor="middle">${k ? "блок " + k : "С2000М"}</text>`
+    + (RL.T[k] ? (([tx, ty]) => `<rect x="${tx}" y="${ty}" width="22" height="16" rx="3" fill="var(--gold)"/><text class="t m" x="${tx + 11}" y="${ty + 12}" text-anchor="middle" style="fill:var(--on-gold)">Т</text>`)(side ? [x + 70, y + 7] : [x + 22, y - 20]) : "");   // в звезде Т справа: сверху налезет на соседа
+  let g = "";
+  if (RL.topo === "c"){
+    const xs = [4, 92, 180, 268], dy = RL.br ? 40 + Math.min(RL.br, 100) * 0.6 : 0;
+    g += `<line x1="37" y1="80" x2="301" y2="80" stroke="var(--fg)" stroke-width="3"/>`;
+    xs.forEach((x, k) => { const y = k === 2 ? 65 + dy : 65; if (k === 2 && dy) g += `<line x1="${x + 33}" y1="80" x2="${x + 33}" y2="${y}" stroke="var(--fg)" stroke-width="3"/><text class="t m mu" x="${x + 40}" y="${80 + dy / 2}">${RL.br} м</text>`; g += box(x, y, k); });
+    if (RL.ab) g += `<text class="t m" x="213" y="${130 + dy}" text-anchor="middle" style="fill:var(--bad)">B ⇄ A</text>`;
+  } else {
+    g += `<line x1="70" y1="80" x2="150" y2="80" stroke="var(--fg)" stroke-width="3"/><circle cx="150" cy="80" r="5" fill="var(--fg)"/>`;
+    [[240, 20], [240, 65], [240, 110]].forEach(([x, y], i) => { g += `<line x1="150" y1="80" x2="${x}" y2="${y + 15}" stroke="var(--fg)" stroke-width="3"/>`; g += box(x, y, i + 1, true); });
+    g += box(4, 65, 0);
+  }
+  if (RL.psu === 2) g += `<text class="t m" x="4" y="16" style="fill:${RL.z ? "var(--ok)" : "var(--bad)"}">блок 3: свой РИП, «0 В» ${RL.z ? "есть" : "нет"}</text>`;
+  $("rlG").innerHTML = g;
+  $("rlR").textContent = c.n ? Math.round(620 / c.n) + " Ом" : "нет Т";
+  $("rlN").textContent = c.n + " шт.";
+  const silent = c.st.filter(s => s === 2).length, flaky = c.st.filter(s => s === 1).length;
+  $("rlS").textContent = silent ? "молчат: " + silent : flaky ? "сбоят: " + flaky : "все отвечают";
+  $("rlMsg").className = "mm-msg " + (c.out.length ? "bad" : "ok");
+  $("rlMsg").innerHTML = c.out.length ? c.out.map(o => `<p>${o[1]}</p>`).join("")
+    : "<p><b>Линия по правилам:</b> цепочка, терминаторы на двух концах (мультиметр при выключенных приборах покажет 620 ÷ 2 = 310 Ом), длина и отвод в пределах паспорта, «0 В» соединён.</p>";
+}
+[["rlTopo", "topo", v => v], ["rlPsu", "psu", Number], ["rl0", "z", Number], ["rlAB", "ab", Number]].forEach(([id, k, cv]) =>
+  document.querySelectorAll("#" + id + " button").forEach(b => b.addEventListener("click", () => { RL[k] = cv(b.dataset.v); rlRender(); })));
+document.querySelectorAll("#rlT button").forEach(b => b.addEventListener("click", () => { const k = +b.dataset.v; RL.T[k] = RL.T[k] ? 0 : 1; rlRender(); }));
+$("rlL").addEventListener("input", e => { RL.L = +e.target.value; rlRender(); });
+$("rlBr").addEventListener("input", e => { RL.br = +e.target.value; rlRender(); });
+$("rlRnd").addEventListener("click", () => { const p = RL_BAD[Math.floor(Math.random() * RL_BAD.length)]; Object.assign(RL, p, { T:[...p.T] }); rlRender(); });
+$("rlOk").addEventListener("click", () => { Object.assign(RL, { topo:"c", T:[1, 0, 0, 1], psu:1, z:1, ab:0, L:1200, br:0 }); rlRender(); });
+rlRender();
+
+// ===== Т5.1, раздел 3: нет связи — что проверить (общий t33Quiz) =====
+t33Quiz("mbq", [
+  ["Подключили сразу пять новых приборов одного производителя — не отвечает ни один.", ["Одинаковый заводской адрес: подключать и адресовать по одному", "Обрыв кабеля", "Мало терминаторов"], 0,
+    "С завода адрес у всех один: на вопрос отвечают пятеро сразу, сигналы складываются в кашу. Как новые камеры с одним IP (Т3.1) — по одному."],
+  ["Пропала связь со всеми приборами линии сразу.", ["Общее: кабель у мастера, настройки его порта, питание", "Адрес одного прибора", "Карта регистров"], 0,
+    "Если молчат все — ищи то, что у них общее. Адрес и регистры у каждого свои."],
+  ["Мастер на 19 200 бит/с, прибор — на 9 600. Что увидит наладчик?", ["Тишину — как при обрыве", "Ответ-ошибку с кодом 02", "Числа вдвое меньше"], 0,
+    "Прибор слышит шум, а не байты, и не отвечает. Скорость и формат у мастера и приборов — одинаковые."],
+  ["После подключения нового блока начали «пропадать» соседи.", ["Одинаковый адрес или лишний терминатор на новом", "Новый блок слишком мощный", "Мастер устал"], 0,
+    "Два ответа на один адрес — каша; лишний терминатор — омы делятся, передатчику тяжело."],
+  ["Счётчик с Modbus RTU хотят повесить на пару RS-485, где пульт «С2000М» опрашивает блоки.", ["Нельзя: одна линия — один мастер и один протокол", "Можно: RS-485 же", "Можно, если поставить терминатор"], 0,
+    "«Болид» говорит на «Орионе», счётчик — на Modbus. Два мастера заговорят одновременно. События «Болида» в SCADA — через «С2000-ПП»."],
+  ["Связь с прибором то есть, то нет, а его соседи иногда тоже пропадают.", ["Похоже на два прибора с одним адресом", "Прибору не хватает памяти", "Слишком короткая линия"], 0,
+    "Два ответа одновременно — сигналы складываются, мастер не понимает никого. Проверь адреса по таблице линии."],
+  ["Что у всех приборов одной линии должно быть одинаковым?", ["Скорость, формат и протокол", "Адрес", "Номер регистра"], 0,
+    "Скорость (например, 9 600), формат (8E1) и язык — у всех один. Адрес — у каждого свой."],
+  ["Что такое 8E1?", ["8 бит данных, проверка на чётность, 1 стоп-бит", "8 приборов, 1 мастер", "8 вольт на линии"], 0,
+    "Формат символа: старт + 8 бит + чётность (Even) + стоп = 11 бит. 8N1 — без чётности."],
+  ["Новый модуль ОВЕН МВ110: адрес 16, 9 600, 8N1 — как в паспорте, а Modbus-мастер его не слышит.", ["С завода у него протокол ОВЕН — включить Modbus в настройках", "Сгорел приёмник", "Нужен второй мастер"], 0,
+    "Дорога и скорость совпали, язык — нет: заводской протокол модуля — ОВЕН (РЭ МВ110-224.2А, табл. 7.1)."],
+  ["Всё проверено, а прибор чужого производителя молчит. Что ещё попробовать?", ["Поменять местами A и B у прибора", "Заземлить «0 В»", "Поставить третий терминатор"], 0,
+    "Названия A и B у производителей бывают наоборот, у Modbus — D0 и D1. Перепутанные A и B ничего не жгут: прибор просто не понимает сигнал."],
+]);
+
+// ===== Т5.1, раздел 4: прочитай ответ Modbus (кадры с настоящей CRC) =====
+function mbCrc(b){ let c = 0xFFFF; for (const x of b){ c ^= x; for (let i = 0; i < 8; i++) c = c & 1 ? (c >> 1) ^ 0xA001 : c >> 1; } return [c & 0xFF, c >> 8]; }
+const mbHex = b => b.map(x => x.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+const mbFr = b => `<code>${mbHex(b.concat(mbCrc(b)))}</code>`;
+const mbRnd = (a, z) => a + Math.floor(Math.random() * (z - a + 1));
+const mbF = (x, d) => x.toLocaleString("ru-RU", { minimumFractionDigits:d, maximumFractionDigits:d });
+const MB_GEN = [
+  () => { const a = mbRnd(2, 20), v = mbRnd(180, 265), r = [v >> 8, v & 255];
+    return [`Паспорт: регистр 0 — температура, × 0,1 °C. Ответ прибора ${a} на функцию 03: ${mbFr([a, 3, 2, ...r])}. Сколько градусов?`,
+      [mbF(v / 10, 1) + " °C", mbF(v, 0) + " °C", mbF(v / 100, 2) + " °C"], 0,
+      `${a} — адрес, 03 — функция, 02 — пришло 2 байта, ${mbHex(r)} = ${r[0]} × 256 + ${r[1]} = ${v}. × 0,1 = ${mbF(v / 10, 1)} °C. Последние 2 байта — CRC.`]; },
+  () => { const a = mbRnd(2, 20), v = -mbRnd(5, 250), u = 65536 + v, r = [u >> 8, u & 255];
+    return [`Датчик на улице, зима. Паспорт: регистр 0 — температура, × 0,1 °C, со знаком (int16). Ответ: ${mbFr([a, 3, 2, ...r])}. Сколько градусов?`,
+      [mbF(v / 10, 1) + " °C", mbF(u / 10, 1) + " °C", mbF(-v / 10, 1) + " °C"], 0,
+      `${mbHex(r)} = ${u}. Это больше 32 767, а число со знаком — значит минус: ${u} − 65 536 = ${v}. × 0,1 = ${mbF(v / 10, 1)} °C. Без знака программа покажет ${mbF(u / 10, 1)}.`]; },
+  () => { const a = mbRnd(2, 20), t = mbRnd(190, 245), h = mbRnd(250, 650);
+    return [`Паспорт: регистр 0 — температура, регистр 1 — влажность, оба × 0,1. Ответ: ${mbFr([a, 3, 4, t >> 8, t & 255, h >> 8, h & 255])}. Какая влажность?`,
+      [mbF(h / 10, 1) + " %", mbF(t / 10, 1) + " %", mbF(h, 0) + " %"], 0,
+      `04 — пришло 4 байта = 2 регистра. Первый ${mbHex([t >> 8, t & 255])} = ${t} (температура ${mbF(t / 10, 1)} °C), второй ${mbHex([h >> 8, h & 255])} = ${h} → ${mbF(h / 10, 1)} %.`]; },
+  () => { const a = mbRnd(2, 20), v = mbRnd(2150, 2420), r = [v >> 8, v & 255];
+    return [`Счётчик: регистр 0 — напряжение, × 0,1 В. Ответ: ${mbFr([a, 3, 2, ...r])}. Сколько вольт?`,
+      [mbF(v / 10, 1) + " В", mbF(v, 0) + " В", mbF(r[1], 0) + " В"], 0,
+      `${mbHex(r)} = ${r[0]} × 256 + ${r[1]} = ${v} → × 0,1 = ${mbF(v / 10, 1)} В. Только младший байт (${r[1]}) — частая ошибка: старший × 256 забыли.`]; },
+  () => { const a = mbRnd(2, 20);
+    return [`Мастер прочитал регистр 40001 функцией 03. Ответ прибора ${a}: ${mbFr([a, 0x83, 2])}. Что это?`,
+      ["Связь есть, регистра с таким номером нет (код 02)", "Обрыв линии", "Температура 2 °C"], 0,
+      "83 = 03 + 80: ответ-ошибка. Код 02 — нет такого адреса регистра. Связь в порядке — проверь номер («0» или «40001», сдвиг на единицу), функцию и карту регистров."]; },
+  () => { const a = mbRnd(2, 20);
+    return [`Мастер читает функцией 04. Ответ прибора ${a}: ${mbFr([a, 0x84, 1])}. Что делать?`,
+      ["Функции 04 у прибора нет — читать той, что в паспорте (обычно 03)", "Менять кабель", "Поставить терминатор"], 0,
+      "84 = 04 + 80: ошибка, код 01 — такой функции нет. Связь есть; 03 и 04 путают часто — функция из паспорта."]; },
+  () => { const a = mbRnd(2, 20), v = mbRnd(180, 260), r = [v >> 8, v & 255];
+    return [`Паспорт: регистр 10 — уставка, × 0,1 °C. Мастер записал её функцией 06: регистр 10 = ${v}. Ответ прибора ${a}: ${mbFr([a, 6, 0, 10, ...r])}. Что это значит?`,
+      [`Записано: ответ на 06 — эхо запроса, уставка ${mbF(v / 10, 1)} °C`, "Ошибка записи", "Прибор прочитал температуру"], 0,
+      `Ответ на 06 повторяет запрос: адрес, 06, регистр 00 0A (= 10), значение ${mbHex(r)} (= ${v}). Запись на работающем объекте — только по согласованию.`]; },
+  () => ["Мастер трижды спросил прибор 7 — ответа нет. В журнале «timeout». Где искать?",
+      ["Линия и настройки порта: адрес, скорость, формат, провода", "Номер регистра", "Функцию 03 или 04"], 0,
+      "Тишина — связи нет, или не совпали адрес и скорость, или CRC испорчена помехой (такой кадр прибор молча выбрасывает). Номер регистра дал бы ответ-ошибку."],
+];
+let mbrCur;
+function mbrShow(){
+  mbrCur = MB_GEN[Math.floor(Math.random() * MB_GEN.length)]();
+  const [q, opts] = mbrCur, ord = opts.map((o, k) => k).sort(() => Math.random() - 0.5);
+  $("mbrQ").innerHTML = q;
+  $("mbrO").innerHTML = ord.map(k => `<button type="button" class="preset" data-k="${k}">${opts[k]}</button>`).join("");
+  $("mbrMsg").className = "mm-msg"; $("mbrMsg").textContent = "Выбери ответ.";
+}
+$("mbrO").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  const [, opts, ok, why] = mbrCur, hit = Number(b.dataset.k) === ok;
+  $("mbrMsg").className = "mm-msg " + (hit ? "ok" : "bad");
+  $("mbrMsg").innerHTML = `<p><b>${hit ? "Верно" : "Нет, верно: " + opts[ok]}.</b> ${why}</p>`; });
+$("mbrNext").addEventListener("click", mbrShow);
+mbrShow();
+
+// ===== Т5.1, раздел 5: Modbus TCP — подключись по сети (общий t33Quiz) =====
+t33Quiz("mt", [
+  ["Счётчик с Modbus TCP: IP 192.168.1.50. Какой порт вписать в программу-мастер?", ["502", "80", "554"], 0,
+    "Modbus TCP слушает порт 502. 80 — веб-страница, 554 — видео (Т3.2). Другой порт — только если так написано в паспорте."],
+  ["Прибор № 3 на линии RS-485 за шлюзом 192.168.1.60. Что вписать?", ["IP шлюза, порт 502, Unit ID = 3", "IP 192.168.1.3", "IP шлюза, Unit ID не нужен"], 0,
+    "IP — у шлюза, а прибор за ним выбирают по Unit ID: он равен адресу на RS-485."],
+  ["Ноутбук не получает ответ от прибора Modbus TCP. С чего начать?", ["Огонёк порта, свой IP, ping", "Сразу менять номер регистра", "Проверять терминаторы"], 0,
+    "Снизу вверх (Т3.4): пока не идёт ping, регистры и RS-485 не трогаем."],
+  ["ping до шлюза есть, программа к порту 502 подключилась, а приборы за шлюзом молчат.", ["Линия RS-485 за шлюзом и её настройки", "Маска подсети ноутбука", "Порт 502 закрыт"], 0,
+    "Сеть до шлюза работает. Дальше — обычный RS-485: скорость и формат шлюза, адреса (Unit ID), терминаторы, «0 В»."],
+  ["Почему в кадре Modbus TCP нет CRC?", ["Целость данных проверяет сама сеть (TCP)", "CRC забыли добавить", "Байты по сети не портятся никогда"], 0,
+    "Функция и данные те же, что в RTU; вместо адреса и CRC — заголовок из 7 байт с Unit ID."],
+  ["Владелец просит «пробросить 502 в интернет, чтобы смотреть из дома». Что ответить?", ["Нельзя так: в Modbus нет паролей — кто достучался, тот и запишет", "Можно, это же только чтение", "Можно, если поменять порт на 5020"], 0,
+    "Через 502 можно и записать регистры: уставки, пуск насоса. Удалённый доступ — как решат проект и владелец сети (Т3.2)."],
+  ["Можно ли проверить «сканером» всю сеть офиса, где стоит шлюз Modbus?", ["Только свою сеть и с разрешения", "Да, это же проверка", "Да, если ночью"], 0,
+    "Как в Т3.4: сеть, где не разрешили работать, не сканируют."],
+]);
+
 // ▲ Т5 · тренажёры
 
 // План обучения: статусы уроков (синхронизировать с docs/plan.md) и прогноз сроков только по будням
@@ -15077,6 +15646,7 @@ const MODS = [
   // ▼ Т8 · MODS · поток А (чаты 38–45)
   // ▲ Т8 · MODS
   // ▼ Т5 · MODS · поток А (чаты 35–37)
+  { id:"m51", c:"Т5.1", n:"RS-485 и Modbus", d:"Пара и разница, цепочка и терминаторы, адреса и опрос, регистры и функции 03, 06, 16, Modbus TCP и шлюз", s:[["rs485","RS-485: пара и линия"],["mbadr","Адреса и опрос"],["modbus","Modbus RTU: регистры"],["mbtcp","Modbus TCP и шлюз"]] },
   // ▲ Т5 · MODS
   { id:"ms", c:"Аа", n:"Словарь и план", d:"Термины, прогресс и сроки", s:[["slovar","Словарь"],["plan","План и сроки"]] },
 ];
